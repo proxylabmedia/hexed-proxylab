@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.2
+// @version      6.1.3
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -92,6 +92,22 @@
     earlyStyle.id = STYLE_ID;
     earlyStyle.textContent = '#navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; }';
     target.appendChild(earlyStyle);
+  })();
+  // 6.1: the game's phone mode (window 600px wide or less, or a touch screen)
+  // turns the arrow into an orange "Menu" rectangle. Never: it always stays
+  // the arrow tab, and the script places it against the menu as usual.
+  (() => {
+    const target = document.head || document.documentElement;
+    if (!target || document.getElementById('hexed-keep-arrow')) return;
+    const keepArrow = document.createElement('style');
+    keepArrow.id = 'hexed-keep-arrow';
+    keepArrow.textContent =
+      'html.mp-phone #ui #navigation-toggle { width: 25px !important; min-width: 25px !important; max-width: 25px !important;' +
+      ' height: 58px !important; min-height: 58px !important; max-height: 58px !important; padding: 0 !important;' +
+      ' font: 34px/1 Arial, sans-serif !important; border-radius: 0 6px 6px 0 !important; }' +
+      'html.mp-phone #ui #navigation-toggle::after, html.mp-phone #ui #navigation-toggle::before' +
+      ' { content: none !important; display: none !important; }';
+    target.appendChild(keepArrow);
   })();
   const NAV_ITEM_ID = 'mp-theme-nav-item';
   const TOGGLE_ID = 'mp-theme-nav-btn';
@@ -1413,6 +1429,11 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       event.stopPropagation();
       event.stopImmediatePropagation();
 
+      // 6.1: only a real click or tap moves the menu. The game "clicks" this
+      // button itself when it switches to phone mode (small window), which
+      // used to flip the menu to the other side on its own.
+      if (!event.isTrusted) return;
+
       const currentNav = document.getElementById('bottom-nav');
       if (!currentNav || isExcluded(currentNav)) return;
 
@@ -1504,44 +1525,14 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       : item.querySelector('button, .nav-button, [role="button"], a')
   );
 
-  const measureNaturalBottomButtonHeight = (cards) => {
-    let tallest = 0;
-    cards.forEach((item) => {
-      if (item.id === NAV_ITEM_ID) return;
-      const inner = getNavInnerButton(item);
-      const els = inner && inner !== item ? [item, inner] : [item];
-      const saved = els.map((el) => SIZE_LOCK_PROPS.map((prop) => [
-        prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)
-      ]));
-      els.forEach((el) => SIZE_LOCK_PROPS.forEach((prop) => el.style.removeProperty(prop)));
-      const target = inner && !isExcluded(inner) ? inner : item;
-      const h = target.getBoundingClientRect().height;
-      if (h > tallest) tallest = h;
-      els.forEach((el, i) => saved[i].forEach(([prop, value, priority]) => {
-        if (value) el.style.setProperty(prop, value, priority);
-      }));
-    });
-    return Math.round(tallest);
-  };
 
-  const getBottomButtonHeight = (nav, cards) => {
-    const stale = bottomHeightNeedsMeasure ||
-      bottomHeightMeasuredNav !== nav ||
-      bottomHeightMeasuredCount !== cards.length;
-    if (stale) {
-      const navRect = nav.getBoundingClientRect();
-      if (navRect.width > 0 && navRect.height > 0) {
-        const measured = measureNaturalBottomButtonHeight(cards);
-        if (measured >= 20 && measured <= 200) {
-          bottomButtonHeight = measured;
-          try { localStorage.setItem(BOTTOM_NAV_HEIGHT_KEY, String(measured)); } catch (_) {}
-        }
-        bottomHeightNeedsMeasure = false;
-        bottomHeightMeasuredNav = nav;
-        bottomHeightMeasuredCount = cards.length;
-      }
-    }
-    return bottomButtonHeight || BOTTOM_NAV_DEFAULT_HEIGHT;
+  // 6.1: the bottom dock keeps the full-size 49px buttons at every window
+  // size. The game's small-window breakpoint used to shrink them to 43px,
+  // which made the bar shorter than its arrow and look squeezed.
+  const BOTTOM_NAV_FIXED_HEIGHT = 49;
+  const getBottomButtonHeight = () => {
+    bottomButtonHeight = BOTTOM_NAV_FIXED_HEIGHT;
+    return BOTTOM_NAV_FIXED_HEIGHT;
   };
 
   const getBottomDockArea = () => {
@@ -1551,6 +1542,19 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     const usableRight = window.innerWidth - 12;
     const usableWidth = Math.max(160, usableRight - usableLeft);
     return { usableLeft, usableWidth };
+  };
+
+  const getBottomNavMaxWidth = (nav) => {
+    const { usableWidth } = getBottomDockArea();
+    // Everything fits, or only a sliver is missing: same as before.
+    if (nav.scrollWidth <= usableWidth + 12) return usableWidth;
+    const cs = window.getComputedStyle(nav);
+    const chrome = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) +
+      (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    const gap = parseFloat(cs.columnGap) || 0;
+    const room = usableWidth - chrome;
+    const n = Math.max(1, Math.floor((room + gap) / (BOTTOM_NAV_BUTTON_WIDTH + gap)));
+    return Math.round(chrome + n * BOTTOM_NAV_BUTTON_WIDTH + (n - 1) * gap);
   };
 
   // ---- Left dock: fit between the top-left HUD and Pad Chat (6.1) ----------
@@ -1642,7 +1646,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       const { usableLeft, usableWidth } = getBottomDockArea();
       const width = Math.min(rect.width, usableWidth);
       const centerX = usableLeft + usableWidth / 2 - 25;
-      setStylePropIfChanged(nav, 'left', `${Math.round(centerX - width / 2)}px`);
+      setStylePropIfChanged(nav, 'left', `${Math.max(usableLeft, Math.round(centerX - width / 2))}px`);
     } else {
       // Centered in the free space between the top-left HUD and Pad Chat.
       const area = getLeftDockArea();
@@ -1777,7 +1781,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (!rect.width || !rect.height) return;
     let needsScroll;
     if (navPosition === 'bottom') {
-      needsScroll = rect.width >= getBottomDockArea().usableWidth - 1;
+      needsScroll = nav.scrollWidth > nav.clientWidth + 2;
     } else {
       // Only a last resort now (a column of minimum-size buttons still too
       // tall), decided from the content so it can't flip back and forth.
@@ -1841,6 +1845,15 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     });
   };
   window.addEventListener('resize', refitNav, { passive: true });
+  // The game switches phone mode on/off just after a resize; re-fit right then
+  // too, so the menu never shows the game's phone drawer in between.
+  let wasPhoneMode = document.documentElement.classList.contains('mp-phone');
+  new MutationObserver(() => {
+    const isPhone = document.documentElement.classList.contains('mp-phone');
+    if (isPhone === wasPhoneMode) return;
+    wasPhoneMode = isPhone;
+    refitNav();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   if (typeof ResizeObserver === 'function') {
     const areaObserver = new ResizeObserver(refitNav);
     const observed = new WeakSet();
@@ -2078,10 +2091,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         }
       });
 
-      const { usableWidth } = getBottomDockArea();
+      // 6.1: when the buttons don't all fit, show only whole buttons (no
+      // half-cut button at the edge) and leave room for the arrow.
+      const navWidth = getBottomNavMaxWidth(nav);
       setStylePropIfChanged(nav, 'top', 'auto');
       setStylePropIfChanged(nav, 'bottom', '12px');
-      setStylePropIfChanged(nav, 'max-width', `${usableWidth}px`);
+      setStylePropIfChanged(nav, 'max-width', `${navWidth}px`);
       setStylePropIfChanged(nav, 'max-height', 'max-content');
     } else {
       removeStylePropIfPresent(nav, 'padding-right');
@@ -3886,11 +3901,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   // =====================================================
 
   const setThemePanelOpen = (nextOpen) => {
-    const wasOpen = isPanelOpen;
     isPanelOpen = Boolean(nextOpen);
-    if (isPanelOpen && !wasOpen) {
-      showMPAuthorBanner(document.getElementById(PANEL_ID));
-    }
+    // 6.1: no PrøxyLAB banner on the Themes panel (it stays everywhere else).
     const nav = document.getElementById('bottom-nav');
     const item = document.getElementById(NAV_ITEM_ID);
     const toggleBtn = document.getElementById(TOGGLE_ID);
@@ -9385,7 +9397,8 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         'Your own name gets its own color each session',
         'Matching charcoal overhead chat bubbles',
         'Animated typing dots over players\' heads',
-        'Pad Chat styled to match your theme'
+        'Pad Chat styled to match your theme',
+        'Hearts rain down when someone gives you luv'
       ]],
       ['Emojis', [
         'Emoji picker in chat with search',
@@ -9568,12 +9581,104 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
   }
   }
 
-  runHere('Night Shift', partNightShift);
+  /* =====================================================
+   * LUV HEARTS – when someone gives you luv, hearts rain
+   * down the screen for 3 seconds. It watches the Luv
+   * counter in the top bar: any time it goes up, hearts.
+   * ===================================================== */
+  function partLuvHearts() {
+    if (window.__hexedLuvHearts) return;
+    window.__hexedLuvHearts = true;
+
+    const RAIN_MS = 3000;                 // the whole shower lasts 3 seconds
+    const REDS = ['#e0192f', '#ff2a3d', '#c8102e', '#ff3b3b', '#b3122a'];
+    const PINK = '#ff7aa8';                // only the odd heart is pink
+    const pickColor = () => (Math.random() < 0.08 ? PINK : REDS[Math.floor(Math.random() * REDS.length)]);
+    let lastCard = null;
+    let lastAmount = null;
+
+    setInterval(() => {
+      const value = document.querySelector('#luv-hud .balance-value');
+      if (!value || value.dataset.amount == null) return;
+      const amount = Number(value.dataset.amount);
+      if (!Number.isFinite(amount)) return;
+      const card = value.closest('#luv-hud');
+      // First reading (or a fresh counter after logging in) is only a baseline.
+      if (card !== lastCard || lastAmount === null) { lastCard = card; lastAmount = amount; return; }
+      if (amount > lastAmount) rain();
+      lastAmount = amount;
+    }, 400);
+
+    function rain() {
+      const old = document.getElementById('hexed-luv-rain');
+      if (old) old.remove();
+      const host = document.createElement('div');
+      host.id = 'hexed-luv-rain';
+      host.setAttribute('aria-hidden', 'true');
+      // Layered inside the room: above the room and players, but behind the
+      // chat bubbles / names layer and behind all of the UI.
+      const scene = document.getElementById('room-angle-scene');
+      if (scene) {
+        // The game scales the room to fit the window; undo that scale so the
+        // hearts stay round and cover exactly the screen.
+        const r = scene.getBoundingClientRect();
+        let sx = 1;
+        let sy = 1;
+        try {
+          const m = new DOMMatrixReadOnly(getComputedStyle(scene).transform);
+          sx = Math.hypot(m.a, m.b) || 1;
+          sy = Math.hypot(m.c, m.d) || 1;
+        } catch (_) {}
+        host.style.cssText = 'position:absolute;pointer-events:none;overflow:hidden;z-index:1999999990;' +
+          'transform-origin:0 0;transform:scale(' + (1 / sx) + ',' + (1 / sy) + ');' +
+          'left:' + (-r.left / sx) + 'px;top:' + (-r.top / sy) + 'px;' +
+          'width:' + window.innerWidth + 'px;height:' + window.innerHeight + 'px;';
+      } else {
+        host.style.cssText = 'position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;';
+      }
+      const root = host.attachShadow({ mode: 'open' });
+      const style = document.createElement('style');
+      style.textContent =
+        ':host{all:initial}' +
+        // Only transform and opacity animate (handled by the GPU, no layout or
+        // repaint work), and no shadows or filters, so the game doesn't lag.
+        'svg{position:absolute;top:-60px;will-change:transform,opacity;contain:strict;' +
+        'animation:fall var(--t) var(--d) cubic-bezier(.35,.1,.6,1) both}' +
+        '@keyframes fall{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--r0)) scale(.7)}' +
+        '10%{opacity:1}85%{opacity:1}' +
+        '100%{opacity:0;transform:translate3d(var(--x),' + (window.innerHeight + 90) + 'px,0) rotate(var(--r1)) scale(1)}}';
+      root.appendChild(style);
+      const count = window.innerWidth < 700 ? 20 : 32;   // kept small so it stays smooth
+      for (let i = 0; i < count; i++) {
+        const size = 16 + Math.random() * 22;
+        const delay = Math.random() * 1300;                 // start within 1.3 s
+        const dur = 1200 + Math.random() * (RAIN_MS - 1300 - 1250); // done by 3 s
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('viewBox', '0 0 32 29');
+        svg.setAttribute('width', size.toFixed(0));
+        svg.setAttribute('height', (size * 29 / 32).toFixed(0));
+        svg.innerHTML = '<path fill="' + pickColor() + '" d="M16 29S0 19.3 0 9A8.6 8.6 0 0 1 16 4.6 8.6 8.6 0 0 1 32 9c0 10.3-16 20-16 20z"/>' +
+          '<ellipse cx="8.5" cy="8" rx="3.2" ry="2.2" fill="#fff" fill-opacity=".45" transform="rotate(-30 8.5 8)"/>';
+        svg.style.cssText =
+          'left:' + (Math.random() * 100).toFixed(1) + '%;' +
+          '--x:' + ((Math.random() - 0.5) * 120).toFixed(0) + 'px;' +
+          '--r0:' + ((Math.random() - 0.5) * 50).toFixed(0) + 'deg;' +
+          '--r1:' + ((Math.random() - 0.5) * 90).toFixed(0) + 'deg;' +
+          '--t:' + dur.toFixed(0) + 'ms;--d:' + delay.toFixed(0) + 'ms;';
+        root.appendChild(svg);
+      }
+      (scene || document.body || document.documentElement).appendChild(host);
+      setTimeout(() => host.remove(), RAIN_MS);
+    }
+  }
+
+runHere('Night Shift', partNightShift);
 const startPageParts = () => {
 runInPage('Performance', partPerformance);
 runInPage('Game Hub', partGameHub);
 runInPage('Room Copier', partRoomCopier);
 runHere('Typing Dots', partTypingDots);
+runHere('Luv Hearts', partLuvHearts);
 runHere('Welcome', partWelcome);
 };
 if (document.readyState === 'loading') {
