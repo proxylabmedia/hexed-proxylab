@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.1
+// @version      6.1.2
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -1564,15 +1564,15 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   const LEFT_DOCK_EDGE = 12;
   const LEFT_DOCK_SPACING = 8;
   const LEFT_DOCK_MAX_BUTTON = 49;
-  const LEFT_DOCK_MIN_BUTTON = 40;
+  const LEFT_DOCK_MIN_BUTTON = 36;
   const LEFT_DOCK_TOP_SELECTORS = ['#player-hud-group', '#player-hud-card', '#current-room-panel', '#mailbox-button', '#random-room-button'];
   const LEFT_DOCK_BOTTOM_SELECTORS = ['.mp-chat', '#phone-pad-chat', '#phone-chat'];
 
   const getLeftDockArea = () => {
     const vh = window.innerHeight;
-    // Horizontal strip the menu can occupy (up to two columns wide).
+    // Horizontal strip the menu occupies (one column wide).
     const stripLeft = LEFT_DOCK_LEFT;
-    const stripRight = LEFT_DOCK_LEFT + 2 * BOTTOM_NAV_BUTTON_WIDTH + 24;
+    const stripRight = LEFT_DOCK_LEFT + BOTTOM_NAV_BUTTON_WIDTH + 24;
     const inStrip = (r) => r.width > 0 && r.height > 0 && r.left < stripRight && r.right > stripLeft;
     let top = LEFT_DOCK_EDGE;
     let bottom = vh - LEFT_DOCK_EDGE;
@@ -1593,8 +1593,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     return { top, bottom, height: bottom - top };
   };
 
-  // One column while buttons can stay at least LEFT_DOCK_MIN_BUTTON tall,
-  // otherwise two columns, so every button and its icon stays visible.
+  // Always one column; buttons shrink to LEFT_DOCK_MIN_BUTTON, then it scrolls.
   const computeLeftDockLayout = (nav, count) => {
     const area = getLeftDockArea();
     const cs = window.getComputedStyle(nav);
@@ -1602,14 +1601,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
     const gap = parseFloat(cs.rowGap) || 0;
     const fit = (rows) => Math.floor((area.height - chrome - Math.max(0, rows - 1) * gap) / Math.max(1, rows));
-    let columns = 1;
-    let rows = Math.max(1, count);
-    let h = fit(rows);
-    if (h < LEFT_DOCK_MIN_BUTTON) {
-      columns = 2;
-      rows = Math.max(1, Math.ceil(count / 2));
-      h = fit(rows);
-    }
+    // Always a single column (as before 6.1); if it can't all fit, the menu scrolls.
+    const columns = 1;
+    let h = fit(Math.max(1, count));
     h = Math.max(LEFT_DOCK_MIN_BUTTON, Math.min(LEFT_DOCK_MAX_BUTTON, h));
     return { area, columns, buttonHeight: h };
   };
@@ -1785,7 +1779,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (navPosition === 'bottom') {
       needsScroll = rect.width >= getBottomDockArea().usableWidth - 1;
     } else {
-      // Only a last resort now (two columns of minimum-size buttons still too
+      // Only a last resort now (a column of minimum-size buttons still too
       // tall), decided from the content so it can't flip back and forth.
       needsScroll = nav.scrollHeight > nav.clientHeight + 2;
     }
@@ -9325,7 +9319,10 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
    * game has finished loading. Can be opened any time from the script menu.
    * ==================================================================== */
   function partWelcome() {
-    const VERSION = document.documentElement.dataset.hexedRunning || '6.1';
+    // Follows the script's real @version, so every real update shows it again.
+    let VERSION = '';
+    try { VERSION = (GM_info && GM_info.script && GM_info.script.version) || ''; } catch (_) {}
+    if (!VERSION) VERSION = document.documentElement.dataset.hexedRunning || '6.1';
     const SEEN_KEY = 'hexed_welcome_seen_' + VERSION;   // a new version shows it again
     const LOCK_SECONDS = 30;
 
@@ -9357,7 +9354,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     if (document.getElementById('hexed-welcome-host')) return;
 
     const FEATURES = [
-      ['Night Shift', [
+      ['Custom UI', [
         'Charcoal (dark), White (light) and Glass backgrounds',
         'Theme colors: Orange, Red, Blue, Green, Purple, Pink, Amber, Charcoal',
         'Custom color wheel for the accent color',
@@ -9382,6 +9379,14 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         'Copy every item in a room while in Edit mode',
         'Paste the whole room into another room'
       ]],
+      ['Chat UI', [
+        'Whispers stand out in deep red',
+        'Colored names: everyone keeps one color all session',
+        'Your own name gets its own color each session',
+        'Matching charcoal overhead chat bubbles',
+        'Animated typing dots over players\' heads',
+        'Pad Chat styled to match your theme'
+      ]],
       ['Emojis', [
         'Emoji picker in chat with search',
         'The full official emoji list',
@@ -9400,24 +9405,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     const list = FEATURES.map(([name, items]) =>
       '<section><h3>' + name + '</h3><ul>' +
       items.map(i => '<li>' + i.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('') +
-      '</ul></section>').join('') +
-      // The Plugins card: locked for now.
-      '<section class="locked" aria-label="Plugins"><h3>Plugins</h3>' +
-      '<svg class="lock" viewBox="0 0 64 80" aria-hidden="true">' +
-        '<defs>' +
-          '<linearGradient id="hxShackle" x1="0" y1="0" x2="1" y2="0">' +
-            '<stop offset="0" stop-color="#3b3e43"/><stop offset=".45" stop-color="#8a8f96"/><stop offset="1" stop-color="#34373c"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="hxBody" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0" stop-color="#6b7077"/><stop offset=".5" stop-color="#4a4e54"/><stop offset="1" stop-color="#2f3237"/>' +
-          '</linearGradient>' +
-        '</defs>' +
-        '<path d="M16 36V24a16 16 0 0 1 32 0v12" fill="none" stroke="url(#hxShackle)" stroke-width="7" stroke-linecap="round"/>' +
-        '<rect x="6" y="34" width="52" height="42" rx="8" fill="url(#hxBody)" stroke="#1b1c1f" stroke-width="2"/>' +
-        '<rect x="9" y="37" width="46" height="5" rx="2.5" fill="#ffffff" opacity=".12"/>' +
-        '<circle cx="32" cy="52" r="5.5" fill="#1b1c1f"/>' +
-        '<path d="M29.5 55h5l1.5 11h-8z" fill="#1b1c1f"/>' +
-      '</svg></section>';
+      '</ul></section>').join('');
 
     root.innerHTML = `
       <style>
@@ -9446,7 +9434,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
           display: flex; align-items: center; justify-content: center;
           cursor: not-allowed; user-select: none;
         }
-        .close.ready { color: #fff; background: #F07818; cursor: pointer; font-size: 18px; }
+        .close.ready { color: #fff; background: #8B5CF6; cursor: pointer; font-size: 18px; }
         .close.ready:hover { filter: brightness(1.12); }
         .top { padding: 18px 28px 12px; text-align: center; }
         /* The logo: the word "Hexed" fades in out of a blur, and voodoo dust
@@ -9481,10 +9469,6 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         @media (max-width: 480px) { .grid { grid-template-columns: minmax(0, 1fr); } }
         section { background: #1c1c1c; border: 1px solid #000; border-radius: 10px; padding: 10px 14px; }
         h3 { margin: 0 0 6px; font-size: 14px; color: #F07818; letter-spacing: .5px; }
-        section.locked { display: flex; flex-direction: column; align-items: center; justify-content: center;
-          gap: 8px; min-height: 120px; background: #1a1a1b; }
-        section.locked h3 { margin: 0; color: #7d8187; }
-        .lock { width: 46px; height: 58px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
         ul { margin: 0; padding-left: 18px; }
         li { font-size: 12.5px; line-height: 1.4; color: #d6d6d6; }
         .foot { padding: 10px 28px 14px; text-align: center; font-size: 13px; color: #9a9a9a; border-top: 1px solid #000; }
@@ -9515,7 +9499,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
             <p class="brought">Brought to you by</p>
             <h1 class="brand">PrøxyLAB</h1>
             <p class="greet" id="hx-greet">Greetings...</p>
-            <p class="once">You will only see this message once.</p>
+            <p class="once">You will see this message once per update.</p>
           </div>
           <div class="list"><div class="grid">${list}</div></div>
           <div class="foot"><span class="msg">You can close this in <b>${LOCK_SECONDS}</b> seconds</span>
@@ -9585,16 +9569,16 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
   }
 
   runHere('Night Shift', partNightShift);
-  const startPageParts = () => {
-  runInPage('Performance', partPerformance);
-  runInPage('Game Hub', partGameHub);
-  runInPage('Room Copier', partRoomCopier);
-  runHere('Typing Dots', partTypingDots);
-  runHere('Welcome', partWelcome);
-  };
-  if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => setTimeout(startPageParts, 0), { once: true });
-  } else {
-  setTimeout(startPageParts, 0);
-  }
+const startPageParts = () => {
+runInPage('Performance', partPerformance);
+runInPage('Game Hub', partGameHub);
+runInPage('Room Copier', partRoomCopier);
+runHere('Typing Dots', partTypingDots);
+runHere('Welcome', partWelcome);
+};
+if (document.readyState === 'loading') {
+document.addEventListener('DOMContentLoaded', () => setTimeout(startPageParts, 0), { once: true });
+} else {
+setTimeout(startPageParts, 0);
+}
 })();
