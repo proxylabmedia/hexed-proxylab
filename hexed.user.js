@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1
+// @version      6.1.1
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -69,7 +69,5949 @@
   /* ======================================================================
    * 1. NIGHT SHIFT
    * ==================================================================== */
-  (function(_0x4f7521,_0x4556fb){const _0x49138a=_hxa_0x4324,_0x296326=_0x4f7521();while(!![]){try{const _0x87da70=parseInt(_0x49138a(0x671))/0x1*(-parseInt(_0x49138a(0x42f))/0x2)+-parseInt(_0x49138a(0x362))/0x3*(-parseInt(_0x49138a(0x240))/0x4)+parseInt(_0x49138a(0x23d))/0x5*(-parseInt(_0x49138a(0x2f2))/0x6)+-parseInt(_0x49138a(0x1ea))/0x7*(parseInt(_0x49138a(0x723))/0x8)+-parseInt(_0x49138a(0x30d))/0x9+parseInt(_0x49138a(0x404))/0xa+parseInt(_0x49138a(0x463))/0xb;if(_0x87da70===_0x4556fb)break;else _0x296326['push'](_0x296326['shift']());}catch(_0x195853){_0x296326['push'](_0x296326['shift']());}}}(_hxa_0x18c4,0xa4a70));const _hxa_0x56fe41=(function(){let _0x23c12a=!![];return function(_0x4a6588,_0x6da087){const _0x2c813c=_0x23c12a?function(){if(_0x6da087){const _0x2efc6c=_0x6da087['apply'](_0x4a6588,arguments);return _0x6da087=null,_0x2efc6c;}}:function(){};return _0x23c12a=![],_0x2c813c;};}()),_hxa_0x39cb69=_hxa_0x56fe41(this,function(){const _0x5452ee=_hxa_0x4324,_0x5d48b1={'EPrTy':_0x5452ee(0x107)};return _hxa_0x39cb69['toString']()[_0x5452ee(0x171)](_0x5d48b1['EPrTy'])['toString']()[_0x5452ee(0x3b8)](_hxa_0x39cb69)[_0x5452ee(0x171)]('(((.+)+)+)+$');});function _hxa_0x18c4(){const _0x28d9b4=['translate','uItKP','clown\x20face\x20circus','hand\x20with\x20fingers\x20splayed','Purple','blue\x20heart\x20love','alt','mp-corner-tools-startup-hide','raising\x20hands\x20celebration\x20hooray','\x20!important;\x20border-color:\x20','inset\x200\x200\x205px\x20rgba(224,\x2072,\x2072,\x200.95),\x20inset\x200\x200\x2012px\x20rgba(224,\x2072,\x2072,\x200.55),\x200\x200\x202px\x20rgba(224,\x2072,\x2072,\x200.18)','mp-corner-tools-preclose-style','label','opacity\x20250ms\x20ease,\x20transform\x20250ms\x20ease','HCkZW','MuajB','setItem','MTivD','Tcumz',':not(#pad-lock-button):not(#pad-lock-button\x20*)','MuKHI','\x0a\x20\x20\x20\x20\x20\x20','face\x20savoring\x20food\x20yummy\x20delicious\x20tongue','bomb','hoverTint','vaykb','click','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20fill:\x20currentColor\x20!important;\x20stroke:\x20currentColor\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20filter:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#corner-tools-toggle','hidden','RYdXV','okcGh','top','raised\x20hand\x20stop\x20high\x20five','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20position:\x20fixed\x20!important;\x20z-index:\x202147483647\x20!important;\x20flex-direction:\x20column\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20align-items:\x20center\x20!important;\x20gap:\x205px\x20!important;\x20padding:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','Faces','Unlock','sort','[role=\x22status\x22]','filter','aspect-ratio','),\x0a\x20\x20\x20\x20\x20\x20\x20\x20#','linear-gradient(135deg,\x20rgba(255,255,255,0.95)\x200%,\x20rgba(205,225,245,0.75)\x2055%,\x20rgba(150,180,215,0.8)\x20100%)','\x20{\x20border-top-color:\x20#000000\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat.mp-chat','button:not([data-mp-rate]):not(.mp-swatch-btn):not(#','\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','wdFBn','has','shushing\x20face\x20quiet\x20secret\x20shh','INPUT','resize','TmVur','smiling\x20face\x20with\x20horns\x20devil\x20evil\x20purple','-1px','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20transparent\x20!important;\x20background-color:\x20transparent\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x20none\x20!important;\x20border-radius:\x200\x20!important;\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#hud-level,\x20#hud-level\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Level-up\x20reward\x20badge\x20(game\x27s\x20.mp-nav-count)\x20on\x20the\x20level\x20card.\x20The\x20game\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20places\x20it\x20with\x20--hud-corner-*\x20variables\x20that\x20only\x20exist\x20inside\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20#currency-hud.\x20Once\x20the\x20card\x20sits\x20elsewhere\x20(next\x20to\x20Random)\x20those\x20are\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20undefined,\x20top/right\x20fall\x20back\x20to\x20auto\x20and\x20the\x20badge\x20drops\x20out\x20of\x20the\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20corner.\x20Same\x20values\x20as\x20the\x20game,\x20used\x20only\x20when\x20its\x20variables\x20are\x20missing.\x20*/\x0a\x20\x20\x20\x20\x20\x20#player-hud-card\x20>\x20.mp-nav-count\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20position:\x20absolute\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20top:\x20var(--hud-corner-top,\x20-7px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20right:\x20var(--hud-corner-right,\x20-4px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20left:\x20auto\x20!important;\x20bottom:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20height:\x20var(--hud-corner-size,\x2020px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20min-width:\x20var(--hud-corner-size,\x2020px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20margin:\x200\x20!important;\x20transform:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20@media\x20(max-width:\x20760px)\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20#player-hud-card\x20>\x20.mp-nav-count\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20top:\x20var(--hud-corner-top,\x20-5px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20right:\x20var(--hud-corner-right,\x20-2px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20height:\x20var(--hud-corner-size,\x2016px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20min-width:\x20var(--hud-corner-size,\x2016px)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#hud-xp-track','player','smiling\x20face\x20with\x20hearts\x20love\x20crush\x20adore','#E04848','2px\x20solid\x20#6AA8E8',':not([id*=\x22','NMosl','xfIZH','cSnHh','[id*=\x22event\x22\x20i]','hushed\x20face\x20surprised','kWSZd','t\x20rex\x20dinosaur','headphone\x20music','borderRightWidth','value','#F3C2D6','\x20[aria-pressed=\x22true\x22],\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','createDocumentFragment','KRfBM','currentColor','innerWidth','):not(.mp-emoji-toggle):hover,\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','face\x20vomiting\x20puke\x20throw\x20up','IMG','astonished\x20face\x20shocked\x20amazed','miplanet_theme_state_v2200','#pad-set-spawn','FXCZe','dock-right','anchor\x20boat\x20ship\x20marine','BHlMx','lUJSL','IPyFL','\x22\x20i]:not(html):not(body)\x20*)','nltcg','.mp-whisper-target\x20button','expressionless\x20face\x20blank','dWRtZ','random-room-button',',\x20#corner-tools\x20*','pointerdown','active','getAttribute','sqCwA','znrqn','[data-editing=\x22true\x22]','PGgJu','tagName','replaceChildren','#phone-chat','min','\x20i\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20fill:\x20currentColor\x20!important;\x20filter:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#navigation-toggle','html\x20body\x20','firstChild','querySelectorAll','#top-hud\x20button','Custom\x20accent\x20color','dGioY','PYgoq','wySiL','mpKeepOpenEventsBound','RalZx','miplanet_nav_bottom_button_height_v1','background-position','sourceEl','delete','#pad-lock-button','face\x20with\x20raised\x20eyebrow\x20suspicious\x20skeptical','TElTq','.mp-chat-log\x20[class*=\x22whisper\x22\x20i],\x20.mp-chat-log\x20[id*=\x22whisper\x22\x20i],\x20.mp-chat-log\x20[data-type=\x22whisper\x22],\x20.mp-chat-log\x20[data-message-type=\x22whisper\x22]','every','kfIrU','mpPadLockPulse\x203.2s\x20ease-in-out\x20infinite','[class*=\x22bubble\x22\x20i]','padding-right','korea\x20korean','wdByS','\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20button:not([data-mp-rate]):not(.mp-swatch-btn):not(#','contain','\x20[role=\x22button\x22]','#hud-level','EQhKY','ujhTe','data-mp-nav-selected','visibility','auto','width:20px;height:20px;object-fit:contain;display:block;pointer-events:none;','Enter','.mp-emoji-panel','IlVoD','mp-theme-nav-item','sparkling\x20heart\x20love','.mp-chat-input-wrap','box-shadow','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border-color:\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Expand\x20/\x20Collapse\x20/\x20new-messages\x20outlines.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat#phone-pad-chat\x20[data-mp-pad-aux=\x22true\x22]','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20block\x20!important;\x20width:\x2018px\x20!important;\x20height:\x2018px\x20!important;\x20min-width:18px\x20!important;\x20min-height:18px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20padding:\x200\x20!important;\x20border:\x202px\x20solid\x20#000000\x20!important;\x20border-radius:\x204px\x20!important;\x20cursor:\x20pointer\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20linear-gradient(135deg,\x20#FF3B30\x200%,\x20#FF9500\x2017%,\x20#FFCC00\x2034%,\x20#34C759\x2051%,\x20#00C7BE\x2068%,\x20#007AFF\x2084%,\x20#AF52DE\x20100%)\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#','grinning\x20face\x20smile\x20happy','grinning\x20squinting\x20face\x20laugh\x20lol\x20haha','\x20{\x20border:\x201px\x20solid\x20','HvrSe','faces','exploding\x20head\x20mind\x20blown\x20shocked','#6AA8E8','Charcoal','-webkit-filter','mpPlacedTop','UwcMr','SuOKN','aaRSF',':focus,\x0a\x20\x20\x20\x20\x20\x20.room-info-name','offsetWidth',':not([aria-label=\x22Stop\x20whispering\x20and\x20return\x20to\x20pad\x20chat\x22]):not([data-mp-wb])','transition','#inventory-panel','wAyNI','target','#phone-chat\x20.mp-emoji-picker','backhand\x20index\x20pointing\x20left','jQwUZ','haaQG','toggle','uOJBY','face\x20with\x20thermometer\x20sick\x20fever','sleeping\x20face\x20zzz\x20tired','padding','VtOpc','bLvzj','0\x206px\x206px\x200','TEXTAREA','vJRxe','world','OaZPU','PMYiM','bat','UAwgH','10000','12px','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#3A3A3A\x20!important;\x20background-color:\x20#3A3A3A\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20#000000\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20span#hud-xp-fill,\x20#hud-xp-fill,\x20#hud-xp-fill\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#F07818\x20!important;\x20background-color:\x20#F07818\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-dance-button','rolling\x20on\x20floor\x20laughing\x20rofl\x20lol','corner-tools-toggle','OvGos','.nav-button:hover','canadian',',\x20#phone-pad-chat#phone-pad-chat\x20>\x20header','size','zkoJN',',\x20#navigation-toggle,\x20#','overflow','#1D74A5','kind','center','maxHeight','mpEmojiTab','.edit-mode','__mpCornerShift','scaleX(-1)','innerHeight','mjSwa','#6A2FD0','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Keep\x20native\x20color\x20inputs\x20rendered\x20and\x20connected\x20so\x20showPicker()\x20works\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20reliably\x20from\x20the\x20visible\x20rainbow\x20buttons,\x20including\x20Safari.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20position:\x20fixed\x20!important;\x20left:\x20-10000px\x20!important;\x20top:\x20-10000px\x20!important;\x20width:\x2018px\x20!important;\x20height:\x2018px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20opacity:\x200.01\x20!important;\x20visibility:\x20visible\x20!important;\x20pointer-events:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Performance\x20script\x27s\x20bolt\x20button:\x20its\x20fill\x20and\x20border\x20come\x20only\x20from\x20the\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20Night\x20Shift\x20background\x20choice\x20(charcoal,\x20white\x20or\x20custom),\x20like\x20the\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20other\x20HUD\x20buttons.\x20Its\x20own\x20yellow\x20hover\x20border,\x20brightness\x20and\x20open\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20ring\x20are\x20switched\x20off.\x20The\x20bolt\x20icon\x20keeps\x20its\x20own\x20colors.\x20*/\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#mp-perf-launcher#mp-perf-launcher,\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#mp-perf-launcher#mp-perf-launcher:hover,\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#mp-perf-launcher#mp-perf-launcher:focus,\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#mp-perf-launcher#mp-perf-launcher:active,\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#mp-perf-launcher#mp-perf-launcher.mp-perf-open\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','rXzwA','LGdaI','dlgvS','#242424','.mp-emoji-picker','#bottom-nav','#E8404F','.mp-emoji-toggle,\x20button,\x20[role=\x22button\x22]','background-clip','border','UaFrr','flex-wrap','Oiqmk','fccpF','smiling\x20face\x20with\x20halo\x20angel\x20innocent','iRfxq','NnPQL','transparent','getBoundingClientRect','grid-template-columns','flags','dataset','AXDZf','OuBvj','mpDismissAnywhereBound',':has(#corner-tools-toggle[aria-expanded=\x22false\x22])\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-width:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20padding:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Text\x20is\x20only\x20recolored\x20inside\x20HUD\x20cards\x20whose\x20background\x20the\x20theme\x20also\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20sets\x20(top\x20bar\x20and\x20player\x20card).\x20Before,\x20every\x20card\x20in\x20the\x20game\x20got\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20white\x20text,\x20which\x20turned\x20the\x20candy\x20cane\x20counter\x20white-on-white.\x20*/\x0a\x20\x20\x20\x20\x20\x20#top-hud\x20.hud-card\x20*','\x20.mp-theme-label\x20{\x20font-size:\x2010px\x20!important;\x20font-weight:\x20700\x20!important;\x20line-height:\x201.1\x20!important;\x20color:\x20#FFFFFF\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#','removeAttribute','trkLv','4px\x2010px','YxasS','__mpEmojiChoiceGuard22113','kxfos','string','11444mXXvqW','row','IHInm','rXfdl','zGveD','[class*=\x22shop\x22\x20i]','QpChS','\x20svg,\x20#navigation-toggle','PvsaR','QFmxq','data-type','right','Ufpbu','HxBzU',',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20button:not([data-mp-rate]):not(.mp-swatch-btn):not(.mp-emoji-toggle)','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20','\x20[aria-selected=\x22true\x22],\x20#bottom-nav','gBhNB','DjLfe',':not([id*=\x22follow\x22\x20i]\x20*):not([class*=\x22follow\x22\x20i]\x20*)','change',',\x20#pad-lock-button','sleepy\x20face\x20tired','aVWDm','cpMrR','loYzc','min-width','#A8E5E0','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]','ISyPM','slightly\x20smiling\x20face\x20smile','rgba(24,\x2024,\x2024,\x200.40)','peLJh','fontFamily','random','jHdoW','izBsx',',\x20#phone-pad-chat\x20.mp-whisper-target','mp-theme-panel-close','VKqTI','setTimeout','yRuqN','bpvih','XcvIQ','hkNiK',':scope\x20>\x20header',',\x20#phone-chat\x20textarea','dUrur','SPhdx','ifWPI','\x20i\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','load','relieved\x20face\x20calm\x20peaceful','vRpvD','showPicker','block','nwFFq','100%','ceil','Smunl','wZLQd','join',':not(.edit-mode):not(.edit-mode\x20*):not(.mp-edit-mode):not(.mp-edit-mode\x20*)','mp-emoji-cat-bar','UTFVB','.mp-bubble.mp-message-stack','wmcMU','data-nav-id','cowboy\x20hat\x20face\x20western','unlock','BgkJA','GqvIi','\x20{\x20background:\x20transparent\x20!important;\x20background-color:\x20transparent\x20!important;\x20border:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#mp-ios-faces-close,\x0a\x20\x20\x20\x20\x20\x20#mp-ios-faces-close:hover,\x0a\x20\x20\x20\x20\x20\x20#mp-ios-faces-close:active,\x0a\x20\x20\x20\x20\x20\x20#mp-ios-faces-close:focus,\x0a\x20\x20\x20\x20\x20\x20#mp-ios-faces-close:focus-visible,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20#mp-ios-faces-close,\x0a\x20\x20\x20\x20\x20\x20#phone-chat\x20#mp-ios-faces-close\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#DA3633\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-color:\x20#DA3633\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-radius:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20opacity:\x201\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-search-clear,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-emoji-search-clear,\x0a\x20\x20\x20\x20\x20\x20#phone-chat\x20.mp-emoji-search-clear\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20margin-right:\x204px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20\x20\x20[data-mp-emoji-tab=\x22default\x22]\x20.mp-emoji-heading,\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-heading\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20[data-mp-emoji-tab=\x22default\x22]\x20>\x20:not(.mp-ios-faces-tab-bar):not(.mp-emoji-search-wrap):not(.mp-emoji-cat-bar):not(.mp-ios-faces-grid)\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20margin-left:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20margin-right:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20justify-content:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20align-content:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-align:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[data-mp-emo]\x20button:hover','qGvOx','3px','gJylW','gridTemplateColumns','uk\x20britain\x20british\x20england','function','background-position-y','XprIO','removeProperty','[data-mp-x],\x20[data-mp-xs],\x20[data-mp-w],\x20[data-mp-emo],\x20[data-mp-wb]','true','nextSibling',':not(#phone-pad-chat):not(#phone-pad-chat\x20*):not(#phone-chat):not(#phone-chat\x20*)',':hover,\x20#','#FFB612','\x20.nav-button,\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','translateY(-5px)','aria-hidden','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Remove\x20the\x20dark\x20native\x20button\x20borders\x20from\x20the\x20bottom-right\x20menu\x20items.\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20The\x20separate\x20menu\x20toggle\x20and\x20its\x20lightning\x20glyph\x20keep\x20their\x20own\x20styling.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools\x20button:not(#corner-tools-toggle),\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools\x20[role=\x22button\x22]:not(#corner-tools-toggle),\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools\x20a,\x20#corner-tools\x20.menu-item\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20outline:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Pad\x20Lock\x20text\x20inherits\x20ink\x20in\x20light/custom\x20mode,\x20including\x20nested\x20spans.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20#pad-lock-button,\x20#pad-lock-button\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','rgba(217,\x20138,\x2028,\x200.22)',',\x20[class*=\x22emoji\x22\x20i]','datalist','.mp-emoji-tab-btn,\x20#mp-ios-faces-tab,\x20#mp-ios-faces-close,\x20.mp-ios-faces-tab-bar','INmkt','transform-origin','display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;font-size:18px;line-height:1.25;padding:3px;cursor:pointer;border-radius:6px;color:','TEXT_NODE','\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','.editing','JOyCf','lACGU','dQtrT','GPvzR','NBYAq','\x20!important;\x20opacity:\x201\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20','getPropertyValue','#mp-emoji-picker','koala','__mpEditVisibilityObserved22107','GMuQw','aria-selected','GPypq','#edit-bar,\x20#edit-items,\x20#edit-bar-header,\x20#pad-remove-item,\x20#pad-link-door,\x20#pad-set-spawn','initial','.mp-bubble','#1C8059','LawXP','Seslu','editMode','whisper','input','dxfGl',',\x20.room-name-stem','#edit-bar-title','unlocked\x20lock\x20open','#EED096','MONFP','top-bottom-v2',':not(#phone-pad-chat\x20*):not(#phone-chat\x20*):not(.mp-bubble\x20*)','outline','mpFitWidth','BIeOR','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x20border-radius:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20button:not([data-mp-rate]):not(.mp-swatch-btn):not(#','#mp-emoji-picker,\x20.mp-emoji-picker,\x20.mp-emoji-panel,\x20.emoji-picker,\x20.emoji-panel','-webkit-background-clip','folded\x20hands\x20please\x20thanks\x20pray','Close\x20theme\x20picker','pizza\x20slice\x20food','locked','bUipi','ROTXC','button:not([data-mp-emoji-plain]),\x20[role=\x22button\x22]:not([data-mp-emoji-plain]),\x20span:not([data-mp-emoji-plain]),\x20a:not([data-mp-emoji-plain])','ngrjs','ZFqfg','1\x201\x20auto','winking\x20face\x20wink','first\x20place\x20medal\x20gold','YFqpS',':not(#edit-items):not(#edit-items\x20*)','ravML','#edit-items,\x20#edit-bar,\x20#edit-bar-header,\x20#edit-bar-title,\x20#pad-lock-button,\x20#pad-remove-item,\x20#pad-link-door,\x20#pad-set-spawn,\x20#pad-spawn-hint','\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#E6E6E6\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20#E6E6E6\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-clip:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-background-clip:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20','light','left',',\x20#navigation-toggle','OMvUM','touchend','accentKey','DjeaO','bCJSi','IrTaE','fLvdk','CEjxB','addedNodes','mp-theme-nav-btn','self','data-mp-locked-notice','GAHfz','oqbeH','\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20#000000\x20!important;\x20padding:\x207px\x2011px\x20!important;\x20box-sizing:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','#8B5CF6','game','overscrollBehavior','entries','\x20.mp-emoji','21104ErNbHN','border-radius','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-bottom:\x201px\x20solid\x20#ffffff26\x20!important;\x20padding-bottom:\x206px\x20!important;\x20margin-bottom:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Whisper\x20followed\x20by\x20whisper:\x20a\x20divider\x20across\x20the\x20red\x20block\x20between\x20them.\x20*/\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20>\x20.mp-stacked-message.mp-whisper-message\x20+\x20.mp-stacked-message.mp-whisper-message','childNodes','lhYYm','#current-room-panel','head','BJCkX',',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]\x20[data-mp-pastel-name=\x22','#phone-pad-chat','.is-editing','measureText','QiGDk','data-mp-rate','closest','.nav-icon','#F4A6A6','purple\x20heart\x20love','#top-hud\x20.hud-card','max','WphZf','(((.+)+)+)+$','crying\x20face\x20tear\x20sad','Flags','gtFwK','[class*=\x22modal\x22\x20i]','[data-active=\x22true\x22]','oFEMq','VnRTo','\x20!important;\x20--mp-gloss-orange:\x20','nCpUJ','mp-theme-emoji','UZdTy','textBaseline',':scope\x20>\x20header\x20button,\x20:scope\x20>\x20header\x20[role=\x22button\x22]','mGpct','requestSubmit','[class*=\x22whisper\x22\x20i]:not(.mp-message-stack):not(.mp-bubble)','#hud-player-name','AkAkv','victory\x20hand\x20peace\x20sign','frowning\x20face\x20sad',',\x20.room-house-icon','WXDTc','uvdrQ','VbkxR','KMXdW',':not([id*=\x22community\x22\x20i]):not([class*=\x22community\x22\x20i]):not([id*=\x22community\x22\x20i]\x20*):not([id*=\x22community\x22\x20i]\x20*):not([id*=\x22event\x22\x20i]):not([class*=\x22event\x22\x20i]):not([id*=\x22event\x22\x20i]\x20*):not([id*=\x22event\x22\x20i]\x20*)','ZPGae','ylcId','NTelj','WkqGv','glowing\x20star\x20sparkle','hsjcg','rhArL','dUkfq','Themes','Recently\x20used','.mp-stacked-message.mp-whisper-message','HQWSG','ZlLgc','wiioI','4|2|3|1|0','HjFWr','data-mp-title-host','index','zYzjh','Ybtnd','#currency-hud,\x20#hud-level,\x20#hud-xp-fill,\x20#top-hud\x20.hud-card,\x20#player-hud-card\x20.hud-card','RzfPL','VqUaS','offsetHeight','slice','cssText','data-mp-x','#2EA043','isArray','smiling\x20face\x20smiling\x20eyes\x20blush\x20happy','jurgt','scrollHeight','submit','kbWcK','#8FCB9B','false','margin-left','searchText','NlfqH','HVPHU','#phone-pad-chat,\x20#phone-chat,\x20.mp-chat-form,\x20form','[class*=\x22edit-mode\x22\x20i]','scroll','#bottom-nav\x20button:not(#','monkey\x20face','.mp-chat','WjgdJ','yellow\x20heart\x20love','mp-ios-face-item','thumbs\x20down\x20no\x20bad\x20dislike','grid','dispatchEvent','parse','orange\x20heart\x20love','sun\x20sunny\x20bright','xzKfb','createTreeWalker','some','classList','sneezing\x20face\x20sick\x20ache','\x20.nav-button.active,\x20#home-button.active','#edit-items','getContext','edit-mode','face\x20with\x20symbols\x20on\x20mouth\x20swearing\x20angry\x20curse','DITOw','FVuuC','XGtMZ','pointer-events','tJWQc','ULCLX','IABca','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20','xyIut','VCsXb','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20#000000\x20!important;\x20border-color:\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20filter:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20','fonts','pleading\x20face\x20puppy\x20eyes\x20please\x20beg','xmas','search','outlineOffset','mpWasOpenAtPointerDown','prototype','#pad-remove-item','weary\x20face\x20exhausted\x20tired','\x20!important;\x20-webkit-text-fill-color:\x20','items','khlZN','2px\x20solid\x20#E04848',':hover,\x20#corner-tools-toggle','[id*=\x22community\x22\x20i],\x20[class*=\x22community\x22\x20i],\x20','sad\x20but\x20relieved\x20face\x20sweat','wrap','WOrNc','fGpLP','\x20button','DKRPT','FkZFh','mpOriginalLayout','NIDdo','mpCornerArrowGlyph','yzqrr','Glass','jmoep','fcdTY','mhnIu','\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20-webkit-text-fill-color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x20background-clip:\x20border-box\x20!important;\x20-webkit-background-clip:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Lock\x20/\x20Unlock\x20pad\x20button:\x20always\x20the\x20same\x20size,\x20whatever\x20its\x20label\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20(\x22Lock\x22\x20or\x20\x22Unlock\x22),\x20its\x20icon\x20or\x20its\x20state.\x20Sizes\x20are\x20the\x20game\x27s\x20own.\x20*/\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#pad-lock-button,\x20html\x20body\x20#corner-tools\x20#corner-tools-list\x20>\x20#pad-lock-button\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20width:\x2065px\x20!important;\x20min-width:\x2065px\x20!important;\x20max-width:\x2065px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20height:\x2064px\x20!important;\x20min-height:\x2064px\x20!important;\x20max-height:\x2064px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20flex:\x200\x200\x2065px\x20!important;\x20box-sizing:\x20border-box\x20!important;\x20overflow:\x20hidden\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20html.mp-phone\x20body\x20#pad-lock-button\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20width:\x2050px\x20!important;\x20min-width:\x2050px\x20!important;\x20max-width:\x2050px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20height:\x2044px\x20!important;\x20min-height:\x2044px\x20!important;\x20max-height:\x2044px\x20!important;\x20flex:\x200\x200\x2050px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20html.mp-phone\x20body\x20#corner-tools\x20#corner-tools-list\x20>\x20#pad-lock-button\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20width:\x2056px\x20!important;\x20min-width:\x2056px\x20!important;\x20max-width:\x2056px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20height:\x2048px\x20!important;\x20min-height:\x2048px\x20!important;\x20max-height:\x2048px\x20!important;\x20flex:\x200\x200\x2056px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#pad-lock-button\x20img\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20width:\x2034px\x20!important;\x20height:\x2034px\x20!important;\x20min-width:\x2034px\x20!important;\x20min-height:\x2034px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20max-width:\x2034px\x20!important;\x20max-height:\x2034px\x20!important;\x20flex:\x200\x200\x2034px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20html.mp-phone\x20body\x20#pad-lock-button\x20img\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20width:\x2024px\x20!important;\x20height:\x2024px\x20!important;\x20min-width:\x2024px\x20!important;\x20min-height:\x2024px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20max-width:\x2024px\x20!important;\x20max-height:\x2024px\x20!important;\x20flex:\x200\x200\x2024px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20html\x20body\x20#pad-lock-button\x20span\x20{\x20white-space:\x20nowrap\x20!important;\x20flex:\x200\x200\x20auto\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat','OrPqa','WsYJM','#000000','growing\x20heart\x20love','labelWords','aria-expanded','#EFECE4','#edit-bar-header','bottom','mpForceClosed','SKkGa','skull\x20dead\x20skeleton\x20death',':not(#inventory-panel):not(#inventory-panel\x20*):not(#clothes-panel):not(#clothes-panel\x20*)','replace','GDdoq','rabbit\x20face\x20bunny','#mp-author-credit-banner','[aria-selected=\x22true\x22]','PfIHz','\x20svg,\x20#corner-tools-toggle','childList','background-color','.room-vote-up','createElement','mp-author-credit-banner','selfName','Xgjpv','border-color','data-mp-emo','margin-top','byEmoji','svg,\x20svg\x20*','max-content','face\x20holding\x20back\x20tears\x20emotional\x20touched','dkgOW','className','number','NuoUU','iGXfz','\x22\x20i]):not([id*=\x22','FsBeG','isTrusted','clear','nodeType','\x20a\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x200\x20!important;\x20border-width:\x200\x20!important;\x20border-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20outline:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','collapsed','margin-right','LjGUH','position','\x20!important;\x20border-radius:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20text-shadow:\x20',',\x20#','touchstart','insertText','xICht','love\x20you\x20gesture\x20rock','HxVLZ','keydown',',\x0a\x20\x20\x20\x20\x20\x20\x20\x20#top-hud\x20.hud-card,\x20#top-hud\x20.hud-card\x20*,\x20#player-hud-card\x20.hud-card,\x20#player-hud-card\x20.hud-card\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#top-hud\x20button,\x20#top-hud\x20button\x20*,\x20#player-hud-card\x20button,\x20#player-hud-card\x20button\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#currency-hud\x20button,\x20#currency-hud\x20button\x20*,\x20#top-hud\x20[role=\x22button\x22],\x20#top-hud\x20[role=\x22button\x22]\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#player-hud-card\x20[role=\x22button\x22],\x20#player-hud-card\x20[role=\x22button\x22]\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#current-room-panel,\x20#current-room-panel\x20*,\x20#mailbox-button,\x20#mailbox-button\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#random-room-button,\x20#random-room-button\x20*,\x20#places-panel,\x20#places-panel\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20>\x20header,\x20#phone-pad-chat\x20input','IZQki','qeypE','IElSM','[id*=\x22locked\x22\x20i]','align-content','call','nature','mpNavCycleHandler','mp-edit-mode','xbizV','BFnWC','2147483646','AxJKt','avIsb','like\x20yes\x20ok\x20approve','GeUcf','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20','__mpPlaceOffset','border-width','KLqfZ','[id*=\x22shop\x22\x20i]','querySelector','\x22\x20i]:not(html):not(body)\x20*):not([class*=\x22','mofZJ','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20','hundred\x20perfect','mpEmojiCleanReopenBound','state','border-top-right-radius','#3A3A3A','uQueg','disconnect','.mp-emoji-cat-bar\x20button[data-active=\x22true\x22]','data-mp-self-whisper','xvrYJ','1561dsEzcV','[aria-expanded=\x22true\x22]\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20inline-flex\x20!important;\x20flex-direction:\x20column\x20!important;\x20align-items:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20justify-content:\x20center\x20!important;\x20gap:\x202px\x20!important;\x20padding:\x204px\x206px\x20!important;\x20border-radius:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','FKlxi','[class*=\x22follow\x22\x20i]','ZnZxw','objects','trim','mpIosEmojiBuilt','wlYLJ','mp-emoji-search-wrap','MSRLT',':not(#hud-level):not(#hud-level\x20*):not([id*=\x22level-card\x22\x20i]):not([id*=\x22level-card\x22\x20i]\x20*):not([class*=\x22level-card\x22\x20i]):not([class*=\x22level-card\x22\x20i]\x20*)','mNqIZ','thtfD','6px\x208px\x206px\x208px','YFZUE','Arial,\x20sans-serif','LkRUX','PjTSD','data-mp-emoji-plain','2.21.51','GMdTn','selected','[id*=\x22follow\x22\x20i]','anxious\x20face\x20with\x20sweat\x20nervous','[class*=\x22self\x22\x20i],\x20[class*=\x22own\x22\x20i],\x20[class*=\x22local\x22\x20i],\x20[data-self=\x22true\x22],\x20[data-is-self=\x22true\x22]','width:100%;height:1px;min-height:1px;margin:2px\x200\x203px;background:#777;opacity:.8;flex:0\x200\x201px;','#hud-player-name,\x20#player-hud-card\x20[class*=\x22name\x22\x20i],\x20#player-hud-card\x20[id*=\x22name\x22\x20i],\x20[class*=\x22self-name\x22\x20i],\x20[class*=\x22my-name\x22\x20i],\x20[class*=\x22local-player\x22\x20i]\x20[class*=\x22name\x22\x20i],\x20[data-self=\x22true\x22]\x20[class*=\x22name\x22\x20i],\x20[data-is-self=\x22true\x22]\x20[class*=\x22name\x22\x20i]','.mp-chat-log\x20>\x20div[data-player],\x20.mp-emoji-picker,\x20#mp-emoji-picker,\x20.emoji-picker,\x20.mp-emoji-panel,\x20.emoji-panel,\x20.mp-chat-form',',\x0a\x20\x20\x20\x20\x20\x20\x20\x20','festive','button.mp-whisper-reply','Clear','tiger\x20face','NDrkN','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#corner-tools','mpUserOpened','.mp-ios-face-item,\x20.mp-emoji-choice','mp-emoji-search-clear','corner-tools','):not(.mp-emoji-toggle)','mp-room-locked','card','8px','floor','#corner-tools','data-player','gridTemplateRows','get','.selected','disguised\x20face\x20glasses\x20nose','justify-items','XsQcJ','[data-mp-locked-notice]','lit\x20hot','area','[class*=\x22whisper\x22\x20i],\x20[id*=\x22whisper\x22\x20i],\x20[data-type=\x22whisper\x22],\x20[data-message-type=\x22whisper\x22]','.mp-chat-form,\x20form','ZjTyI','add','VIyJE','NQPjl','\x20*,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]','trBTr','src','Ktint','KWNLP','PujlL','[class*=\x22name\x22\x20i],\x20[class*=\x22sender\x22\x20i],\x20[class*=\x22author\x22\x20i],\x20[class*=\x22user\x22\x20i],\x20[class*=\x22speaker\x22\x20i],\x20header','.mp-emoji-cat-bar','flexed\x20biceps\x20strong\x20muscle\x20workout','title','RNAsP','Pad\x20Chat','WQuWq','crossed\x20fingers\x20luck\x20wish','column','DeZJK','kissing\x20face\x20closed\x20eyes','[data-mp-pad-aux]','font-size','setMiPlanetAccent','tgYpa','20oMyjom','uEqsd','):not(.mp-emoji-toggle):hover','124wToVuD','saluting\x20face\x20salute\x20respect','warn','lying\x20face\x20lie\x20pinocchio','KJFcy','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20position:\x20relative\x20!important;\x20display:\x20inline-flex\x20!important;\x20align-items:\x20stretch\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20justify-content:\x20center\x20!important;\x20width:\x20auto\x20!important;\x20height:\x20fit-content\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20min-height:\x200\x20!important;\x20flex:\x200\x200\x20auto\x20!important;\x20pointer-events:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#',':active,\x20#','BmXDc','selectionEnd','OTnko','kvWMi',',\x0a\x20\x20\x20\x20\x20\x20','corner-tools-list','tyilc','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20>\x20header','QJodd','hasAttribute','CykLO','green\x20heart\x20love','span','isFinite','pile\x20of\x20poo\x20poop','[aria-expanded=\x22true\x22]\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','.mp-ios-face-item','bmRNW','\x20!important;\x20border-radius:\x208px\x20!important;\x20border:\x201px\x20solid\x20',':not([data-editing=\x22true\x22]):not([data-editing=\x22true\x22]\x20*)','VeiMl','crescent\x20moon\x20night','\x20!important;\x20text-shadow:\x20','LFDGP','none','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20','key','.mp-pad-chat-title','german','\x20!important;\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20outline:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20','QLMtP','grid-column:1/-1;padding:4px\x202px\x202px;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;','HdIIc',':hover\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20inline-flex\x20!important;\x20align-items:\x20center\x20!important;\x20justify-content:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20width:\x2018px\x20!important;\x20height:\x2018px\x20!important;\x20padding:\x200\x20!important;\x20border-radius:\x204px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','brown\x20heart\x20love','includes','\x20!important;\x20caret-color:\x20','DTOmY','6px\x208px',':hover,\x20','presetKey','ANpkw','AYjRQ','colors','KvWkY','Custom\x20color','player-hud-card','jbWQL','JidMS','RbPMy','Uqvhh','caret-color','christmas','eagle','#1B6F35','kissing\x20face\x20smiling\x20eyes','fhWem','backgroundMode','#4A1014','[id*=\x22dialog\x22\x20i]','roomLocked','ngHqV','locked\x20lock\x20security','XtMAV','#E6E6E6','mQIQw','mp-corner-tools-closed-default','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','IOIQS','[role=\x22button\x22]:not(#',',\x20#phone-chat\x20[data-mp-emo]\x20button:hover','aILIa','#C8392E','lJunp','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20','):hover,\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','White','VdQMJ','eGIgj','\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x20border-color:\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','OKhiu','QWDNd','KNkHW','#mailbox-button','WRucH','[data-mp-pastel-name],\x20[data-mp-self-name]','jGeHZ','[class*=\x22locked\x22\x20i]','setAttribute','div','BIQiF','logGlow','paddingBottom','p\x09😀\x09grinning\x20face\x09cheerful\x20cheery\x20grin\x20happy\x20laugh\x20nice\x20smile\x20smiling\x20teeth\x0ap\x09😃\x09grinning\x20face\x20with\x20big\x20eyes\x09awesome\x20grin\x20happy\x20mouth\x20open\x20smile\x20smiling\x20teeth\x20yay\x20smiley\x0ap\x09😄\x09grinning\x20face\x20with\x20smiling\x20eyes\x09eye\x20grin\x20happy\x20laugh\x20lol\x20mouth\x20open\x20smile\x0ap\x09😁\x09beaming\x20face\x20with\x20smiling\x20eyes\x09eye\x20grin\x20grinning\x20happy\x20nice\x20smile\x20teeth\x0ap\x09😆\x09grinning\x20squinting\x20face\x09closed\x20eyes\x20haha\x20hahaha\x20happy\x20laugh\x20lol\x20mouth\x20open\x20rofl\x20smile\x20smiling\x20laughing\x20satisfied\x0ap\x09😅\x09grinning\x20face\x20with\x20sweat\x09cold\x20dejected\x20excited\x20mouth\x20nervous\x20open\x20smile\x20smiling\x20stress\x20stressed\x0ap\x09🤣\x09rolling\x20on\x20the\x20floor\x20laughing\x09crying\x20face\x20funny\x20haha\x20happy\x20hehe\x20hilarious\x20joy\x20laugh\x20lmao\x20lol\x20rofl\x20roflmao\x20tear\x0ap\x09😂\x09face\x20with\x20tears\x20of\x20joy\x09crying\x20feels\x20funny\x20haha\x20happy\x20hehe\x20hilarious\x20laugh\x20lmao\x20lol\x20rofl\x20roflmao\x20tear\x0ap\x09🙂\x09slightly\x20smiling\x20face\x09happy\x20smile\x0ap\x09🙃\x09upside\x20down\x20face\x09hehe\x20smile\x0ap\x09🫠\x09melting\x20face\x09disappear\x20dissolve\x20embarrassed\x20haha\x20heat\x20hot\x20liquid\x20lol\x20melt\x20sarcasm\x20sarcastic\x0ap\x09😉\x09winking\x20face\x09flirt\x20heartbreaker\x20sexy\x20slide\x20tease\x20wink\x20winks\x0ap\x09😊\x09smiling\x20face\x20with\x20smiling\x20eyes\x09blush\x20eye\x20glad\x20satisfied\x20smile\x0ap\x09😇\x09smiling\x20face\x20with\x20halo\x09angel\x20angelic\x20angels\x20blessed\x20fairy\x20fairytale\x20fantasy\x20happy\x20innocent\x20peaceful\x20smile\x20spirit\x20tale\x0ap\x09🥰\x09smiling\x20face\x20with\x20hearts\x093\x20adore\x20crush\x20heart\x20ily\x20love\x20romance\x20smile\x20you\x20three\x0ap\x09😍\x09smiling\x20face\x20with\x20heart\x20eyes\x09143\x20bae\x20eye\x20feels\x20hearts\x20ily\x20kisses\x20love\x20romance\x20romantic\x20smile\x20xoxo\x0ap\x09🤩\x09star\x20struck\x09excited\x20eyes\x20face\x20grinning\x20smile\x20starry\x20eyed\x20wow\x0ap\x09😘\x09face\x20blowing\x20a\x20kiss\x09adorbs\x20bae\x20flirt\x20heart\x20ily\x20love\x20lover\x20miss\x20muah\x20romantic\x20smooch\x20xoxo\x20you\x20kissing\x0ap\x09😗\x09kissing\x20face\x09143\x20date\x20dating\x20flirt\x20ily\x20kiss\x20love\x20smooch\x20smooches\x20xoxo\x20you\x0ap\x09☺️\x09smiling\x20face\x09happy\x20outlined\x20relaxed\x20smile\x0ap\x09😚\x09kissing\x20face\x20with\x20closed\x20eyes\x09143\x20bae\x20blush\x20date\x20dating\x20eye\x20flirt\x20ily\x20kisses\x20smooches\x20xoxo\x0ap\x09😙\x09kissing\x20face\x20with\x20smiling\x20eyes\x09143\x20closed\x20date\x20dating\x20eye\x20flirt\x20ily\x20kiss\x20kisses\x20love\x20night\x20smile\x0ap\x09🥲\x09smiling\x20face\x20with\x20tear\x09glad\x20grateful\x20happy\x20joy\x20pain\x20proud\x20relieved\x20smile\x20smiley\x20touched\x0ap\x09😋\x09face\x20savoring\x20food\x09delicious\x20eat\x20full\x20hungry\x20savor\x20smile\x20smiling\x20tasty\x20um\x20yum\x20yummy\x0ap\x09😛\x09face\x20with\x20tongue\x09awesome\x20cool\x20nice\x20party\x20stuck\x20out\x20sweet\x0ap\x09😜\x09winking\x20face\x20with\x20tongue\x09crazy\x20epic\x20eye\x20funny\x20joke\x20loopy\x20nutty\x20party\x20stuck\x20out\x20wacky\x20weirdo\x20wink\x20yolo\x0ap\x09🤪\x09zany\x20face\x09crazy\x20eye\x20eyes\x20goofy\x20large\x20small\x0ap\x09😝\x09squinting\x20face\x20with\x20tongue\x09closed\x20eye\x20eyes\x20gross\x20horrible\x20omg\x20stuck\x20out\x20taste\x20whatever\x20yolo\x0ap\x09🤑\x09money\x20mouth\x20face\x09paid\x0ap\x09🤗\x09smiling\x20face\x20with\x20open\x20hands\x09hug\x20hugging\x20hugs\x0ap\x09🤭\x09face\x20with\x20hand\x20over\x20mouth\x09giggle\x20giggling\x20oops\x20realization\x20secret\x20shock\x20sudden\x20surprise\x20whoops\x0ap\x09🫢\x09face\x20with\x20open\x20eyes\x20and\x20hand\x20over\x20mouth\x09amazement\x20awe\x20disbelief\x20embarrass\x20gasp\x20omg\x20quiet\x20scared\x20shock\x20surprise\x0ap\x09🫣\x09face\x20with\x20peeking\x20eye\x09captivated\x20embarrass\x20hide\x20hiding\x20peek\x20peep\x20scared\x20shy\x20stare\x0ap\x09🤫\x09shushing\x20face\x09quiet\x20shh\x20shush\x0ap\x09🤔\x09thinking\x20face\x09chin\x20consider\x20hmm\x20ponder\x20pondering\x20wondering\x0ap\x09🫡\x09saluting\x20face\x09good\x20luck\x20ma\x20am\x20ok\x20respect\x20salute\x20sir\x20troops\x20yes\x0ap\x09🤐\x09zipper\x20mouth\x20face\x09keep\x20quiet\x20secret\x20shut\x20zip\x0ap\x09🤨\x09face\x20with\x20raised\x20eyebrow\x09disapproval\x20disbelief\x20distrust\x20emoji\x20hmm\x20mild\x20skeptic\x20skeptical\x20skepticism\x20surprise\x20what\x0ap\x09😐️\x09neutral\x20face\x09awkward\x20blank\x20deadpan\x20expressionless\x20fine\x20jealous\x20meh\x20oh\x20shade\x20straight\x20unamused\x20unhappy\x20unimpressed\x20whatever\x0ap\x09😑\x09expressionless\x20face\x09awkward\x20dead\x20fine\x20inexpressive\x20jealous\x20meh\x20not\x20oh\x20omg\x20straight\x20uh\x20unhappy\x20unimpressed\x20whatever\x0ap\x09😶\x09face\x20without\x20mouth\x09awkward\x20blank\x20expressionless\x20mouthless\x20mute\x20quiet\x20secret\x20silence\x20silent\x20speechless\x20no\x0ap\x09🫥\x09dotted\x20line\x20face\x09depressed\x20disappear\x20hidden\x20hide\x20introvert\x20invisible\x20meh\x20whatever\x20wtv\x0ap\x09😶‍🌫️\x09face\x20in\x20clouds\x09absentminded\x20fog\x20head\x0ap\x09😏\x09smirking\x20face\x09boss\x20dapper\x20flirt\x20homie\x20kidding\x20leer\x20shade\x20slick\x20sly\x20smirk\x20smug\x20snicker\x20suave\x20suspicious\x20swag\x0ap\x09😒\x09unamused\x20face\x09bored\x20fine\x20jealous\x20jel\x20jelly\x20pissed\x20smh\x20ugh\x20uhh\x20unhappy\x20weird\x20whatever\x0ap\x09🙄\x09face\x20with\x20rolling\x20eyes\x09eyeroll\x20shade\x20ugh\x20whatever\x20roll\x0ap\x09😬\x09grimacing\x20face\x09awk\x20awkward\x20dentist\x20grimace\x20grinning\x20smile\x20smiling\x0ap\x09😮‍💨\x09face\x20exhaling\x09blow\x20blowing\x20exhale\x20exhausted\x20gasp\x20groan\x20relief\x20sigh\x20smiley\x20smoke\x20whisper\x20whistle\x0ap\x09🤥\x09lying\x20face\x09liar\x20lie\x20pinocchio\x0ap\x09🫨\x09shaking\x20face\x09crazy\x20daze\x20earthquake\x20omg\x20panic\x20shock\x20surprise\x20vibrate\x20whoa\x20wow\x0ap\x09🙂‍↔️\x09head\x20shaking\x20horizontally\x09no\x20shake\x0ap\x09🙂‍↕️\x09head\x20shaking\x20vertically\x09nod\x20yes\x0ap\x09😌\x09relieved\x20face\x09calm\x20peace\x20relief\x20zen\x0ap\x09😔\x09pensive\x20face\x09awful\x20bored\x20dejected\x20died\x20disappointed\x20losing\x20lost\x20sad\x20sucks\x0ap\x09😪\x09sleepy\x20face\x09crying\x20good\x20night\x20sad\x20sleep\x20sleeping\x20tired\x0ap\x09🤤\x09drooling\x20face\x09\x0ap\x09😴\x09sleeping\x20face\x09bed\x20bedtime\x20good\x20goodnight\x20nap\x20night\x20sleep\x20tired\x20whatever\x20yawn\x20zzz\x0ap\x09😷\x09face\x20with\x20medical\x20mask\x09cold\x20dentist\x20dermatologist\x20doctor\x20dr\x20germs\x20medicine\x20sick\x0ap\x09🤒\x09face\x20with\x20thermometer\x09ill\x20sick\x0ap\x09🤕\x09face\x20with\x20head\x20bandage\x09hurt\x20injury\x20ouch\x0ap\x09🤢\x09nauseated\x20face\x09gross\x20nasty\x20sick\x20vomit\x0ap\x09🤮\x09face\x20vomiting\x09barf\x20ew\x20gross\x20puke\x20sick\x20spew\x20throw\x20up\x20vomit\x0ap\x09🤧\x09sneezing\x20face\x09fever\x20flu\x20gesundheit\x20sick\x20sneeze\x0ap\x09🥵\x09hot\x20face\x09dying\x20feverish\x20heat\x20panting\x20red\x20faced\x20stroke\x20sweating\x20tongue\x0ap\x09🥶\x09cold\x20face\x09blue\x20faced\x20freezing\x20frostbite\x20icicles\x20subzero\x20teeth\x0ap\x09🥴\x09woozy\x20face\x09dizzy\x20drunk\x20eyes\x20intoxicated\x20mouth\x20tipsy\x20uneven\x20wavy\x0ap\x09😵\x09face\x20with\x20crossed\x20out\x20eyes\x09dead\x20dizzy\x20feels\x20knocked\x20sick\x20tired\x0ap\x09😵‍💫\x09face\x20with\x20spiral\x20eyes\x09confused\x20dizzy\x20hypnotized\x20omg\x20smiley\x20trouble\x20whoa\x20woah\x20woozy\x0ap\x09🤯\x09exploding\x20head\x09blown\x20explode\x20mind\x20mindblown\x20no\x20shocked\x20way\x0ap\x09🤠\x09cowboy\x20hat\x20face\x09cowgirl\x0ap\x09🥳\x09partying\x20face\x09bday\x20birthday\x20celebrate\x20celebration\x20excited\x20happy\x20hat\x20hooray\x20horn\x20party\x0ap\x09🥸\x09disguised\x20face\x09disguise\x20eyebrow\x20glasses\x20incognito\x20moustache\x20mustache\x20nose\x20person\x20spy\x20tache\x20tash\x0ap\x09😎\x09smiling\x20face\x20with\x20sunglasses\x09awesome\x20beach\x20bright\x20bro\x20chilling\x20cool\x20rad\x20relaxed\x20shades\x20slay\x20smile\x20style\x20swag\x20win\x0ap\x09🤓\x09nerd\x20face\x09brainy\x20clever\x20expert\x20geek\x20gifted\x20glasses\x20intelligent\x20smart\x0ap\x09🧐\x09face\x20with\x20monocle\x09classy\x20fancy\x20rich\x20stuffy\x20wealthy\x0ap\x09😕\x09confused\x20face\x09befuddled\x20confusing\x20dunno\x20frown\x20hm\x20meh\x20not\x20sad\x20sorry\x20sure\x0ap\x09🫤\x09face\x20with\x20diagonal\x20mouth\x09confused\x20confusion\x20disappointed\x20doubt\x20doubtful\x20frustrated\x20frustration\x20meh\x20skeptical\x20unsure\x20whatever\x20wtv\x0ap\x09😟\x09worried\x20face\x09anxious\x20butterflies\x20nerves\x20nervous\x20sad\x20stress\x20stressed\x20surprised\x20worry\x0ap\x09🙁\x09slightly\x20frowning\x20face\x09frown\x20sad\x0ap\x09☹️\x09frowning\x20face\x09frown\x20sad\x0ap\x09😮\x09face\x20with\x20open\x20mouth\x09believe\x20forgot\x20omg\x20shocked\x20surprised\x20sympathy\x20unbelievable\x20unreal\x20whoa\x20wow\x20you\x0ap\x09😯\x09hushed\x20face\x09epic\x20omg\x20stunned\x20surprised\x20whoa\x20woah\x0ap\x09😲\x09astonished\x20face\x09cost\x20no\x20omg\x20shocked\x20totally\x20way\x0ap\x09😳\x09flushed\x20face\x09amazed\x20awkward\x20crazy\x20dazed\x20dead\x20disbelief\x20embarrassed\x20geez\x20heat\x20hot\x20impressed\x20jeez\x20what\x20wow\x0ap\x09🥺\x09pleading\x20face\x09begging\x20big\x20eyes\x20mercy\x20not\x20please\x20pretty\x20puppy\x20sad\x20why\x0ap\x09🥹\x09face\x20holding\x20back\x20tears\x09admiration\x20aww\x20cry\x20embarrassed\x20feelings\x20grateful\x20gratitude\x20joy\x20please\x20proud\x20resist\x20sad\x0ap\x09😦\x09frowning\x20face\x20with\x20open\x20mouth\x09caught\x20frown\x20guard\x20scared\x20scary\x20surprise\x20what\x20wow\x0ap\x09😧\x09anguished\x20face\x09forgot\x20scared\x20scary\x20stressed\x20surprise\x20unhappy\x20what\x20wow\x0ap\x09😨\x09fearful\x20face\x09afraid\x20anxious\x20blame\x20fear\x20scared\x20worried\x0ap\x09😰\x09anxious\x20face\x20with\x20sweat\x09blue\x20cold\x20eek\x20mouth\x20nervous\x20open\x20rushed\x20scared\x20yikes\x0ap\x09😥\x09sad\x20but\x20relieved\x20face\x09anxious\x20call\x20close\x20complicated\x20disappointed\x20not\x20sweat\x20time\x20whew\x0ap\x09😢\x09crying\x20face\x09awful\x20cry\x20feels\x20miss\x20sad\x20tear\x20triste\x20unhappy\x0ap\x09😭\x09loudly\x20crying\x20face\x09bawling\x20cry\x20sad\x20sob\x20tear\x20tears\x20unhappy\x0ap\x09😱\x09face\x20screaming\x20in\x20fear\x09epic\x20fearful\x20munch\x20scared\x20scream\x20screamer\x20shocked\x20surprised\x20woah\x0ap\x09😖\x09confounded\x20face\x09annoyed\x20confused\x20cringe\x20distraught\x20feels\x20frustrated\x20mad\x20sad\x0ap\x09😣\x09persevering\x20face\x09concentrate\x20concentration\x20focus\x20headache\x20persevere\x0ap\x09😞\x09disappointed\x20face\x09awful\x20blame\x20dejected\x20fail\x20losing\x20sad\x20unhappy\x0ap\x09😓\x09downcast\x20face\x20with\x20sweat\x09close\x20cold\x20feels\x20headache\x20nervous\x20sad\x20scared\x20yikes\x0ap\x09😩\x09weary\x20face\x09crying\x20fail\x20feels\x20hungry\x20mad\x20nooo\x20sad\x20sleepy\x20tired\x20unhappy\x0ap\x09😫\x09tired\x20face\x09cost\x20feels\x20nap\x20sad\x20sneeze\x0ap\x09🥱\x09yawning\x20face\x09bedtime\x20bored\x20goodnight\x20nap\x20night\x20sleep\x20sleepy\x20tired\x20whatever\x20yawn\x20zzz\x0ap\x09😤\x09face\x20with\x20steam\x20from\x20nose\x09anger\x20angry\x20feels\x20fume\x20fuming\x20furious\x20fury\x20mad\x20triumph\x20unhappy\x20won\x0ap\x09😡\x09enraged\x20face\x09anger\x20angry\x20feels\x20mad\x20maddening\x20pouting\x20rage\x20red\x20shade\x20unhappy\x20upset\x20pout\x0ap\x09😠\x09angry\x20face\x09anger\x20blame\x20feels\x20frustrated\x20mad\x20maddening\x20rage\x20shade\x20unhappy\x20upset\x0ap\x09🤬\x09face\x20with\x20symbols\x20on\x20mouth\x09censor\x20cursing\x20cussing\x20mad\x20pissed\x20swearing\x0ap\x09😈\x09smiling\x20face\x20with\x20horns\x09demon\x20devil\x20evil\x20fairy\x20fairytale\x20fantasy\x20purple\x20shade\x20smile\x20tale\x20imp\x0ap\x09👿\x09angry\x20face\x20with\x20horns\x09demon\x20devil\x20evil\x20fairy\x20fairytale\x20fantasy\x20imp\x20mischievous\x20purple\x20shade\x20tale\x0ap\x09💀\x09skull\x09body\x20dead\x20death\x20face\x20fairy\x20fairytale\x20i\x20m\x20lmao\x20monster\x20tale\x20yolo\x0ap\x09☠️\x09skull\x20and\x20crossbones\x09bone\x20dead\x20death\x20face\x20monster\x0ap\x09💩\x09pile\x20of\x20poo\x09bs\x20comic\x20doo\x20dung\x20face\x20fml\x20monster\x20poop\x20smelly\x20smh\x20stink\x20stinks\x20stinky\x20turd\x20hankey\x20shit\x0ap\x09🤡\x09clown\x20face\x09\x0ap\x09👹\x09ogre\x09creature\x20devil\x20face\x20fairy\x20fairytale\x20fantasy\x20mask\x20monster\x20scary\x20tale\x20japanese\x0ap\x09👺\x09goblin\x09angry\x20creature\x20face\x20fairy\x20fairytale\x20fantasy\x20mask\x20mean\x20monster\x20tale\x20japanese\x0ap\x09👻\x09ghost\x09boo\x20creature\x20excited\x20face\x20fairy\x20fairytale\x20fantasy\x20halloween\x20haunting\x20monster\x20scary\x20silly\x20tale\x0ap\x09👽️\x09alien\x09creature\x20extraterrestrial\x20face\x20fairy\x20fairytale\x20fantasy\x20monster\x20space\x20tale\x20ufo\x0ap\x09👾\x09alien\x20monster\x09creature\x20extraterrestrial\x20face\x20fairy\x20fairytale\x20fantasy\x20game\x20gamer\x20games\x20pixelated\x20space\x20tale\x20ufo\x20invader\x0ap\x09🤖\x09robot\x09face\x20monster\x0ap\x09😺\x09grinning\x20cat\x09animal\x20face\x20mouth\x20open\x20smile\x20smiling\x20smiley\x0ap\x09😸\x09grinning\x20cat\x20with\x20smiling\x20eyes\x09animal\x20eye\x20face\x20grin\x20smile\x0ap\x09😹\x09cat\x20with\x20tears\x20of\x20joy\x09animal\x20face\x20laugh\x20laughing\x20lol\x20tear\x0ap\x09😻\x09smiling\x20cat\x20with\x20heart\x20eyes\x09animal\x20eye\x20face\x20love\x20smile\x0ap\x09😼\x09cat\x20with\x20wry\x20smile\x09animal\x20face\x20ironic\x20smirk\x0ap\x09😽\x09kissing\x20cat\x09animal\x20closed\x20eye\x20eyes\x20face\x20kiss\x0ap\x09🙀\x09weary\x20cat\x09animal\x20face\x20oh\x20surprised\x20scream\x0ap\x09😿\x09crying\x20cat\x09animal\x20cry\x20face\x20sad\x20tear\x0ap\x09😾\x09pouting\x20cat\x09animal\x20face\x0ap\x09🙈\x09see\x20no\x20evil\x20monkey\x09embarrassed\x20face\x20forbidden\x20forgot\x20gesture\x20hide\x20omg\x20prohibited\x20scared\x20secret\x20smh\x20watch\x0ap\x09🙉\x09hear\x20no\x20evil\x20monkey\x09animal\x20ears\x20face\x20forbidden\x20gesture\x20listen\x20not\x20prohibited\x20secret\x20shh\x20tmi\x0ap\x09🙊\x09speak\x20no\x20evil\x20monkey\x09animal\x20face\x20forbidden\x20gesture\x20not\x20oops\x20prohibited\x20quiet\x20secret\x20stealth\x0ap\x09💌\x09love\x20letter\x09heart\x20mail\x20romance\x20valentine\x0ap\x09💘\x09heart\x20with\x20arrow\x09143\x20adorbs\x20cupid\x20date\x20emotion\x20ily\x20love\x20romance\x20valentine\x0ap\x09💝\x09heart\x20with\x20ribbon\x09143\x20anniversary\x20emotion\x20ily\x20kisses\x20valentine\x20xoxo\x20gift\x0ap\x09💖\x09sparkling\x20heart\x09143\x20emotion\x20excited\x20good\x20ily\x20kisses\x20morning\x20night\x20sparkle\x20xoxo\x0ap\x09💗\x09growing\x20heart\x09143\x20emotion\x20excited\x20heartpulse\x20ily\x20kisses\x20muah\x20nervous\x20pulse\x20xoxo\x0ap\x09💓\x09beating\x20heart\x09143\x20cardio\x20emotion\x20heartbeat\x20ily\x20love\x20pulsating\x20pulse\x0ap\x09💞\x09revolving\x20hearts\x09143\x20adorbs\x20anniversary\x20emotion\x20heart\x0ap\x09💕\x09two\x20hearts\x09143\x20anniversary\x20date\x20dating\x20emotion\x20heart\x20ily\x20kisses\x20love\x20loving\x20xoxo\x0ap\x09💟\x09heart\x20decoration\x09143\x20emotion\x20hearth\x20purple\x20white\x0ap\x09❣️\x09heart\x20exclamation\x09heavy\x20mark\x20punctuation\x0ap\x09💔\x09broken\x20heart\x09break\x20crushed\x20emotion\x20heartbroken\x20lonely\x20sad\x0ap\x09❤️‍🔥\x09heart\x20on\x20fire\x09burn\x20love\x20lust\x20sacred\x0ap\x09❤️‍🩹\x09mending\x20heart\x09healthier\x20improving\x20recovering\x20recuperating\x20well\x0ap\x09❤️\x09red\x20heart\x09emotion\x20love\x0ap\x09🩷\x09pink\x20heart\x09143\x20adorable\x20cute\x20emotion\x20ily\x20like\x20love\x20special\x20sweet\x0ap\x09🧡\x09orange\x20heart\x09143\x0ap\x09💛\x09yellow\x20heart\x09143\x20cardiac\x20emotion\x20ily\x20love\x0ap\x09💚\x09green\x20heart\x09143\x20emotion\x20ily\x20love\x20romantic\x0ap\x09💙\x09blue\x20heart\x09143\x20emotion\x20ily\x20love\x20romance\x0ap\x09🩵\x09light\x20blue\x20heart\x09143\x20cute\x20cyan\x20emotion\x20ily\x20like\x20love\x20sky\x20special\x20teal\x0ap\x09💜\x09purple\x20heart\x09143\x20bestest\x20emotion\x20ily\x20love\x0ap\x09🤎\x09brown\x20heart\x09143\x0ap\x09🖤\x09black\x20heart\x09evil\x20wicked\x0ap\x09🩶\x09grey\x20heart\x09143\x20emotion\x20gray\x20ily\x20love\x20silver\x20slate\x20special\x0ap\x09🤍\x09white\x20heart\x09143\x0ap\x09💋\x09kiss\x20mark\x09dating\x20emotion\x20heart\x20kissing\x20lips\x20romance\x20sexy\x0ap\x09💯\x09hundred\x20points\x09100\x20a\x20agree\x20clearly\x20definitely\x20faithful\x20fleek\x20full\x20keep\x20perfect\x20point\x20score\x20true\x20truth\x20yup\x0ap\x09💢\x09anger\x20symbol\x09angry\x20comic\x20mad\x20upset\x0ap\x09💥\x09collision\x09bomb\x20boom\x20collide\x20comic\x20explode\x0ap\x09💫\x09dizzy\x09comic\x20shining\x20shooting\x20star\x20stars\x0ap\x09💦\x09sweat\x20droplets\x09comic\x20drip\x20droplet\x20drops\x20splashing\x20squirt\x20water\x20wet\x20work\x20workout\x0ap\x09💨\x09dashing\x20away\x09cloud\x20comic\x20dash\x20fart\x20fast\x20go\x20gone\x20gotta\x20running\x20smoke\x0ap\x09🕳️\x09hole\x09\x0ap\x09💬\x09speech\x20balloon\x09bubble\x20comic\x20dialog\x20message\x20sms\x20talk\x20text\x20typing\x0ap\x09👁️‍🗨️\x09eye\x20in\x20speech\x20bubble\x09balloon\x20witness\x0ap\x09🗨️\x09left\x20speech\x20bubble\x09balloon\x20dialog\x0ap\x09🗯️\x09right\x20anger\x20bubble\x09angry\x20balloon\x20mad\x0ap\x09💭\x09thought\x20balloon\x09bubble\x20cartoon\x20cloud\x20comic\x20daydream\x20decisions\x20dream\x20idea\x20invent\x20invention\x20realize\x20think\x20thoughts\x20wonder\x0ap\x09💤\x09zzz\x09comic\x20good\x20goodnight\x20night\x20sleep\x20sleeping\x20sleepy\x20tired\x0ap\x09👋\x09waving\x20hand\x09bye\x20cya\x20g2g\x20greetings\x20gtg\x20hello\x20hey\x20hi\x20later\x20outtie\x20ttfn\x20ttyl\x20wave\x20yo\x20you\x0ap\x09🤚\x09raised\x20back\x20of\x20hand\x09backhand\x0ap\x09🖐️\x09hand\x20with\x20fingers\x20splayed\x09finger\x20raised\x20stop\x0ap\x09✋️\x09raised\x20hand\x095\x20five\x20high\x20stop\x0ap\x09🖖\x09vulcan\x20salute\x09finger\x20hand\x20hands\x0ap\x09🫱\x09rightwards\x20hand\x09handshake\x20hold\x20reach\x20right\x20rightward\x20shake\x0ap\x09🫲\x09leftwards\x20hand\x09handshake\x20hold\x20left\x20leftward\x20reach\x20shake\x0ap\x09🫳\x09palm\x20down\x20hand\x09dismiss\x20drop\x20dropped\x20pick\x20shoo\x20up\x0ap\x09🫴\x09palm\x20up\x20hand\x09beckon\x20catch\x20come\x20hold\x20know\x20lift\x20me\x20offer\x20tell\x0ap\x09🫷\x09leftwards\x20pushing\x20hand\x09block\x20five\x20halt\x20high\x20hold\x20leftward\x20pause\x20push\x20refuse\x20slap\x20stop\x20wait\x0ap\x09🫸\x09rightwards\x20pushing\x20hand\x09block\x20five\x20halt\x20high\x20hold\x20pause\x20push\x20refuse\x20rightward\x20slap\x20stop\x20wait\x0ap\x09👌\x09ok\x20hand\x09awesome\x20bet\x20dope\x20fleek\x20fosho\x20got\x20gotcha\x20legit\x20okay\x20pinch\x20rad\x20sure\x20sweet\x20three\x0ap\x09🤌\x09pinched\x20fingers\x09gesture\x20hand\x20hold\x20huh\x20interrogation\x20patience\x20relax\x20sarcastic\x20ugh\x20what\x20zip\x0ap\x09🤏\x09pinching\x20hand\x09amount\x20bit\x20fingers\x20little\x20small\x20sort\x0ap\x09✌️\x09victory\x20hand\x09peace\x20v\x0ap\x09🤞\x09crossed\x20fingers\x09cross\x20finger\x20hand\x20luck\x0ap\x09🫰\x09hand\x20with\x20index\x20finger\x20and\x20thumb\x20crossed\x093\x20expensive\x20heart\x20love\x20money\x20snap\x0ap\x09🤟\x09love\x20you\x20gesture\x09fingers\x20hand\x20ily\x20three\x0ap\x09🤘\x09sign\x20of\x20the\x20horns\x09finger\x20hand\x20rock\x20on\x20metal\x0ap\x09🤙\x09call\x20me\x20hand\x09hang\x20loose\x20shaka\x0ap\x09👈️\x09backhand\x20index\x20pointing\x20left\x09finger\x20hand\x20point\x0ap\x09👉️\x09backhand\x20index\x20pointing\x20right\x09finger\x20hand\x20point\x0ap\x09👆️\x09backhand\x20index\x20pointing\x20up\x09finger\x20hand\x20point\x202\x0ap\x09🖕\x09middle\x20finger\x09hand\x20fu\x0ap\x09👇️\x09backhand\x20index\x20pointing\x20down\x09finger\x20hand\x20point\x0ap\x09☝️\x09index\x20pointing\x20up\x09finger\x20hand\x20point\x20this\x0ap\x09🫵\x09index\x20pointing\x20at\x20the\x20viewer\x09finger\x20hand\x20poke\x20you\x0ap\x09👍️\x09thumbs\x20up\x091\x20good\x20hand\x20like\x20thumb\x20yes\x20thumbsup\x0ap\x09👎️\x09thumbs\x20down\x091\x20bad\x20dislike\x20good\x20hand\x20no\x20nope\x20thumb\x20thumbsdown\x0ap\x09✊️\x09raised\x20fist\x09clenched\x20hand\x20punch\x20solidarity\x0ap\x09👊\x09oncoming\x20fist\x09absolutely\x20agree\x20boom\x20bro\x20bruh\x20bump\x20clenched\x20correct\x20hand\x20knuckle\x20pound\x20punch\x20rock\x20ttyl\x20facepunch\x0ap\x09🤛\x09left\x20facing\x20fist\x09leftwards\x0ap\x09🤜\x09right\x20facing\x20fist\x09rightwards\x0ap\x09👏\x09clapping\x20hands\x09applause\x20approval\x20awesome\x20clap\x20congrats\x20congratulations\x20excited\x20good\x20great\x20hand\x20homie\x20job\x20nice\x20prayed\x20well\x20yay\x0ap\x09🙌\x09raising\x20hands\x09celebration\x20gesture\x20hand\x20hooray\x20praise\x20raised\x0ap\x09🫶\x09heart\x20hands\x093\x20love\x20you\x0ap\x09👐\x09open\x20hands\x09hand\x20hug\x20jazz\x20swerve\x0ap\x09🤲\x09palms\x20up\x20together\x09cupped\x20dua\x20hands\x20pray\x20prayer\x20wish\x0ap\x09🤝\x09handshake\x09agreement\x20deal\x20hand\x20meeting\x20shake\x0ap\x09🙏\x09folded\x20hands\x09appreciate\x20ask\x20beg\x20blessed\x20bow\x20cmon\x20five\x20gesture\x20hand\x20high\x20please\x20pray\x20thanks\x20thx\x0ap\x09✍️\x09writing\x20hand\x09write\x0ap\x09💅\x09nail\x20polish\x09bored\x20care\x20cosmetics\x20done\x20makeup\x20manicure\x20whatever\x0ap\x09🤳\x09selfie\x09camera\x20phone\x0ap\x09💪\x09flexed\x20biceps\x09arm\x20beast\x20bench\x20bodybuilder\x20bro\x20curls\x20flex\x20gains\x20gym\x20jacked\x20muscle\x20press\x20ripped\x20strong\x20weightlift\x0ap\x09🦾\x09mechanical\x20arm\x09accessibility\x20prosthetic\x0ap\x09🦿\x09mechanical\x20leg\x09accessibility\x20prosthetic\x0ap\x09🦵\x09leg\x09bent\x20foot\x20kick\x20knee\x20limb\x0ap\x09🦶\x09foot\x09ankle\x20feet\x20kick\x20stomp\x0ap\x09👂️\x09ear\x09body\x20ears\x20hear\x20hearing\x20listen\x20listening\x20sound\x0ap\x09🦻\x09ear\x20with\x20hearing\x20aid\x09accessibility\x20hard\x0ap\x09👃\x09nose\x09body\x20noses\x20nosey\x20odor\x20smell\x20smells\x0ap\x09🧠\x09brain\x09intelligent\x20smart\x0ap\x09🫀\x09anatomical\x20heart\x09beat\x20cardiology\x20heartbeat\x20organ\x20pulse\x20real\x20red\x0ap\x09🫁\x09lungs\x09breath\x20breathe\x20exhalation\x20inhalation\x20lung\x20organ\x20respiration\x0ap\x09🦷\x09tooth\x09dentist\x20pearly\x20teeth\x20white\x0ap\x09🦴\x09bone\x09bones\x20dog\x20skeleton\x20wishbone\x0ap\x09👀\x09eyes\x09body\x20eye\x20face\x20googly\x20look\x20looking\x20omg\x20peep\x20see\x20seeing\x0ap\x09👁️\x09eye\x091\x20body\x20one\x0ap\x09👅\x09tongue\x09body\x20lick\x20slurp\x0ap\x09👄\x09mouth\x09beauty\x20body\x20kiss\x20kissing\x20lips\x20lipstick\x0ap\x09🫦\x09biting\x20lip\x09anxious\x20bite\x20fear\x20flirt\x20flirting\x20kiss\x20lipstick\x20nervous\x20sexy\x20uncomfortable\x20worried\x20worry\x0ap\x09👶\x09baby\x09babies\x20children\x20goo\x20infant\x20newborn\x20pregnant\x20young\x0ap\x09🧒\x09child\x09bright\x20eyed\x20grandchild\x20kid\x20young\x20younger\x0ap\x09👦\x09boy\x09bright\x20eyed\x20child\x20grandson\x20kid\x20son\x20young\x20younger\x0ap\x09👧\x09girl\x09bright\x20eyed\x20child\x20daughter\x20granddaughter\x20kid\x20virgo\x20young\x20younger\x20zodiac\x0ap\x09🧑\x09person\x09adult\x0ap\x09👱\x09person\x20blond\x20hair\x09haired\x20human\x0ap\x09👨\x09man\x09adult\x20bro\x0ap\x09🧔\x09person\x20beard\x09bearded\x20whiskers\x0ap\x09🧔‍♂️\x09man\x20beard\x09bearded\x20whiskers\x0ap\x09🧔‍♀️\x09woman\x20beard\x09bearded\x20whiskers\x0ap\x09👨‍🦰\x09man\x20red\x20hair\x09adult\x20bro\x20haired\x0ap\x09👨‍🦱\x09man\x20curly\x20hair\x09adult\x20bro\x20haired\x0ap\x09👨‍🦳\x09man\x20white\x20hair\x09adult\x20bro\x20haired\x0ap\x09👨‍🦲\x09man\x20bald\x09adult\x20bro\x0ap\x09👩\x09woman\x09adult\x20lady\x0ap\x09👩‍🦰\x09woman\x20red\x20hair\x09adult\x20lady\x20haired\x0ap\x09🧑‍🦰\x09person\x20red\x20hair\x09adult\x0ap\x09👩‍🦱\x09woman\x20curly\x20hair\x09adult\x20lady\x20haired\x0ap\x09🧑‍🦱\x09person\x20curly\x20hair\x09adult\x0ap\x09👩‍🦳\x09woman\x20white\x20hair\x09adult\x20lady\x20haired\x0ap\x09🧑‍🦳\x09person\x20white\x20hair\x09adult\x0ap\x09👩‍🦲\x09woman\x20bald\x09adult\x20lady\x0ap\x09🧑‍🦲\x09person\x20bald\x09adult\x0ap\x09👱‍♀️\x09woman\x20blond\x20hair\x09haired\x20blonde\x0ap\x09👱‍♂️\x09man\x20blond\x20hair\x09haired\x0ap\x09🧓\x09older\x20person\x09adult\x20elderly\x20grandparent\x20old\x20wise\x0ap\x09👴\x09old\x20man\x09adult\x20bald\x20elderly\x20gramps\x20grandfather\x20grandpa\x20wise\x20older\x0ap\x09👵\x09old\x20woman\x09adult\x20elderly\x20grandma\x20grandmother\x20granny\x20lady\x20wise\x20older\x0ap\x09🙍\x09person\x20frowning\x09annoyed\x20disappointed\x20disgruntled\x20disturbed\x20frown\x20frustrated\x20gesture\x20irritated\x20upset\x0ap\x09🙍‍♂️\x09man\x20frowning\x09annoyed\x20disappointed\x20disgruntled\x20disturbed\x20frown\x20frustrated\x20gesture\x20irritated\x20upset\x0ap\x09🙍‍♀️\x09woman\x20frowning\x09annoyed\x20disappointed\x20disgruntled\x20disturbed\x20frown\x20frustrated\x20gesture\x20irritated\x20upset\x0ap\x09🙎\x09person\x20pouting\x09disappointed\x20downtrodden\x20frown\x20grimace\x20scowl\x20sulk\x20upset\x20whine\x20face\x0ap\x09🙎‍♂️\x09man\x20pouting\x09disappointed\x20downtrodden\x20frown\x20grimace\x20scowl\x20sulk\x20upset\x20whine\x0ap\x09🙎‍♀️\x09woman\x20pouting\x09disappointed\x20downtrodden\x20frown\x20grimace\x20scowl\x20sulk\x20upset\x20whine\x0ap\x09🙅\x09person\x20gesturing\x20no\x09forbidden\x20gesture\x20hand\x20not\x20prohibit\x20good\x0ap\x09🙅‍♂️\x09man\x20gesturing\x20no\x09forbidden\x20gesture\x20hand\x20not\x20prohibit\x20ng\x20good\x0ap\x09🙅‍♀️\x09woman\x20gesturing\x20no\x09forbidden\x20gesture\x20hand\x20not\x20prohibit\x20ng\x20good\x0ap\x09🙆\x09person\x20gesturing\x20ok\x09exercise\x20gesture\x20hand\x20omg\x0ap\x09🙆‍♂️\x09man\x20gesturing\x20ok\x09exercise\x20gesture\x20hand\x20omg\x0ap\x09🙆‍♀️\x09woman\x20gesturing\x20ok\x09exercise\x20gesture\x20hand\x20omg\x0ap\x09💁\x09person\x20tipping\x20hand\x09fetch\x20flick\x20flip\x20gossip\x20sarcasm\x20sarcastic\x20sassy\x20seriously\x20whatever\x20information\x20desk\x0ap\x09💁‍♂️\x09man\x20tipping\x20hand\x09fetch\x20flick\x20flip\x20gossip\x20sarcasm\x20sarcastic\x20sassy\x20seriously\x20whatever\x0ap\x09💁‍♀️\x09woman\x20tipping\x20hand\x09fetch\x20flick\x20flip\x20gossip\x20sarcasm\x20sarcastic\x20sassy\x20seriously\x20whatever\x0ap\x09🙋\x09person\x20raising\x20hand\x09gesture\x20here\x20know\x20me\x20pick\x20question\x20raise\x0ap\x09🙋‍♂️\x09man\x20raising\x20hand\x09gesture\x20here\x20know\x20me\x20pick\x20question\x20raise\x0ap\x09🙋‍♀️\x09woman\x20raising\x20hand\x09gesture\x20here\x20know\x20me\x20pick\x20question\x20raise\x0ap\x09🧏\x09deaf\x20person\x09accessibility\x20ear\x20gesture\x20hear\x0ap\x09🧏‍♂️\x09deaf\x20man\x09accessibility\x20ear\x20gesture\x20hear\x0ap\x09🧏‍♀️\x09deaf\x20woman\x09accessibility\x20ear\x20gesture\x20hear\x0ap\x09🙇\x09person\x20bowing\x09apology\x20ask\x20beg\x20bow\x20favor\x20forgive\x20gesture\x20meditate\x20meditation\x20pity\x20regret\x20sorry\x0ap\x09🙇‍♂️\x09man\x20bowing\x09apology\x20ask\x20beg\x20bow\x20favor\x20forgive\x20gesture\x20meditate\x20meditation\x20pity\x20regret\x20sorry\x0ap\x09🙇‍♀️\x09woman\x20bowing\x09apology\x20ask\x20beg\x20bow\x20favor\x20forgive\x20gesture\x20meditate\x20meditation\x20pity\x20regret\x20sorry\x0ap\x09🤦\x09person\x20facepalming\x09again\x20bewilder\x20disbelief\x20exasperation\x20facepalm\x20no\x20not\x20oh\x20omg\x20shock\x20smh\x0ap\x09🤦‍♂️\x09man\x20facepalming\x09again\x20bewilder\x20disbelief\x20exasperation\x20facepalm\x20no\x20not\x20oh\x20omg\x20shock\x20smh\x0ap\x09🤦‍♀️\x09woman\x20facepalming\x09again\x20bewilder\x20disbelief\x20exasperation\x20facepalm\x20no\x20not\x20oh\x20omg\x20shock\x20smh\x0ap\x09🤷\x09person\x20shrugging\x09doubt\x20dunno\x20guess\x20idk\x20ignorance\x20indifference\x20knows\x20maybe\x20shrug\x20whatever\x20who\x0ap\x09🤷‍♂️\x09man\x20shrugging\x09doubt\x20dunno\x20guess\x20idk\x20ignorance\x20indifference\x20knows\x20maybe\x20shrug\x20whatever\x20who\x0ap\x09🤷‍♀️\x09woman\x20shrugging\x09doubt\x20dunno\x20guess\x20idk\x20ignorance\x20indifference\x20knows\x20maybe\x20shrug\x20whatever\x20who\x0ap\x09🧑‍⚕️\x09health\x20worker\x09doctor\x20healthcare\x20nurse\x20therapist\x0ap\x09👨‍⚕️\x09man\x20health\x20worker\x09doctor\x20healthcare\x20nurse\x20therapist\x0ap\x09👩‍⚕️\x09woman\x20health\x20worker\x09doctor\x20healthcare\x20nurse\x20therapist\x0ap\x09🧑‍🎓\x09student\x09graduate\x0ap\x09👨‍🎓\x09man\x20student\x09graduate\x0ap\x09👩‍🎓\x09woman\x20student\x09graduate\x0ap\x09🧑‍🏫\x09teacher\x09instructor\x20lecturer\x20professor\x0ap\x09👨‍🏫\x09man\x20teacher\x09instructor\x20lecturer\x20professor\x0ap\x09👩‍🏫\x09woman\x20teacher\x09instructor\x20lecturer\x20professor\x0ap\x09🧑‍⚖️\x09judge\x09justice\x20law\x20scales\x0ap\x09👨‍⚖️\x09man\x20judge\x09justice\x20law\x20scales\x0ap\x09👩‍⚖️\x09woman\x20judge\x09justice\x20law\x20scales\x0ap\x09🧑‍🌾\x09farmer\x09gardener\x20rancher\x0ap\x09👨‍🌾\x09man\x20farmer\x09gardener\x20rancher\x0ap\x09👩‍🌾\x09woman\x20farmer\x09gardener\x20rancher\x0ap\x09🧑‍🍳\x09cook\x09chef\x0ap\x09👨‍🍳\x09man\x20cook\x09chef\x0ap\x09👩‍🍳\x09woman\x20cook\x09chef\x0ap\x09🧑‍🔧\x09mechanic\x09electrician\x20plumber\x20tradesperson\x0ap\x09👨‍🔧\x09man\x20mechanic\x09electrician\x20plumber\x20tradesperson\x0ap\x09👩‍🔧\x09woman\x20mechanic\x09electrician\x20plumber\x20tradesperson\x0ap\x09🧑‍🏭\x09factory\x20worker\x09assembly\x20industrial\x0ap\x09👨‍🏭\x09man\x20factory\x20worker\x09assembly\x20industrial\x0ap\x09👩‍🏭\x09woman\x20factory\x20worker\x09assembly\x20industrial\x0ap\x09🧑‍💼\x09office\x20worker\x09architect\x20business\x20manager\x20white\x20collar\x0ap\x09👨‍💼\x09man\x20office\x20worker\x09architect\x20business\x20manager\x20white\x20collar\x0ap\x09👩‍💼\x09woman\x20office\x20worker\x09architect\x20business\x20manager\x20white\x20collar\x0ap\x09🧑‍🔬\x09scientist\x09biologist\x20chemist\x20engineer\x20mathematician\x20physicist\x0ap\x09👨‍🔬\x09man\x20scientist\x09biologist\x20chemist\x20engineer\x20mathematician\x20physicist\x0ap\x09👩‍🔬\x09woman\x20scientist\x09biologist\x20chemist\x20engineer\x20mathematician\x20physicist\x0ap\x09🧑‍💻\x09technologist\x09coder\x20computer\x20developer\x20inventor\x20software\x0ap\x09👨‍💻\x09man\x20technologist\x09coder\x20computer\x20developer\x20inventor\x20software\x0ap\x09👩‍💻\x09woman\x20technologist\x09coder\x20computer\x20developer\x20inventor\x20software\x0ap\x09🧑‍🎤\x09singer\x09actor\x20entertainer\x20rock\x20rockstar\x20star\x0ap\x09👨‍🎤\x09man\x20singer\x09actor\x20entertainer\x20rock\x20rockstar\x20star\x0ap\x09👩‍🎤\x09woman\x20singer\x09actor\x20entertainer\x20rock\x20rockstar\x20star\x0ap\x09🧑‍🎨\x09artist\x09palette\x0ap\x09👨‍🎨\x09man\x20artist\x09palette\x0ap\x09👩‍🎨\x09woman\x20artist\x09palette\x0ap\x09🧑‍✈️\x09pilot\x09plane\x0ap\x09👨‍✈️\x09man\x20pilot\x09plane\x0ap\x09👩‍✈️\x09woman\x20pilot\x09plane\x0ap\x09🧑‍🚀\x09astronaut\x09rocket\x20space\x0ap\x09👨‍🚀\x09man\x20astronaut\x09rocket\x20space\x0ap\x09👩‍🚀\x09woman\x20astronaut\x09rocket\x20space\x0ap\x09🧑‍🚒\x09firefighter\x09fire\x20firetruck\x0ap\x09👨‍🚒\x09man\x20firefighter\x09fire\x20firetruck\x0ap\x09👩‍🚒\x09woman\x20firefighter\x09fire\x20firetruck\x0ap\x09👮\x09police\x20officer\x09apprehend\x20arrest\x20citation\x20cop\x20law\x20over\x20pulled\x20undercover\x0ap\x09👮‍♂️\x09man\x20police\x20officer\x09apprehend\x20arrest\x20citation\x20cop\x20law\x20over\x20pulled\x20undercover\x20policeman\x0ap\x09👮‍♀️\x09woman\x20police\x20officer\x09apprehend\x20arrest\x20citation\x20cop\x20law\x20over\x20pulled\x20undercover\x20policewoman\x0ap\x09🕵️\x09detective\x09sleuth\x20spy\x0ap\x09🕵️‍♂️\x09man\x20detective\x09sleuth\x20spy\x20male\x0ap\x09🕵️‍♀️\x09woman\x20detective\x09sleuth\x20spy\x20female\x0ap\x09💂\x09guard\x09buckingham\x20helmet\x20london\x20palace\x0ap\x09💂‍♂️\x09man\x20guard\x09buckingham\x20helmet\x20london\x20palace\x20guardsman\x0ap\x09💂‍♀️\x09woman\x20guard\x09buckingham\x20helmet\x20london\x20palace\x20guardswoman\x0ap\x09🥷\x09ninja\x09assassin\x20fight\x20fighter\x20hidden\x20person\x20secret\x20skills\x20sly\x20soldier\x20stealth\x20war\x0ap\x09👷\x09construction\x20worker\x09build\x20fix\x20hardhat\x20hat\x20man\x20person\x20rebuild\x20remodel\x20repair\x20work\x0ap\x09👷‍♂️\x09man\x20construction\x20worker\x09build\x20fix\x20hardhat\x20hat\x20rebuild\x20remodel\x20repair\x20work\x0ap\x09👷‍♀️\x09woman\x20construction\x20worker\x09build\x20fix\x20hardhat\x20hat\x20man\x20rebuild\x20remodel\x20repair\x20work\x0ap\x09🫅\x09person\x20with\x20crown\x09monarch\x20noble\x20regal\x20royal\x20royalty\x0ap\x09🤴\x09prince\x09crown\x20fairy\x20fairytale\x20fantasy\x20king\x20royal\x20royalty\x20tale\x0ap\x09👸\x09princess\x09crown\x20fairy\x20fairytale\x20fantasy\x20queen\x20royal\x20royalty\x20tale\x0ap\x09👳\x09person\x20wearing\x20turban\x09with\x0ap\x09👳‍♂️\x09man\x20wearing\x20turban\x09with\x0ap\x09👳‍♀️\x09woman\x20wearing\x20turban\x09with\x0ap\x09👲\x09person\x20with\x20skullcap\x09cap\x20chinese\x20gua\x20guapi\x20hat\x20mao\x20pi\x20man\x0ap\x09🧕\x09woman\x20with\x20headscarf\x09bandana\x20head\x20hijab\x20kerchief\x20mantilla\x20tichel\x0ap\x09🤵\x09person\x20in\x20tuxedo\x09formal\x20wedding\x0ap\x09🤵‍♂️\x09man\x20in\x20tuxedo\x09formal\x20groom\x20wedding\x0ap\x09🤵‍♀️\x09woman\x20in\x20tuxedo\x09formal\x20wedding\x0ap\x09👰\x09person\x20with\x20veil\x09wedding\x0ap\x09👰‍♂️\x09man\x20with\x20veil\x09wedding\x0ap\x09👰‍♀️\x09woman\x20with\x20veil\x09bride\x20wedding\x0ap\x09🤰\x09pregnant\x20woman\x09\x0ap\x09🫃\x09pregnant\x20man\x09belly\x20bloated\x20full\x20overeat\x0ap\x09🫄\x09pregnant\x20person\x09belly\x20bloated\x20full\x20overeat\x20stuffed\x0ap\x09🤱\x09breast\x20feeding\x09baby\x20mom\x20mother\x20nursing\x20woman\x0ap\x09👩‍🍼\x09woman\x20feeding\x20baby\x09feed\x20mom\x20mother\x20nanny\x20newborn\x20nursing\x0ap\x09👨‍🍼\x09man\x20feeding\x20baby\x09dad\x20father\x20feed\x20nanny\x20newborn\x20nursing\x0ap\x09🧑‍🍼\x09person\x20feeding\x20baby\x09feed\x20nanny\x20newborn\x20nursing\x20parent\x0ap\x09👼\x09baby\x20angel\x09church\x20face\x20fairy\x20fairytale\x20fantasy\x20tale\x0ap\x09🎅\x09santa\x20claus\x09celebration\x20christmas\x20fairy\x20fantasy\x20father\x20holiday\x20merry\x20tale\x20xmas\x0ap\x09🤶\x09mrs\x20claus\x09celebration\x20christmas\x20fairy\x20fantasy\x20holiday\x20merry\x20mother\x20santa\x20tale\x20xmas\x0ap\x09🧑‍🎄\x09mx\x20claus\x09celebration\x20christmas\x20fairy\x20fantasy\x20holiday\x20merry\x20santa\x20tale\x20xmas\x0ap\x09🦸\x09superhero\x09good\x20hero\x20superpower\x0ap\x09🦸‍♂️\x09man\x20superhero\x09good\x20hero\x20superpower\x0ap\x09🦸‍♀️\x09woman\x20superhero\x09good\x20hero\x20heroine\x20superpower\x0ap\x09🦹\x09supervillain\x09bad\x20criminal\x20evil\x20superpower\x20villain\x0ap\x09🦹‍♂️\x09man\x20supervillain\x09bad\x20criminal\x20evil\x20superpower\x20villain\x0ap\x09🦹‍♀️\x09woman\x20supervillain\x09bad\x20criminal\x20evil\x20superpower\x20villain\x0ap\x09🧙\x09mage\x09fantasy\x20magic\x20play\x20sorcerer\x20sorceress\x20sorcery\x20spell\x20summon\x20witch\x20wizard\x0ap\x09🧙‍♂️\x09man\x20mage\x09fantasy\x20magic\x20play\x20sorcerer\x20sorceress\x20sorcery\x20spell\x20summon\x20witch\x20wizard\x0ap\x09🧙‍♀️\x09woman\x20mage\x09fantasy\x20magic\x20play\x20sorcerer\x20sorceress\x20sorcery\x20spell\x20summon\x20witch\x20wizard\x0ap\x09🧚\x09fairy\x09fairytale\x20fantasy\x20myth\x20person\x20pixie\x20tale\x20wings\x0ap\x09🧚‍♂️\x09man\x20fairy\x09fairytale\x20fantasy\x20myth\x20oberon\x20person\x20pixie\x20puck\x20tale\x20wings\x0ap\x09🧚‍♀️\x09woman\x20fairy\x09fairytale\x20fantasy\x20myth\x20person\x20pixie\x20tale\x20titania\x20wings\x0ap\x09🧛\x09vampire\x09blood\x20dracula\x20fangs\x20halloween\x20scary\x20supernatural\x20teeth\x20undead\x0ap\x09🧛‍♂️\x09man\x20vampire\x09blood\x20fangs\x20halloween\x20scary\x20supernatural\x20teeth\x20undead\x0ap\x09🧛‍♀️\x09woman\x20vampire\x09blood\x20fangs\x20halloween\x20scary\x20supernatural\x20teeth\x20undead\x0ap\x09🧜\x09merperson\x09creature\x20fairytale\x20folklore\x20ocean\x20sea\x20siren\x20trident\x0ap\x09🧜‍♂️\x09merman\x09creature\x20fairytale\x20folklore\x20neptune\x20ocean\x20poseidon\x20sea\x20siren\x20trident\x20triton\x0ap\x09🧜‍♀️\x09mermaid\x09creature\x20fairytale\x20folklore\x20merwoman\x20ocean\x20sea\x20siren\x20trident\x0ap\x09🧝\x09elf\x09elves\x20enchantment\x20fantasy\x20folklore\x20magic\x20magical\x20myth\x0ap\x09🧝‍♂️\x09man\x20elf\x09elves\x20enchantment\x20fantasy\x20folklore\x20magic\x20magical\x20myth\x0ap\x09🧝‍♀️\x09woman\x20elf\x09elves\x20enchantment\x20fantasy\x20folklore\x20magic\x20magical\x20myth\x0ap\x09🧞\x09genie\x09djinn\x20fantasy\x20jinn\x20lamp\x20myth\x20rub\x20wishes\x0ap\x09🧞‍♂️\x09man\x20genie\x09djinn\x20fantasy\x20jinn\x20lamp\x20myth\x20rub\x20wishes\x0ap\x09🧞‍♀️\x09woman\x20genie\x09djinn\x20fantasy\x20jinn\x20lamp\x20myth\x20rub\x20wishes\x0ap\x09🧟\x09zombie\x09apocalypse\x20dead\x20halloween\x20horror\x20scary\x20undead\x20walking\x0ap\x09🧟‍♂️\x09man\x20zombie\x09apocalypse\x20dead\x20halloween\x20horror\x20scary\x20undead\x20walking\x0ap\x09🧟‍♀️\x09woman\x20zombie\x09apocalypse\x20dead\x20halloween\x20horror\x20scary\x20undead\x20walking\x0ap\x09🧌\x09troll\x09fairy\x20fantasy\x20monster\x20tale\x20trolling\x0ap\x09💆\x09person\x20getting\x20massage\x09face\x20headache\x20relax\x20relaxing\x20salon\x20soothe\x20spa\x20tension\x20therapy\x20treatment\x0ap\x09💆‍♂️\x09man\x20getting\x20massage\x09face\x20headache\x20relax\x20relaxing\x20salon\x20soothe\x20spa\x20tension\x20therapy\x20treatment\x0ap\x09💆‍♀️\x09woman\x20getting\x20massage\x09face\x20headache\x20relax\x20relaxing\x20salon\x20soothe\x20spa\x20tension\x20therapy\x20treatment\x0ap\x09💇\x09person\x20getting\x20haircut\x09barber\x20beauty\x20chop\x20cosmetology\x20cut\x20groom\x20hair\x20parlor\x20shears\x20style\x0ap\x09💇‍♂️\x09man\x20getting\x20haircut\x09barber\x20beauty\x20chop\x20cosmetology\x20cut\x20groom\x20hair\x20parlor\x20person\x20shears\x20style\x0ap\x09💇‍♀️\x09woman\x20getting\x20haircut\x09barber\x20beauty\x20chop\x20cosmetology\x20cut\x20groom\x20hair\x20parlor\x20person\x20shears\x20style\x0ap\x09🚶\x09person\x20walking\x09amble\x20gait\x20hike\x20man\x20pace\x20pedestrian\x20stride\x20stroll\x20walk\x0ap\x09🚶‍♂️\x09man\x20walking\x09amble\x20gait\x20hike\x20pace\x20pedestrian\x20stride\x20stroll\x20walk\x0ap\x09🚶‍♀️\x09woman\x20walking\x09amble\x20gait\x20hike\x20man\x20pace\x20pedestrian\x20stride\x20stroll\x20walk\x0ap\x09🚶‍➡️\x09person\x20walking\x20facing\x20right\x09amble\x20gait\x20hike\x20man\x20pace\x20pedestrian\x20stride\x20stroll\x20walk\x0ap\x09🚶‍♀️‍➡️\x09woman\x20walking\x20facing\x20right\x09amble\x20gait\x20hike\x20man\x20pace\x20pedestrian\x20stride\x20stroll\x20walk\x0ap\x09🚶‍♂️‍➡️\x09man\x20walking\x20facing\x20right\x09amble\x20gait\x20hike\x20pace\x20pedestrian\x20stride\x20stroll\x20walk\x0ap\x09🧍\x09person\x20standing\x09stand\x0ap\x09🧍‍♂️\x09man\x20standing\x09stand\x0ap\x09🧍‍♀️\x09woman\x20standing\x09stand\x0ap\x09🧎\x09person\x20kneeling\x09kneel\x20knees\x0ap\x09🧎‍♂️\x09man\x20kneeling\x09kneel\x20knees\x0ap\x09🧎‍♀️\x09woman\x20kneeling\x09kneel\x20knees\x0ap\x09🧎‍➡️\x09person\x20kneeling\x20facing\x20right\x09kneel\x20knees\x0ap\x09🧎‍♀️‍➡️\x09woman\x20kneeling\x20facing\x20right\x09kneel\x20knees\x0ap\x09🧎‍♂️‍➡️\x09man\x20kneeling\x20facing\x20right\x09kneel\x20knees\x0ap\x09🧑‍🦯\x09person\x20with\x20white\x20cane\x09accessibility\x20blind\x20probing\x0ap\x09🧑‍🦯‍➡️\x09person\x20with\x20white\x20cane\x20facing\x20right\x09accessibility\x20blind\x20probing\x0ap\x09👨‍🦯\x09man\x20with\x20white\x20cane\x09accessibility\x20blind\x20probing\x0ap\x09👨‍🦯‍➡️\x09man\x20with\x20white\x20cane\x20facing\x20right\x09accessibility\x20blind\x20probing\x0ap\x09👩‍🦯\x09woman\x20with\x20white\x20cane\x09accessibility\x20blind\x20probing\x0ap\x09👩‍🦯‍➡️\x09woman\x20with\x20white\x20cane\x20facing\x20right\x09accessibility\x20blind\x20probing\x0ap\x09🧑‍🦼\x09person\x20in\x20motorized\x20wheelchair\x09accessibility\x0ap\x09🧑‍🦼‍➡️\x09person\x20in\x20motorized\x20wheelchair\x20facing\x20right\x09accessibility\x0ap\x09👨‍🦼\x09man\x20in\x20motorized\x20wheelchair\x09accessibility\x0ap\x09👨‍🦼‍➡️\x09man\x20in\x20motorized\x20wheelchair\x20facing\x20right\x09accessibility\x0ap\x09👩‍🦼\x09woman\x20in\x20motorized\x20wheelchair\x09accessibility\x0ap\x09👩‍🦼‍➡️\x09woman\x20in\x20motorized\x20wheelchair\x20facing\x20right\x09accessibility\x0ap\x09🧑‍🦽\x09person\x20in\x20manual\x20wheelchair\x09accessibility\x0ap\x09🧑‍🦽‍➡️\x09person\x20in\x20manual\x20wheelchair\x20facing\x20right\x09accessibility\x0ap\x09👨‍🦽\x09man\x20in\x20manual\x20wheelchair\x09accessibility\x0ap\x09👨‍🦽‍➡️\x09man\x20in\x20manual\x20wheelchair\x20facing\x20right\x09accessibility\x0ap\x09👩‍🦽\x09woman\x20in\x20manual\x20wheelchair\x09accessibility\x0ap\x09👩‍🦽‍➡️\x09woman\x20in\x20manual\x20wheelchair\x20facing\x20right\x09accessibility\x0ap\x09🏃\x09person\x20running\x09fast\x20hurry\x20marathon\x20move\x20quick\x20race\x20racing\x20run\x20rush\x20speed\x20runner\x0ap\x09🏃‍♂️\x09man\x20running\x09fast\x20hurry\x20marathon\x20move\x20quick\x20race\x20racing\x20run\x20rush\x20speed\x0ap\x09🏃‍♀️\x09woman\x20running\x09fast\x20hurry\x20marathon\x20move\x20quick\x20race\x20racing\x20run\x20rush\x20speed\x0ap\x09🏃‍➡️\x09person\x20running\x20facing\x20right\x09fast\x20hurry\x20marathon\x20move\x20quick\x20race\x20racing\x20run\x20rush\x20speed\x0ap\x09🏃‍♀️‍➡️\x09woman\x20running\x20facing\x20right\x09fast\x20hurry\x20marathon\x20move\x20quick\x20race\x20racing\x20run\x20rush\x20speed\x0ap\x09🏃‍♂️‍➡️\x09man\x20running\x20facing\x20right\x09fast\x20hurry\x20marathon\x20move\x20quick\x20race\x20racing\x20run\x20rush\x20speed\x0ap\x09💃\x09woman\x20dancing\x09dance\x20dancer\x20elegant\x20festive\x20flair\x20flamenco\x20groove\x20let\x20s\x20salsa\x20tango\x0ap\x09🕺\x09man\x20dancing\x09dance\x20dancer\x20elegant\x20festive\x20flair\x20flamenco\x20groove\x20let\x20s\x20salsa\x20tango\x0ap\x09🕴️\x09person\x20in\x20suit\x20levitating\x09business\x0ap\x09👯\x09people\x20with\x20bunny\x20ears\x09bestie\x20bff\x20counterpart\x20dancer\x20double\x20ear\x20identical\x20pair\x20party\x20partying\x20soulmate\x20twin\x20twinsies\x20dancers\x0ap\x09👯‍♂️\x09men\x20with\x20bunny\x20ears\x09bestie\x20bff\x20counterpart\x20dancer\x20double\x20ear\x20identical\x20pair\x20party\x20partying\x20people\x20soulmate\x20twin\x20twinsies\x20dancing\x0ap\x09👯‍♀️\x09women\x20with\x20bunny\x20ears\x09bestie\x20bff\x20counterpart\x20dancer\x20double\x20ear\x20identical\x20pair\x20party\x20partying\x20people\x20soulmate\x20twin\x20twinsies\x20dancing\x0ap\x09🧖\x09person\x20in\x20steamy\x20room\x09day\x20luxurious\x20pamper\x20relax\x20sauna\x20spa\x20steam\x20steambath\x20unwind\x0ap\x09🧖‍♂️\x09man\x20in\x20steamy\x20room\x09day\x20luxurious\x20pamper\x20relax\x20sauna\x20spa\x20steam\x20steambath\x20unwind\x0ap\x09🧖‍♀️\x09woman\x20in\x20steamy\x20room\x09day\x20luxurious\x20pamper\x20relax\x20sauna\x20spa\x20steam\x20steambath\x20unwind\x0ap\x09🧗\x09person\x20climbing\x09climb\x20climber\x20mountain\x20rock\x20scale\x20up\x0ap\x09🧗‍♂️\x09man\x20climbing\x09climb\x20climber\x20mountain\x20rock\x20scale\x20up\x0ap\x09🧗‍♀️\x09woman\x20climbing\x09climb\x20climber\x20mountain\x20rock\x20scale\x20up\x0ap\x09🤺\x09person\x20fencing\x09fencer\x20sword\x0ap\x09🏇\x09horse\x20racing\x09jockey\x20racehorse\x20riding\x20sport\x0ap\x09⛷️\x09skier\x09ski\x20snow\x0ap\x09🏂️\x09snowboarder\x09ski\x20snow\x20snowboard\x20sport\x0ap\x09🏌️\x09person\x20golfing\x09ball\x20birdie\x20caddy\x20driving\x20golf\x20green\x20pga\x20putt\x20range\x20tee\x0ap\x09🏌️‍♂️\x09man\x20golfing\x09ball\x20birdie\x20caddy\x20driving\x20golf\x20green\x20pga\x20putt\x20range\x20tee\x0ap\x09🏌️‍♀️\x09woman\x20golfing\x09ball\x20birdie\x20caddy\x20driving\x20golf\x20green\x20pga\x20putt\x20range\x20tee\x0ap\x09🏄️\x09person\x20surfing\x09beach\x20ocean\x20sport\x20surf\x20surfer\x20swell\x20waves\x0ap\x09🏄‍♂️\x09man\x20surfing\x09beach\x20ocean\x20sport\x20surf\x20surfer\x20swell\x20waves\x0ap\x09🏄‍♀️\x09woman\x20surfing\x09beach\x20ocean\x20person\x20sport\x20surf\x20surfer\x20swell\x20waves\x0ap\x09🚣\x09person\x20rowing\x20boat\x09canoe\x20cruise\x20fishing\x20lake\x20oar\x20paddle\x20raft\x20river\x20row\x20rowboat\x0ap\x09🚣‍♂️\x09man\x20rowing\x20boat\x09canoe\x20cruise\x20fishing\x20lake\x20oar\x20paddle\x20raft\x20river\x20row\x20rowboat\x0ap\x09🚣‍♀️\x09woman\x20rowing\x20boat\x09canoe\x20cruise\x20fishing\x20lake\x20oar\x20paddle\x20raft\x20river\x20row\x20rowboat\x0ap\x09🏊️\x09person\x20swimming\x09freestyle\x20sport\x20swim\x20swimmer\x20triathlon\x0ap\x09🏊‍♂️\x09man\x20swimming\x09freestyle\x20sport\x20swim\x20swimmer\x20triathlon\x0ap\x09🏊‍♀️\x09woman\x20swimming\x09freestyle\x20man\x20sport\x20swim\x20swimmer\x20triathlon\x0ap\x09⛹️\x09person\x20bouncing\x20ball\x09athletic\x20basketball\x20championship\x20dribble\x20net\x20player\x20throw\x0ap\x09⛹️‍♂️\x09man\x20bouncing\x20ball\x09athletic\x20basketball\x20championship\x20dribble\x20net\x20player\x20throw\x0ap\x09⛹️‍♀️\x09woman\x20bouncing\x20ball\x09athletic\x20basketball\x20championship\x20dribble\x20net\x20player\x20throw\x0ap\x09🏋️\x09person\x20lifting\x20weights\x09barbell\x20bodybuilder\x20deadlift\x20lifter\x20powerlifting\x20weight\x20weightlifter\x20workout\x0ap\x09🏋️‍♂️\x09man\x20lifting\x20weights\x09barbell\x20bodybuilder\x20deadlift\x20lifter\x20powerlifting\x20weight\x20weightlifter\x20workout\x0ap\x09🏋️‍♀️\x09woman\x20lifting\x20weights\x09barbell\x20bodybuilder\x20deadlift\x20lifter\x20powerlifting\x20weight\x20weightlifter\x20workout\x0ap\x09🚴\x09person\x20biking\x09bicycle\x20bicyclist\x20bike\x20cycle\x20cyclist\x20riding\x20sport\x0ap\x09🚴‍♂️\x09man\x20biking\x09bicycle\x20bicyclist\x20bike\x20cycle\x20cyclist\x20riding\x20sport\x0ap\x09🚴‍♀️\x09woman\x20biking\x09bicycle\x20bicyclist\x20bike\x20cycle\x20cyclist\x20riding\x20sport\x0ap\x09🚵\x09person\x20mountain\x20biking\x09bicycle\x20bicyclist\x20bike\x20cycle\x20cyclist\x20riding\x20sport\x0ap\x09🚵‍♂️\x09man\x20mountain\x20biking\x09bicycle\x20bicyclist\x20bike\x20cycle\x20cyclist\x20riding\x20sport\x0ap\x09🚵‍♀️\x09woman\x20mountain\x20biking\x09bicycle\x20bicyclist\x20bike\x20cycle\x20cyclist\x20riding\x20sport\x0ap\x09🤸\x09person\x20cartwheeling\x09active\x20cartwheel\x20excited\x20flip\x20gymnastics\x20happy\x20somersault\x0ap\x09🤸‍♂️\x09man\x20cartwheeling\x09active\x20cartwheel\x20excited\x20flip\x20gymnastics\x20happy\x20somersault\x0ap\x09🤸‍♀️\x09woman\x20cartwheeling\x09active\x20cartwheel\x20excited\x20flip\x20gymnastics\x20happy\x20somersault\x0ap\x09🤼\x09people\x20wrestling\x09combat\x20duel\x20grapple\x20ring\x20tournament\x20wrestle\x0ap\x09🤼‍♂️\x09men\x20wrestling\x09combat\x20duel\x20grapple\x20ring\x20tournament\x20wrestle\x0ap\x09🤼‍♀️\x09women\x20wrestling\x09combat\x20duel\x20grapple\x20ring\x20tournament\x20wrestle\x0ap\x09🤽\x09person\x20playing\x20water\x20polo\x09sport\x20swimming\x20waterpolo\x0ap\x09🤽‍♂️\x09man\x20playing\x20water\x20polo\x09sport\x20swimming\x20waterpolo\x0ap\x09🤽‍♀️\x09woman\x20playing\x20water\x20polo\x09sport\x20swimming\x20waterpolo\x0ap\x09🤾\x09person\x20playing\x20handball\x09athletics\x20ball\x20catch\x20chuck\x20hurl\x20lob\x20pitch\x20sport\x20throw\x20toss\x0ap\x09🤾‍♂️\x09man\x20playing\x20handball\x09athletics\x20ball\x20catch\x20chuck\x20hurl\x20lob\x20pitch\x20sport\x20throw\x20toss\x0ap\x09🤾‍♀️\x09woman\x20playing\x20handball\x09athletics\x20ball\x20catch\x20chuck\x20hurl\x20lob\x20pitch\x20sport\x20throw\x20toss\x0ap\x09🤹\x09person\x20juggling\x09act\x20balance\x20balancing\x20handle\x20juggle\x20manage\x20multitask\x20skill\x0ap\x09🤹‍♂️\x09man\x20juggling\x09act\x20balance\x20balancing\x20handle\x20juggle\x20manage\x20multitask\x20skill\x0ap\x09🤹‍♀️\x09woman\x20juggling\x09act\x20balance\x20balancing\x20handle\x20juggle\x20manage\x20multitask\x20skill\x0ap\x09🧘\x09person\x20in\x20lotus\x20position\x09cross\x20legged\x20legs\x20meditation\x20peace\x20relax\x20serenity\x20yoga\x20yogi\x20zen\x0ap\x09🧘‍♂️\x09man\x20in\x20lotus\x20position\x09cross\x20legged\x20legs\x20meditation\x20peace\x20relax\x20serenity\x20yoga\x20yogi\x20zen\x0ap\x09🧘‍♀️\x09woman\x20in\x20lotus\x20position\x09cross\x20legged\x20legs\x20meditation\x20peace\x20relax\x20serenity\x20yoga\x20yogi\x20zen\x0ap\x09🛀\x09person\x20taking\x20bath\x09bathtub\x20tub\x0ap\x09🛌\x09person\x20in\x20bed\x09bedtime\x20good\x20goodnight\x20hotel\x20nap\x20night\x20sleep\x20tired\x20zzz\x20sleeping\x0ap\x09🧑‍🤝‍🧑\x09people\x20holding\x20hands\x09bae\x20bestie\x20bff\x20couple\x20dating\x20flirt\x20friends\x20hand\x20hold\x20twins\x0ap\x09👭\x09women\x20holding\x20hands\x09bae\x20bestie\x20bff\x20couple\x20dating\x20flirt\x20friends\x20girls\x20hand\x20hold\x20sisters\x20twins\x20two\x0ap\x09👫\x09woman\x20and\x20man\x20holding\x20hands\x09bae\x20bestie\x20bff\x20couple\x20dating\x20flirt\x20friends\x20hand\x20hold\x20twins\x0ap\x09👬\x09men\x20holding\x20hands\x09bae\x20bestie\x20bff\x20boys\x20brothers\x20couple\x20dating\x20flirt\x20friends\x20hand\x20hold\x20twins\x20two\x0ap\x09💏\x09kiss\x09anniversary\x20babe\x20bae\x20couple\x20date\x20dating\x20heart\x20love\x20mwah\x20person\x20romance\x20together\x20xoxo\x20couplekiss\x0ap\x09👩‍❤️‍💋‍👨\x09kiss\x20woman\x20man\x09anniversary\x20babe\x20bae\x20couple\x20date\x20dating\x20heart\x20love\x20mwah\x20person\x20romance\x20together\x20xoxo\x20couplekiss\x0ap\x09👨‍❤️‍💋‍👨\x09kiss\x20man\x20man\x09anniversary\x20babe\x20bae\x20couple\x20date\x20dating\x20heart\x20love\x20mwah\x20person\x20romance\x20together\x20xoxo\x20couplekiss\x0ap\x09👩‍❤️‍💋‍👩\x09kiss\x20woman\x20woman\x09anniversary\x20babe\x20bae\x20couple\x20date\x20dating\x20heart\x20love\x20mwah\x20person\x20romance\x20together\x20xoxo\x20couplekiss\x0ap\x09💑\x09couple\x20with\x20heart\x09anniversary\x20babe\x20bae\x20dating\x20kiss\x20love\x20person\x20relationship\x20romance\x20together\x20you\x0ap\x09👩‍❤️‍👨\x09couple\x20with\x20heart\x20woman\x20man\x09anniversary\x20babe\x20bae\x20dating\x20kiss\x20love\x20person\x20relationship\x20romance\x20together\x20you\x0ap\x09👨‍❤️‍👨\x09couple\x20with\x20heart\x20man\x20man\x09anniversary\x20babe\x20bae\x20dating\x20kiss\x20love\x20person\x20relationship\x20romance\x20together\x20you\x0ap\x09👩‍❤️‍👩\x09couple\x20with\x20heart\x20woman\x20woman\x09anniversary\x20babe\x20bae\x20dating\x20kiss\x20love\x20person\x20relationship\x20romance\x20together\x20you\x0ap\x09👨‍👩‍👦\x09family\x20man\x20woman\x20boy\x09child\x0ap\x09👨‍👩‍👧\x09family\x20man\x20woman\x20girl\x09child\x0ap\x09👨‍👩‍👧‍👦\x09family\x20man\x20woman\x20girl\x20boy\x09child\x0ap\x09👨‍👩‍👦‍👦\x09family\x20man\x20woman\x20boy\x20boy\x09child\x0ap\x09👨‍👩‍👧‍👧\x09family\x20man\x20woman\x20girl\x20girl\x09child\x0ap\x09👨‍👨‍👦\x09family\x20man\x20man\x20boy\x09child\x0ap\x09👨‍👨‍👧\x09family\x20man\x20man\x20girl\x09child\x0ap\x09👨‍👨‍👧‍👦\x09family\x20man\x20man\x20girl\x20boy\x09child\x0ap\x09👨‍👨‍👦‍👦\x09family\x20man\x20man\x20boy\x20boy\x09child\x0ap\x09👨‍👨‍👧‍👧\x09family\x20man\x20man\x20girl\x20girl\x09child\x0ap\x09👩‍👩‍👦\x09family\x20woman\x20woman\x20boy\x09child\x0ap\x09👩‍👩‍👧\x09family\x20woman\x20woman\x20girl\x09child\x0ap\x09👩‍👩‍👧‍👦\x09family\x20woman\x20woman\x20girl\x20boy\x09child\x0ap\x09👩‍👩‍👦‍👦\x09family\x20woman\x20woman\x20boy\x20boy\x09child\x0ap\x09👩‍👩‍👧‍👧\x09family\x20woman\x20woman\x20girl\x20girl\x09child\x0ap\x09👨‍👦\x09family\x20man\x20boy\x09child\x0ap\x09👨‍👦‍👦\x09family\x20man\x20boy\x20boy\x09child\x0ap\x09👨‍👧\x09family\x20man\x20girl\x09child\x0ap\x09👨‍👧‍👦\x09family\x20man\x20girl\x20boy\x09child\x0ap\x09👨‍👧‍👧\x09family\x20man\x20girl\x20girl\x09child\x0ap\x09👩‍👦\x09family\x20woman\x20boy\x09child\x0ap\x09👩‍👦‍👦\x09family\x20woman\x20boy\x20boy\x09child\x0ap\x09👩‍👧\x09family\x20woman\x20girl\x09child\x0ap\x09👩‍👧‍👦\x09family\x20woman\x20girl\x20boy\x09child\x0ap\x09👩‍👧‍👧\x09family\x20woman\x20girl\x20girl\x09child\x0ap\x09🗣️\x09speaking\x20head\x09face\x20silhouette\x20speak\x0ap\x09👤\x09bust\x20in\x20silhouette\x09mysterious\x20shadow\x0ap\x09👥\x09busts\x20in\x20silhouette\x09bff\x20bust\x20everyone\x20friend\x20friends\x20people\x0ap\x09🫂\x09people\x20hugging\x09comfort\x20embrace\x20farewell\x20friendship\x20goodbye\x20hello\x20hug\x20love\x20thanks\x0ap\x09👪️\x09family\x09child\x0ap\x09🧑‍🧑‍🧒\x09family\x20adult\x20adult\x20child\x09\x0ap\x09🧑‍🧑‍🧒‍🧒\x09family\x20adult\x20adult\x20child\x20child\x09\x0ap\x09🧑‍🧒\x09family\x20adult\x20child\x09\x0ap\x09🧑‍🧒‍🧒\x09family\x20adult\x20child\x20child\x09\x0ap\x09👣\x09footprints\x09barefoot\x20clothing\x20footprint\x20omw\x20print\x20walk\x0an\x09🐵\x09monkey\x20face\x09animal\x20banana\x0an\x09🐒\x09monkey\x09animal\x20banana\x0an\x09🦍\x09gorilla\x09animal\x0an\x09🦧\x09orangutan\x09animal\x20ape\x20monkey\x0an\x09🐶\x09dog\x20face\x09adorbs\x20animal\x20pet\x20puppies\x20puppy\x0an\x09🐕️\x09dog\x09animal\x20animals\x20dogs\x20pet\x20dog2\x0an\x09🦮\x09guide\x20dog\x09accessibility\x20animal\x20blind\x0an\x09🐕‍🦺\x09service\x20dog\x09accessibility\x20animal\x20assistance\x0an\x09🐩\x09poodle\x09animal\x20dog\x20fluffy\x0an\x09🐺\x09wolf\x09animal\x20face\x0an\x09🦊\x09fox\x09animal\x20face\x0an\x09🦝\x09raccoon\x09animal\x20curious\x20sly\x0an\x09🐱\x09cat\x20face\x09animal\x20kitten\x20kitty\x20pet\x0an\x09🐈️\x09cat\x09animal\x20animals\x20cats\x20kitten\x20pet\x20cat2\x0an\x09🐈‍⬛\x09black\x20cat\x09animal\x20feline\x20halloween\x20meow\x20unlucky\x0an\x09🦁\x09lion\x09alpha\x20animal\x20face\x20leo\x20mane\x20order\x20rawr\x20roar\x20safari\x20strong\x20zodiac\x0an\x09🐯\x09tiger\x20face\x09animal\x20big\x20cat\x20predator\x0an\x09🐅\x09tiger\x09animal\x20big\x20cat\x20predator\x20zoo\x20tiger2\x0an\x09🐆\x09leopard\x09animal\x20big\x20cat\x20predator\x20zoo\x0an\x09🐴\x09horse\x20face\x09animal\x20dressage\x20equine\x20farm\x20horses\x0an\x09🫎\x09moose\x09alces\x20animal\x20antlers\x20elk\x20mammal\x0an\x09🫏\x09donkey\x09animal\x20ass\x20burro\x20hinny\x20mammal\x20mule\x20stubborn\x0an\x09🐎\x09horse\x09animal\x20equestrian\x20farm\x20racehorse\x20racing\x0an\x09🦄\x09unicorn\x09face\x0an\x09🦓\x09zebra\x09animal\x20stripe\x0an\x09🦌\x09deer\x09animal\x0an\x09🦬\x09bison\x09animal\x20buffalo\x20herd\x20wisent\x0an\x09🐮\x09cow\x20face\x09animal\x20farm\x20milk\x20moo\x0an\x09🐂\x09ox\x09animal\x20animals\x20bull\x20farm\x20taurus\x20zodiac\x0an\x09🐃\x09water\x20buffalo\x09animal\x20zoo\x0an\x09🐄\x09cow\x09animal\x20animals\x20farm\x20milk\x20moo\x20cow2\x0an\x09🐷\x09pig\x20face\x09animal\x20bacon\x20farm\x20pork\x0an\x09🐖\x09pig\x09animal\x20bacon\x20farm\x20pork\x20sow\x20pig2\x0an\x09🐗\x09boar\x09animal\x20pig\x0an\x09🐽\x09pig\x20nose\x09animal\x20face\x20farm\x20smell\x20snout\x0an\x09🐏\x09ram\x09animal\x20aries\x20horns\x20male\x20sheep\x20zodiac\x20zoo\x0an\x09🐑\x09ewe\x09animal\x20baa\x20farm\x20female\x20fluffy\x20lamb\x20sheep\x20wool\x0an\x09🐐\x09goat\x09animal\x20capricorn\x20farm\x20milk\x20zodiac\x0an\x09🐪\x09camel\x09animal\x20desert\x20dromedary\x20hump\x20one\x0an\x09🐫\x09two\x20hump\x20camel\x09animal\x20bactrian\x20desert\x0an\x09🦙\x09llama\x09alpaca\x20animal\x20guanaco\x20vicu\x20a\x20wool\x0an\x09🦒\x09giraffe\x09animal\x20spots\x0an\x09🐘\x09elephant\x09animal\x0an\x09🦣\x09mammoth\x09animal\x20extinction\x20large\x20tusk\x20wooly\x0an\x09🦏\x09rhinoceros\x09animal\x0an\x09🦛\x09hippopotamus\x09animal\x20hippo\x0an\x09🐭\x09mouse\x20face\x09animal\x0an\x09🐁\x09mouse\x09animal\x20animals\x20mouse2\x0an\x09🐀\x09rat\x09animal\x0an\x09🐹\x09hamster\x09animal\x20face\x20pet\x0an\x09🐰\x09rabbit\x20face\x09animal\x20bunny\x20pet\x0an\x09🐇\x09rabbit\x09animal\x20bunny\x20pet\x20rabbit2\x0an\x09🐿️\x09chipmunk\x09animal\x20squirrel\x0an\x09🦫\x09beaver\x09animal\x20dam\x20teeth\x0an\x09🦔\x09hedgehog\x09animal\x20spiny\x0an\x09🦇\x09bat\x09animal\x20vampire\x0an\x09🐻\x09bear\x09animal\x20face\x20grizzly\x20growl\x20honey\x0an\x09🐻‍❄️\x09polar\x20bear\x09animal\x20arctic\x20white\x0an\x09🐨\x09koala\x09animal\x20australia\x20bear\x20down\x20face\x20marsupial\x20under\x0an\x09🐼\x09panda\x09animal\x20bamboo\x20face\x0an\x09🦥\x09sloth\x09lazy\x20slow\x0an\x09🦦\x09otter\x09animal\x20fishing\x20playful\x0an\x09🦨\x09skunk\x09animal\x20stink\x0an\x09🦘\x09kangaroo\x09animal\x20joey\x20jump\x20marsupial\x0an\x09🦡\x09badger\x09animal\x20honey\x20pester\x0an\x09🐾\x09paw\x20prints\x09feet\x20paws\x20print\x0an\x09🦃\x09turkey\x09bird\x20gobble\x20thanksgiving\x0an\x09🐔\x09chicken\x09animal\x20bird\x20ornithology\x0an\x09🐓\x09rooster\x09animal\x20bird\x20ornithology\x0an\x09🐣\x09hatching\x20chick\x09animal\x20baby\x20bird\x20egg\x0an\x09🐤\x09baby\x20chick\x09animal\x20bird\x20ornithology\x0an\x09🐥\x09front\x20facing\x20baby\x20chick\x09animal\x20bird\x20newborn\x20ornithology\x20hatched\x0an\x09🐦️\x09bird\x09animal\x20ornithology\x0an\x09🐧\x09penguin\x09animal\x20antarctica\x20bird\x20ornithology\x0an\x09🕊️\x09dove\x09bird\x20fly\x20ornithology\x20peace\x0an\x09🦅\x09eagle\x09animal\x20bird\x20ornithology\x0an\x09🦆\x09duck\x09animal\x20bird\x20ornithology\x0an\x09🦢\x09swan\x09animal\x20bird\x20cygnet\x20duckling\x20ornithology\x20ugly\x0an\x09🦉\x09owl\x09animal\x20bird\x20ornithology\x20wise\x0an\x09🦤\x09dodo\x09animal\x20bird\x20extinction\x20large\x20ornithology\x0an\x09🪶\x09feather\x09bird\x20flight\x20light\x20plumage\x0an\x09🦩\x09flamingo\x09animal\x20bird\x20flamboyant\x20ornithology\x20tropical\x0an\x09🦚\x09peacock\x09animal\x20bird\x20colorful\x20ornithology\x20ostentatious\x20peahen\x20pretty\x20proud\x0an\x09🦜\x09parrot\x09animal\x20bird\x20ornithology\x20pirate\x20talk\x0an\x09🪽\x09wing\x09angelic\x20ascend\x20aviation\x20bird\x20fly\x20flying\x20heavenly\x20mythology\x20soar\x0an\x09🐦‍⬛\x09black\x20bird\x09animal\x20beak\x20caw\x20corvid\x20crow\x20ornithology\x20raven\x20rook\x0an\x09🪿\x09goose\x09animal\x20bird\x20duck\x20flock\x20fowl\x20gaggle\x20gander\x20geese\x20honk\x20ornithology\x20silly\x0an\x09🐦‍🔥\x09phoenix\x09ascend\x20ascension\x20emerge\x20fantasy\x20firebird\x20glory\x20immortal\x20rebirth\x20reincarnation\x20reinvent\x20renewal\x20revival\x20revive\x20rise\x20transform\x0an\x09🐸\x09frog\x09animal\x20face\x0an\x09🐊\x09crocodile\x09animal\x20zoo\x0an\x09🐢\x09turtle\x09animal\x20terrapin\x20tortoise\x0an\x09🦎\x09lizard\x09animal\x20reptile\x0an\x09🐍\x09snake\x09animal\x20bearer\x20ophiuchus\x20serpent\x20zodiac\x0an\x09🐲\x09dragon\x20face\x09animal\x20fairy\x20fairytale\x20tale\x0an\x09🐉\x09dragon\x09animal\x20fairy\x20fairytale\x20knights\x20tale\x0an\x09🦕\x09sauropod\x09brachiosaurus\x20brontosaurus\x20dinosaur\x20diplodocus\x0an\x09🦖\x09t\x20rex\x09dinosaur\x20tyrannosaurus\x0an\x09🐳\x09spouting\x20whale\x09animal\x20beach\x20face\x20ocean\x0an\x09🐋\x09whale\x09animal\x20beach\x20ocean\x20whale2\x0an\x09🐬\x09dolphin\x09animal\x20beach\x20flipper\x20ocean\x0an\x09🦭\x09seal\x09animal\x20lion\x20ocean\x20sea\x0an\x09🐟️\x09fish\x09animal\x20dinner\x20fishes\x20fishing\x20pisces\x20zodiac\x0an\x09🐠\x09tropical\x20fish\x09animal\x20fishes\x0an\x09🐡\x09blowfish\x09animal\x20fish\x0an\x09🦈\x09shark\x09animal\x20fish\x0an\x09🐙\x09octopus\x09animal\x20creature\x20ocean\x0an\x09🐚\x09spiral\x20shell\x09animal\x20beach\x20conch\x20sea\x0an\x09🪸\x09coral\x09change\x20climate\x20ocean\x20reef\x20sea\x0an\x09🪼\x09jellyfish\x09animal\x20aquarium\x20burn\x20invertebrate\x20jelly\x20life\x20marine\x20ocean\x20ouch\x20plankton\x20sea\x20sting\x20stinger\x20tentacles\x0an\x09🦀\x09crab\x09cancer\x20zodiac\x0an\x09🦞\x09lobster\x09animal\x20bisque\x20claws\x20seafood\x0an\x09🦐\x09shrimp\x09food\x20shellfish\x20small\x0an\x09🦑\x09squid\x09animal\x20food\x20mollusk\x0an\x09🦪\x09oyster\x09diving\x20pearl\x0an\x09🐌\x09snail\x09animal\x20escargot\x20garden\x20nature\x20slug\x0an\x09🦋\x09butterfly\x09insect\x20pretty\x0an\x09🐛\x09bug\x09animal\x20garden\x20insect\x0an\x09🐜\x09ant\x09animal\x20garden\x20insect\x0an\x09🐝\x09honeybee\x09animal\x20bee\x20bumblebee\x20honey\x20insect\x20nature\x20spring\x0an\x09🪲\x09beetle\x09animal\x20bug\x20insect\x0an\x09🐞\x09lady\x20beetle\x09animal\x20garden\x20insect\x20ladybird\x20ladybug\x20nature\x0an\x09🦗\x09cricket\x09animal\x20bug\x20grasshopper\x20insect\x20orthoptera\x0an\x09🪳\x09cockroach\x09animal\x20insect\x20pest\x20roach\x0an\x09🕷️\x09spider\x09animal\x20insect\x0an\x09🕸️\x09spider\x20web\x09\x0an\x09🦂\x09scorpion\x09scorpio\x20scorpius\x20zodiac\x0an\x09🦟\x09mosquito\x09bite\x20disease\x20fever\x20insect\x20malaria\x20pest\x20virus\x0an\x09🪰\x09fly\x09animal\x20disease\x20insect\x20maggot\x20pest\x20rotting\x0an\x09🪱\x09worm\x09animal\x20annelid\x20earthworm\x20parasite\x0an\x09🦠\x09microbe\x09amoeba\x20bacteria\x20science\x20virus\x0an\x09💐\x09bouquet\x09anniversary\x20birthday\x20date\x20flower\x20love\x20plant\x20romance\x0an\x09🌸\x09cherry\x20blossom\x09flower\x20plant\x20spring\x20springtime\x0an\x09💮\x09white\x20flower\x09\x0an\x09🪷\x09lotus\x09beauty\x20buddhism\x20calm\x20flower\x20hinduism\x20peace\x20purity\x20serenity\x0an\x09🏵️\x09rosette\x09plant\x0an\x09🌹\x09rose\x09beauty\x20elegant\x20flower\x20love\x20plant\x20red\x20valentine\x0an\x09🥀\x09wilted\x20flower\x09dying\x0an\x09🌺\x09hibiscus\x09flower\x20plant\x0an\x09🌻\x09sunflower\x09flower\x20outdoors\x20plant\x20sun\x0an\x09🌼\x09blossom\x09buttercup\x20dandelion\x20flower\x20plant\x0an\x09🌷\x09tulip\x09blossom\x20flower\x20growth\x20plant\x0an\x09🪻\x09hyacinth\x09bloom\x20bluebonnet\x20flower\x20indigo\x20lavender\x20lilac\x20lupine\x20plant\x20purple\x20shrub\x20snapdragon\x20spring\x20violet\x0an\x09🌱\x09seedling\x09plant\x20sapling\x20sprout\x20young\x0an\x09🪴\x09potted\x20plant\x09decor\x20grow\x20house\x20nurturing\x20pot\x0an\x09🌲\x09evergreen\x20tree\x09christmas\x20forest\x20pine\x0an\x09🌳\x09deciduous\x20tree\x09forest\x20green\x20habitat\x20shedding\x0an\x09🌴\x09palm\x20tree\x09beach\x20plant\x20tropical\x0an\x09🌵\x09cactus\x09desert\x20drought\x20nature\x20plant\x0an\x09🌾\x09sheaf\x20of\x20rice\x09ear\x20grain\x20grains\x20plant\x0an\x09🌿\x09herb\x09leaf\x20plant\x0an\x09☘️\x09shamrock\x09irish\x20plant\x0an\x09🍀\x09four\x20leaf\x20clover\x094\x20irish\x20lucky\x20plant\x0an\x09🍁\x09maple\x20leaf\x09falling\x0an\x09🍂\x09fallen\x20leaf\x09autumn\x20fall\x20falling\x0an\x09🍃\x09leaf\x20fluttering\x20in\x20wind\x09blow\x20flutter\x20leaves\x0an\x09🪹\x09empty\x20nest\x09branch\x20home\x20nesting\x0an\x09🪺\x09nest\x20with\x20eggs\x09bird\x20branch\x20egg\x20nesting\x0an\x09🍄\x09mushroom\x09fungus\x20toadstool\x0ad\x09🍇\x09grapes\x09dionysus\x20fruit\x20grape\x0ad\x09🍈\x09melon\x09cantaloupe\x20fruit\x0ad\x09🍉\x09watermelon\x09fruit\x0ad\x09🍊\x09tangerine\x09c\x20citrus\x20fruit\x20nectarine\x20orange\x20vitamin\x20mandarin\x0ad\x09🍋\x09lemon\x09citrus\x20fruit\x20sour\x0ad\x09🍋‍🟩\x09lime\x09acidity\x20citrus\x20cocktail\x20fruit\x20garnish\x20key\x20margarita\x20mojito\x20refreshing\x20salsa\x20sour\x20tangy\x20tequila\x20tropical\x20zest\x0ad\x09🍌\x09banana\x09fruit\x20potassium\x0ad\x09🍍\x09pineapple\x09colada\x20fruit\x20pina\x20tropical\x0ad\x09🥭\x09mango\x09food\x20fruit\x20tropical\x0ad\x09🍎\x09red\x20apple\x09diet\x20food\x20fruit\x20health\x20ripe\x0ad\x09🍏\x09green\x20apple\x09fruit\x0ad\x09🍐\x09pear\x09fruit\x0ad\x09🍑\x09peach\x09fruit\x0ad\x09🍒\x09cherries\x09berries\x20cherry\x20fruit\x20red\x0ad\x09🍓\x09strawberry\x09berry\x20fruit\x0ad\x09🫐\x09blueberries\x09berries\x20berry\x20bilberry\x20blue\x20blueberry\x20food\x20fruit\x0ad\x09🥝\x09kiwi\x20fruit\x09food\x0ad\x09🍅\x09tomato\x09food\x20fruit\x20vegetable\x0ad\x09🫒\x09olive\x09food\x0ad\x09🥥\x09coconut\x09colada\x20palm\x20pi\x20a\x0ad\x09🥑\x09avocado\x09food\x20fruit\x0ad\x09🍆\x09eggplant\x09aubergine\x20vegetable\x0ad\x09🥔\x09potato\x09food\x20vegetable\x0ad\x09🥕\x09carrot\x09food\x20vegetable\x0ad\x09🌽\x09ear\x20of\x20corn\x09crops\x20farm\x20maize\x20maze\x0ad\x09🌶️\x09hot\x20pepper\x09\x0ad\x09🫑\x09bell\x20pepper\x09capsicum\x20food\x20vegetable\x0ad\x09🥒\x09cucumber\x09food\x20pickle\x20vegetable\x0ad\x09🥬\x09leafy\x20green\x09bok\x20burgers\x20cabbage\x20choy\x20kale\x20lettuce\x20salad\x0ad\x09🥦\x09broccoli\x09cabbage\x20wild\x0ad\x09🧄\x09garlic\x09flavoring\x0ad\x09🧅\x09onion\x09flavoring\x0ad\x09🥜\x09peanuts\x09food\x20nut\x20peanut\x20vegetable\x0ad\x09🫘\x09beans\x09food\x20kidney\x20legume\x20small\x0ad\x09🌰\x09chestnut\x09almond\x20plant\x0ad\x09🫚\x09ginger\x20root\x09beer\x20health\x20herb\x20natural\x20spice\x0ad\x09🫛\x09pea\x20pod\x09beans\x20beanstalk\x20edamame\x20legume\x20soybean\x20vegetable\x20veggie\x0ad\x09🍄‍🟫\x09brown\x20mushroom\x09food\x20fungi\x20fungus\x20nature\x20pizza\x20portobello\x20shiitake\x20shroom\x20spore\x20sprout\x20toppings\x20truffle\x20vegetable\x20vegetarian\x20veggie\x0ad\x09🍞\x09bread\x09carbs\x20food\x20grain\x20loaf\x20restaurant\x20toast\x20wheat\x0ad\x09🥐\x09croissant\x09bread\x20breakfast\x20crescent\x20food\x20french\x20roll\x0ad\x09🥖\x09baguette\x20bread\x09food\x20french\x0ad\x09🫓\x09flatbread\x09arepa\x20bread\x20food\x20gordita\x20lavash\x20naan\x20pita\x0ad\x09🥨\x09pretzel\x09convoluted\x20twisted\x0ad\x09🥯\x09bagel\x09bakery\x20bread\x20breakfast\x20schmear\x0ad\x09🥞\x09pancakes\x09breakfast\x20cr\x20pe\x20food\x20hotcake\x20pancake\x0ad\x09🧇\x09waffle\x09breakfast\x20indecisive\x20iron\x0ad\x09🧀\x09cheese\x20wedge\x09\x0ad\x09🍖\x09meat\x20on\x20bone\x09\x0ad\x09🍗\x09poultry\x20leg\x09bone\x20chicken\x20drumstick\x20hungry\x20turkey\x0ad\x09🥩\x09cut\x20of\x20meat\x09chop\x20lambchop\x20porkchop\x20red\x20steak\x0ad\x09🥓\x09bacon\x09breakfast\x20food\x20meat\x0ad\x09🍔\x09hamburger\x09burger\x20eat\x20fast\x20food\x20hungry\x0ad\x09🍟\x09french\x20fries\x09fast\x20food\x0ad\x09🍕\x09pizza\x09cheese\x20food\x20hungry\x20pepperoni\x20slice\x0ad\x09🌭\x09hot\x20dog\x09frankfurter\x20hotdog\x20sausage\x0ad\x09🥪\x09sandwich\x09bread\x0ad\x09🌮\x09taco\x09mexican\x0ad\x09🌯\x09burrito\x09mexican\x20wrap\x0ad\x09🫔\x09tamale\x09food\x20mexican\x20pamonha\x20wrapped\x0ad\x09🥙\x09stuffed\x20flatbread\x09falafel\x20food\x20gyro\x20kebab\x0ad\x09🧆\x09falafel\x09chickpea\x20meatball\x0ad\x09🥚\x09egg\x09breakfast\x20food\x0ad\x09🍳\x09cooking\x09breakfast\x20easy\x20egg\x20fry\x20frying\x20over\x20pan\x20restaurant\x20side\x20sunny\x20up\x20fried\x0ad\x09🥘\x09shallow\x20pan\x20of\x20food\x09casserole\x20paella\x0ad\x09🍲\x09pot\x20of\x20food\x09soup\x20stew\x0ad\x09🫕\x09fondue\x09cheese\x20chocolate\x20food\x20melted\x20pot\x20ski\x0ad\x09🥣\x09bowl\x20with\x20spoon\x09breakfast\x20cereal\x20congee\x20oatmeal\x20porridge\x0ad\x09🥗\x09green\x20salad\x09food\x0ad\x09🍿\x09popcorn\x09corn\x20movie\x20pop\x0ad\x09🧈\x09butter\x09dairy\x0ad\x09🧂\x09salt\x09condiment\x20flavor\x20mad\x20salty\x20shaker\x20taste\x20upset\x0ad\x09🥫\x09canned\x20food\x09can\x0ad\x09🍱\x09bento\x20box\x09food\x0ad\x09🍘\x09rice\x20cracker\x09food\x0ad\x09🍙\x09rice\x20ball\x09food\x20japanese\x0ad\x09🍚\x09cooked\x20rice\x09food\x0ad\x09🍛\x09curry\x20rice\x09food\x0ad\x09🍜\x09steaming\x20bowl\x09chopsticks\x20food\x20noodle\x20pho\x20ramen\x20soup\x0ad\x09🍝\x09spaghetti\x09food\x20meatballs\x20pasta\x20restaurant\x0ad\x09🍠\x09roasted\x20sweet\x20potato\x09food\x0ad\x09🍢\x09oden\x09food\x20kebab\x20restaurant\x20seafood\x20skewer\x20stick\x0ad\x09🍣\x09sushi\x09food\x0ad\x09🍤\x09fried\x20shrimp\x09prawn\x20tempura\x0ad\x09🍥\x09fish\x20cake\x20with\x20swirl\x09food\x20pastry\x20restaurant\x0ad\x09🥮\x09moon\x20cake\x09autumn\x20festival\x20yu\x20b\x20ng\x0ad\x09🍡\x09dango\x09dessert\x20japanese\x20skewer\x20stick\x20sweet\x0ad\x09🥟\x09dumpling\x09empanada\x20gy\x20za\x20jiaozi\x20pierogi\x20potsticker\x0ad\x09🥠\x09fortune\x20cookie\x09prophecy\x0ad\x09🥡\x09takeout\x20box\x09chopsticks\x20delivery\x20food\x20oyster\x20pail\x0ad\x09🍦\x09soft\x20ice\x20cream\x09dessert\x20food\x20icecream\x20restaurant\x20serve\x20sweet\x0ad\x09🍧\x09shaved\x20ice\x09dessert\x20restaurant\x20sweet\x0ad\x09🍨\x09ice\x20cream\x09dessert\x20food\x20restaurant\x20sweet\x0ad\x09🍩\x09doughnut\x09breakfast\x20dessert\x20donut\x20food\x20sweet\x0ad\x09🍪\x09cookie\x09chip\x20chocolate\x20dessert\x20sweet\x0ad\x09🎂\x09birthday\x20cake\x09bday\x20celebration\x20dessert\x20happy\x20pastry\x20sweet\x0ad\x09🍰\x09shortcake\x09cake\x20dessert\x20pastry\x20slice\x20sweet\x0ad\x09🧁\x09cupcake\x09bakery\x20dessert\x20sprinkles\x20sugar\x20sweet\x20treat\x0ad\x09🥧\x09pie\x09apple\x20filling\x20fruit\x20meat\x20pastry\x20pumpkin\x20slice\x0ad\x09🍫\x09chocolate\x20bar\x09candy\x20dessert\x20halloween\x20sweet\x20tooth\x0ad\x09🍬\x09candy\x09cavities\x20dessert\x20halloween\x20restaurant\x20sweet\x20tooth\x20wrapper\x0ad\x09🍭\x09lollipop\x09candy\x20dessert\x20food\x20restaurant\x20sweet\x0ad\x09🍮\x09custard\x09dessert\x20pudding\x20sweet\x0ad\x09🍯\x09honey\x20pot\x09barrel\x20bear\x20food\x20honeypot\x20jar\x20sweet\x0ad\x09🍼\x09baby\x20bottle\x09babies\x20birth\x20born\x20drink\x20infant\x20milk\x20newborn\x0ad\x09🥛\x09glass\x20of\x20milk\x09drink\x0ad\x09☕️\x09hot\x20beverage\x09cafe\x20caffeine\x20chai\x20coffee\x20drink\x20morning\x20steaming\x20tea\x0ad\x09🫖\x09teapot\x09brew\x20drink\x20food\x20pot\x20tea\x0ad\x09🍵\x09teacup\x20without\x20handle\x09beverage\x20cup\x20drink\x20oolong\x20tea\x0ad\x09🍶\x09sake\x09bar\x20beverage\x20bottle\x20cup\x20drink\x20restaurant\x0ad\x09🍾\x09bottle\x20with\x20popping\x20cork\x09bar\x20drink\x20champagne\x0ad\x09🍷\x09wine\x20glass\x09alcohol\x20bar\x20beverage\x20booze\x20club\x20drink\x20drinking\x20drinks\x20restaurant\x0ad\x09🍸️\x09cocktail\x20glass\x09alcohol\x20bar\x20booze\x20club\x20drink\x20drinking\x20drinks\x20mad\x20martini\x20men\x0ad\x09🍹\x09tropical\x20drink\x09alcohol\x20bar\x20booze\x20club\x20cocktail\x20drinking\x20drinks\x20drunk\x20mai\x20party\x20tai\x20tropics\x0ad\x09🍺\x09beer\x20mug\x09alcohol\x20ale\x20bar\x20booze\x20drink\x20drinking\x20drinks\x20octoberfest\x20oktoberfest\x20pint\x20stein\x20summer\x0ad\x09🍻\x09clinking\x20beer\x20mugs\x09alcohol\x20bar\x20booze\x20bottoms\x20cheers\x20clink\x20drinking\x20drinks\x20beers\x0ad\x09🥂\x09clinking\x20glasses\x09celebrate\x20clink\x20drink\x20glass\x0ad\x09🥃\x09tumbler\x20glass\x09liquor\x20scotch\x20shot\x20whiskey\x20whisky\x0ad\x09🫗\x09pouring\x20liquid\x09accident\x20drink\x20empty\x20glass\x20oops\x20pour\x20spill\x20water\x0ad\x09🥤\x09cup\x20with\x20straw\x09drink\x20juice\x20malt\x20soda\x20soft\x20water\x0ad\x09🧋\x09bubble\x20tea\x09boba\x20food\x20milk\x20pearl\x0ad\x09🧃\x09beverage\x20box\x09juice\x20straw\x20sweet\x0ad\x09🧉\x09mate\x09drink\x0ad\x09🧊\x09ice\x09cold\x20cube\x20iceberg\x0ad\x09🥢\x09chopsticks\x09hashi\x20jeotgarak\x20kuaizi\x0ad\x09🍽️\x09fork\x20and\x20knife\x20with\x20plate\x09cooking\x20dinner\x20eat\x20cutlery\x0ad\x09🍴\x09fork\x20and\x20knife\x09breakfast\x20breaky\x20cooking\x20cutlery\x20delicious\x20dinner\x20eat\x20feed\x20food\x20hungry\x20lunch\x20restaurant\x20yum\x20yummy\x0ad\x09🥄\x09spoon\x09eat\x20tableware\x0ad\x09🔪\x09kitchen\x20knife\x09chef\x20cooking\x20hocho\x20tool\x20weapon\x0ad\x09🫙\x09jar\x09condiment\x20container\x20empty\x20nothing\x20sauce\x20store\x0ad\x09🏺\x09amphora\x09aquarius\x20cooking\x20drink\x20jug\x20tool\x20weapon\x20zodiac\x0ao\x09🌍️\x09globe\x20showing\x20europe\x20africa\x09earth\x20world\x0ao\x09🌎️\x09globe\x20showing\x20americas\x09earth\x20world\x0ao\x09🌏️\x09globe\x20showing\x20asia\x20australia\x09earth\x20world\x0ao\x09🌐\x09globe\x20with\x20meridians\x09earth\x20internet\x20web\x20world\x20worldwide\x0ao\x09🗺️\x09world\x20map\x09\x0ao\x09🗾\x09map\x20of\x20japan\x09\x0ao\x09🧭\x09compass\x09direction\x20magnetic\x20navigation\x20orienteering\x0ao\x09🏔️\x09snow\x20capped\x20mountain\x09cold\x0ao\x09⛰️\x09mountain\x09\x0ao\x09🌋\x09volcano\x09eruption\x20mountain\x20nature\x0ao\x09🗻\x09mount\x20fuji\x09mountain\x20nature\x0ao\x09🏕️\x09camping\x09\x0ao\x09🏖️\x09beach\x20with\x20umbrella\x09\x0ao\x09🏜️\x09desert\x09\x0ao\x09🏝️\x09desert\x20island\x09\x0ao\x09🏞️\x09national\x20park\x09\x0ao\x09🏟️\x09stadium\x09\x0ao\x09🏛️\x09classical\x20building\x09\x0ao\x09🏗️\x09building\x20construction\x09crane\x0ao\x09🧱\x09brick\x09bricks\x20clay\x20mortar\x20wall\x0ao\x09🪨\x09rock\x09boulder\x20heavy\x20solid\x20stone\x20tough\x0ao\x09🪵\x09wood\x09log\x20lumber\x20timber\x0ao\x09🛖\x09hut\x09home\x20house\x20roundhouse\x20shelter\x20yurt\x0ao\x09🏘️\x09houses\x09house\x0ao\x09🏚️\x09derelict\x20house\x09home\x0ao\x09🏠️\x09house\x09building\x20country\x20heart\x20home\x20ranch\x20settle\x20simple\x20suburban\x20suburbia\x20where\x0ao\x09🏡\x09house\x20with\x20garden\x09building\x20country\x20heart\x20home\x20ranch\x20settle\x20simple\x20suburban\x20suburbia\x20where\x0ao\x09🏢\x09office\x20building\x09city\x20cubical\x20job\x0ao\x09🏣\x09japanese\x20post\x20office\x09building\x0ao\x09🏤\x09post\x20office\x09building\x20european\x0ao\x09🏥\x09hospital\x09building\x20doctor\x20medicine\x0ao\x09🏦\x09bank\x09building\x0ao\x09🏨\x09hotel\x09building\x0ao\x09🏩\x09love\x20hotel\x09building\x0ao\x09🏪\x09convenience\x20store\x0924\x20building\x20hours\x0ao\x09🏫\x09school\x09building\x0ao\x09🏬\x09department\x20store\x09building\x0ao\x09🏭️\x09factory\x09building\x0ao\x09🏯\x09japanese\x20castle\x09building\x0ao\x09🏰\x09castle\x09building\x20european\x0ao\x09💒\x09wedding\x09chapel\x20hitched\x20nuptials\x20romance\x0ao\x09🗼\x09tokyo\x20tower\x09\x0ao\x09🗽\x09statue\x20of\x20liberty\x09new\x20ny\x20nyc\x20york\x0ao\x09⛪️\x09church\x09bless\x20chapel\x20christian\x20cross\x20religion\x0ao\x09🕌\x09mosque\x09islam\x20masjid\x20muslim\x20religion\x0ao\x09🛕\x09hindu\x20temple\x09\x0ao\x09🕍\x09synagogue\x09jew\x20jewish\x20judaism\x20religion\x20temple\x0ao\x09⛩️\x09shinto\x20shrine\x09religion\x0ao\x09🕋\x09kaaba\x09hajj\x20islam\x20muslim\x20religion\x20umrah\x0ao\x09⛲️\x09fountain\x09\x0ao\x09⛺️\x09tent\x09camping\x0ao\x09🌁\x09foggy\x09fog\x0ao\x09🌃\x09night\x20with\x20stars\x09star\x0ao\x09🏙️\x09cityscape\x09city\x0ao\x09🌄\x09sunrise\x20over\x20mountains\x09morning\x20sun\x0ao\x09🌅\x09sunrise\x09morning\x20nature\x20sun\x0ao\x09🌆\x09cityscape\x20at\x20dusk\x09building\x20city\x20evening\x20landscape\x20sun\x20sunset\x0ao\x09🌇\x09sunset\x09building\x20dusk\x20sun\x20city\x20sunrise\x0ao\x09🌉\x09bridge\x20at\x20night\x09\x0ao\x09♨️\x09hot\x20springs\x09hotsprings\x20steaming\x0ao\x09🎠\x09carousel\x20horse\x09entertainment\x0ao\x09🛝\x09playground\x20slide\x09amusement\x20park\x20play\x20playing\x20sliding\x20theme\x0ao\x09🎡\x09ferris\x20wheel\x09amusement\x20park\x20theme\x0ao\x09🎢\x09roller\x20coaster\x09amusement\x20park\x20theme\x0ao\x09💈\x09barber\x20pole\x09cut\x20fresh\x20haircut\x20shave\x0ao\x09🎪\x09circus\x20tent\x09\x0ao\x09🚂\x09locomotive\x09caboose\x20engine\x20railway\x20steam\x20train\x20trains\x20travel\x0ao\x09🚃\x09railway\x20car\x09electric\x20train\x20tram\x20travel\x20trolleybus\x0ao\x09🚄\x09high\x20speed\x20train\x09railway\x20shinkansen\x20bullettrain\x20side\x0ao\x09🚅\x09bullet\x20train\x09high\x20speed\x20nose\x20railway\x20shinkansen\x20travel\x20bullettrain\x20front\x0ao\x09🚆\x09train\x09arrived\x20choo\x20railway\x20train2\x0ao\x09🚇️\x09metro\x09subway\x20travel\x0ao\x09🚈\x09light\x20rail\x09arrived\x20monorail\x20railway\x0ao\x09🚉\x09station\x09railway\x20train\x0ao\x09🚊\x09tram\x09trolleybus\x0ao\x09🚝\x09monorail\x09vehicle\x0ao\x09🚞\x09mountain\x20railway\x09car\x20trip\x0ao\x09🚋\x09tram\x20car\x09bus\x20trolley\x20trolleybus\x20train\x0ao\x09🚌\x09bus\x09school\x20vehicle\x0ao\x09🚍️\x09oncoming\x20bus\x09cars\x0ao\x09🚎\x09trolleybus\x09bus\x20tram\x20trolley\x0ao\x09🚐\x09minibus\x09bus\x20drive\x20van\x20vehicle\x0ao\x09🚑️\x09ambulance\x09emergency\x20vehicle\x0ao\x09🚒\x09fire\x20engine\x09truck\x0ao\x09🚓\x09police\x20car\x095\x200\x20cops\x20patrol\x0ao\x09🚔️\x09oncoming\x20police\x20car\x09\x0ao\x09🚕\x09taxi\x09cab\x20cabbie\x20car\x20drive\x20vehicle\x20yellow\x0ao\x09🚖\x09oncoming\x20taxi\x09cab\x20cabbie\x20cars\x20drove\x20hail\x20yellow\x0ao\x09🚗\x09automobile\x09car\x20driving\x20vehicle\x20red\x0ao\x09🚘️\x09oncoming\x20automobile\x09car\x20cars\x20drove\x20vehicle\x0ao\x09🚙\x09sport\x20utility\x20vehicle\x09car\x20drive\x20recreational\x20sportutility\x20blue\x0ao\x09🛻\x09pickup\x20truck\x09automobile\x20car\x20flatbed\x20pick\x20up\x20transportation\x0ao\x09🚚\x09delivery\x20truck\x09car\x20drive\x20vehicle\x0ao\x09🚛\x09articulated\x20lorry\x09car\x20drive\x20move\x20semi\x20truck\x20vehicle\x0ao\x09🚜\x09tractor\x09vehicle\x0ao\x09🏎️\x09racing\x20car\x09zoom\x0ao\x09🏍️\x09motorcycle\x09racing\x0ao\x09🛵\x09motor\x20scooter\x09\x0ao\x09🦽\x09manual\x20wheelchair\x09accessibility\x0ao\x09🦼\x09motorized\x20wheelchair\x09accessibility\x0ao\x09🛺\x09auto\x20rickshaw\x09tuk\x0ao\x09🚲️\x09bicycle\x09bike\x20class\x20cycle\x20cycling\x20cyclist\x20gang\x20ride\x20spin\x20spinning\x0ao\x09🛴\x09kick\x20scooter\x09\x0ao\x09🛹\x09skateboard\x09board\x20skate\x20skater\x20wheels\x0ao\x09🛼\x09roller\x20skate\x09blades\x20skates\x20sport\x0ao\x09🚏\x09bus\x20stop\x09busstop\x0ao\x09🛣️\x09motorway\x09highway\x20road\x0ao\x09🛤️\x09railway\x20track\x09train\x0ao\x09🛢️\x09oil\x20drum\x09\x0ao\x09⛽️\x09fuel\x20pump\x09diesel\x20fuelpump\x20gas\x20gasoline\x20station\x0ao\x09🛞\x09wheel\x09car\x20circle\x20tire\x20turn\x20vehicle\x0ao\x09🚨\x09police\x20car\x20light\x09alarm\x20alert\x20beacon\x20emergency\x20revolving\x20siren\x20rotating\x0ao\x09🚥\x09horizontal\x20traffic\x20light\x09intersection\x20signal\x20stop\x20stoplight\x0ao\x09🚦\x09vertical\x20traffic\x20light\x09drove\x20intersection\x20signal\x20stop\x20stoplight\x0ao\x09🛑\x09stop\x20sign\x09octagonal\x0ao\x09🚧\x09construction\x09barrier\x0ao\x09⚓️\x09anchor\x09ship\x20tool\x0ao\x09🛟\x09ring\x20buoy\x09float\x20life\x20lifesaver\x20preserver\x20rescue\x20safety\x20save\x20saver\x20swim\x0ao\x09⛵️\x09sailboat\x09boat\x20resort\x20sailing\x20sea\x20yacht\x0ao\x09🛶\x09canoe\x09boat\x0ao\x09🚤\x09speedboat\x09billionaire\x20boat\x20lake\x20luxury\x20millionaire\x20summer\x20travel\x0ao\x09🛳️\x09passenger\x20ship\x09\x0ao\x09⛴️\x09ferry\x09boat\x20passenger\x0ao\x09🛥️\x09motor\x20boat\x09motorboat\x0ao\x09🚢\x09ship\x09boat\x20passenger\x20travel\x0ao\x09✈️\x09airplane\x09aeroplane\x20fly\x20flying\x20jet\x20plane\x20travel\x0ao\x09🛩️\x09small\x20airplane\x09aeroplane\x20plane\x0ao\x09🛫\x09airplane\x20departure\x09aeroplane\x20check\x20in\x20departures\x20plane\x20flight\x0ao\x09🛬\x09airplane\x20arrival\x09aeroplane\x20arrivals\x20arriving\x20landing\x20plane\x20flight\x0ao\x09🪂\x09parachute\x09hang\x20glide\x20parasail\x20skydive\x0ao\x09💺\x09seat\x09chair\x0ao\x09🚁\x09helicopter\x09copter\x20roflcopter\x20travel\x20vehicle\x0ao\x09🚟\x09suspension\x20railway\x09\x0ao\x09🚠\x09mountain\x20cableway\x09cable\x20gondola\x20lift\x20ski\x0ao\x09🚡\x09aerial\x20tramway\x09cable\x20car\x20gondola\x20ropeway\x0ao\x09🛰️\x09satellite\x09space\x20artificial\x0ao\x09🚀\x09rocket\x09launch\x20rockets\x20space\x20travel\x0ao\x09🛸\x09flying\x20saucer\x09aliens\x20extra\x20terrestrial\x20ufo\x0ao\x09🛎️\x09bellhop\x20bell\x09hotel\x0ao\x09🧳\x09luggage\x09bag\x20packing\x20roller\x20suitcase\x20travel\x0ao\x09⌛️\x09hourglass\x20done\x09sand\x20time\x20timer\x0ao\x09⏳️\x09hourglass\x20not\x20done\x09flowing\x20hours\x20sand\x20timer\x20waiting\x20yolo\x0ao\x09⌚️\x09watch\x09clock\x20time\x0ao\x09⏰️\x09alarm\x20clock\x09hours\x20hrs\x20late\x20time\x20waiting\x0ao\x09⏱️\x09stopwatch\x09clock\x20time\x0ao\x09⏲️\x09timer\x20clock\x09\x0ao\x09🕰️\x09mantelpiece\x20clock\x09time\x0ao\x09🕛️\x09twelve\x20o\x20clock\x0912\x2000\x20time\x20clock12\x0ao\x09🕧️\x09twelve\x20thirty\x0912\x2030\x20clock\x20time\x20clock1230\x0ao\x09🕐️\x09one\x20o\x20clock\x091\x2000\x20time\x20clock1\x0ao\x09🕜️\x09one\x20thirty\x091\x2030\x20clock\x20time\x20clock130\x0ao\x09🕑️\x09two\x20o\x20clock\x092\x2000\x20time\x20clock2\x0ao\x09🕝️\x09two\x20thirty\x092\x2030\x20clock\x20time\x20clock230\x0ao\x09🕒️\x09three\x20o\x20clock\x093\x2000\x20time\x20clock3\x0ao\x09🕞️\x09three\x20thirty\x093\x2030\x20clock\x20time\x20clock330\x0ao\x09🕓️\x09four\x20o\x20clock\x094\x2000\x20time\x20clock4\x0ao\x09🕟️\x09four\x20thirty\x0930\x204\x20clock\x20time\x20clock430\x0ao\x09🕔️\x09five\x20o\x20clock\x095\x2000\x20time\x20clock5\x0ao\x09🕠️\x09five\x20thirty\x0930\x205\x20clock\x20time\x20clock530\x0ao\x09🕕️\x09six\x20o\x20clock\x096\x2000\x20time\x20clock6\x0ao\x09🕡️\x09six\x20thirty\x0930\x206\x20clock\x20clock630\x0ao\x09🕖️\x09seven\x20o\x20clock\x090\x207\x2000\x20clock7\x0ao\x09🕢️\x09seven\x20thirty\x0930\x207\x20clock\x20clock730\x0ao\x09🕗️\x09eight\x20o\x20clock\x098\x2000\x20time\x20clock8\x0ao\x09🕣️\x09eight\x20thirty\x0930\x208\x20clock\x20time\x20clock830\x0ao\x09🕘️\x09nine\x20o\x20clock\x099\x2000\x20time\x20clock9\x0ao\x09🕤️\x09nine\x20thirty\x0930\x209\x20clock\x20time\x20clock930\x0ao\x09🕙️\x09ten\x20o\x20clock\x090\x2010\x2000\x20clock10\x0ao\x09🕥️\x09ten\x20thirty\x0910\x2030\x20clock\x20time\x20clock1030\x0ao\x09🕚️\x09eleven\x20o\x20clock\x0911\x2000\x20time\x20clock11\x0ao\x09🕦️\x09eleven\x20thirty\x0911\x2030\x20clock\x20time\x20clock1130\x0ao\x09🌑\x09new\x20moon\x09dark\x20space\x0ao\x09🌒\x09waxing\x20crescent\x20moon\x09dreams\x20space\x0ao\x09🌓\x09first\x20quarter\x20moon\x09space\x0ao\x09🌔\x09waxing\x20gibbous\x20moon\x09space\x0ao\x09🌕️\x09full\x20moon\x09space\x0ao\x09🌖\x09waning\x20gibbous\x20moon\x09space\x0ao\x09🌗\x09last\x20quarter\x20moon\x09space\x0ao\x09🌘\x09waning\x20crescent\x20moon\x09space\x0ao\x09🌙\x09crescent\x20moon\x09ramadan\x20space\x0ao\x09🌚\x09new\x20moon\x20face\x09space\x20with\x0ao\x09🌛\x09first\x20quarter\x20moon\x20face\x09space\x20with\x0ao\x09🌜️\x09last\x20quarter\x20moon\x20face\x09dreams\x20with\x0ao\x09🌡️\x09thermometer\x09weather\x0ao\x09☀️\x09sun\x09bright\x20rays\x20space\x20sunny\x20weather\x0ao\x09🌝\x09full\x20moon\x20face\x09bright\x20with\x0ao\x09🌞\x09sun\x20with\x20face\x09beach\x20bright\x20day\x20heat\x20shine\x20sunny\x20sunshine\x20weather\x0ao\x09🪐\x09ringed\x20planet\x09saturn\x20saturnine\x0ao\x09⭐️\x09star\x09astronomy\x20medium\x20stars\x20white\x0ao\x09🌟\x09glowing\x20star\x09glittery\x20glow\x20night\x20shining\x20sparkle\x20win\x20star2\x0ao\x09🌠\x09shooting\x20star\x09falling\x20night\x20space\x20stars\x0ao\x09🌌\x09milky\x20way\x09space\x0ao\x09☁️\x09cloud\x09weather\x0ao\x09⛅️\x09sun\x20behind\x20cloud\x09cloudy\x20weather\x20partly\x20sunny\x0ao\x09⛈️\x09cloud\x20with\x20lightning\x20and\x20rain\x09thunder\x20thunderstorm\x0ao\x09🌤️\x09sun\x20behind\x20small\x20cloud\x09weather\x0ao\x09🌥️\x09sun\x20behind\x20large\x20cloud\x09weather\x0ao\x09🌦️\x09sun\x20behind\x20rain\x20cloud\x09weather\x0ao\x09🌧️\x09cloud\x20with\x20rain\x09weather\x0ao\x09🌨️\x09cloud\x20with\x20snow\x09cold\x20weather\x0ao\x09🌩️\x09cloud\x20with\x20lightning\x09weather\x0ao\x09🌪️\x09tornado\x09cloud\x20weather\x20whirlwind\x0ao\x09🌫️\x09fog\x09cloud\x20weather\x0ao\x09🌬️\x09wind\x20face\x09blow\x20cloud\x0ao\x09🌀\x09cyclone\x09dizzy\x20hurricane\x20twister\x20typhoon\x20weather\x0ao\x09🌈\x09rainbow\x09gay\x20genderqueer\x20glbt\x20glbtq\x20lesbian\x20lgbt\x20lgbtq\x20lgbtqia\x20nature\x20pride\x20queer\x20rain\x20trans\x20transgender\x20weather\x0ao\x09🌂\x09closed\x20umbrella\x09clothing\x20rain\x0ao\x09☂️\x09umbrella\x09clothing\x20rain\x20open\x0ao\x09☔️\x09umbrella\x20with\x20rain\x20drops\x09clothing\x20drop\x20weather\x0ao\x09⛱️\x09umbrella\x20on\x20ground\x09rain\x20sun\x20parasol\x0ao\x09⚡️\x09high\x20voltage\x09danger\x20electric\x20electricity\x20lightning\x20nature\x20thunder\x20thunderbolt\x20zap\x0ao\x09❄️\x09snowflake\x09cold\x20snow\x20weather\x0ao\x09☃️\x09snowman\x09cold\x20man\x20snow\x20with\x0ao\x09⛄️\x09snowman\x20without\x20snow\x09cold\x20man\x0ao\x09☄️\x09comet\x09space\x0ao\x09🔥\x09fire\x09af\x20burn\x20flame\x20hot\x20lit\x20litaf\x20tool\x0ao\x09💧\x09droplet\x09cold\x20comic\x20drop\x20nature\x20sad\x20sweat\x20tear\x20water\x20weather\x0ao\x09🌊\x09water\x20wave\x09nature\x20ocean\x20surf\x20surfer\x20surfing\x0ao\x09🎃\x09jack\x20o\x20lantern\x09celebration\x20halloween\x20pumpkin\x0ao\x09🎄\x09christmas\x20tree\x09celebration\x0ao\x09🎆\x09fireworks\x09boom\x20celebration\x20entertainment\x20yolo\x0ao\x09🎇\x09sparkler\x09boom\x20celebration\x20fireworks\x20sparkle\x0ao\x09🧨\x09firecracker\x09dynamite\x20explosive\x20fire\x20fireworks\x20light\x20pop\x20popping\x20spark\x0ao\x09✨️\x09sparkles\x09magic\x20sparkle\x20star\x0ao\x09🎈\x09balloon\x09birthday\x20celebrate\x20celebration\x0ao\x09🎉\x09party\x20popper\x09awesome\x20birthday\x20celebrate\x20celebration\x20excited\x20hooray\x20tada\x20woohoo\x0ao\x09🎊\x09confetti\x20ball\x09celebrate\x20celebration\x20party\x20woohoo\x0ao\x09🎋\x09tanabata\x20tree\x09banner\x20celebration\x20japanese\x0ao\x09🎍\x09pine\x20decoration\x09bamboo\x20celebration\x20japanese\x20plant\x0ao\x09🎎\x09japanese\x20dolls\x09celebration\x20doll\x20festival\x0ao\x09🎏\x09carp\x20streamer\x09celebration\x20flags\x0ao\x09🎐\x09wind\x20chime\x09bell\x20celebration\x0ao\x09🎑\x09moon\x20viewing\x20ceremony\x09celebration\x20rice\x20scene\x0ao\x09🧧\x09red\x20envelope\x09gift\x20good\x20h\x20ngb\x20o\x20lai\x20luck\x20money\x20see\x0ao\x09🎀\x09ribbon\x09celebration\x0ao\x09🎁\x09wrapped\x20gift\x09birthday\x20bow\x20box\x20celebration\x20christmas\x20present\x20surprise\x0ao\x09🎗️\x09reminder\x20ribbon\x09celebration\x0ao\x09🎟️\x09admission\x20tickets\x09ticket\x0ao\x09🎫\x09ticket\x09admission\x20stub\x0ao\x09🎖️\x09military\x20medal\x09award\x20celebration\x0ao\x09🏆️\x09trophy\x09champion\x20champs\x20prize\x20slay\x20sport\x20victory\x20win\x20winning\x0ao\x09🏅\x09sports\x20medal\x09award\x20gold\x20winner\x0ao\x09🥇\x091st\x20place\x20medal\x09first\x20gold\x0ao\x09🥈\x092nd\x20place\x20medal\x09second\x20silver\x0ao\x09🥉\x093rd\x20place\x20medal\x09bronze\x20third\x0ao\x09⚽️\x09soccer\x20ball\x09football\x20futbol\x20sport\x0ao\x09⚾️\x09baseball\x09ball\x20sport\x0ao\x09🥎\x09softball\x09ball\x20glove\x20sports\x20underarm\x0ao\x09🏀\x09basketball\x09ball\x20hoop\x20sport\x0ao\x09🏐\x09volleyball\x09ball\x20game\x0ao\x09🏈\x09american\x20football\x09ball\x20bowl\x20sport\x20super\x0ao\x09🏉\x09rugby\x20football\x09ball\x20sport\x0ao\x09🎾\x09tennis\x09ball\x20racquet\x20sport\x0ao\x09🥏\x09flying\x20disc\x09ultimate\x0ao\x09🎳\x09bowling\x09ball\x20game\x20sport\x20strike\x0ao\x09🏏\x09cricket\x20game\x09ball\x20bat\x0ao\x09🏑\x09field\x20hockey\x09ball\x20game\x20stick\x0ao\x09🏒\x09ice\x20hockey\x09game\x20puck\x20stick\x0ao\x09🥍\x09lacrosse\x09ball\x20goal\x20sports\x20stick\x0ao\x09🏓\x09ping\x20pong\x09ball\x20bat\x20game\x20paddle\x20pingpong\x20table\x20tennis\x0ao\x09🏸\x09badminton\x09birdie\x20game\x20racquet\x20shuttlecock\x0ao\x09🥊\x09boxing\x20glove\x09\x0ao\x09🥋\x09martial\x20arts\x20uniform\x09judo\x20karate\x20taekwondo\x0ao\x09🥅\x09goal\x20net\x09\x0ao\x09⛳️\x09flag\x20in\x20hole\x09golf\x20sport\x0ao\x09⛸️\x09ice\x20skate\x09skating\x0ao\x09🎣\x09fishing\x20pole\x09entertainment\x20fish\x20sport\x20and\x0ao\x09🤿\x09diving\x20mask\x09scuba\x20snorkeling\x0ao\x09🎽\x09running\x20shirt\x09athletics\x20sash\x20with\x0ao\x09🎿\x09skis\x09ski\x20snow\x20sport\x0ao\x09🛷\x09sled\x09luge\x20sledge\x20sleigh\x20snow\x20toboggan\x0ao\x09🥌\x09curling\x20stone\x09game\x20rock\x0ao\x09🎯\x09bullseye\x09bull\x20dart\x20direct\x20entertainment\x20game\x20hit\x20target\x0ao\x09🪀\x09yo\x20yo\x09fluctuate\x20toy\x0ao\x09🪁\x09kite\x09fly\x20soar\x0ao\x09🔫\x09water\x20pistol\x09gun\x20handgun\x20revolver\x20tool\x20weapon\x0ao\x09🎱\x09pool\x208\x20ball\x098ball\x20billiard\x20eight\x20game\x0ao\x09🔮\x09crystal\x20ball\x09fairy\x20fairytale\x20fantasy\x20fortune\x20future\x20magic\x20tale\x20tool\x0ao\x09🪄\x09magic\x20wand\x09magician\x20witch\x20wizard\x0ao\x09🎮️\x09video\x20game\x09controller\x20entertainment\x0ao\x09🕹️\x09joystick\x09game\x20video\x20videogame\x0ao\x09🎰\x09slot\x20machine\x09casino\x20gamble\x20gambling\x20game\x20slots\x0ao\x09🎲\x09game\x20die\x09dice\x20entertainment\x0ao\x09🧩\x09puzzle\x20piece\x09clue\x20interlocking\x20jigsaw\x0ao\x09🧸\x09teddy\x20bear\x09plaything\x20plush\x20stuffed\x20toy\x0ao\x09🪅\x09pi\x20ata\x09candy\x20celebrate\x20celebration\x20cinco\x20de\x20festive\x20mayo\x20party\x20pinada\x20pinata\x0ao\x09🪩\x09mirror\x20ball\x09dance\x20disco\x20glitter\x20party\x0ao\x09🪆\x09nesting\x20dolls\x09babooshka\x20baboushka\x20babushka\x20doll\x20matryoshka\x20russia\x0ao\x09♠️\x09spade\x20suit\x09card\x20game\x20spades\x0ao\x09♥️\x09heart\x20suit\x09card\x20emotion\x20game\x20hearts\x0ao\x09♦️\x09diamond\x20suit\x09card\x20game\x20diamonds\x0ao\x09♣️\x09club\x20suit\x09card\x20clubs\x20game\x0ao\x09♟️\x09chess\x20pawn\x09dupe\x20expendable\x0ao\x09🃏\x09joker\x09card\x20game\x20wildcard\x20black\x0ao\x09🀄️\x09mahjong\x20red\x20dragon\x09game\x0ao\x09🎴\x09flower\x20playing\x20cards\x09card\x20game\x20japanese\x0ao\x09🎭️\x09performing\x20arts\x09actor\x20actress\x20art\x20entertainment\x20mask\x20theater\x20theatre\x20thespian\x0ao\x09🖼️\x09framed\x20picture\x09art\x20frame\x20museum\x20painting\x0ao\x09🎨\x09artist\x20palette\x09art\x20artsy\x20arty\x20colorful\x20creative\x20entertainment\x20museum\x20painter\x20painting\x0ao\x09🧵\x09thread\x09needle\x20sewing\x20spool\x20string\x0ao\x09🪡\x09sewing\x20needle\x09embroidery\x20sew\x20stitches\x20sutures\x20tailoring\x20thread\x0ao\x09🧶\x09yarn\x09ball\x20crochet\x20knit\x0ao\x09🪢\x09knot\x09cord\x20rope\x20tangled\x20tie\x20twine\x20twist\x0ao\x09👓️\x09glasses\x09clothing\x20eye\x20eyeglasses\x20eyewear\x0ao\x09🕶️\x09sunglasses\x09dark\x20eye\x20eyewear\x20glasses\x0ao\x09🥽\x09goggles\x09dive\x20eye\x20protection\x20scuba\x20swimming\x20welding\x0ao\x09🥼\x09lab\x20coat\x09clothes\x20doctor\x20dr\x20experiment\x20jacket\x20scientist\x20white\x0ao\x09🦺\x09safety\x20vest\x09emergency\x0ao\x09👔\x09necktie\x09clothing\x20employed\x20serious\x20shirt\x20tie\x0ao\x09👕\x09t\x20shirt\x09blue\x20casual\x20clothes\x20clothing\x20collar\x20dressed\x20shopping\x20tshirt\x20weekend\x0ao\x09👖\x09jeans\x09blue\x20casual\x20clothes\x20clothing\x20denim\x20dressed\x20pants\x20shopping\x20trousers\x20weekend\x0ao\x09🧣\x09scarf\x09bundle\x20cold\x20neck\x20up\x0ao\x09🧤\x09gloves\x09hand\x0ao\x09🧥\x09coat\x09brr\x20bundle\x20cold\x20jacket\x20up\x0ao\x09🧦\x09socks\x09stocking\x0ao\x09👗\x09dress\x09clothes\x20clothing\x20dressed\x20fancy\x20shopping\x0ao\x09👘\x09kimono\x09clothing\x20comfortable\x0ao\x09🥻\x09sari\x09clothing\x20dress\x0ao\x09🩱\x09one\x20piece\x20swimsuit\x09bathing\x20suit\x0ao\x09🩲\x09briefs\x09bathing\x20one\x20piece\x20suit\x20swimsuit\x20underwear\x20swim\x20brief\x0ao\x09🩳\x09shorts\x09bathing\x20pants\x20suit\x20swimsuit\x20underwear\x0ao\x09👙\x09bikini\x09bathing\x20beach\x20clothing\x20pool\x20suit\x20swim\x0ao\x09👚\x09woman\x20s\x20clothes\x09blouse\x20clothing\x20collar\x20dress\x20dressed\x20lady\x20shirt\x20shopping\x20womans\x0ao\x09🪭\x09folding\x20hand\x20fan\x09clack\x20clap\x20cool\x20cooling\x20dance\x20flirt\x20flutter\x20hot\x20shy\x0ao\x09👛\x09purse\x09clothes\x20clothing\x20coin\x20dress\x20fancy\x20handbag\x20shopping\x0ao\x09👜\x09handbag\x09bag\x20clothes\x20clothing\x20dress\x20lady\x20purse\x20shopping\x0ao\x09👝\x09clutch\x20bag\x09clothes\x20clothing\x20dress\x20handbag\x20pouch\x20purse\x0ao\x09🛍️\x09shopping\x20bags\x09bag\x20hotel\x0ao\x09🎒\x09backpack\x09backpacking\x20bag\x20bookbag\x20education\x20rucksack\x20satchel\x20school\x0ao\x09🩴\x09thong\x20sandal\x09beach\x20flip\x20flop\x20sandals\x20shoe\x20thongs\x20z\x20ri\x0ao\x09👞\x09man\x20s\x20shoe\x09brown\x20clothes\x20clothing\x20feet\x20foot\x20kick\x20shoes\x20shopping\x20mans\x0ao\x09👟\x09running\x20shoe\x09athletic\x20clothes\x20clothing\x20fast\x20kick\x20shoes\x20shopping\x20sneaker\x20tennis\x0ao\x09🥾\x09hiking\x20boot\x09backpacking\x20brown\x20camping\x20outdoors\x20shoe\x0ao\x09🥿\x09flat\x20shoe\x09ballet\x20comfy\x20flats\x20slip\x20on\x20slipper\x0ao\x09👠\x09high\x20heeled\x20shoe\x09clothes\x20clothing\x20dress\x20fashion\x20heel\x20heels\x20shoes\x20shopping\x20stiletto\x20woman\x0ao\x09👡\x09woman\x20s\x20sandal\x09clothing\x20shoe\x0ao\x09🩰\x09ballet\x20shoes\x09dance\x0ao\x09👢\x09woman\x20s\x20boot\x09clothes\x20clothing\x20dress\x20shoe\x20shoes\x20shopping\x0ao\x09🪮\x09hair\x20pick\x09afro\x20comb\x20groom\x0ao\x09👑\x09crown\x09clothing\x20family\x20king\x20medieval\x20queen\x20royal\x20royalty\x20win\x0ao\x09👒\x09woman\x20s\x20hat\x09clothes\x20clothing\x20garden\x20hats\x20party\x20womans\x0ao\x09🎩\x09top\x20hat\x09clothes\x20clothing\x20fancy\x20formal\x20magic\x20tophat\x0ao\x09🎓️\x09graduation\x20cap\x09celebration\x20clothing\x20education\x20hat\x20scholar\x20mortar\x20board\x0ao\x09🧢\x09billed\x20cap\x09baseball\x20bent\x20dad\x20hat\x0ao\x09🪖\x09military\x20helmet\x09army\x20soldier\x20war\x20warrior\x0ao\x09⛑️\x09rescue\x20worker\x20s\x20helmet\x09aid\x20cross\x20face\x20hat\x0ao\x09📿\x09prayer\x20beads\x09clothing\x20necklace\x20religion\x0ao\x09💄\x09lipstick\x09cosmetics\x20date\x20makeup\x0ao\x09💍\x09ring\x09diamond\x20engaged\x20engagement\x20married\x20romance\x20shiny\x20sparkling\x20wedding\x0ao\x09💎\x09gem\x20stone\x09diamond\x20engagement\x20jewel\x20money\x20romance\x20wedding\x0ao\x09🔇\x09muted\x20speaker\x09mute\x20quiet\x20silent\x20sound\x0ao\x09🔈️\x09speaker\x20low\x20volume\x09soft\x20sound\x0ao\x09🔉\x09speaker\x20medium\x20volume\x09sound\x0ao\x09🔊\x09speaker\x20high\x20volume\x09loud\x20music\x20sound\x0ao\x09📢\x09loudspeaker\x09address\x20communication\x20loud\x20public\x20sound\x0ao\x09📣\x09megaphone\x09cheering\x20sound\x20mega\x0ao\x09📯\x09postal\x20horn\x09post\x0ao\x09🔔\x09bell\x09break\x20church\x20sound\x0ao\x09🔕\x09bell\x20with\x20slash\x09forbidden\x20mute\x20no\x20not\x20prohibited\x20quiet\x20silent\x20sound\x0ao\x09🎼\x09musical\x20score\x09music\x20note\x0ao\x09🎵\x09musical\x20note\x09music\x20sound\x0ao\x09🎶\x09musical\x20notes\x09music\x20note\x20sound\x0ao\x09🎙️\x09studio\x20microphone\x09mic\x20music\x0ao\x09🎚️\x09level\x20slider\x09music\x0ao\x09🎛️\x09control\x20knobs\x09music\x0ao\x09🎤\x09microphone\x09karaoke\x20mic\x20music\x20sing\x20sound\x0ao\x09🎧️\x09headphone\x09earbud\x20sound\x20headphones\x0ao\x09📻️\x09radio\x09entertainment\x20tbt\x20video\x0ao\x09🎷\x09saxophone\x09instrument\x20music\x20sax\x0ao\x09🪗\x09accordion\x09box\x20concertina\x20instrument\x20music\x20squeeze\x20squeezebox\x0ao\x09🎸\x09guitar\x09instrument\x20music\x20strat\x0ao\x09🎹\x09musical\x20keyboard\x09instrument\x20music\x20piano\x0ao\x09🎺\x09trumpet\x09instrument\x20music\x0ao\x09🎻\x09violin\x09instrument\x20music\x0ao\x09🪕\x09banjo\x09music\x20stringed\x0ao\x09🥁\x09drum\x09drumsticks\x20music\x0ao\x09🪘\x09long\x20drum\x09beat\x20conga\x20instrument\x20rhythm\x0ao\x09🪇\x09maracas\x09cha\x20dance\x20instrument\x20music\x20party\x20percussion\x20rattle\x20shake\x20shaker\x0ao\x09🪈\x09flute\x09band\x20fife\x20flautist\x20instrument\x20marching\x20music\x20orchestra\x20piccolo\x20pipe\x20recorder\x20woodwind\x0ao\x09📱\x09mobile\x20phone\x09cell\x20communication\x20telephone\x20iphone\x0ao\x09📲\x09mobile\x20phone\x20with\x20arrow\x09build\x20call\x20cell\x20communication\x20receive\x20telephone\x20calling\x0ao\x09☎️\x09telephone\x09phone\x0ao\x09📞\x09telephone\x20receiver\x09communication\x20phone\x20voip\x0ao\x09📟️\x09pager\x09communication\x0ao\x09📠\x09fax\x20machine\x09communication\x0ao\x09🔋\x09battery\x09\x0ao\x09🪫\x09low\x20battery\x09drained\x20electronic\x20energy\x20power\x0ao\x09🔌\x09electric\x20plug\x09electricity\x0ao\x09💻️\x09laptop\x09computer\x20office\x20pc\x20personal\x0ao\x09🖥️\x09desktop\x20computer\x09monitor\x0ao\x09🖨️\x09printer\x09computer\x0ao\x09⌨️\x09keyboard\x09computer\x0ao\x09🖱️\x09computer\x20mouse\x09\x0ao\x09🖲️\x09trackball\x09computer\x0ao\x09💽\x09computer\x20disk\x09minidisk\x20optical\x20minidisc\x0ao\x09💾\x09floppy\x20disk\x09computer\x0ao\x09💿️\x09optical\x20disk\x09blu\x20ray\x20cd\x20computer\x20dvd\x0ao\x09📀\x09dvd\x09blu\x20ray\x20cd\x20computer\x20disk\x20optical\x0ao\x09🧮\x09abacus\x09calculation\x20calculator\x0ao\x09🎥\x09movie\x20camera\x09bollywood\x20cinema\x20film\x20hollywood\x20record\x0ao\x09🎞️\x09film\x20frames\x09cinema\x20movie\x20strip\x0ao\x09📽️\x09film\x20projector\x09cinema\x20movie\x20video\x0ao\x09🎬️\x09clapper\x20board\x09action\x20movie\x0ao\x09📺️\x09television\x09tv\x20video\x0ao\x09📷️\x09camera\x09photo\x20selfie\x20snap\x20tbt\x20trip\x20video\x0ao\x09📸\x09camera\x20with\x20flash\x09video\x0ao\x09📹️\x09video\x20camera\x09camcorder\x20tbt\x0ao\x09📼\x09videocassette\x09old\x20school\x20tape\x20vcr\x20vhs\x20video\x0ao\x09🔍️\x09magnifying\x20glass\x20tilted\x20left\x09lab\x20pointing\x20science\x20search\x20tool\x20mag\x0ao\x09🔎\x09magnifying\x20glass\x20tilted\x20right\x09contact\x20lab\x20pointing\x20science\x20search\x20tool\x20mag\x0ao\x09🕯️\x09candle\x09light\x0ao\x09💡\x09light\x20bulb\x09comic\x20electric\x20idea\x0ao\x09🔦\x09flashlight\x09electric\x20light\x20tool\x20torch\x0ao\x09🏮\x09red\x20paper\x20lantern\x09bar\x20light\x20restaurant\x20izakaya\x0ao\x09🪔\x09diya\x20lamp\x09light\x20oil\x0ao\x09📔\x09notebook\x20with\x20decorative\x20cover\x09book\x20decorated\x20education\x20school\x20writing\x0ao\x09📕\x09closed\x20book\x09education\x0ao\x09📖\x09open\x20book\x09education\x20fantasy\x20knowledge\x20library\x20novels\x20reading\x0ao\x09📗\x09green\x20book\x09education\x20fantasy\x20library\x20reading\x0ao\x09📘\x09blue\x20book\x09education\x20fantasy\x20library\x20reading\x0ao\x09📙\x09orange\x20book\x09education\x20fantasy\x20library\x20reading\x0ao\x09📚️\x09books\x09book\x20education\x20fantasy\x20knowledge\x20library\x20novels\x20reading\x20school\x20study\x0ao\x09📓\x09notebook\x09\x0ao\x09📒\x09ledger\x09notebook\x0ao\x09📃\x09page\x20with\x20curl\x09document\x20paper\x0ao\x09📜\x09scroll\x09paper\x0ao\x09📄\x09page\x20facing\x20up\x09document\x20paper\x0ao\x09📰\x09newspaper\x09communication\x20news\x20paper\x0ao\x09🗞️\x09rolled\x20up\x20newspaper\x09news\x20paper\x20roll\x0ao\x09📑\x09bookmark\x20tabs\x09mark\x20marker\x0ao\x09🔖\x09bookmark\x09mark\x0ao\x09🏷️\x09label\x09tag\x0ao\x09💰️\x09money\x20bag\x09bank\x20bet\x20billion\x20cash\x20cost\x20dollar\x20gold\x20million\x20moneybag\x20paid\x20paying\x20pot\x20rich\x20win\x0ao\x09🪙\x09coin\x09dollar\x20euro\x20gold\x20metal\x20money\x20rich\x20silver\x20treasure\x0ao\x09💴\x09yen\x20banknote\x09bank\x20bill\x20currency\x20money\x20note\x0ao\x09💵\x09dollar\x20banknote\x09bank\x20bill\x20currency\x20money\x20note\x0ao\x09💶\x09euro\x20banknote\x09100\x20bank\x20bill\x20currency\x20money\x20note\x20rich\x0ao\x09💷\x09pound\x20banknote\x09bank\x20bill\x20billion\x20cash\x20currency\x20money\x20note\x20pounds\x0ao\x09💸\x09money\x20with\x20wings\x09bank\x20banknote\x20bill\x20billion\x20cash\x20dollar\x20fly\x20million\x20note\x20pay\x0ao\x09💳️\x09credit\x20card\x09bank\x20cash\x20charge\x20money\x20pay\x0ao\x09🧾\x09receipt\x09accounting\x20bookkeeping\x20evidence\x20invoice\x20proof\x0ao\x09💹\x09chart\x20increasing\x20with\x20yen\x09bank\x20currency\x20graph\x20growth\x20market\x20money\x20rise\x20trend\x20upward\x0ao\x09✉️\x09envelope\x09e\x20mail\x20email\x20letter\x0ao\x09📧\x09e\x20mail\x09email\x20letter\x0ao\x09📨\x09incoming\x20envelope\x09delivering\x20e\x20mail\x20email\x20letter\x20receive\x20sent\x0ao\x09📩\x09envelope\x20with\x20arrow\x09communication\x20down\x20e\x20mail\x20email\x20letter\x20outgoing\x20send\x20sent\x0ao\x09📤️\x09outbox\x20tray\x09box\x20email\x20letter\x20mail\x20sent\x0ao\x09📥️\x09inbox\x20tray\x09box\x20email\x20letter\x20mail\x20receive\x20zero\x0ao\x09📦️\x09package\x09box\x20communication\x20delivery\x20parcel\x20shipping\x0ao\x09📫️\x09closed\x20mailbox\x20with\x20raised\x20flag\x09communication\x20mail\x20postbox\x0ao\x09📪️\x09closed\x20mailbox\x20with\x20lowered\x20flag\x09mail\x20postbox\x0ao\x09📬️\x09open\x20mailbox\x20with\x20raised\x20flag\x09mail\x20postbox\x0ao\x09📭️\x09open\x20mailbox\x20with\x20lowered\x20flag\x09mail\x20postbox\x20no\x0ao\x09📮\x09postbox\x09mail\x20mailbox\x0ao\x09🗳️\x09ballot\x20box\x20with\x20ballot\x09\x0ao\x09✏️\x09pencil\x09pencil2\x0ao\x09✒️\x09black\x20nib\x09pen\x0ao\x09🖋️\x09fountain\x20pen\x09\x0ao\x09🖊️\x09pen\x09ballpoint\x0ao\x09🖌️\x09paintbrush\x09painting\x0ao\x09🖍️\x09crayon\x09\x0ao\x09📝\x09memo\x09communication\x20media\x20notes\x20pencil\x0ao\x09💼\x09briefcase\x09office\x0ao\x09📁\x09file\x20folder\x09\x0ao\x09📂\x09open\x20file\x20folder\x09\x0ao\x09🗂️\x09card\x20index\x20dividers\x09\x0ao\x09📅\x09calendar\x09date\x0ao\x09📆\x09tear\x20off\x20calendar\x09\x0ao\x09🗒️\x09spiral\x20notepad\x09note\x20pad\x0ao\x09🗓️\x09spiral\x20calendar\x09pad\x0ao\x09📇\x09card\x20index\x09old\x20rolodex\x20school\x0ao\x09📈\x09chart\x20increasing\x09data\x20graph\x20growth\x20right\x20trend\x20up\x20upward\x20with\x20upwards\x0ao\x09📉\x09chart\x20decreasing\x09data\x20down\x20downward\x20graph\x20negative\x20trend\x20with\x20downwards\x0ao\x09📊\x09bar\x20chart\x09data\x20graph\x0ao\x09📋️\x09clipboard\x09do\x20list\x20notes\x0ao\x09📌\x09pushpin\x09collage\x20pin\x0ao\x09📍\x09round\x20pushpin\x09location\x20map\x20pin\x0ao\x09📎\x09paperclip\x09\x0ao\x09🖇️\x09linked\x20paperclips\x09link\x20paperclip\x0ao\x09📏\x09straight\x20ruler\x09angle\x20edge\x20math\x20straightedge\x0ao\x09📐\x09triangular\x20ruler\x09angle\x20math\x20rule\x20set\x20slide\x20triangle\x0ao\x09✂️\x09scissors\x09cut\x20cutting\x20paper\x20tool\x0ao\x09🗃️\x09card\x20file\x20box\x09\x0ao\x09🗄️\x09file\x20cabinet\x09filing\x20paper\x0ao\x09🗑️\x09wastebasket\x09can\x20garbage\x20trash\x20waste\x0ao\x09🔒️\x09locked\x09closed\x20lock\x20private\x0ao\x09🔓️\x09unlocked\x09cracked\x20lock\x20open\x20unlock\x0ao\x09🔏\x09locked\x20with\x20pen\x09ink\x20lock\x20nib\x20privacy\x0ao\x09🔐\x09locked\x20with\x20key\x09bike\x20closed\x20lock\x20secure\x0ao\x09🔑\x09key\x09keys\x20lock\x20major\x20password\x20unlock\x0ao\x09🗝️\x09old\x20key\x09clue\x20lock\x0ao\x09🔨\x09hammer\x09home\x20improvement\x20repairs\x20tool\x0ao\x09🪓\x09axe\x09ax\x20chop\x20hatchet\x20split\x20wood\x0ao\x09⛏️\x09pick\x09hammer\x20mining\x20tool\x0ao\x09⚒️\x09hammer\x20and\x20pick\x09tool\x0ao\x09🛠️\x09hammer\x20and\x20wrench\x09spanner\x20tool\x0ao\x09🗡️\x09dagger\x09knife\x20weapon\x0ao\x09⚔️\x09crossed\x20swords\x09weapon\x0ao\x09💣️\x09bomb\x09boom\x20comic\x20dangerous\x20explosion\x20hot\x0ao\x09🪃\x09boomerang\x09rebound\x20repercussion\x20weapon\x0ao\x09🏹\x09bow\x20and\x20arrow\x09archer\x20archery\x20sagittarius\x20tool\x20weapon\x20zodiac\x0ao\x09🛡️\x09shield\x09weapon\x0ao\x09🪚\x09carpentry\x20saw\x09carpenter\x20cut\x20lumber\x20tool\x20trim\x0ao\x09🔧\x09wrench\x09home\x20improvement\x20spanner\x20tool\x0ao\x09🪛\x09screwdriver\x09flathead\x20handy\x20screw\x20tool\x0ao\x09🔩\x09nut\x20and\x20bolt\x09home\x20improvement\x20tool\x0ao\x09⚙️\x09gear\x09cog\x20cogwheel\x20tool\x0ao\x09🗜️\x09clamp\x09compress\x20tool\x20vice\x0ao\x09⚖️\x09balance\x20scale\x09justice\x20libra\x20scales\x20tool\x20weight\x20zodiac\x0ao\x09🦯\x09white\x20cane\x09accessibility\x20blind\x20probing\x0ao\x09🔗\x09link\x09links\x0ao\x09⛓️‍💥\x09broken\x20chain\x09break\x20breaking\x20cuffs\x20freedom\x0ao\x09⛓️\x09chains\x09chain\x0ao\x09🪝\x09hook\x09catch\x20crook\x20curve\x20ensnare\x20point\x20selling\x0ao\x09🧰\x09toolbox\x09box\x20chest\x20mechanic\x20red\x20tool\x0ao\x09🧲\x09magnet\x09attraction\x20horseshoe\x20magnetic\x20negative\x20positive\x20shape\x20u\x0ao\x09🪜\x09ladder\x09climb\x20rung\x20step\x0ao\x09⚗️\x09alembic\x09chemistry\x20tool\x0ao\x09🧪\x09test\x20tube\x09chemist\x20chemistry\x20experiment\x20lab\x20science\x0ao\x09🧫\x09petri\x20dish\x09bacteria\x20biologist\x20biology\x20culture\x20lab\x0ao\x09🧬\x09dna\x09biologist\x20evolution\x20gene\x20genetics\x20life\x0ao\x09🔬\x09microscope\x09experiment\x20lab\x20science\x20tool\x0ao\x09🔭\x09telescope\x09contact\x20extraterrestrial\x20science\x20tool\x0ao\x09📡\x09satellite\x20antenna\x09aliens\x20contact\x20dish\x20science\x0ao\x09💉\x09syringe\x09doctor\x20flu\x20medicine\x20needle\x20shot\x20sick\x20tool\x20vaccination\x0ao\x09🩸\x09drop\x20of\x20blood\x09bleed\x20donation\x20injury\x20medicine\x20menstruation\x0ao\x09💊\x09pill\x09doctor\x20drugs\x20medicated\x20medicine\x20pills\x20sick\x20vitamin\x0ao\x09🩹\x09adhesive\x20bandage\x09\x0ao\x09🩼\x09crutch\x09aid\x20cane\x20disability\x20help\x20hurt\x20injured\x20mobility\x20stick\x0ao\x09🩺\x09stethoscope\x09doctor\x20heart\x20medicine\x0ao\x09🩻\x09x\x20ray\x09bones\x20doctor\x20medical\x20skeleton\x20skull\x20xray\x0ao\x09🚪\x09door\x09back\x20closet\x20front\x0ao\x09🛗\x09elevator\x09accessibility\x20hoist\x20lift\x0ao\x09🪞\x09mirror\x09makeup\x20reflection\x20reflector\x20speculum\x0ao\x09🪟\x09window\x09air\x20frame\x20fresh\x20opening\x20transparent\x20view\x0ao\x09🛏️\x09bed\x09hotel\x20sleep\x0ao\x09🛋️\x09couch\x20and\x20lamp\x09hotel\x0ao\x09🪑\x09chair\x09seat\x20sit\x0ao\x09🚽\x09toilet\x09bathroom\x0ao\x09🪠\x09plunger\x09cup\x20force\x20plumber\x20poop\x20suction\x20toilet\x0ao\x09🚿\x09shower\x09water\x0ao\x09🛁\x09bathtub\x09bath\x0ao\x09🪤\x09mouse\x20trap\x09bait\x20cheese\x20lure\x20mousetrap\x20snare\x0ao\x09🪒\x09razor\x09sharp\x20shave\x0ao\x09🧴\x09lotion\x20bottle\x09moisturizer\x20shampoo\x20sunscreen\x0ao\x09🧷\x09safety\x20pin\x09diaper\x20punk\x20rock\x0ao\x09🧹\x09broom\x09cleaning\x20sweeping\x20witch\x0ao\x09🧺\x09basket\x09farming\x20laundry\x20picnic\x0ao\x09🧻\x09roll\x20of\x20paper\x09toilet\x20towels\x0ao\x09🪣\x09bucket\x09cask\x20pail\x20vat\x0ao\x09🧼\x09soap\x09bar\x20bathing\x20clean\x20cleaning\x20lather\x20soapdish\x0ao\x09🫧\x09bubbles\x09bubble\x20burp\x20clean\x20floating\x20pearl\x20soap\x20underwater\x0ao\x09🪥\x09toothbrush\x09bathroom\x20brush\x20clean\x20dental\x20hygiene\x20teeth\x20toiletry\x0ao\x09🧽\x09sponge\x09absorbing\x20cleaning\x20porous\x20soak\x0ao\x09🧯\x09fire\x20extinguisher\x09extinguish\x20quench\x0ao\x09🛒\x09shopping\x20cart\x09trolley\x0ao\x09🚬\x09cigarette\x09smoking\x0ao\x09⚰️\x09coffin\x09dead\x20death\x20vampire\x0ao\x09🪦\x09headstone\x09cemetery\x20dead\x20grave\x20graveyard\x20memorial\x20rip\x20tomb\x20tombstone\x0ao\x09⚱️\x09funeral\x20urn\x09ashes\x20death\x0ao\x09🧿\x09nazar\x20amulet\x09bead\x20blue\x20charm\x20evil\x20eye\x20talisman\x0ao\x09🪬\x09hamsa\x09amulet\x20fatima\x20fortune\x20guide\x20hand\x20mary\x20miriam\x20palm\x20protect\x20protection\x0ao\x09🗿\x09moai\x09face\x20moyai\x20statue\x20stoneface\x20travel\x0ao\x09🪧\x09placard\x09card\x20demonstration\x20notice\x20picket\x20plaque\x20protest\x20sign\x0ao\x09🪪\x09identification\x20card\x09credentials\x20document\x20id\x20license\x20security\x0ao\x09🏧\x09atm\x20sign\x09automated\x20bank\x20cash\x20money\x20teller\x0ao\x09🚮\x09litter\x20in\x20bin\x20sign\x09litterbin\x20put\x20its\x20place\x0ao\x09🚰\x09potable\x20water\x09drinking\x0ao\x09♿️\x09wheelchair\x20symbol\x09access\x20handicap\x0ao\x09🚹️\x09men\x20s\x20room\x09bathroom\x20lavatory\x20man\x20restroom\x20toilet\x20wc\x20mens\x0ao\x09🚺️\x09women\x20s\x20room\x09bathroom\x20lavatory\x20restroom\x20toilet\x20wc\x20woman\x20womens\x0ao\x09🚻\x09restroom\x09bathroom\x20lavatory\x20toilet\x20wc\x0ao\x09🚼️\x09baby\x20symbol\x09changing\x0ao\x09🚾\x09water\x20closet\x09bathroom\x20lavatory\x20restroom\x20toilet\x20wc\x0ao\x09🛂\x09passport\x20control\x09\x0ao\x09🛃\x09customs\x09packing\x0ao\x09🛄\x09baggage\x20claim\x09arrived\x20bags\x20case\x20checked\x20journey\x20packing\x20plane\x20ready\x20travel\x20trip\x0ao\x09🛅\x09left\x20luggage\x09baggage\x20case\x20locker\x0ao\x09⚠️\x09warning\x09caution\x0ao\x09🚸\x09children\x20crossing\x09child\x20pedestrian\x20traffic\x0ao\x09⛔️\x09no\x20entry\x09do\x20fail\x20forbidden\x20not\x20pass\x20prohibited\x20traffic\x0ao\x09🚫\x09prohibited\x09entry\x20forbidden\x20no\x20not\x20smoke\x20sign\x0ao\x09🚳\x09no\x20bicycles\x09bicycle\x20bike\x20forbidden\x20not\x20prohibited\x0ao\x09🚭️\x09no\x20smoking\x09forbidden\x20not\x20prohibited\x20smoke\x0ao\x09🚯\x09no\x20littering\x09forbidden\x20litter\x20not\x20prohibited\x20do\x0ao\x09🚱\x09non\x20potable\x20water\x09dry\x20drinking\x20prohibited\x0ao\x09🚷\x09no\x20pedestrians\x09forbidden\x20not\x20pedestrian\x20prohibited\x0ao\x09📵\x09no\x20mobile\x20phones\x09cell\x20forbidden\x20not\x20phone\x20prohibited\x20telephone\x0ao\x09🔞\x09no\x20one\x20under\x20eighteen\x0918\x20age\x20forbidden\x20not\x20prohibited\x20restriction\x20underage\x0ao\x09☢️\x09radioactive\x09sign\x0ao\x09☣️\x09biohazard\x09sign\x0ao\x09⬆️\x09up\x20arrow\x09cardinal\x20direction\x20north\x0ao\x09↗️\x09up\x20right\x20arrow\x09direction\x20intercardinal\x20northeast\x20upper\x0ao\x09➡️\x09right\x20arrow\x09cardinal\x20direction\x20east\x0ao\x09↘️\x09down\x20right\x20arrow\x09direction\x20intercardinal\x20southeast\x20lower\x0ao\x09⬇️\x09down\x20arrow\x09cardinal\x20direction\x20south\x0ao\x09↙️\x09down\x20left\x20arrow\x09direction\x20intercardinal\x20southwest\x20lower\x0ao\x09⬅️\x09left\x20arrow\x09cardinal\x20direction\x20west\x0ao\x09↖️\x09up\x20left\x20arrow\x09direction\x20intercardinal\x20northwest\x20upper\x0ao\x09↕️\x09up\x20down\x20arrow\x09\x0ao\x09↔️\x09left\x20right\x20arrow\x09\x0ao\x09↩️\x09right\x20arrow\x20curving\x20left\x09leftwards\x20with\x20hook\x0ao\x09↪️\x09left\x20arrow\x20curving\x20right\x09hook\x0ao\x09⤴️\x09right\x20arrow\x20curving\x20up\x09heading\x0ao\x09⤵️\x09right\x20arrow\x20curving\x20down\x09heading\x0ao\x09🔃\x09clockwise\x20vertical\x20arrows\x09arrow\x20refresh\x20reload\x0ao\x09🔄\x09counterclockwise\x20arrows\x20button\x09again\x20anticlockwise\x20arrow\x20deja\x20refresh\x20rewindershins\x20vu\x0ao\x09🔙\x09back\x20arrow\x09\x0ao\x09🔚\x09end\x20arrow\x09\x0ao\x09🔛\x09on\x20arrow\x09mark\x0ao\x09🔜\x09soon\x20arrow\x09brb\x20omw\x0ao\x09🔝\x09top\x20arrow\x09homie\x20up\x0ao\x09🛐\x09place\x20of\x20worship\x09pray\x20religion\x0ao\x09⚛️\x09atom\x20symbol\x09atheist\x0ao\x09🕉️\x09om\x09hindu\x20religion\x0ao\x09✡️\x09star\x20of\x20david\x09jew\x20jewish\x20judaism\x20religion\x0ao\x09☸️\x09wheel\x20of\x20dharma\x09buddhist\x20religion\x0ao\x09☯️\x09yin\x20yang\x09difficult\x20lives\x20religion\x20tao\x20taoist\x20total\x20yinyang\x0ao\x09✝️\x09latin\x20cross\x09christ\x20christian\x20religion\x0ao\x09☦️\x09orthodox\x20cross\x09christian\x20religion\x0ao\x09☪️\x09star\x20and\x20crescent\x09islam\x20muslim\x20ramadan\x20religion\x0ao\x09☮️\x09peace\x20symbol\x09healing\x20peaceful\x0ao\x09🕎\x09menorah\x09candelabrum\x20candlestick\x20hanukkah\x20jewish\x20judaism\x20religion\x0ao\x09🔯\x09dotted\x20six\x20pointed\x20star\x09fortune\x20jewish\x20judaism\x0ao\x09🪯\x09khanda\x09deg\x20fateh\x20khalsa\x20religion\x20sikh\x20sikhism\x20tegh\x0ao\x09♈️\x09aries\x09horoscope\x20ram\x20zodiac\x0ao\x09♉️\x09taurus\x09bull\x20horoscope\x20ox\x20zodiac\x0ao\x09♊️\x09gemini\x09horoscope\x20twins\x20zodiac\x0ao\x09♋️\x09cancer\x09crab\x20horoscope\x20zodiac\x0ao\x09♌️\x09leo\x09horoscope\x20lion\x20zodiac\x0ao\x09♍️\x09virgo\x09horoscope\x20zodiac\x0ao\x09♎️\x09libra\x09balance\x20horoscope\x20justice\x20scales\x20zodiac\x0ao\x09♏️\x09scorpio\x09horoscope\x20scorpion\x20scorpius\x20zodiac\x0ao\x09♐️\x09sagittarius\x09archer\x20horoscope\x20zodiac\x0ao\x09♑️\x09capricorn\x09goat\x20horoscope\x20zodiac\x0ao\x09♒️\x09aquarius\x09bearer\x20horoscope\x20water\x20zodiac\x0ao\x09♓️\x09pisces\x09fish\x20horoscope\x20zodiac\x0ao\x09⛎️\x09ophiuchus\x09bearer\x20serpent\x20snake\x20zodiac\x0ao\x09🔀\x09shuffle\x20tracks\x20button\x09arrow\x20crossed\x20twisted\x20rightwards\x20arrows\x0ao\x09🔁\x09repeat\x20button\x09arrow\x20clockwise\x0ao\x09🔂\x09repeat\x20single\x20button\x09arrow\x20clockwise\x20once\x20one\x0ao\x09▶️\x09play\x20button\x09arrow\x20right\x20triangle\x20forward\x0ao\x09⏩️\x09fast\x20forward\x20button\x09arrow\x20double\x0ao\x09⏭️\x09next\x20track\x20button\x09arrow\x20scene\x20triangle\x0ao\x09⏯️\x09play\x20or\x20pause\x20button\x09arrow\x20right\x20triangle\x0ao\x09◀️\x09reverse\x20button\x09arrow\x20left\x20triangle\x20backward\x0ao\x09⏪️\x09fast\x20reverse\x20button\x09arrow\x20double\x20rewind\x0ao\x09⏮️\x09last\x20track\x20button\x09arrow\x20previous\x20scene\x20triangle\x0ao\x09🔼\x09upwards\x20button\x09arrow\x20red\x20up\x20small\x0ao\x09⏫️\x09fast\x20up\x20button\x09arrow\x20double\x0ao\x09🔽\x09downwards\x20button\x09arrow\x20down\x20red\x20small\x0ao\x09⏬️\x09fast\x20down\x20button\x09arrow\x20double\x0ao\x09⏸️\x09pause\x20button\x09bar\x20double\x20vertical\x0ao\x09⏹️\x09stop\x20button\x09square\x0ao\x09⏺️\x09record\x20button\x09circle\x0ao\x09⏏️\x09eject\x20button\x09\x0ao\x09🎦\x09cinema\x09camera\x20film\x20movie\x0ao\x09🔅\x09dim\x20button\x09brightness\x20low\x0ao\x09🔆\x09bright\x20button\x09brightness\x20light\x20high\x0ao\x09📶\x09antenna\x20bars\x09bar\x20cell\x20communication\x20mobile\x20phone\x20signal\x20telephone\x20strength\x0ao\x09🛜\x09wireless\x09broadband\x20computer\x20connectivity\x20hotspot\x20internet\x20network\x20router\x20smartphone\x20wi\x20fi\x20wifi\x20wlan\x0ao\x09📳\x09vibration\x20mode\x09cell\x20communication\x20mobile\x20phone\x20telephone\x0ao\x09📴\x09mobile\x20phone\x20off\x09cell\x20telephone\x0ao\x09♀️\x09female\x20sign\x09woman\x0ao\x09♂️\x09male\x20sign\x09man\x0ao\x09⚧️\x09transgender\x20symbol\x09\x0ao\x09✖️\x09multiply\x09cancel\x20multiplication\x20sign\x20x\x20heavy\x0ao\x09➕️\x09plus\x09heavy\x20sign\x0ao\x09➖️\x09minus\x09heavy\x20math\x20sign\x0ao\x09➗️\x09divide\x09division\x20heavy\x20math\x20sign\x0ao\x09🟰\x09heavy\x20equals\x20sign\x09answer\x20equal\x20equality\x20math\x0ao\x09♾️\x09infinity\x09forever\x20unbounded\x20universal\x0ao\x09‼️\x09double\x20exclamation\x20mark\x09bangbang\x20punctuation\x0ao\x09⁉️\x09exclamation\x20question\x20mark\x09interrobang\x20punctuation\x0ao\x09❓️\x09red\x20question\x20mark\x09punctuation\x0ao\x09❔️\x09white\x20question\x20mark\x09outlined\x20punctuation\x20grey\x0ao\x09❕️\x09white\x20exclamation\x20mark\x09outlined\x20punctuation\x20grey\x0ao\x09❗️\x09red\x20exclamation\x20mark\x09punctuation\x20heavy\x0ao\x09〰️\x09wavy\x20dash\x09punctuation\x0ao\x09💱\x09currency\x20exchange\x09bank\x20money\x0ao\x09💲\x09heavy\x20dollar\x20sign\x09billion\x20cash\x20charge\x20currency\x20million\x20money\x20pay\x0ao\x09⚕️\x09medical\x20symbol\x09aesculapius\x20medicine\x20staff\x0ao\x09♻️\x09recycling\x20symbol\x09recycle\x0ao\x09⚜️\x09fleur\x20de\x20lis\x09knights\x0ao\x09🔱\x09trident\x20emblem\x09anchor\x20poseidon\x20ship\x20tool\x0ao\x09📛\x09name\x20badge\x09\x0ao\x09🔰\x09japanese\x20symbol\x20for\x20beginner\x09chevron\x20green\x20leaf\x20tool\x20yellow\x0ao\x09⭕️\x09hollow\x20red\x20circle\x09heavy\x20large\x20o\x0ao\x09✅️\x09check\x20mark\x20button\x09checked\x20checkmark\x20complete\x20completed\x20done\x20fixed\x20tick\x20white\x0ao\x09☑️\x09check\x20box\x20with\x20check\x09ballot\x20checked\x20done\x20off\x20tick\x0ao\x09✔️\x09check\x20mark\x09checked\x20checkmark\x20done\x20heavy\x20tick\x0ao\x09❌️\x09cross\x20mark\x09cancel\x20multiplication\x20multiply\x20x\x0ao\x09❎️\x09cross\x20mark\x20button\x09multiplication\x20multiply\x20square\x20x\x20negative\x20squared\x0ao\x09➰️\x09curly\x20loop\x09curl\x0ao\x09➿️\x09double\x20curly\x20loop\x09curl\x0ao\x09〽️\x09part\x20alternation\x20mark\x09\x0ao\x09✳️\x09eight\x20spoked\x20asterisk\x09\x0ao\x09✴️\x09eight\x20pointed\x20star\x09black\x0ao\x09❇️\x09sparkle\x09\x0ao\x09©️\x09copyright\x09c\x0ao\x09®️\x09registered\x09r\x0ao\x09™️\x09trade\x20mark\x09tm\x20trademark\x0ao\x09#️⃣\x09keycap\x09hash\x0ao\x09*️⃣\x09keycap\x09asterisk\x0ao\x090️⃣\x09keycap\x200\x09zero\x0ao\x091️⃣\x09keycap\x201\x09one\x0ao\x092️⃣\x09keycap\x202\x09two\x0ao\x093️⃣\x09keycap\x203\x09three\x0ao\x094️⃣\x09keycap\x204\x09four\x0ao\x095️⃣\x09keycap\x205\x09five\x0ao\x096️⃣\x09keycap\x206\x09six\x0ao\x097️⃣\x09keycap\x207\x09seven\x0ao\x098️⃣\x09keycap\x208\x09eight\x0ao\x099️⃣\x09keycap\x209\x09nine\x0ao\x09🔟\x09keycap\x2010\x09ten\x0ao\x09🔠\x09input\x20latin\x20uppercase\x09abcd\x20letters\x20capital\x0ao\x09🔡\x09input\x20latin\x20lowercase\x09abcd\x20letters\x0ao\x09🔢\x09input\x20numbers\x091234\x0ao\x09🔣\x09input\x20symbols\x09\x0ao\x09🔤\x09input\x20latin\x20letters\x09abc\x20alphabet\x0ao\x09🅰️\x09a\x20button\x20blood\x20type\x09\x0ao\x09🆎\x09ab\x20button\x20blood\x20type\x09\x0ao\x09🅱️\x09b\x20button\x20blood\x20type\x09\x0ao\x09🆑\x09cl\x20button\x09\x0ao\x09🆒\x09cool\x20button\x09\x0ao\x09🆓\x09free\x20button\x09\x0ao\x09ℹ️\x09information\x09i\x20source\x0ao\x09🆔\x09id\x20button\x09identity\x0ao\x09Ⓜ️\x09circled\x20m\x09circle\x0ao\x09🆕\x09new\x20button\x09\x0ao\x09🆖\x09ng\x20button\x09\x0ao\x09🅾️\x09o\x20button\x20blood\x20type\x09o2\x0ao\x09🆗\x09ok\x20button\x09okay\x0ao\x09🅿️\x09p\x20button\x09parking\x0ao\x09🆘\x09sos\x20button\x09help\x0ao\x09🆙\x09up\x20button\x09mark\x0ao\x09🆚\x09vs\x20button\x09versus\x0ao\x09🈁\x09japanese\x20here\x20button\x09katakana\x20koko\x0ao\x09🈂️\x09japanese\x20service\x20charge\x20button\x09katakana\x20sa\x0ao\x09🈷️\x09japanese\x20monthly\x20amount\x20button\x09ideograph\x20u6708\x0ao\x09🈶\x09japanese\x20not\x20free\x20of\x20charge\x20button\x09ideograph\x20u6709\x0ao\x09🈯️\x09japanese\x20reserved\x20button\x09ideograph\x20u6307\x0ao\x09🉐\x09japanese\x20bargain\x20button\x09ideograph\x20advantage\x0ao\x09🈹\x09japanese\x20discount\x20button\x09ideograph\x20u5272\x0ao\x09🈚️\x09japanese\x20free\x20of\x20charge\x20button\x09ideograph\x20u7121\x0ao\x09🈲\x09japanese\x20prohibited\x20button\x09ideograph\x20u7981\x0ao\x09🉑\x09japanese\x20acceptable\x20button\x09ideograph\x20accept\x0ao\x09🈸\x09japanese\x20application\x20button\x09ideograph\x20u7533\x0ao\x09🈴\x09japanese\x20passing\x20grade\x20button\x09ideograph\x20u5408\x0ao\x09🈳\x09japanese\x20vacancy\x20button\x09ideograph\x20u7a7a\x0ao\x09㊗️\x09japanese\x20congratulations\x20button\x09ideograph\x0ao\x09㊙️\x09japanese\x20secret\x20button\x09ideograph\x0ao\x09🈺\x09japanese\x20open\x20for\x20business\x20button\x09ideograph\x20u55b6\x0ao\x09🈵\x09japanese\x20no\x20vacancy\x20button\x09ideograph\x20u6e80\x0ao\x09🔴\x09red\x20circle\x09geometric\x0ao\x09🟠\x09orange\x20circle\x09\x0ao\x09🟡\x09yellow\x20circle\x09\x0ao\x09🟢\x09green\x20circle\x09\x0ao\x09🔵\x09blue\x20circle\x09geometric\x20large\x0ao\x09🟣\x09purple\x20circle\x09\x0ao\x09🟤\x09brown\x20circle\x09\x0ao\x09⚫️\x09black\x20circle\x09geometric\x0ao\x09⚪️\x09white\x20circle\x09geometric\x0ao\x09🟥\x09red\x20square\x09card\x20penalty\x0ao\x09🟧\x09orange\x20square\x09\x0ao\x09🟨\x09yellow\x20square\x09card\x20penalty\x0ao\x09🟩\x09green\x20square\x09\x0ao\x09🟦\x09blue\x20square\x09\x0ao\x09🟪\x09purple\x20square\x09\x0ao\x09🟫\x09brown\x20square\x09\x0ao\x09⬛️\x09black\x20large\x20square\x09geometric\x0ao\x09⬜️\x09white\x20large\x20square\x09geometric\x0ao\x09◼️\x09black\x20medium\x20square\x09geometric\x0ao\x09◻️\x09white\x20medium\x20square\x09geometric\x0ao\x09◾️\x09black\x20medium\x20small\x20square\x09geometric\x0ao\x09◽️\x09white\x20medium\x20small\x20square\x09geometric\x0ao\x09▪️\x09black\x20small\x20square\x09geometric\x0ao\x09▫️\x09white\x20small\x20square\x09geometric\x0ao\x09🔶\x09large\x20orange\x20diamond\x09geometric\x0ao\x09🔷\x09large\x20blue\x20diamond\x09geometric\x0ao\x09🔸\x09small\x20orange\x20diamond\x09geometric\x0ao\x09🔹\x09small\x20blue\x20diamond\x09geometric\x0ao\x09🔺\x09red\x20triangle\x20pointed\x20up\x09geometric\x20small\x0ao\x09🔻\x09red\x20triangle\x20pointed\x20down\x09geometric\x20small\x0ao\x09💠\x09diamond\x20with\x20a\x20dot\x09comic\x20geometric\x20shape\x20inside\x0ao\x09🔘\x09radio\x20button\x09geometric\x0ao\x09🔳\x09white\x20square\x20button\x09geometric\x20outlined\x0ao\x09🔲\x09black\x20square\x20button\x09geometric\x0ag\x09🏁\x09chequered\x20flag\x09checkered\x20finish\x20flags\x20game\x20race\x20racing\x20sport\x20win\x0ag\x09🚩\x09triangular\x20flag\x09construction\x20golf\x20post\x20on\x0ag\x09🎌\x09crossed\x20flags\x09celebration\x20cross\x20japanese\x0ag\x09🏴\x09black\x20flag\x09waving\x0ag\x09🏳️\x09white\x20flag\x09waving\x0ag\x09🏳️‍🌈\x09rainbow\x20flag\x09bisexual\x20gay\x20genderqueer\x20glbt\x20glbtq\x20lesbian\x20lgbt\x20lgbtq\x20lgbtqia\x20pride\x20queer\x20trans\x20transgender\x0ag\x09🏳️‍⚧️\x09transgender\x20flag\x09blue\x20light\x20pink\x20white\x0ag\x09🏴‍☠️\x09pirate\x20flag\x09jolly\x20plunder\x20roger\x20treasure\x0ag\x09🇦🇨\x09flag\x20ascension\x20island\x09ac\x0ag\x09🇦🇩\x09flag\x20andorra\x09ad\x0ag\x09🇦🇪\x09flag\x20united\x20arab\x20emirates\x09ae\x0ag\x09🇦🇫\x09flag\x20afghanistan\x09af\x0ag\x09🇦🇬\x09flag\x20antigua\x20barbuda\x09ag\x0ag\x09🇦🇮\x09flag\x20anguilla\x09ai\x0ag\x09🇦🇱\x09flag\x20albania\x09al\x0ag\x09🇦🇲\x09flag\x20armenia\x09am\x0ag\x09🇦🇴\x09flag\x20angola\x09ao\x0ag\x09🇦🇶\x09flag\x20antarctica\x09aq\x0ag\x09🇦🇷\x09flag\x20argentina\x09ar\x0ag\x09🇦🇸\x09flag\x20american\x20samoa\x09as\x0ag\x09🇦🇹\x09flag\x20austria\x09at\x0ag\x09🇦🇺\x09flag\x20australia\x09au\x0ag\x09🇦🇼\x09flag\x20aruba\x09aw\x0ag\x09🇦🇽\x09flag\x20land\x20islands\x09ax\x20aland\x0ag\x09🇦🇿\x09flag\x20azerbaijan\x09az\x0ag\x09🇧🇦\x09flag\x20bosnia\x20herzegovina\x09ba\x0ag\x09🇧🇧\x09flag\x20barbados\x09bb\x0ag\x09🇧🇩\x09flag\x20bangladesh\x09bd\x0ag\x09🇧🇪\x09flag\x20belgium\x09be\x0ag\x09🇧🇫\x09flag\x20burkina\x20faso\x09bf\x0ag\x09🇧🇬\x09flag\x20bulgaria\x09bg\x0ag\x09🇧🇭\x09flag\x20bahrain\x09bh\x0ag\x09🇧🇮\x09flag\x20burundi\x09bi\x0ag\x09🇧🇯\x09flag\x20benin\x09bj\x0ag\x09🇧🇱\x09flag\x20st\x20barth\x20lemy\x09bl\x20barthelemy\x0ag\x09🇧🇲\x09flag\x20bermuda\x09bm\x0ag\x09🇧🇳\x09flag\x20brunei\x09bn\x0ag\x09🇧🇴\x09flag\x20bolivia\x09bo\x0ag\x09🇧🇶\x09flag\x20caribbean\x20netherlands\x09bq\x0ag\x09🇧🇷\x09flag\x20brazil\x09br\x0ag\x09🇧🇸\x09flag\x20bahamas\x09bs\x0ag\x09🇧🇹\x09flag\x20bhutan\x09bt\x0ag\x09🇧🇻\x09flag\x20bouvet\x20island\x09bv\x0ag\x09🇧🇼\x09flag\x20botswana\x09bw\x0ag\x09🇧🇾\x09flag\x20belarus\x09by\x0ag\x09🇧🇿\x09flag\x20belize\x09bz\x0ag\x09🇨🇦\x09flag\x20canada\x09ca\x0ag\x09🇨🇨\x09flag\x20cocos\x20keeling\x20islands\x09cc\x0ag\x09🇨🇩\x09flag\x20congo\x20kinshasa\x09cd\x0ag\x09🇨🇫\x09flag\x20central\x20african\x20republic\x09cf\x0ag\x09🇨🇬\x09flag\x20congo\x20brazzaville\x09cg\x0ag\x09🇨🇭\x09flag\x20switzerland\x09ch\x0ag\x09🇨🇮\x09flag\x20c\x20te\x20d\x20ivoire\x09ci\x20cote\x20divoire\x0ag\x09🇨🇰\x09flag\x20cook\x20islands\x09ck\x0ag\x09🇨🇱\x09flag\x20chile\x09cl\x0ag\x09🇨🇲\x09flag\x20cameroon\x09cm\x0ag\x09🇨🇳\x09flag\x20china\x09cn\x0ag\x09🇨🇴\x09flag\x20colombia\x09co\x0ag\x09🇨🇵\x09flag\x20clipperton\x20island\x09cp\x0ag\x09🇨🇷\x09flag\x20costa\x20rica\x09cr\x0ag\x09🇨🇺\x09flag\x20cuba\x09cu\x0ag\x09🇨🇻\x09flag\x20cape\x20verde\x09cv\x0ag\x09🇨🇼\x09flag\x20cura\x20ao\x09cw\x20curacao\x0ag\x09🇨🇽\x09flag\x20christmas\x20island\x09cx\x0ag\x09🇨🇾\x09flag\x20cyprus\x09cy\x0ag\x09🇨🇿\x09flag\x20czechia\x09cz\x20czech\x20republic\x0ag\x09🇩🇪\x09flag\x20germany\x09de\x0ag\x09🇩🇬\x09flag\x20diego\x20garcia\x09dg\x0ag\x09🇩🇯\x09flag\x20djibouti\x09dj\x0ag\x09🇩🇰\x09flag\x20denmark\x09dk\x0ag\x09🇩🇲\x09flag\x20dominica\x09dm\x0ag\x09🇩🇴\x09flag\x20dominican\x20republic\x09do\x0ag\x09🇩🇿\x09flag\x20algeria\x09dz\x0ag\x09🇪🇦\x09flag\x20ceuta\x20melilla\x09ea\x0ag\x09🇪🇨\x09flag\x20ecuador\x09ec\x0ag\x09🇪🇪\x09flag\x20estonia\x09ee\x0ag\x09🇪🇬\x09flag\x20egypt\x09eg\x0ag\x09🇪🇭\x09flag\x20western\x20sahara\x09eh\x0ag\x09🇪🇷\x09flag\x20eritrea\x09er\x0ag\x09🇪🇸\x09flag\x20spain\x09es\x0ag\x09🇪🇹\x09flag\x20ethiopia\x09et\x0ag\x09🇪🇺\x09flag\x20european\x20union\x09eu\x0ag\x09🇫🇮\x09flag\x20finland\x09fi\x0ag\x09🇫🇯\x09flag\x20fiji\x09fj\x0ag\x09🇫🇰\x09flag\x20falkland\x20islands\x09fk\x0ag\x09🇫🇲\x09flag\x20micronesia\x09fm\x0ag\x09🇫🇴\x09flag\x20faroe\x20islands\x09fo\x0ag\x09🇫🇷\x09flag\x20france\x09fr\x0ag\x09🇬🇦\x09flag\x20gabon\x09ga\x0ag\x09🇬🇧\x09flag\x20united\x20kingdom\x09gb\x20uk\x0ag\x09🇬🇩\x09flag\x20grenada\x09gd\x0ag\x09🇬🇪\x09flag\x20georgia\x09ge\x0ag\x09🇬🇫\x09flag\x20french\x20guiana\x09gf\x0ag\x09🇬🇬\x09flag\x20guernsey\x09gg\x0ag\x09🇬🇭\x09flag\x20ghana\x09gh\x0ag\x09🇬🇮\x09flag\x20gibraltar\x09gi\x0ag\x09🇬🇱\x09flag\x20greenland\x09gl\x0ag\x09🇬🇲\x09flag\x20gambia\x09gm\x0ag\x09🇬🇳\x09flag\x20guinea\x09gn\x0ag\x09🇬🇵\x09flag\x20guadeloupe\x09gp\x0ag\x09🇬🇶\x09flag\x20equatorial\x20guinea\x09gq\x0ag\x09🇬🇷\x09flag\x20greece\x09gr\x0ag\x09🇬🇸\x09flag\x20south\x20georgia\x20south\x20sandwich\x20islands\x09gs\x0ag\x09🇬🇹\x09flag\x20guatemala\x09gt\x0ag\x09🇬🇺\x09flag\x20guam\x09gu\x0ag\x09🇬🇼\x09flag\x20guinea\x20bissau\x09gw\x0ag\x09🇬🇾\x09flag\x20guyana\x09gy\x0ag\x09🇭🇰\x09flag\x20hong\x20kong\x20sar\x20china\x09hk\x0ag\x09🇭🇲\x09flag\x20heard\x20mcdonald\x20islands\x09hm\x0ag\x09🇭🇳\x09flag\x20honduras\x09hn\x0ag\x09🇭🇷\x09flag\x20croatia\x09hr\x0ag\x09🇭🇹\x09flag\x20haiti\x09ht\x0ag\x09🇭🇺\x09flag\x20hungary\x09hu\x0ag\x09🇮🇨\x09flag\x20canary\x20islands\x09ic\x0ag\x09🇮🇩\x09flag\x20indonesia\x09id\x0ag\x09🇮🇪\x09flag\x20ireland\x09ie\x0ag\x09🇮🇱\x09flag\x20israel\x09il\x0ag\x09🇮🇲\x09flag\x20isle\x20of\x20man\x09im\x0ag\x09🇮🇳\x09flag\x20india\x09in\x0ag\x09🇮🇴\x09flag\x20british\x20indian\x20ocean\x20territory\x09io\x0ag\x09🇮🇶\x09flag\x20iraq\x09iq\x0ag\x09🇮🇷\x09flag\x20iran\x09ir\x0ag\x09🇮🇸\x09flag\x20iceland\x09is\x0ag\x09🇮🇹\x09flag\x20italy\x09it\x0ag\x09🇯🇪\x09flag\x20jersey\x09je\x0ag\x09🇯🇲\x09flag\x20jamaica\x09jm\x0ag\x09🇯🇴\x09flag\x20jordan\x09jo\x0ag\x09🇯🇵\x09flag\x20japan\x09jp\x0ag\x09🇰🇪\x09flag\x20kenya\x09ke\x0ag\x09🇰🇬\x09flag\x20kyrgyzstan\x09kg\x0ag\x09🇰🇭\x09flag\x20cambodia\x09kh\x0ag\x09🇰🇮\x09flag\x20kiribati\x09ki\x0ag\x09🇰🇲\x09flag\x20comoros\x09km\x0ag\x09🇰🇳\x09flag\x20st\x20kitts\x20nevis\x09kn\x0ag\x09🇰🇵\x09flag\x20north\x20korea\x09kp\x0ag\x09🇰🇷\x09flag\x20south\x20korea\x09kr\x0ag\x09🇰🇼\x09flag\x20kuwait\x09kw\x0ag\x09🇰🇾\x09flag\x20cayman\x20islands\x09ky\x0ag\x09🇰🇿\x09flag\x20kazakhstan\x09kz\x0ag\x09🇱🇦\x09flag\x20laos\x09la\x0ag\x09🇱🇧\x09flag\x20lebanon\x09lb\x0ag\x09🇱🇨\x09flag\x20st\x20lucia\x09lc\x0ag\x09🇱🇮\x09flag\x20liechtenstein\x09li\x0ag\x09🇱🇰\x09flag\x20sri\x20lanka\x09lk\x0ag\x09🇱🇷\x09flag\x20liberia\x09lr\x0ag\x09🇱🇸\x09flag\x20lesotho\x09ls\x0ag\x09🇱🇹\x09flag\x20lithuania\x09lt\x0ag\x09🇱🇺\x09flag\x20luxembourg\x09lu\x0ag\x09🇱🇻\x09flag\x20latvia\x09lv\x0ag\x09🇱🇾\x09flag\x20libya\x09ly\x0ag\x09🇲🇦\x09flag\x20morocco\x09ma\x0ag\x09🇲🇨\x09flag\x20monaco\x09mc\x0ag\x09🇲🇩\x09flag\x20moldova\x09md\x0ag\x09🇲🇪\x09flag\x20montenegro\x09me\x0ag\x09🇲🇫\x09flag\x20st\x20martin\x09mf\x0ag\x09🇲🇬\x09flag\x20madagascar\x09mg\x0ag\x09🇲🇭\x09flag\x20marshall\x20islands\x09mh\x0ag\x09🇲🇰\x09flag\x20north\x20macedonia\x09mk\x0ag\x09🇲🇱\x09flag\x20mali\x09ml\x0ag\x09🇲🇲\x09flag\x20myanmar\x20burma\x09mm\x0ag\x09🇲🇳\x09flag\x20mongolia\x09mn\x0ag\x09🇲🇴\x09flag\x20macao\x20sar\x20china\x09mo\x20macau\x0ag\x09🇲🇵\x09flag\x20northern\x20mariana\x20islands\x09mp\x0ag\x09🇲🇶\x09flag\x20martinique\x09mq\x0ag\x09🇲🇷\x09flag\x20mauritania\x09mr\x0ag\x09🇲🇸\x09flag\x20montserrat\x09ms\x0ag\x09🇲🇹\x09flag\x20malta\x09mt\x0ag\x09🇲🇺\x09flag\x20mauritius\x09mu\x0ag\x09🇲🇻\x09flag\x20maldives\x09mv\x0ag\x09🇲🇼\x09flag\x20malawi\x09mw\x0ag\x09🇲🇽\x09flag\x20mexico\x09mx\x0ag\x09🇲🇾\x09flag\x20malaysia\x09my\x0ag\x09🇲🇿\x09flag\x20mozambique\x09mz\x0ag\x09🇳🇦\x09flag\x20namibia\x09na\x0ag\x09🇳🇨\x09flag\x20new\x20caledonia\x09nc\x0ag\x09🇳🇪\x09flag\x20niger\x09ne\x0ag\x09🇳🇫\x09flag\x20norfolk\x20island\x09nf\x0ag\x09🇳🇬\x09flag\x20nigeria\x09ng\x0ag\x09🇳🇮\x09flag\x20nicaragua\x09ni\x0ag\x09🇳🇱\x09flag\x20netherlands\x09nl\x0ag\x09🇳🇴\x09flag\x20norway\x09no\x0ag\x09🇳🇵\x09flag\x20nepal\x09np\x0ag\x09🇳🇷\x09flag\x20nauru\x09nr\x0ag\x09🇳🇺\x09flag\x20niue\x09nu\x0ag\x09🇳🇿\x09flag\x20new\x20zealand\x09nz\x0ag\x09🇴🇲\x09flag\x20oman\x09om\x0ag\x09🇵🇦\x09flag\x20panama\x09pa\x0ag\x09🇵🇪\x09flag\x20peru\x09pe\x0ag\x09🇵🇫\x09flag\x20french\x20polynesia\x09pf\x0ag\x09🇵🇬\x09flag\x20papua\x20new\x20guinea\x09pg\x0ag\x09🇵🇭\x09flag\x20philippines\x09ph\x0ag\x09🇵🇰\x09flag\x20pakistan\x09pk\x0ag\x09🇵🇱\x09flag\x20poland\x09pl\x0ag\x09🇵🇲\x09flag\x20st\x20pierre\x20miquelon\x09pm\x0ag\x09🇵🇳\x09flag\x20pitcairn\x20islands\x09pn\x0ag\x09🇵🇷\x09flag\x20puerto\x20rico\x09pr\x0ag\x09🇵🇸\x09flag\x20palestinian\x20territories\x09ps\x0ag\x09🇵🇹\x09flag\x20portugal\x09pt\x0ag\x09🇵🇼\x09flag\x20palau\x09pw\x0ag\x09🇵🇾\x09flag\x20paraguay\x09py\x0ag\x09🇶🇦\x09flag\x20qatar\x09qa\x0ag\x09🇷🇪\x09flag\x20r\x20union\x09re\x20reunion\x0ag\x09🇷🇴\x09flag\x20romania\x09ro\x0ag\x09🇷🇸\x09flag\x20serbia\x09rs\x0ag\x09🇷🇺\x09flag\x20russia\x09ru\x0ag\x09🇷🇼\x09flag\x20rwanda\x09rw\x0ag\x09🇸🇦\x09flag\x20saudi\x20arabia\x09sa\x0ag\x09🇸🇧\x09flag\x20solomon\x20islands\x09sb\x0ag\x09🇸🇨\x09flag\x20seychelles\x09sc\x0ag\x09🇸🇩\x09flag\x20sudan\x09sd\x0ag\x09🇸🇪\x09flag\x20sweden\x09se\x0ag\x09🇸🇬\x09flag\x20singapore\x09sg\x0ag\x09🇸🇭\x09flag\x20st\x20helena\x09sh\x0ag\x09🇸🇮\x09flag\x20slovenia\x09si\x0ag\x09🇸🇯\x09flag\x20svalbard\x20jan\x20mayen\x09sj\x0ag\x09🇸🇰\x09flag\x20slovakia\x09sk\x0ag\x09🇸🇱\x09flag\x20sierra\x20leone\x09sl\x0ag\x09🇸🇲\x09flag\x20san\x20marino\x09sm\x0ag\x09🇸🇳\x09flag\x20senegal\x09sn\x0ag\x09🇸🇴\x09flag\x20somalia\x09so\x0ag\x09🇸🇷\x09flag\x20suriname\x09sr\x0ag\x09🇸🇸\x09flag\x20south\x20sudan\x09ss\x0ag\x09🇸🇹\x09flag\x20s\x20o\x20tom\x20pr\x20ncipe\x09st\x20sao\x20tome\x20principe\x0ag\x09🇸🇻\x09flag\x20el\x20salvador\x09sv\x0ag\x09🇸🇽\x09flag\x20sint\x20maarten\x09sx\x0ag\x09🇸🇾\x09flag\x20syria\x09sy\x0ag\x09🇸🇿\x09flag\x20eswatini\x09sz\x20swaziland\x0ag\x09🇹🇦\x09flag\x20tristan\x20da\x20cunha\x09ta\x0ag\x09🇹🇨\x09flag\x20turks\x20caicos\x20islands\x09tc\x0ag\x09🇹🇩\x09flag\x20chad\x09td\x0ag\x09🇹🇫\x09flag\x20french\x20southern\x20territories\x09tf\x0ag\x09🇹🇬\x09flag\x20togo\x09tg\x0ag\x09🇹🇭\x09flag\x20thailand\x09th\x0ag\x09🇹🇯\x09flag\x20tajikistan\x09tj\x0ag\x09🇹🇰\x09flag\x20tokelau\x09tk\x0ag\x09🇹🇱\x09flag\x20timor\x20leste\x09tl\x0ag\x09🇹🇲\x09flag\x20turkmenistan\x09tm\x0ag\x09🇹🇳\x09flag\x20tunisia\x09tn\x0ag\x09🇹🇴\x09flag\x20tonga\x09to\x0ag\x09🇹🇷\x09flag\x20t\x20rkiye\x09tr\x0ag\x09🇹🇹\x09flag\x20trinidad\x20tobago\x09tt\x0ag\x09🇹🇻\x09flag\x20tuvalu\x09tv\x0ag\x09🇹🇼\x09flag\x20taiwan\x09tw\x0ag\x09🇹🇿\x09flag\x20tanzania\x09tz\x0ag\x09🇺🇦\x09flag\x20ukraine\x09ua\x0ag\x09🇺🇬\x09flag\x20uganda\x09ug\x0ag\x09🇺🇲\x09flag\x20u\x20s\x20outlying\x20islands\x09um\x20us\x0ag\x09🇺🇳\x09flag\x20united\x20nations\x09un\x0ag\x09🇺🇸\x09flag\x20united\x20states\x09us\x0ag\x09🇺🇾\x09flag\x20uruguay\x09uy\x0ag\x09🇺🇿\x09flag\x20uzbekistan\x09uz\x0ag\x09🇻🇦\x09flag\x20vatican\x20city\x09va\x0ag\x09🇻🇨\x09flag\x20st\x20vincent\x20grenadines\x09vc\x0ag\x09🇻🇪\x09flag\x20venezuela\x09ve\x0ag\x09🇻🇬\x09flag\x20british\x20virgin\x20islands\x09vg\x0ag\x09🇻🇮\x09flag\x20u\x20s\x20virgin\x20islands\x09vi\x20us\x0ag\x09🇻🇳\x09flag\x20vietnam\x09vn\x0ag\x09🇻🇺\x09flag\x20vanuatu\x09vu\x0ag\x09🇼🇫\x09flag\x20wallis\x20futuna\x09wf\x0ag\x09🇼🇸\x09flag\x20samoa\x09ws\x0ag\x09🇽🇰\x09flag\x20kosovo\x09xk\x0ag\x09🇾🇪\x09flag\x20yemen\x09ye\x0ag\x09🇾🇹\x09flag\x20mayotte\x09yt\x0ag\x09🇿🇦\x09flag\x20south\x20africa\x09za\x0ag\x09🇿🇲\x09flag\x20zambia\x09zm\x0ag\x09🇿🇼\x09flag\x20zimbabwe\x09zw\x0ag\x09🏴󠁧󠁢󠁥󠁮󠁧󠁿\x09flag\x20england\x09gbeng\x0ag\x09🏴󠁧󠁢󠁳󠁣󠁴󠁿\x09flag\x20scotland\x09gbsct\x0ag\x09🏴󠁧󠁢󠁷󠁬󠁳󠁿\x09flag\x20wales\x09gbwls','abs','[class*=\x22dialog\x22\x20i]','z-index','WpWeD','mWrlQ','crossed\x20swords\x20battle','#D98A1C','holiday','ooiPc','EZukN','Food','form,\x20.mp-chat-form','):not(.mp-emoji-toggle),\x0a\x20\x20\x20\x20\x20\x20\x20\x20#bottom-nav','dotted\x20line\x20face\x20invisible\x20hidden','height','mode','yeZSF','wrapped\x20present\x20gift\x20birthday','backgroundHex','bird','#B4B2AC','border-style','WEjwc','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Saturation\x20kept\x20low\x20so\x20the\x20game\x20behind\x20isn\x27t\x20exaggerated.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20-webkit-backdrop-filter:\x20blur(16px)\x20saturate(115%)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20backdrop-filter:\x20blur(16px)\x20saturate(115%)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x200\x208px\x2024px\x20rgba(0,\x200,\x200,\x200.14)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20#phone-pad-chat.mp-chat','SELECT',':not(#pad-spawn-hint):not(#pad-spawn-hint\x20*)','svg,\x20i,\x20[class*=\x22icon\x22\x20i]','[data-mp-rate=\x22up\x22]',':scope\x20>\x20.mp-bubble-speaker,\x20.mp-bubble-speaker,\x20[class*=\x22speaker\x22\x20i],\x20[class*=\x22sender\x22\x20i],\x20[class*=\x22author\x22\x20i],\x20[class*=\x22name\x22\x20i]','attributeName','cat\x20face\x20kitten','\x20!important;\x20--mp-gloss-white:\x20',':scope\x20>\x20.mp-stacked-message.mp-whisper-message','AGGOr','hFyft','red\x20heart\x20love','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-bottom-width:\x200\x20!important;\x20margin-bottom:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-bottom-left-radius:\x200\x20!important;\x20border-bottom-right-radius:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20[data-mp-self-name=\x22true\x22]','lmao','setSelectionRange','rgba(','reefa','rxcHC','#edit-bar','\x20button:not(#','IaBXS',',\x20#phone-pad-chat','star','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','EZScp','display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;pointer-events:none;','background-origin','max-height','set','vKNNB','charcoal','test','PGtip','0|2|1|3|4','DIzNF','#12807D','#hud-xp-fill','squinting\x20face\x20with\x20tongue\x20playful','YcDPt',':active,\x20','#phone-pad-chat\x20','my-rooms-button','data-user','alignItems','lpiCr','UnihJ','emoji','poultry\x20leg\x20chicken','swiss','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log::-webkit-scrollbar-track,\x20#phone-chat\x20.mp-chat-log::-webkit-scrollbar-track,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar-track,\x20#phone-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar-track,\x0a\x20\x20\x20\x20\x20\x20.mp-ios-faces-grid::-webkit-scrollbar-track\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','#settings-button','\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x200\x20!important;\x20border-color:\x20transparent\x20!important;\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20cursor:\x20pointer\x20!important;\x20font-family:\x20system-ui,\x20-apple-system,\x20sans-serif\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#','2px\x20solid\x20#FFFFFF','1513752GzIyOf','[id*=\x22message\x22\x20i]','input:not([type=\x22color\x22]),\x20textarea','inner','1px\x20solid\x20#000000','flushed\x20face\x20embarrassed\x20shy','syMOe','TFBSW','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','custom','VtjCK','hamburger\x20burger\x20food','NYIFS','GeLMw','hUYlq','mp-theme-label','pxfAR','meat\x20on\x20bone','GCANI','cards','matches','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#DA3633\x20!important;\x20background-color:\x20#DA3633\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x20outline:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20','animation',',\x20[class*=\x22emoji\x22\x20i],\x20form,\x20input,\x20textarea','\x20!important;\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20font-size:\x2011px\x20!important;\x20font-weight:\x20700\x20!important;\x20cursor:\x20pointer\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#','preset','disappointed\x20face\x20sad','10826190HQlDHc','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log::-webkit-scrollbar-thumb,\x20#phone-chat\x20.mp-chat-log::-webkit-scrollbar-thumb,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar-thumb,\x20#phone-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar-thumb,\x0a\x20\x20\x20\x20\x20\x20.mp-ios-faces-grid::-webkit-scrollbar-thumb\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','bad','doughnut\x20donut\x20sweet','tGAAP','now','Lock','airplane\x20flight\x20travel',',\x20#bottom-nav','stroke-width','zFWfP','neutral\x20face\x20meh\x20straight','mpNightShiftRunning','font-weight','WVvnm','ntjnt','rzzuw','2|4|3|1|0','page','1px\x20solid\x20#555555','NCefU','pfkco','qxuRh','cMLia','clinking\x20beer\x20mugs\x20cheers','list','#phone-chat\x20','nnrQd','DYTuc','fullscreenElement','\x20{\x20border-color:\x20','mexican','soft\x20ice\x20cream\x20dessert','type','rhqym','#top-hud','RNgoH','glow','PvVVV','all','#edit-mode-button','.mp-ios-faces-grid','lock','6px','[aria-current=\x22page\x22]','down','face\x20with\x20open\x20mouth\x20surprised\x20gasp',',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]','miplanet_emoji_recents_v1','quiet','gap','mpIsDragging','button,\x20[role=\x22button\x22]','kUIQp','appendChild','chicken','DbkpG','data-mp-w','.mp-emoji-search-wrap,\x20.mp-emoji-picker,\x20#mp-emoji-picker,\x20.emoji-picker,\x20.mp-emoji-panel,\x20.emoji-panel','[role=\x22dialog\x22]','Hamcf','bottom-nav','.mp-chat-log\x20[class*=\x22whisper\x22\x20i],\x20.mp-whisper-target','selectionStart','__mpNavEditVisibilityWatchdog22107','nBVIw','mp-pad-chat-title','measureCards',':not(#pad-link-door):not(#pad-link-door\x20*)','color','dog\x20face\x20puppy','visible','.active','BCfOp','smiling\x20face\x20with\x20tear\x20bittersweet','oWaMB','spanish','getComputedStyle','mp-color-wheel-input','toLowerCase','\x20.nav-button:hover,\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','black\x20heart\x20dark\x20love',';cursor:pointer;box-shadow:none;','\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#corner-tools-toggle',',\x0a\x20\x20\x20\x20\x20\x20[data-mp-self-name=\x22true\x22]','85869OUElaA','lsjIw','__mpChoose','aecqh','emgcu','paddingLeft','class','qGpaK','SsAoK',',\x20#bottom-nav.mp-nav-scrollable','\x20[class*=\x22name\x22\x20i]:not(.mp-bubble-speaker)','forEach','#B8C5F5',':not(#edit-bar-header):not(#edit-bar-header\x20*)','button','getItem','[id*=\x22popup\x22\x20i]','attributes','face\x20with\x20diagonal\x20mouth\x20unsure\x20meh','#currency-hud\x20button','text','data-emoji','\x0a\x20\x20\x20\x20\x20\x20#navigation-toggle:not([data-mp-position-ready=\x22true\x22])\x20{\x20visibility:\x20hidden\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#top-hud',',\x0a\x20\x20\x20\x20\x20\x20.mp-ios-faces-grid\x20>\x20div.mp-emoji-section-label.mp-emoji-section-label\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','pSatY','VWAZR','data-sender','orange','pointerup','#A8E6CF','button,\x20[role=\x22button\x22],\x20a','1px\x20solid\x20','contains','drooling\x20face\x20hungry\x20drool','XFvwo','body','min-height','\x20!important;\x20opacity:\x200.7\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20','solid','gift','oNNau','Set\x20theme\x20color\x20to\x20','no-repeat','glass','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20block\x20!important;\x20width:\x20auto\x20!important;\x20max-width:\x20100%\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20margin:\x200\x20!important;\x20padding:\x207px\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#4A1014\x20!important;\x20background-color:\x20#4A1014\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#E04848\x20!important;\x20border-radius:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-sizing:\x20border-box\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20.mp-stacked-message.mp-whisper-message','whcXj','nIRJQ','#C8B6F8','oUdxh','):not(.mp-emoji-toggle),\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','observe','\x20!important;\x20border-radius:\x208px\x20!important;\x20overflow:\x20hidden\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat','\x20!important;\x20border-radius:\x208px\x20!important;\x20min-height:\x2024px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log::-webkit-scrollbar-thumb:hover,\x20#phone-chat\x20.mp-chat-log::-webkit-scrollbar-thumb:hover,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar-thumb:hover,\x20#phone-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar-thumb:hover,\x0a\x20\x20\x20\x20\x20\x20.mp-ios-faces-grid::-webkit-scrollbar-thumb:hover\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','[class*=\x22player-preview\x22\x20i]','button,\x20[role=\x22button\x22],\x20input[type=\x22button\x22],\x20input[type=\x22submit\x22]','ZXgAd','MiZco','#bottom-nav-backdrop,\x20#nav-backdrop,\x20#bottom-bar,\x20[id*=\x22bottom-nav\x22\x20i][id*=\x22wrap\x22\x20i],\x20[id*=\x22bottom-nav\x22\x20i][id*=\x22bg\x22\x20i],\x20[class*=\x22bottom-nav\x22\x20i][id*=\x22wrap\x22\x20i],\x20[class*=\x22bottom-nav\x22\x20i][id*=\x22bg\x22\x20i]','.mp-emoji-search-wrap','joySR','vYPte','hostname','[id*=\x22edit-mode\x22\x20i]','h1,\x20h2,\x20h3,\x20h4,\x20h5,\x20h6,\x20label,\x20p,\x20span,\x20div','8px\x208px\x200\x200','hQEqm','2px\x202px\x208px\x208px','ZBPGb',',\x20#player-hud-card\x20.hud-card\x20*','.emoji-picker','worried\x20face\x20concerned','parentElement','#player-hud-card\x20.hud-card','MJBUO','navigation-toggle','XgsYA','OeWdF','backgroundColor','rgba(255,\x20255,\x20255,\x200.16)','[class*=\x22chat\x22\x20i]','\x20!important;\x20box-shadow:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-chat','overflow-y','stopImmediatePropagation','lpWtU',':not(#pad-remove-item):not(#pad-remove-item\x20*)','hKcHX','constructor','OdJxo','__MP_AUTHOR_BANNER_SHOWN__','\x20{\x20display:\x20flex\x20!important;\x20align-items:\x20center\x20!important;\x20gap:\x208px\x20!important;\x20padding:\x208px\x20!important;\x20border-top:\x201px\x20solid\x20','data-mp-position-ready','addEventListener','\x20.mp-swatch-btn[data-active=\x22true\x22]\x20{\x20border:\x202px\x20solid\x20#FFFFFF\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#','[id*=\x22level-card\x22\x20i]','border-bottom-width','lTuaD','MOAzu','video\x20game\x20controller\x20gaming','.room-vote-down',',\x0a\x20\x20\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20textarea','money\x20mouth\x20face\x20rich\x20dollar\x20cash','TEPRj','handshake\x20deal\x20agreement','heart\x20on\x20fire\x20passion\x20love','ewNsU','\x20!important;\x20background-color:\x20','\x20.emoji-item','overflow-x','Close','data-message-type','CXbiR','length','AwsUf','uiLeJ','margin','__mpRoomEditToggleHandler22107','AFJZZ','align-items','smiling\x20face\x20with\x20sunglasses\x20cool','AirxE','unicode','downcast\x20face\x20with\x20sweat\x20tired','#CDB8F5','input[type=\x22text\x22],\x20input:not([type=\x22hidden\x22]):not([type=\x22color\x22]):not([type=\x22checkbox\x22]):not([type=\x22radio\x22]):not([type=\x22search\x22]),\x20textarea','border-bottom-right-radius','\x0a\x20\x20\x20\x20\x20\x20/*\x20Emoji\x20section\x20labels:\x20charcoal\x20on\x20white,\x20light\x20gray\x20on\x20charcoal.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-ios-faces-grid\x20>\x20div.mp-emoji-section-label.mp-emoji-section-label','from','nXETz','sparkles\x20shine\x20glitter\x20magic','DkFvK','data-mp-self-name','\x20+\x20*','):not(.mp-emoji-toggle),\x20#phone-chat\x20button:not([data-mp-rate]):not(.mp-swatch-btn):not(#','#navigation-toggle:not([data-mp-position-ready=\x22true\x22])\x20{\x20visibility:\x20hidden\x20!important;\x20}','[class*=\x22emoji\x22\x20i]','RRcPC','data-mp-xs','IscMm','BMcju','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}','flatMap','\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20-webkit-text-fill-color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20fill:\x20currentColor;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20\x22Pad\x20Chat\x22\x20and\x20the\x20Expand\x20/\x20Collapse\x20/\x20new-messages\x20buttons:\x20charcoal\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20text\x20and\x20outlines\x20on\x20the\x20charcoal\x20theme,\x20white\x20on\x20the\x20white\x20theme.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat#phone-pad-chat\x20>\x20header','\x0a\x0a\x20\x20\x20\x20\x20\x20/*\x20Scrollbars\x20are\x20hidden\x20only\x20on\x20this\x20script\x27s\x20own\x20menu\x20and\x20theme\x20panel.\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20(They\x20used\x20to\x20be\x20hidden\x20on\x20every\x20element\x20in\x20the\x20game.)\x20*/\x0a\x20\x20\x20\x20\x20\x20#bottom-nav,\x20#','upside\x20down\x20face\x20silly','HEADER','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x20background-clip:\x20border-box\x20!important;\x20-webkit-background-clip:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20@keyframes\x20mpPadLockPulse\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x200%,\x20100%\x20{\x20box-shadow:\x20inset\x200\x200\x204px\x20rgba(224,\x2072,\x2072,\x200.65),\x20inset\x200\x200\x209px\x20rgba(224,\x2072,\x2072,\x200.3),\x200\x200\x201px\x20rgba(224,\x2072,\x2072,\x200.12);\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x2050%\x20{\x20box-shadow:\x20inset\x200\x200\x208px\x20rgba(255,\x2065,\x2065,\x201),\x20inset\x200\x200\x2016px\x20rgba(224,\x2072,\x2072,\x200.65),\x200\x200\x203px\x20rgba(224,\x2072,\x2072,\x200.25);\x20}\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#pad-lock-button','SHOW_TEXT','\x20*:not([data-mp-pastel-name]),\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat#phone-pad-chat\x20[data-mp-pad-aux=\x22true\x22]','childElementCount','vRkRI','editing','0\x200\x203px\x20rgba(0,\x200,\x200,\x200.85)',';background:',',\x20#phone-pad-chat\x20textarea','grinning\x20face\x20smiling\x20eyes\x20happy\x20laugh','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-clip:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-background-clip:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20','JkITA','JBrZz','hot\x20dog\x20food','shield\x20guard','JEVHa','high\x20voltage\x20zap\x20lightning\x20bolt\x20electric','11026780CKqbGZ','jMGmU','transform','img','beaming\x20face\x20grinning\x20eyes\x20smile','data-mp-pastel-name','WubOc','broken\x20heart\x20heartbreak\x20sad','BDZFt','OStSB','fixed','):not(.mp-emoji-toggle),\x20.nav-button,\x20[role=\x22button\x22]:not(#','):hover','sQDKy','\x20{\x20border:\x200\x20!important;\x20border-radius:\x200\x20!important;\x20padding:\x2010px\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-form','snYDt','surfaceMode','getPropertyPriority','backhand\x20index\x20pointing\x20up','.mp-dance-button','Msgkd','data-recipient','),\x0a\x20\x20\x20\x20\x20\x20#bottom-nav',':hover,\x20#navigation-toggle','background','LPqQA','data-edit-mode','#phone-pad-chat\x20.mp-chat-log\x20>\x20.mp-whisper[data-player]','qMJBS','#F6D6D3','MYmVo',',\x20#top-hud\x20.hud-card,\x20#player-hud-card\x20.hud-card,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#currency-hud\x20button,\x20#phone-pad-chat\x20input','font','700','find','oAmkz','min-inline-size','XKzCU',',\x0a\x20\x20\x20\x20\x20\x20[data-mp-pastel-name=\x22',',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-pastel-name=\x22','currentSrc','#random-room-button','flex','166AjQwzA','split','Nemhs','🇺🇸\x20Made\x20by\x20PrøxyLAB','\x20.mp-swatch-btn\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20block\x20!important;\x20width:\x2018px\x20!important;\x20height:\x2018px\x20!important;\x20padding:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-radius:\x204px\x20!important;\x20border:\x202px\x20solid\x20#000000\x20!important;\x20cursor:\x20pointer\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#','vMORi',',\x20#current-room-panel\x20*','startsWith','winter','button,\x20.nav-button,\x20[role=\x22button\x22],\x20a','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#','aGuSI','style','children','#pad-spawn-hint','stopPropagation','hamster\x20face','1px',',\x20#places-panel\x20*','Maukg','#corner-tools-list','tApSZ','#phone-pad-chat\x20>\x20header','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20--mp-panel:\x20','paddingTop','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-top-width:\x200\x20!important;\x20margin-top:\x20-1px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-top-left-radius:\x200\x20!important;\x20border-top-right-radius:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20>\x20.mp-stacked-message.mp-whisper-message.mp-whisper-message:has(+\x20.mp-stacked-message.mp-whisper-message)','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x202px\x20solid\x20#E04848\x20!important;\x20outline:\x202px\x20solid\x20#E04848\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20outline-offset:\x200\x20!important;\x20box-shadow:\x200\x200\x2010px\x20#E04848,\x200\x200\x2020px\x20rgba(224,\x2072,\x2072,\x200.85)\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20>\x20header','mpLockedLeft','SQNzi','#181818','map','#E8B8A8','10002','.mp-speech','documentElement','toUpperCase','EiOhF','[id*=\x22overlay\x22\x20i]',':not(#edit-bar-title):not(#edit-bar-title\x20*)','swatch','pinched\x20fingers\x20italian\x20chef\x20kiss','translateY(0)','width','margin-bottom','lmao\x20rofl','otlUd','unamused\x20face\x20annoyed\x20side\x20eye','XuTfO','YMfAk','UIOeI','knboQ','Background:\x20','26780919VAXGgo','skull\x20and\x20crossbones\x20danger\x20poison\x20death','aria-label','reduce','0\x200\x208px\x208px','round','phone-pad-chat','Jvdgr','backhand\x20index\x20pointing\x20down','#F07818','\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20.mp-stacked-message.mp-whisper-message','#phone-pad-chat,\x20#phone-chat','jYiYm','rgba(46,\x20160,\x2067,\x200.22)','rgba(255,\x20255,\x20255,\x200.40)','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x200\x200\x203px\x20rgba(0,\x200,\x200,\x200.75)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Pad\x20chat\x20log\x20words\x20on\x20Glass:\x20a\x20very\x20slightly\x20stronger\x20black\x20glow.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20html\x20body\x20#phone-pad-chat','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20','#top-hud,\x20#currency-hud,\x20#player-hud-card,\x20#current-room-panel','JWWdh','mp-corner-tools-list-boot-hide','chinese','toString','#FFFFFF','[class*=\x22community\x22\x20i],\x20[class*=\x22event\x22\x20i],\x20[class*=\x22trade\x22\x20i],\x20[class*=\x22trading\x22\x20i]','JnWut','french','snake','lazy','.mp-emoji-grid\x20.mp-emoji-choice,\x20.mp-emoji-grid\x20button,\x20.mp-emoji-choice','border-top-width','grid-auto-rows','OZpqT','8px\x208px\x202px\x202px','oeECS','border-box','mp-color-input-hidden','null','IUCUB','ixoJs',';min-height:28px;',',\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack:has(>\x20.mp-stacked-message.mp-whisper-message)','textContent','\x20!important;\x20border-color:\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20The\x20line\x20between\x20the\x20accent\x20header\x20and\x20the\x20chat\x20body\x20stays\x20black.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20>\x20header','#navigation-toggle','KjAJG','accent','[id*=\x22edit-mode\x22\x20i],\x20[class*=\x22edit-mode\x22\x20i],\x20[id*=\x22editmode\x22\x20i],\x20[class*=\x22editmode\x22\x20i],\x20','JPrca','.mp-emoji-toggle','#phone-pad-chat\x20.mp-chat-log','hFpTF','fGxhB','data-editing','borderBottom','rOmjx','unicorn\x20face','),\x20#bottom-nav\x20a,\x20#corner-tools-toggle,\x20#phone-pad-chat\x20>\x20header,\x20#phone-pad-chat\x20button:not([data-mp-rate]):not(.mp-swatch-btn):not(#','cold\x20face\x20freezing\x20ice','removedNodes','\x20.is-active,\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','face\x20with\x20peeking\x20eye\x20peek\x20shy','background-size','2px','background-repeat','call\x20me\x20hand\x20shaka\x20hang\x20loose','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#2EA043\x20!important;\x20background-color:\x20#2EA043\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x20outline:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20',',\x20#phone-pad-chat\x20.mp-emoji-search-wrap\x20button','ODxnD','kjGLC','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20#000000\x20!important;\x20border-radius:\x208px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20input:not([type=\x22color\x22])','[role=\x22alert\x22]','\x20[aria-current=\x22page\x22],\x20#bottom-nav','honeybee\x20bee','important','face\x20with\x20medical\x20mask\x20sick','0\x200\x20','opacity','mpPlacedLeft','mp-background-rainbow-button','iWkdc','\x20i\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20transform:\x20scaleX(-1)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20transform-origin:\x20center\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20',':not([id*=\x22trade\x22\x20i]):not([class*=\x22trade\x22\x20i]):not([id*=\x22trade\x22\x20i]\x20*):not([id*=\x22trade\x22\x20i]\x20*):not([id*=\x22trading\x22\x20i]):not([class*=\x22trading\x22\x20i]):not([id*=\x22trading\x22\x20i]\x20*):not([id*=\x22trading\x22\x20i]\x20*)','score','-webkit-text-fill-color','#mp-perf-launcher','face\x20with\x20monocle\x20inspect\x20classy','face\x20with\x20tears\x20of\x20joy\x20laugh\x20crying\x20lol','mp-corner-tools-startup-guard','isConnected','[id*=\x22edit-mode\x22\x20i],\x20[class*=\x22edit-mode\x22\x20i],\x20[id*=\x22editmode\x22\x20i],\x20[class*=\x22editmode\x22\x20i],\x20[data-edit-mode=\x22true\x22],\x20[data-editing=\x22true\x22],\x20.editing,\x20.is-editing,\x20.edit-mode,\x20.mp-edit-mode','borderLeftWidth','GdUye','beer\x20mug\x20drink','face\x20with\x20rolling\x20eyes\x20eye\x20roll\x20whatever','sweat\x20droplets\x20splash\x20water','#pad-link-door','data-code','11px','AEoGy','hMUnq','keyup','setProperty','min(420px,\x20calc(100dvh\x20-\x2016px))','preventDefault','text-shadow','cxtEv','CCFKE','.mp-chat-log\x20.mp-whisper\x20button','closed','mp-nav-position-reopen','[class*=\x22overlay\x22\x20i]','fnMaX','thumbs\x20up\x20yes\x20good\x20like\x20ok','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]','):not(#','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20--mp-orange:\x20','mDWut','face\x20with\x20hand\x20over\x20mouth\x20oops\x20giggle','\x20svg,\x20#bottom-nav','nowrap','burrito\x20food','inline-flex','insertBefore','usableWidth','\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20','clapping\x20hands\x20clap\x20bravo','getElementById','\x20button.selected,\x20#bottom-nav','otmCh',':not([id*=\x22profile-preview\x22\x20i]):not([class*=\x22profile-preview\x22\x20i])','#A9D8F2','#corner-tools-toggle','.mp-whisper-stack','columns','#phone-pad-chat,\x20#phone-chat,\x20form,\x20.mp-chat-form','padding:2px\x207px;font-size:10px;border-radius:6px;border:1px\x20solid\x20#000000;color:','[id*=\x22editmode\x22\x20i]','miplanet_nav_position_v1','[class*=\x22notif\x22\x20i]','vFWqt','gradient','XXbFD','cow\x20face','outline-offset','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20','lzhFl','DqDst','fox\x20face',':focus,\x0a\x20\x20\x20\x20\x20\x20#current-room-panel\x20.room-vote-up','penguin','XSCPB','Psqie','rgba(106,\x20168,\x20232,\x200.22)',':focus,\x20#','rrAqV','#inventory-panel,\x20#inventory-panel\x20*,\x20#clothes-panel,\x20#clothes-panel\x20*','cdbwa','game\x20die\x20dice','\x20.nav-button,\x20#bottom-nav','rjjSq','frhki','display','mp-surface-divider','\x20*:not([data-mp-pastel-name])\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Normal\x20message\x20followed\x20by\x20a\x20whisper:\x20same\x20divider\x20the\x20game\x20draws\x20the\x20other\x20way\x20round.\x20*/\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20>\x20.mp-stacked-message:not(.mp-whisper-message):has(+\x20.mp-stacked-message.mp-whisper-message)','focus','sRqcR','mouseup','ezilM','mp-emoji-toggle','hSKKT','\x20!important;\x20text-shadow:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack.mp-whisper-stack','tIVby','\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Inside\x20the\x20emoji\x20picker\x20the\x20lines\x20stay\x20gray\x20on\x20white.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-emoji-cat-bar\x20button.mp-emoji-cat-pill','DGErX','AJbEv','box-sizing','.mp-bubble-speaker','#E07AA5','mousedown','oabzy','\x20*:not([data-mp-pastel-name]):not([data-mp-self-name=\x22true\x22])\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','aaDGr','[Night\x20Shift]\x20Another\x20copy\x20is\x20already\x20running\x20(','data-author','candy','Puzvk','min(420px,\x20calc(100vh\x20-\x2016px))','\x20[data-active=\x22true\x22],\x0a\x20\x20\x20\x20\x20\x20#bottom-nav','mMRcf','wXtTt','SkZKi','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20','.mp-whisper','[id*=\x22notif\x22\x20i]','birthday\x20cake\x20dessert','[contenteditable=\x22true\x22]','taco\x20food','wFJoY','is-active','0\x200\x203px\x20rgba(0,\x200,\x200,\x200.75)','yUnUm','getImageData','#phone-pad-chat\x20input:not([type=\x22search\x22]),\x20#phone-pad-chat\x20textarea,\x20#phone-chat\x20input:not([type=\x22search\x22]),\x20#phone-chat\x20textarea','\x20[role=\x22button\x22]:not(#','SWGPK','fPfMb','miplanet_emoji_support_v1','Pick\x20custom\x20color\x20from\x20color\x20wheel','buttonHeight',',\x20#phone-chat\x20input','Search...','All','.mp-emoji-search-wrap,\x20.mp-emoji-cat-bar,\x20.mp-ios-faces-grid','KMMxv','NBSim','VqKlk','\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20',',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-emoji-cat-bar\x20button','stroke','FyGDB','ZRbRO','__mpPlacementOffset','\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20','uae\x20emirates','NkhsF','stringify','Choose\x20a\x20custom\x20accent\x20color','background-image','parentNode','vdalx','[class*=\x22message\x22\x20i]','fpVJT','SVprB','MAcFb','2147483647','Pink','max-width','mouse\x20face','#clothes-panel','WbapV','lion\x20face','wukXo','camera\x20photo','balloon\x20party','::-webkit-scrollbar\x20{\x20display:\x20none\x20!important;\x20width:\x200\x20!important;\x20height:\x200\x20!important;\x20}\x0a\x0a\x20\x20\x20\x20\x20\x20/*\x20Pad\x20chat\x20and\x20emoji\x20picker:\x20a\x20real,\x20always-visible\x20scroll\x20bar\x20in\x20the\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20accent\x20color.\x20Chrome\x20and\x20Safari\x20use\x20the\x20custom\x20bar\x20below;\x20Firefox,\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20which\x20has\x20no\x20custom\x20bar,\x20uses\x20its\x20colored\x20standard\x20one.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log,\x20#phone-chat\x20.mp-chat-log,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[class*=\x22chat-log\x22\x20i],\x20#phone-chat\x20[class*=\x22chat-log\x22\x20i]\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20overflow-x:\x20hidden\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20overflow-y:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20@supports\x20not\x20selector(::-webkit-scrollbar)\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log,\x20#phone-chat\x20.mp-chat-log,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[class*=\x22chat-log\x22\x20i],\x20#phone-chat\x20[class*=\x22chat-log\x22\x20i],\x20.mp-ios-faces-grid\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20scrollbar-width:\x20thin\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20scrollbar-color:\x20','Nature','\x20.active,\x20#bottom-nav','[id*=\x22modal\x22\x20i]','phone-chat','HtBKp','2px\x20solid\x20#000000','uQJwY','pointerleave','mpCornerMenuSide','#player-hud-card','#navigation-toggle,\x20#mp-theme-nav-item,\x20#mp-theme-nav-btn,\x20#mp-theme-nav-panel,\x20#mp-theme-panel-close','mp-accent-rainbow-button','rgba(224,\x2072,\x2072,\x200.22)','lCGXZ','octopus','vJUOl','OGTeo','push',',\x20#player-hud-card','uhDuS','OAKhj','QruwI','remove','winking\x20face\x20with\x20tongue\x20crazy\x20playful','#places-panel','TeADV','AKLIa','customHex','#edit-items,\x20#edit-bar,\x20#edit-bar-header,\x20#edit-bar-title,\x20','YqrmA','nerd\x20face\x20glasses\x20geek','margin-left:auto;margin-right:4px;padding:3px\x208px;font-size:11px;font-weight:700;line-height:1.1;border-radius:6px;border:1px\x20solid\x20','[id*=\x22trade\x22\x20i]'];_hxa_0x18c4=function(){return _0x28d9b4;};return _hxa_0x18c4();}_hxa_0x39cb69();function _hxa_0x4324(_0x1c2b0b,_0x2f3499){_0x1c2b0b=_0x1c2b0b-0xfb;const _0x4004f9=_hxa_0x18c4();let _0x39cb69=_0x4004f9[_0x1c2b0b];return _0x39cb69;}function partNightShift(){const _0x26e349=_hxa_0x4324,_0x324afc={'yUnUm':_0x26e349(0x3e7),'oWaMB':function(_0x1d13dd,_0x845480){return _0x1d13dd(_0x845480);},'OrPqa':function(_0x58d1b,_0x50e484){return _0x58d1b/_0x50e484;},'IHInm':function(_0x3b2924,_0x49676b){return _0x3b2924*_0x49676b;},'SPhdx':function(_0x1a3e8f,_0x25ce9a){return _0x1a3e8f-_0x25ce9a;},'LGdQq':function(_0x3c5820,_0x304ef3){return _0x3c5820%_0x304ef3;},'Hamcf':function(_0x11d951,_0x3395de){return _0x11d951<_0x3395de;},'EIPUU':function(_0x287afa,_0x553a79){return _0x287afa<_0x553a79;},'PXBaC':function(_0xded516,_0x58415a){return _0xded516>_0x58415a;},'Uqvhh':function(_0x5504bc,_0x541e92){return _0x5504bc===_0x541e92;},'YqrmA':_0x26e349(0x67b),'NkhsF':function(_0x364b1b,_0xee5017){return _0x364b1b instanceof _0xee5017;},'xbizV':'bottom-nav','VdQMJ':function(_0x11abb6,_0xdf0c04){return _0x11abb6&_0xdf0c04;},'vaykb':function(_0x42d738,_0xf8ddb2){return _0x42d738&_0xf8ddb2;},'PjTSD':function(_0xfc178e,_0x11054a){return _0xfc178e%_0x11054a;},'GDdoq':_0x26e349(0x25f),'hvCqW':_0x26e349(0x4a1),'sEHmb':_0x26e349(0x215),'BDZFt':_0x26e349(0x494),'wdByS':function(_0x27380e,_0x550d74,_0x517b68,_0x1bae53){return _0x27380e(_0x550d74,_0x517b68,_0x1bae53);},'LawXP':_0x26e349(0x55b),'bLvzj':function(_0x217640,_0x4bb80c){return _0x217640(_0x4bb80c);},'ULCLX':function(_0x3e971f,_0x453048){return _0x3e971f+_0x453048;},'ANpkw':_0x26e349(0x604),'uOJBY':_0x26e349(0x637),'syMOe':function(_0x50deca,_0x4ab29b){return _0x50deca+_0x4ab29b;},'KWNLP':function(_0x3cadbc,_0xcd2d71){return _0x3cadbc+_0xcd2d71;},'BPbhv':function(_0x196fe5,_0x3ac7a1){return _0x196fe5(_0x3ac7a1);},'IlVoD':function(_0x2b3b4a,_0x2e606b){return _0x2b3b4a<_0x2e606b;},'ZPGae':function(_0x5b0e30,_0x3d2f35,_0x285580,_0x4e5a19){return _0x5b0e30(_0x3d2f35,_0x285580,_0x4e5a19);},'nCpUJ':_0x26e349(0x595),'ncBfP':_0x26e349(0x4dc),'AKLIa':function(_0x11ea7e,_0xa0aede,_0x44ce9c,_0x18ec05){return _0x11ea7e(_0xa0aede,_0x44ce9c,_0x18ec05);},'KRfBM':_0x26e349(0x67c),'dxfGl':_0x26e349(0x1a2),'JkITA':'border','khlZN':_0x26e349(0x598),'LHlWp':function(_0x423f4c,_0x1abb2b){return _0x423f4c-_0x1abb2b;},'DTOmY':function(_0x522061,_0x4c7b99){return _0x522061+_0x4c7b99;},'OTnko':function(_0x34cfdb,_0x233495){return _0x34cfdb!==_0x233495;},'BHlMx':_0x26e349(0x603),'SVprB':function(_0x2ffac3,_0x3ddd6d){return _0x2ffac3===_0x3ddd6d;},'jHdoW':'bottom','FyGDB':function(_0x1f2820){return _0x1f2820();},'oJIEQ':'overflow-y','JPrca':_0x26e349(0x3cd),'kuzUI':function(_0x3ce2be,_0x515448,_0x3f4a76,_0x632adc){return _0x3ce2be(_0x515448,_0x3f4a76,_0x632adc);},'ISyPM':function(_0x38c155,_0x26ca9e){return _0x38c155!==_0x26ca9e;},'sntmA':_0x26e349(0x6bf),'jurgt':'border-box','VtOpc':function(_0x3e70ce,_0x5527d8){return _0x3e70ce(_0x5527d8);},'GPvzR':function(_0x5b4116,_0x2f47c2){return _0x5b4116>=_0x2f47c2;},'jYiYm':function(_0x5bfb72,_0x4bf784){return _0x5bfb72(_0x4bf784);},'YFqpS':'corner-tools-list','dUrur':function(_0x108449,_0x3f68f8){return _0x108449+_0x3f68f8;},'OAKhj':function(_0x67bc69,_0x834b9a){return _0x67bc69-_0x834b9a;},'WphZf':function(_0x258007,_0x4481cf){return _0x258007>=_0x4481cf;},'QJodd':function(_0x3d9ae0,_0x339442){return _0x3d9ae0-_0x339442;},'mQIQw':'false','wigQP':'#corner-tools-toggle','AYjRQ':_0x26e349(0x289),'Crfem':_0x26e349(0x580),'vJRxe':_0x26e349(0x192),'oNNau':function(_0x395e35,_0x1853be){return _0x395e35 instanceof _0x1853be;},'JEVHa':function(_0x4206f4,_0x245969){return _0x4206f4 instanceof _0x245969;},'lTuaD':function(_0x4e46ab,_0x24709d){return _0x4e46ab||_0x24709d;},'SpuXM':'aria-hidden','IUCUB':function(_0x4a9df3,_0x342af3,_0x3b243d){return _0x4a9df3(_0x342af3,_0x3b243d);},'dlgvS':'display','kUIQp':_0x26e349(0x4ac),'UwcMr':'background-image','HvrSe':_0x26e349(0x41c),'cpMrR':'#242424','LFDGP':function(_0xfb8477,_0x4dec52,_0x24e373,_0x4873ce){return _0xfb8477(_0x4dec52,_0x24e373,_0x4873ce);},'vTXQH':function(_0x2a0ea8,_0x404924){return _0x2a0ea8(_0x404924);},'aGuSI':'corner-tools','GeUcf':_0x26e349(0x660),'XKzCU':_0x26e349(0x2f6),'wAyNI':function(_0x33165a,_0x324723,_0x4ce1d6,_0x49da72){return _0x33165a(_0x324723,_0x4ce1d6,_0x49da72);},'YMfAk':_0x26e349(0x4f2),'rxcHC':_0x26e349(0x724),'AFJZZ':_0x26e349(0x5f4),'IrTaE':function(_0x5d2f77,_0x2ae94e){return _0x5d2f77!==_0x2ae94e;},'rrAqV':function(_0x579772){return _0x579772();},'wukXo':function(_0x5f55bb,_0x2f0221){return _0x5f55bb&&_0x2f0221;},'BMcju':function(_0x133520,_0x3489a3){return _0x133520(_0x3489a3);},'ShUqz':'Themes','EbRlS':_0x26e349(0x6fc),'IaBXS':'White','EQhKY':'glass','LcVjv':_0x26e349(0x2a0),'QqRlc':_0x26e349(0x204),'DeZJK':_0x26e349(0x6cf),'hoUse':_0x26e349(0x370),'gnBZG':_0x26e349(0x465),'BIeOR':_0x26e349(0x487),'avIsb':'sans-serif','wZLQd':'button,\x20input[type=\x22submit\x22]','reefa':function(_0x2c9644,_0x2ab2be){return _0x2c9644===_0x2ab2be;},'HDjxT':function(_0x50c92a,_0x2964da){return _0x50c92a instanceof _0x2964da;},'vRpvD':_0x26e349(0x2de),'ylcId':_0x26e349(0x60b),'aZxjc':function(_0x18456c,_0x3d9de0){return _0x18456c-_0x3d9de0;},'JBrZz':function(_0x40e272,_0xeb8a45){return _0x40e272-_0xeb8a45;},'kLMGH':function(_0x3f6580,_0x284de0){return _0x3f6580!==_0x284de0;},'kjGLC':'left','mNqIZ':_0x26e349(0x2d8),'FKlxi':'min-height','bUipi':function(_0x19410c){return _0x19410c();},'GzvPe':_0x26e349(0x479),'XFvwo':function(_0x1fe192,_0x3dc77c,_0x2ae8ab,_0x15edb9){return _0x1fe192(_0x3dc77c,_0x2ae8ab,_0x15edb9);},'HIXDo':_0x26e349(0x275),'lJunp':'z-index','uEqsd':function(_0x5ad7eb){return _0x5ad7eb();},'loYzc':function(_0xd75a05,_0x103239){return _0xd75a05(_0x103239);},'gSZmo':function(_0x36cafd,_0x2ea59f){return _0x36cafd===_0x2ea59f;},'JIgng':function(_0x410327,_0x248505){return _0x410327+_0x248505;},'gJylW':'Tab','jMGmU':function(_0x5ceb96,_0x311d39){return _0x5ceb96===_0x311d39;},'NeeOU':'.mp-bubble.mp-message-stack','cxtEv':function(_0xf39549){return _0xf39549();},'PfIHz':function(_0x4a3504,_0x245684){return _0x4a3504||_0x245684;},'OMvUM':function(_0x395069,_0x2b11ba){return _0x395069*_0x2b11ba;},'FPlGK':function(_0x8babe9,_0x16be8c){return _0x8babe9-_0x16be8c;},'BgkJA':_0x26e349(0x421),'KNkHW':function(_0x313fd7,_0x1be6c8,_0x5477ee){return _0x313fd7(_0x1be6c8,_0x5477ee);},'FDwRR':function(_0x534e09,_0x1c7b4e){return _0x534e09!==_0x1c7b4e;},'HWWtv':function(_0x54ea79,_0x2dd134){return _0x54ea79(_0x2dd134);},'GYMxF':_0x26e349(0x4b6),'kfIrU':function(_0x46f2a5,_0x344178){return _0x46f2a5(_0x344178);},'pSatY':function(_0x770b7d,_0x19df37,_0xda390d,_0x2a3b80){return _0x770b7d(_0x19df37,_0xda390d,_0x2a3b80);},'NZSiT':'button,\x20[role=\x22button\x22],\x20a,\x20.menu-item','LjGUH':_0x26e349(0x71a),'rjjSq':'border-color','yzqrr':function(_0x47e35a,_0x18e4c9,_0x48a0cc,_0x499045){return _0x47e35a(_0x18e4c9,_0x48a0cc,_0x499045);},'UIJYq':_0x26e349(0x570),'AkAkv':'calc(100vh\x20-\x2016px)','UaFrr':function(_0x4f1d5f,_0x45cb3b,_0x25e421,_0x3110e2){return _0x4f1d5f(_0x45cb3b,_0x25e421,_0x3110e2);},'Seslu':_0x26e349(0x320),'lBMXh':_0x26e349(0x338),'ZnZxw':_0x26e349(0x425),'LfkKd':_0x26e349(0x2e1),'RMwci':_0x26e349(0x6ec),'BSDyd':_0x26e349(0x210),'mtAyR':_0x26e349(0x59b),'OaZPU':_0x26e349(0x672),'Ufpbu':function(_0x59ea65,_0x18742e){return _0x59ea65>_0x18742e;},'OStSB':_0x26e349(0x519),'hkNiK':'miplanet-dark-mode-test','PNOIm':_0x26e349(0x5c8),'MzUyU':'rgba(240,\x20120,\x2024,\x200.22)','VqUaS':'#F5BC8C','zGveD':'Red','MYmVo':_0x26e349(0x564),'XGtMZ':_0x26e349(0x54e),'WVvnm':_0x26e349(0x514),'QIVKh':'rgba(224,\x20122,\x20165,\x200.22)','ROTXC':_0x26e349(0x690),'tbDBI':'#E0E0E0','dkgOW':_0x26e349(0x5d2),'bXpex':':not(.mp-whisper-reply):not(.mp-whisper\x20button):not(.mp-whisper-target\x20button)','VbQsE':_0x26e349(0x2d7),'VWLHy':_0x26e349(0x708),'lZmzU':_0x26e349(0x351),'xyIut':_0x26e349(0x6af),'ZjTyI':_0x26e349(0x4e4),'UTFVB':':not([id*=\x22profile-preview\x22\x20i]\x20*):not([class*=\x22profile-preview\x22\x20i]\x20*)','FVuuC':_0x26e349(0x437),'VpvQb':'snow','yOdig':_0x26e349(0x5b7),'ewNsU':'#inventory-panel','MiZco':_0x26e349(0x194),'hKcHX':_0x26e349(0x175),'GgGqZ':'[data-edit-mode=\x22true\x22]','ZFDOB':_0x26e349(0x6d6),'EXLVt':_0x26e349(0x201),'MJBMV':_0x26e349(0x1ed),'DKRPT':'#hud-level','fcdTY':_0x26e349(0x3bf),'AGGOr':_0x26e349(0x47a),'clsHt':_0x26e349(0x28f),'Dvsbw':_0x26e349(0x643),'ifWPI':_0x26e349(0x4bc),'EQWRp':'.mp-emoji-picker','SuOKN':'.emoji-panel','kxfos':'#phone-pad-chat\x20.mp-emoji-picker','fhWem':'#phone-pad-chat\x20.mp-emoji-panel','ZttMV':_0x26e349(0x623),'DkFvK':'.mp-say','mMRcf':'#top-hud\x20.hud-card','MEQFh':_0x26e349(0x29a),'WpWeD':_0x26e349(0x2ef),'fnMaX':_0x26e349(0x68b),'jbMFn':_0x26e349(0x54f),'KMMxv':_0x26e349(0x2b3),'WRucH':_0x26e349(0x42e),'HuGqD':'#player-hud-group','VbkxR':_0x26e349(0x14f),'fPfMb':_0x26e349(0x5aa),'PGtip':'click','CEjxB':_0x26e349(0x474),'EZmoL':_0x26e349(0x348),'ODxnD':'[class*=\x22popup\x22\x20i]','TFBSW':_0x26e349(0x282),'emgcu':_0x26e349(0x1ca),'hkCXJ':'#corner-tools','dgRnm':'#phone-pad-chat','zvfxB':_0x26e349(0x2cf),'dUkfq':_0x26e349(0x6fa),'CHXrq':_0x26e349(0x4cb),'HJuRM':'grinning\x20face\x20sweat\x20nervous\x20laugh','CykLO':_0x26e349(0x13f),'HxVLZ':'face\x20with\x20tongue\x20playful','Atioq':_0x26e349(0x2e2),'GMdTn':_0x26e349(0x3c6),'GksCW':_0x26e349(0x49f),'izBsx':_0x26e349(0x5f2),'abStJ':_0x26e349(0x4c0),'MSRLT':_0x26e349(0x243),'RRcPC':'face\x20with\x20head\x20bandage\x20hurt\x20injured','RalZx':'nauseated\x20face\x20sick\x20green','WXDTc':'face\x20with\x20crossed\x20out\x20eyes\x20dizzy\x20knocked\x20out','QFmxq':'face\x20with\x20spiral\x20eyes\x20dizzy\x20confused','sqRmu':'partying\x20face\x20party\x20birthday\x20celebration','QpChS':_0x26e349(0x202),'tyilc':_0x26e349(0x108),'qeypE':'face\x20screaming\x20in\x20fear\x20scream\x20scared\x20horror','JBjbQ':_0x26e349(0x176),'cdbwa':'face\x20with\x20steam\x20from\x20nose\x20mad\x20hmph','YcDPt':'angry\x20face\x20with\x20horns\x20devil\x20evil\x20demon','YxzSQ':_0x26e349(0x464),'gcVAK':_0x26e349(0x2c8),'FkZFh':_0x26e349(0x157),'Maukg':_0x26e349(0x57e),'dWRtZ':'two\x20hearts\x20love','hQEqm':'heart\x20with\x20arrow\x20cupid\x20love','IABca':_0x26e349(0x3c8),'XSCPB':_0x26e349(0x11a),'dgAOm':'sign\x20of\x20the\x20horns\x20metal\x20rock','RTgUk':'index\x20pointing\x20up','OGTeo':_0x26e349(0x57c),'KJFcy':'waving\x20hand\x20hello\x20bye\x20wave','Uzhgn':_0x26e349(0x550),'JWWdh':_0x26e349(0x553),'VIyJE':_0x26e349(0x14e),'KLqfZ':_0x26e349(0x4f8),'RzfPL':_0x26e349(0x634),'LmiOO':_0x26e349(0x527),'JOyCf':'steaming\x20bowl\x20ramen\x20noodles','GndWh':_0x26e349(0x310),'WzaiO':_0x26e349(0x4bf),'otlUd':'party\x20popper\x20celebration\x20tada','MuKHI':_0x26e349(0x706),'NnPQL':_0x26e349(0x3c3),'sscxo':_0x26e349(0x500),'LeLxO':_0x26e349(0x6f0),'frhki':_0x26e349(0x401),'SkZKi':'food','nwFFq':_0x26e349(0x531),'znrqn':_0x26e349(0x47c),'Puzvk':'japanese','qQAXe':_0x26e349(0x1e0),'HdIIc':_0x26e349(0x37e),'AnXCE':_0x26e349(0x48e),'HjFWr':_0x26e349(0x561),'PcZOZ':_0x26e349(0x5f1),'ZFqfg':_0x26e349(0x4b7),'fGpLP':_0x26e349(0x417),'IZAKh':_0x26e349(0x368),'snYDt':_0x26e349(0x41e),'ZSirG':function(_0x869770){return _0x869770();}};((()=>{'use strict';const _0x54b7d9=_0x26e349,_0x25c293={'trBTr':function(_0x2fd179,_0x5824a8,_0x3e48fa,_0x15b46b){return _0x2fd179(_0x5824a8,_0x3e48fa,_0x15b46b);},'sQDKy':function(_0x38dba5,_0x5c214b){return _0x38dba5+_0x5c214b;},'fpVJT':function(_0x560c7d,_0x37ff1a){return _0x560c7d-_0x37ff1a;},'vJUOl':'custom','QlFAA':function(_0xf76f1f,_0x5b9c09){return _0xf76f1f>_0x5b9c09;},'iWkdc':function(_0x561150,_0x310fdf){const _0x4343a1=_hxa_0x4324;return _0x324afc[_0x4343a1(0x70f)](_0x561150,_0x310fdf);},'NIDdo':_0x54b7d9(0x193),'BmXDc':_0x54b7d9(0x487),'MONFP':function(_0x1f1198,_0x47f40f){return _0x1f1198>=_0x47f40f;},'VGCxX':function(_0x5b12a7,_0x31375c){return _0x324afc['OrPqa'](_0x5b12a7,_0x31375c);},'lCGXZ':function(_0x4f38c7,_0x2156b0){return _0x4f38c7===_0x2156b0;},'nltcg':function(_0x47a504,_0x33a907){return _0x47a504===_0x33a907;},'cOcbZ':function(_0x471c32,_0x80ff1d){return _0x324afc['FPlGK'](_0x471c32,_0x80ff1d);},'MNjab':function(_0x1b12b2,_0x11f4cd){const _0x472984=_0x54b7d9;return _0x324afc[_0x472984(0x673)](_0x1b12b2,_0x11f4cd);},'hFyft':function(_0x1adb6a,_0x131aee){return _0x1adb6a(_0x131aee);},'TEPRj':function(_0x4c693a,_0x3c8e96){return _0x324afc['KWNLP'](_0x4c693a,_0x3c8e96);},'XcvIQ':function(_0x19df4b,_0x1a6a26,_0x3bef2d){return _0x19df4b(_0x1a6a26,_0x3bef2d);},'nGbXo':_0x324afc[_0x54b7d9(0x6b7)],'QiGDk':'#FFFFFF','uQJwY':function(_0x26515f,_0x442640){return _0x26515f===_0x442640;},'SWGPK':function(_0x21237b,_0x7a84d){return _0x324afc['PXBaC'](_0x21237b,_0x7a84d);},'MTivD':function(_0xca15a3,_0x2cc35c,_0x5a58ce){const _0x53f810=_0x54b7d9;return _0x324afc[_0x53f810(0x299)](_0xca15a3,_0x2cc35c,_0x5a58ce);},'KNpah':function(_0xb37269,_0x396d04){return _0xb37269===_0x396d04;},'yeZSF':function(_0x53a7d2,_0x2d7ad6){return _0x53a7d2===_0x2d7ad6;},'tApSZ':_0x54b7d9(0x13c),'jQwUZ':'data-mp-xs','VeiMl':_0x54b7d9(0x1a9),'oFEMq':function(_0x4c884d,_0x2c94b6){return _0x4c884d(_0x2c94b6);},'fDlPb':'[data-edit-mode=\x22true\x22],\x20[data-editing=\x22true\x22],\x20.editing,\x20.is-editing,\x20.edit-mode,\x20.mp-edit-mode','nnrQd':_0x54b7d9(0x6c4),'pPSlb':'#places-panel,\x20#corner-tools,\x20[id*=\x22pad-\x22\x20i]','otmCh':function(_0x4f33fb,_0x12240a){return _0x4f33fb(_0x12240a);},'OeWdF':_0x54b7d9(0x3f8),'PMYiM':_0x54b7d9(0x21f),'wFJoY':function(_0x2c86a2,_0x57072e){return _0x2c86a2===_0x57072e;},'OoQtn':function(_0x432f30,_0x552941){return _0x432f30!==_0x552941;},'INmkt':function(_0x1664d4,_0x447061){return _0x324afc['FDwRR'](_0x1664d4,_0x447061);},'MAUQN':_0x54b7d9(0xff),'yRuqN':'down','BCfOp':_0x54b7d9(0x2c5),'hsjcg':_0x54b7d9(0x37c),'HtnYc':_0x54b7d9(0x6fa),'zYzjh':function(_0x50a21d,_0x1a9a3b,_0x3674c4){return _0x50a21d(_0x1a9a3b,_0x3674c4);},'wXtTt':_0x54b7d9(0x22e),'rXfdl':function(_0x217514,_0xc1a5b4){return _0x217514(_0xc1a5b4);},'oUdxh':function(_0x1c78d9,_0x38e9a7){return _0x1c78d9!==_0x38e9a7;},'cMLia':'span','nYzQV':function(_0x126a11,_0x5778b7){return _0x324afc['HWWtv'](_0x126a11,_0x5778b7);},'uiLeJ':function(_0x2b3505){return _0x2b3505();},'XsQcJ':'data-mp-title-host','SKkGa':_0x324afc['GYMxF'],'sRqcR':function(_0x4c738f,_0x238677){return _0x4c738f(_0x238677);},'xICht':_0x54b7d9(0x438),'AirxE':function(_0x47b662,_0x2b62ba){const _0x4358c4=_0x54b7d9;return _0x324afc[_0x4358c4(0x5f6)](_0x47b662,_0x2b62ba);},'GCANI':function(_0x2bc62d,_0x1828a3){return _0x2bc62d instanceof _0x1828a3;},'otobe':'top-bottom-v2','cSnHh':_0x54b7d9(0x469),'juLAr':function(_0x213797,_0x4f4ab1){return _0x213797<_0x4f4ab1;},'dZNBP':function(_0x50b8e8,_0x5013cd){return _0x50b8e8/_0x5013cd;},'Ktint':function(_0x30b159,_0x24b354){return _0x30b159+_0x24b354;},'wmcMU':function(_0x2fddb3,_0xf713ff){return _0x324afc['vTXQH'](_0x2fddb3,_0xf713ff);},'TZFsJ':'img','PvVVV':function(_0x3ed44f){return _0x3ed44f();},'cOuTo':function(_0x46c05b,_0x95a5fa){return _0x46c05b/_0x95a5fa;},'qGpaK':function(_0x40816c,_0x40bb0c){return _0x40816c-_0x40bb0c;},'AJbEv':function(_0x38f20b,_0x2605a1,_0x2c3c11,_0x4ccae8){return _0x38f20b(_0x2605a1,_0x2c3c11,_0x4ccae8);},'OvGos':_0x54b7d9(0x485),'rahNa':function(_0x8e93cc,_0x3a0ada,_0x1cc184,_0xa31acb){return _0x8e93cc(_0x3a0ada,_0x1cc184,_0xa31acb);},'thtfD':_0x54b7d9(0x2b3),'PvsaR':_0x324afc[_0x54b7d9(0x1f6)],'kvWMi':_0x54b7d9(0x68b),'rhArL':_0x54b7d9(0x25f),'lsjIw':function(_0xf0818d,_0xa13d06,_0x3db93b){return _0xf0818d(_0xa13d06,_0x3db93b);},'iGXfz':_0x324afc['dlgvS'],'JQKWs':_0x54b7d9(0x195),'OYUwu':_0x54b7d9(0x3d4),'nFwqi':_0x54b7d9(0x4cf),'eKpIU':_0x54b7d9(0x481),'AEoGy':'max-content','NDrkN':function(_0x20588d,_0x246690,_0x23061c,_0x4aff0b){const _0x4ee49c=_0x54b7d9;return _0x324afc[_0x4ee49c(0x37a)](_0x20588d,_0x246690,_0x23061c,_0x4aff0b);},'nXETz':function(_0x3e52a6,_0x517b13,_0x4518fd,_0x33c3d2){return _0x3e52a6(_0x517b13,_0x4518fd,_0x33c3d2);},'CwGJk':_0x54b7d9(0x70d),'jXNnE':_0x54b7d9(0x54f),'NQPjl':function(_0x2f3aad,_0x28dc70){return _0x2f3aad(_0x28dc70);},'WsYJM':_0x324afc['NZSiT'],'IElSM':function(_0x66f28a,_0x2b0760){return _0x66f28a(_0x2b0760);},'LeQfF':_0x324afc[_0x54b7d9(0x707)],'bpvih':'right','RNgoH':_0x54b7d9(0x2bf),'VCsXb':function(_0x5172bb,_0x2de149,_0xe5c3d0,_0x339318){return _0x5172bb(_0x2de149,_0xe5c3d0,_0x339318);},'GMuQw':function(_0x1beff8,_0x103360){return _0x1beff8&&_0x103360;},'JidMS':'style','ntjnt':_0x54b7d9(0x595),'ebeBE':function(_0x174314,_0x2d05b1){return _0x174314 instanceof _0x2d05b1;},'DITOw':_0x324afc[_0x54b7d9(0x1bc)],'whcXj':'#corner-tools-toggle','WkqGv':function(_0x4a319c,_0x2c2458,_0x53e1f8,_0x8f7d3e){return _0x4a319c(_0x2c2458,_0x53e1f8,_0x8f7d3e);},'jmoep':_0x54b7d9(0x41c),'koDtt':_0x54b7d9(0x546),'bgZtB':function(_0x11f78e,_0xaa9b1b){return _0x11f78e(_0xaa9b1b);},'xvrYJ':'background-color','QltOw':_0x54b7d9(0x4cb),'haaQG':_0x324afc[_0x54b7d9(0x502)],'wdFBn':_0x54b7d9(0x658),'Nemhs':function(_0x2bc360,_0x420360,_0x308979,_0x16ff32){return _0x324afc['ZPGae'](_0x2bc360,_0x420360,_0x308979,_0x16ff32);},'MuajB':function(_0x478bc2,_0x126f8c,_0x11a945,_0x10370d){const _0x384ea3=_0x54b7d9;return _0x324afc[_0x384ea3(0x187)](_0x478bc2,_0x126f8c,_0x11a945,_0x10370d);},'FsBeG':_0x54b7d9(0x352),'XtMAV':'#242424','VAokC':function(_0x4e6bee){return _0x4e6bee();},'LkRUX':',\x0a\x20\x20\x20\x20\x20\x20','kRmBa':'transparent','fccpF':function(_0x4e84ab){return _0x4e84ab();},'aecqh':_0x54b7d9(0x19e),'ZXgAd':_0x54b7d9(0x339),'NMosl':_0x54b7d9(0x207),'TElTq':_0x54b7d9(0x375),'trkLv':_0x324afc['UIJYq'],'SRspw':_0x54b7d9(0x3aa),'ooiPc':'#settings-button','YFZUE':function(_0x2559f3,_0x3ae15b){return _0x2559f3||_0x3ae15b;},'HCkZW':function(_0x5c24db,_0x2a2d0a,_0x2a674b){const _0x52ecda=_0x54b7d9;return _0x324afc[_0x52ecda(0x299)](_0x5c24db,_0x2a2d0a,_0x2a674b);},'pxfAR':function(_0x273958){return _0x273958();},'ZlLgc':'visibility','yFOig':_0x54b7d9(0x4af),'aSyFt':_0x54b7d9(0x604),'OKhiu':function(_0x575fb3,_0xe86323,_0x97f219,_0x190601){return _0x575fb3(_0xe86323,_0x97f219,_0x190601);},'MOAzu':function(_0x318bc3,_0x46198b){return _0x318bc3-_0x46198b;},'Ybtnd':function(_0x445b52,_0x4053b6){return _0x445b52/_0x4053b6;},'ezilM':function(_0x3e224a,_0x4694ba){return _0x3e224a/_0x4694ba;},'nqRWQ':function(_0xf37102,_0x13702f,_0x2be0d3,_0x21c914){return _0xf37102(_0x13702f,_0x2be0d3,_0x21c914);},'tbzHr':function(_0x5dd55a,_0x24166e,_0x5f5d35,_0x512f6e){return _0x5dd55a(_0x24166e,_0x5f5d35,_0x512f6e);},'oWchT':_0x324afc[_0x54b7d9(0x119)],'vRkRI':_0x54b7d9(0x5b2),'jdLcV':_0x54b7d9(0x130),'DHQoC':function(_0x3e0f89,_0x3c2657,_0x9f3dba,_0x5eb68e){const _0x5e7e23=_0x54b7d9;return _0x324afc[_0x5e7e23(0x659)](_0x3e0f89,_0x3c2657,_0x9f3dba,_0x5eb68e);},'lzhFl':function(_0x57f642,_0xacc7b7){return _0x57f642!==_0xacc7b7;},'wiioI':'false','YbDCI':_0x54b7d9(0x66c),'eQCwi':_0x324afc[_0x54b7d9(0x6e9)],'xzKfb':_0x324afc['lBMXh'],'wocEo':_0x54b7d9(0x4c4),'zFWfP':_0x324afc[_0x54b7d9(0x1ee)],'oqbeH':_0x54b7d9(0x645),'NBYAq':'translateY(-5px)','hSKKT':_0x54b7d9(0x586),'NbMpl':'2147483647','pfkco':_0x54b7d9(0x4ac),'vFWqt':function(_0x2e262b){return _0x2e262b();},'HxBzU':function(_0x26d23a,_0x11c5f9){return _0x26d23a!==_0x11c5f9;},'YPfuA':function(_0x360052,_0x3e8050){return _0x360052!==_0x3e8050;},'elnQw':_0x54b7d9(0x465),'AqXXM':function(_0x4c36c7){return _0x4c36c7();},'vMORi':'room-locked','EiOhF':_0x54b7d9(0x4f2),'VWhFw':_0x54b7d9(0x583),'NCefU':'#pad-lock-button,\x20button[id*=\x22pad-lock\x22\x20i],\x20[role=\x22button\x22][id*=\x22pad-lock\x22\x20i]','okcGh':function(_0x37a917,_0x399599){return _0x37a917(_0x399599);},'hhQRE':_0x54b7d9(0x46c),'CAFLs':_0x324afc['LfkKd'],'gtFwK':function(_0x260b9c,_0x574ddd){return _0x260b9c<_0x574ddd;},'QqrTN':function(_0x30d9f9,_0x4650c3){return _0x30d9f9+_0x4650c3;},'JjZaL':function(_0x58f46c,_0x60dc87){return _0x58f46c===_0x60dc87;},'PBehc':_0x54b7d9(0x656),'tYKpo':'pointerdown','tgYpa':_0x324afc['RMwci'],'jbWQL':_0x54b7d9(0x22f),'aWUoJ':'div','aVWDm':_0x54b7d9(0x171),'mGpct':_0x54b7d9(0x535),'GPypq':_0x324afc['BSDyd'],'RYdXV':_0x54b7d9(0x6b0),'zoXTj':'mp-ios-faces-grid','ngHqV':_0x324afc['mtAyR'],'evlWy':'nature','MQxCX':_0x54b7d9(0x558),'qLYeT':_0x54b7d9(0x2af),'Psqie':'Objects','KjAJG':_0x54b7d9(0x593),'bFDXY':_0x54b7d9(0x334),'ENHRf':_0x54b7d9(0x1e7),'HQWSG':_0x54b7d9(0x42e),'VnRTo':_0x324afc[_0x54b7d9(0x1ec)],'vKNNB':_0x54b7d9(0x308),'peLJh':_0x54b7d9(0x406),'tRPZJ':_0x54b7d9(0x354),'NlfqH':function(_0x41f96f,_0x38845c,_0xd7e362,_0x34d5b6){return _0x41f96f(_0x38845c,_0xd7e362,_0x34d5b6);},'Jvdgr':_0x54b7d9(0x1f8),'mDWut':function(_0x557f3a){return _0x557f3a();},'DYTuc':'5px\x208px','zQuSk':function(_0x45a665,_0x42ae82,_0x7b56c2,_0x5d2643){const _0xc46b10=_0x54b7d9;return _0x324afc[_0xc46b10(0x25e)](_0x45a665,_0x42ae82,_0x7b56c2,_0x5d2643);},'EBCJN':_0x54b7d9(0x27a),'sqCwA':function(_0x1d15e2,_0x1d2c13,_0x25aaa7,_0x265867){return _0x1d15e2(_0x1d2c13,_0x25aaa7,_0x265867);},'UnihJ':_0x324afc[_0x54b7d9(0x632)],'AwsUf':_0x54b7d9(0x215),'hUYlq':_0x54b7d9(0x6aa),'iXIDo':function(_0x4a074f,_0x3019f2){return _0x4a074f!==_0x3019f2;},'OdJxo':function(_0x5bd134,_0x193ca5){const _0x2b0742=_0x54b7d9;return _0x324afc[_0x2b0742(0x3ec)](_0x5bd134,_0x193ca5);},'WEjwc':_0x54b7d9(0x494),'Oiqmk':_0x54b7d9(0x6e6),'yRIXm':_0x54b7d9(0x6f9),'kWSZd':function(_0x12ab97,_0x1ff67b){const _0x17b02b=_0x54b7d9;return _0x324afc[_0x17b02b(0x67d)](_0x12ab97,_0x1ff67b);},'wySiL':function(_0x50460f,_0x2a4711){return _0x50460f instanceof _0x2a4711;},'oKXmF':function(_0x195e01,_0x297844){return _0x195e01(_0x297844);},'JBWAL':_0x54b7d9(0x373),'mofZJ':function(_0x4b4461,_0x45b40e){return _0x4b4461===_0x45b40e;},'mjSwa':_0x54b7d9(0x368),'wtCQr':function(_0x5f0f41,_0x5eb442){return _0x5f0f41===_0x5eb442;},'joySR':_0x54b7d9(0x33e)};if(!/(^|\.)miplanetgame\.com$/i['test'](location[_0x54b7d9(0x39f)]))return;if(document['documentElement'][_0x54b7d9(0x664)][_0x54b7d9(0x319)]){console[_0x54b7d9(0x242)](_0x324afc[_0x54b7d9(0x40d)]+document[_0x54b7d9(0x451)][_0x54b7d9(0x664)][_0x54b7d9(0x319)]+');\x20this\x20copy\x20is\x20not\x20starting.\x20Disable\x20the\x20extra\x20copy\x20in\x20your\x20userscript\x20manager.');return;}document[_0x54b7d9(0x451)][_0x54b7d9(0x664)][_0x54b7d9(0x319)]=_0x54b7d9(0x1fe);const _0x1d0176=_0x324afc[_0x54b7d9(0x69d)];((()=>{const _0x5846fc=_0x54b7d9,_0x1ecc7b=document[_0x5846fc(0x729)]||document['documentElement'];if(!_0x1ecc7b||document['getElementById'](_0x1d0176))return;const _0x1a0749=document[_0x5846fc(0x1a4)](_0x5846fc(0x43b));_0x1a0749['id']=_0x1d0176,_0x1a0749['textContent']=_0x324afc[_0x5846fc(0x52b)],_0x1ecc7b['appendChild'](_0x1a0749);})());const _0x370e64=_0x54b7d9(0x609),_0x248038=_0x54b7d9(0x718),_0xce46fb='mp-theme-nav-panel',_0x1aba45=_0x54b7d9(0x697),_0x4a49d7=_0x54b7d9(0x35b),_0x10b6e5='mp-background-color-input',_0x244e70=_0x54b7d9(0x4b1),_0x3dd316=_0x54b7d9(0x563),_0x4ee6d0=_0x324afc['PNOIm'],_0x3811c9=_0x54b7d9(0x4ec),_0xf6b9f4='miplanet_nav_left_card_dims_v1',_0xa10647=0x45,_0x34afe5=_0x54b7d9(0x5ed),_0x400a09=0x2b,_0x487b71=0x1,_0x3429ec='miplanet_nav_closed_v2',_0x597454='mp-nav-position-controls',_0x42e76b=_0x54b7d9(0x4d0),_0x10ba03=new WeakMap(),_0x1674ef={'orange':{'label':'Orange','accent':_0x54b7d9(0x46c),'hoverTint':_0x324afc['MzUyU'],'selfName':_0x324afc[_0x54b7d9(0x138)]},'red':{'label':_0x324afc[_0x54b7d9(0x675)],'accent':'#E04848','hoverTint':_0x324afc[_0x54b7d9(0x422)],'selfName':_0x54b7d9(0x102)},'blue':{'label':'Blue','accent':_0x54b7d9(0x615),'hoverTint':_0x54b7d9(0x4fb),'selfName':'#B9D8F7'},'green':{'label':'Green','accent':_0x54b7d9(0x13d),'hoverTint':_0x54b7d9(0x470),'selfName':'#9FD8B8'},'purple':{'label':_0x54b7d9(0x57d),'accent':_0x54b7d9(0x71e),'hoverTint':'rgba(139,\x2092,\x20246,\x200.22)','selfName':_0x54b7d9(0x391)},'pink':{'label':_0x324afc[_0x54b7d9(0x165)],'accent':_0x324afc[_0x54b7d9(0x31b)],'hoverTint':_0x324afc['QIVKh'],'selfName':_0x54b7d9(0x5be)},'amber':{'label':'Amber','accent':_0x54b7d9(0x2ab),'hoverTint':_0x54b7d9(0x6cd),'selfName':_0x54b7d9(0x6f1)},'charcoal':{'label':_0x54b7d9(0x616),'accent':_0x54b7d9(0x44c),'hoverTint':_0x324afc[_0x54b7d9(0x700)],'selfName':_0x324afc['tbDBI']}},_0x2e5093=_0x4cf3b3=>{const _0x5d6ff8=_0x54b7d9,_0x5b4ab7=(_0x4cf3b3||'')[_0x5d6ff8(0x19a)]('#','')['trim']();if(!/^[0-9a-fA-F]{6}$/['test'](_0x5b4ab7))return{'r':0xf0,'g':0x78,'b':0x18};return{'r':parseInt(_0x5b4ab7[_0x5d6ff8(0x13a)](0x0,0x2),0x10),'g':parseInt(_0x5b4ab7[_0x5d6ff8(0x13a)](0x2,0x4),0x10),'b':parseInt(_0x5b4ab7['slice'](0x4,0x6),0x10)};},_0x517e05=(_0x397d9e,_0xc2dc68,_0x286711)=>{const _0x38511d=_0x54b7d9,_0x5881c0=_0x4c00bf=>Math['max'](0x0,Math[_0x38511d(0x5e1)](0xff,Math[_0x38511d(0x468)](_0x4c00bf)));return'#'+[_0x324afc[_0x38511d(0x358)](_0x5881c0,_0x397d9e),_0x5881c0(_0xc2dc68),_0x5881c0(_0x286711)][_0x38511d(0x44d)](_0x2b14e2=>_0x2b14e2[_0x38511d(0x478)](0x10)['padStart'](0x2,'0'))[_0x38511d(0x6ae)]('')[_0x38511d(0x452)]();},_0x33070b=_0xc2420b=>{const _0x5c0aed=_0x54b7d9,{r:_0x50ee27,g:_0x36ada0,b:_0x5f3faa}=_0x2e5093(_0xc2420b);return _0x25c293['trBTr'](_0x517e05,_0x25c293[_0x5c0aed(0x411)](_0x50ee27,_0x25c293[_0x5c0aed(0x54a)](0xff,_0x50ee27)*0.52),_0x36ada0+_0x25c293[_0x5c0aed(0x54a)](0xf8,_0x36ada0)*0.52,_0x5f3faa+(0xf0-_0x5f3faa)*0.52);},_0x2ef886=_0x3a23bf=>{const _0x2b4090=_0x54b7d9,_0x62f7cd=/^#[0-9a-fA-F]{6}$/[_0x2b4090(0x2dc)](_0x3a23bf||'')?_0x3a23bf[_0x2b4090(0x452)]():_0x2b4090(0x615),{r:_0x30595d,g:_0x4c0bcf,b:_0x4260f1}=_0x2e5093(_0x62f7cd);return{'label':'Custom','accent':_0x62f7cd,'hoverTint':_0x2b4090(0x2cc)+_0x30595d+',\x20'+_0x4c0bcf+',\x20'+_0x4260f1+',\x200.22)','selfName':_0x33070b(_0x62f7cd)};},_0x5aa83c=()=>{const _0x3b74e5=_0x54b7d9;try{const _0x317b67=localStorage['getItem'](_0x4ee6d0);if(_0x317b67){const _0x32d254=JSON[_0x3b74e5(0x156)](_0x317b67),_0x398986=_0x32d254&&_0x32d254[_0x3b74e5(0x2b4)]===_0x3b74e5(0x2fb)?'custom':_0x3b74e5(0x30b),_0x27831e=_0x32d254&&_0x1674ef[_0x32d254[_0x3b74e5(0x26f)]]?_0x32d254['presetKey']:_0x3b74e5(0x37d),_0x148e81=_0x32d254&&/^#[0-9a-fA-F]{6}$/[_0x3b74e5(0x2dc)](_0x32d254[_0x3b74e5(0x573)]||'')?_0x32d254['customHex'][_0x3b74e5(0x452)]():_0x3b74e5(0x615);let _0x3d1f15=_0x32d254&&[_0x3b74e5(0x70c),_0x3b74e5(0x38d)]['includes'](_0x32d254[_0x3b74e5(0x280)])?_0x32d254[_0x3b74e5(0x280)]:_0x3b74e5(0x2db);if(_0x32d254&&_0x32d254[_0x3b74e5(0x280)]===_0x25c293[_0x3b74e5(0x567)]&&/^#[0-9a-fA-F]{6}$/[_0x3b74e5(0x2dc)](_0x32d254[_0x3b74e5(0x2b7)]||'')){const {r:_0x34060c,g:_0x1adedc,b:_0x3c8e3d}=_0x2e5093(_0x32d254['backgroundHex']);_0x3d1f15=_0x25c293['QlFAA']((0.299*_0x34060c+0.587*_0x1adedc+_0x25c293[_0x3b74e5(0x4b2)](0.114,_0x3c8e3d))/0xff,0.55)?_0x3b74e5(0x70c):_0x3b74e5(0x2db);}const _0x3066c4='#EFECE4';return{'mode':_0x398986,'presetKey':_0x27831e,'customHex':_0x148e81,'backgroundMode':_0x3d1f15,'backgroundHex':_0x3066c4};}}catch(_0x2a8199){}return{'mode':'preset','presetKey':'orange','customHex':'#6AA8E8','backgroundMode':'charcoal','backgroundHex':_0x25c293[_0x3b74e5(0x185)]};};let _0x446a20=_0x5aa83c(),_0x270e00=![],_0x5089eb=![],_0x326ecd=![],_0x37e266=((()=>{const _0x152567=_0x54b7d9;try{const _0x1b047b=localStorage[_0x152567(0x371)](_0x3811c9);return _0x1b047b===_0x152567(0x70d)||_0x1b047b===_0x152567(0x195)?_0x1b047b:_0x152567(0x70d);}catch(_0x446326){return _0x152567(0x70d);}})()),_0x57d07c=![],_0x19a8c0=![];const _0x589d12=((()=>{const _0x909c95=_0x54b7d9;try{const _0x20026b=JSON['parse'](localStorage[_0x909c95(0x371)](_0xf6b9f4)||_0x909c95(0x487));if(_0x20026b&&Array[_0x909c95(0x13e)](_0x20026b['cards']))return _0x20026b[_0x909c95(0x305)];}catch(_0x19ada5){}return[];})());let _0x1f7119=new Map(_0x589d12['filter'](_0x3b86dc=>_0x3b86dc&&typeof _0x3b86dc[_0x54b7d9(0x261)]==='string')[_0x54b7d9(0x44d)](_0x545b67=>[_0x545b67['key'],_0x545b67])),_0x33011b=((()=>{const _0x2a641b=_0x54b7d9;try{const _0x43cd93=JSON[_0x2a641b(0x156)](localStorage[_0x2a641b(0x371)](_0xf6b9f4)||_0x25c293[_0x2a641b(0x247)]);if(_0x43cd93&&Number[_0x2a641b(0x254)](_0x43cd93[_0x2a641b(0x459)])&&Number['isFinite'](_0x43cd93[_0x2a641b(0x2b3)])&&_0x25c293[_0x2a641b(0x6f2)](_0x43cd93[_0x2a641b(0x459)],0x14)&&_0x25c293['MONFP'](_0x43cd93[_0x2a641b(0x2b3)],0x14))return{'width':Math['round'](_0x43cd93['width']),'height':Math['round'](_0x43cd93[_0x2a641b(0x2b3)])};}catch(_0x35dbf4){}return{'width':0x45,'height':0x2b};})()),_0xd81c81={'width':0x0,'height':0x0},_0x3b8f22=-0x1,_0x270d15=![];const _0xd9defb=_0x54b7d9(0x3b0),_0x5d49c6=()=>_0x446a20[_0x54b7d9(0x280)]===_0x54b7d9(0x38d),_0x2a6b01=()=>_0x446a20[_0x54b7d9(0x280)]==='light'?_0x54b7d9(0x193):_0x5d49c6()?_0xd9defb:_0x54b7d9(0x652),_0x5cc773=()=>_0x5d49c6()?'transparent':_0x2a6b01(),_0x230ea2=()=>_0x5d49c6()?'rgba(255,\x20255,\x20255,\x200.30)':_0x2a6b01(),_0x3038b4=()=>_0x54b7d9(0x18f),_0x8cf5ef=()=>_0x446a20[_0x54b7d9(0x280)]==='light',_0x773a4=()=>_0x8cf5ef()?_0x54b7d9(0x652):_0x54b7d9(0x479),_0x25dabf=()=>{const {r:_0x35f446,g:_0x37b6b4,b:_0x6518ac}=_0x2e5093(_0x4a37d9()['accent']);return _0x324afc['OrPqa'](0.299*_0x35f446+0.587*_0x37b6b4+0.114*_0x6518ac,0xff)<0.25;},_0x16e467=()=>_0x25dabf()||_0x5d49c6()?'#FFFFFF':_0x2a6b01(),_0x439ca6=()=>_0x5d49c6()?'rgba(0,\x200,\x200,\x200.14)':_0x8cf5ef()?_0x54b7d9(0x2b9):_0x54b7d9(0x18f),_0x423189=()=>_0x8cf5ef()||_0x25dabf()||_0x5d49c6()?'#FFFFFF':'#242424',_0x4c2a5d=/^[\s↓↑▼▲⌄⌃›‹•·()\d]*(?:expand|collapse|new\s+messages?|jump\s+to\s+(?:latest|bottom)|scroll\s+to\s+(?:latest|bottom))[\s↓↑▼▲⌄⌃›‹•·()\d!]*$/i,_0x192d23=_0x3df916=>{const _0x1e8647=_0x54b7d9,_0x5f26c0=new Set();return _0x3df916[_0x1e8647(0x5e5)]('*')[_0x1e8647(0x36d)](_0x38a543=>{const _0x4d0728=_0x1e8647;if(_0x38a543[_0x4d0728(0x100)](_0x4d0728(0x206)))return;const _0x123b39=(_0x38a543[_0x4d0728(0x43c)][_0x4d0728(0x3d1)]===0x0?_0x38a543[_0x4d0728(0x48c)]||'':'')[_0x4d0728(0x1f0)](),_0xf33f25=(''+(_0x38a543[_0x4d0728(0x5d9)](_0x4d0728(0x465))||''))[_0x4d0728(0x1f0)]()||(''+(_0x38a543['title']||''))['trim']();if(!(_0x123b39&&_0x123b39['length']<=0x1e&&_0x4c2a5d[_0x4d0728(0x2dc)](_0x123b39))&&!(_0xf33f25&&_0xf33f25[_0x4d0728(0x3d1)]<=0x1e&&_0x4c2a5d['test'](_0xf33f25)))return;const _0xc5ae1b=_0x38a543[_0x4d0728(0x100)](_0x4d0728(0x380))||_0x38a543;if(_0x3df916[_0x4d0728(0x382)](_0xc5ae1b)&&_0xc5ae1b!==_0x3df916)_0x5f26c0['add'](_0xc5ae1b);}),_0x3df916[_0x1e8647(0x5e5)](_0x1e8647(0x114))[_0x1e8647(0x36d)](_0x5cb1f3=>_0x5f26c0[_0x1e8647(0x225)](_0x5cb1f3)),_0x5f26c0;},_0xfe116c=/\b(expand|collapse|new\s+messages?|jump\s+to\s+(latest|bottom)|scroll\s+to\s+(latest|bottom))\b/i,_0x4d945a=({r:_0xa9ed5c,g:_0x449cf7,b:_0x3e2794})=>{const _0xc8ecf9=_0x54b7d9,_0xef3690=_0x25c293['VGCxX'](_0xa9ed5c,0xff),_0x517b42=_0x449cf7/0xff,_0xb68ae7=_0x3e2794/0xff,_0x2d90ec=Math['max'](_0xef3690,_0x517b42,_0xb68ae7),_0x3ccabf=Math[_0xc8ecf9(0x5e1)](_0xef3690,_0x517b42,_0xb68ae7),_0x58a012=(_0x2d90ec+_0x3ccabf)/0x2;if(_0x25c293[_0xc8ecf9(0x565)](_0x2d90ec,_0x3ccabf))return{'h':0x0,'s':0x0,'l':_0x58a012};const _0x1d4e2c=_0x2d90ec-_0x3ccabf,_0x598dbd=_0x58a012>0.5?_0x1d4e2c/_0x25c293[_0xc8ecf9(0x54a)](0x2-_0x2d90ec,_0x3ccabf):_0x1d4e2c/(_0x2d90ec+_0x3ccabf);let _0x54f08b;if(_0x2d90ec===_0xef3690)_0x54f08b=(_0x517b42-_0xb68ae7)/_0x1d4e2c+(_0x517b42<_0xb68ae7?0x6:0x0);else{if(_0x25c293[_0xc8ecf9(0x5d1)](_0x2d90ec,_0x517b42))_0x54f08b=_0x25c293['cOcbZ'](_0xb68ae7,_0xef3690)/_0x1d4e2c+0x2;else _0x54f08b=(_0xef3690-_0x517b42)/_0x1d4e2c+0x4;}return{'h':_0x25c293['MNjab'](_0x54f08b,0x3c),'s':_0x598dbd,'l':_0x58a012};},_0x33169f=({h:_0x4b8059,s:_0x599c9e,l:_0x49b4f0})=>{const _0x2075ac=_0x54b7d9,_0x18be94=(0x1-Math[_0x2075ac(0x2a5)](0x2*_0x49b4f0-0x1))*_0x599c9e,_0x3753af=_0x324afc['IHInm'](_0x18be94,_0x324afc['SPhdx'](0x1,Math['abs'](_0x324afc['LGdQq'](_0x4b8059/0x3c,0x2)-0x1))),_0x215eaa=_0x49b4f0-_0x18be94/0x2;let _0x31eb2e;if(_0x324afc[_0x2075ac(0x349)](_0x4b8059,0x3c))_0x31eb2e=[_0x18be94,_0x3753af,0x0];else{if(_0x4b8059<0x78)_0x31eb2e=[_0x3753af,_0x18be94,0x0];else{if(_0x4b8059<0xb4)_0x31eb2e=[0x0,_0x18be94,_0x3753af];else{if(_0x324afc['EIPUU'](_0x4b8059,0xf0))_0x31eb2e=[0x0,_0x3753af,_0x18be94];else{if(_0x4b8059<0x12c)_0x31eb2e=[_0x3753af,0x0,_0x18be94];else _0x31eb2e=[_0x18be94,0x0,_0x3753af];}}}}return _0x517e05((_0x31eb2e[0x0]+_0x215eaa)*0xff,(_0x31eb2e[0x1]+_0x215eaa)*0xff,(_0x31eb2e[0x2]+_0x215eaa)*0xff);},_0x2a6d0e=_0x3fdff1=>{const _0x435832=_0x54b7d9,_0x104f2e={'tIVby':function(_0x27fbea,_0x190d8d){return _0x27fbea/_0x190d8d;},'PiooF':function(_0x38979e,_0x145ab0){return _0x38979e+_0x145ab0;}},{r:_0x4bd909,g:_0x31fd36,b:_0x2b88a9}=_0x2e5093(_0x3fdff1),_0x34fc83=_0x553db2=>{const _0x2d5c76=_hxa_0x4324;return _0x553db2/=0xff,_0x553db2<=0.03928?_0x553db2/12.92:Math['pow'](_0x104f2e[_0x2d5c76(0x50e)](_0x104f2e['PiooF'](_0x553db2,0.055),1.055),2.4);};return 0.2126*_0x34fc83(_0x4bd909)+0.7152*_0x34fc83(_0x31fd36)+0.0722*_0x25c293[_0x435832(0x2c7)](_0x34fc83,_0x2b88a9);},_0x21bce6=(_0x5dc0f7,_0xec50df)=>{const _0x52f3cf=_0x54b7d9,_0x4549fc=_0x2a6d0e(_0x5dc0f7),_0x3607ff=_0x2a6d0e(_0xec50df);return _0x25c293[_0x52f3cf(0x3c7)](Math['max'](_0x4549fc,_0x3607ff),0.05)/(Math['min'](_0x4549fc,_0x3607ff)+0.05);},_0x183c7f=new Map(),_0x3bb149=(_0x7922fc,_0x1dcbb1)=>{const _0x5d140a=_0x54b7d9,_0x3a6a60=_0x7922fc+'|'+_0x1dcbb1;if(_0x183c7f[_0x5d140a(0x5a7)](_0x3a6a60))return _0x183c7f[_0x5d140a(0x21a)](_0x3a6a60);const {h:_0x45cbab,s:_0x1d454c}=_0x4d945a(_0x2e5093(_0x7922fc)),_0x514a55=Math[_0x5d140a(0x5e1)](0.7,Math['max'](0.55,_0x1d454c));let _0x430e20=_0x33169f({'h':_0x45cbab,'s':_0x514a55,'l':0.18});for(let _0x5cbd06=0.5;_0x5cbd06>=0.18;_0x5cbd06-=0.01){const _0x4aef90=_0x25c293[_0x5d140a(0x2c7)](_0x33169f,{'h':_0x45cbab,'s':_0x514a55,'l':_0x5cbd06});if(_0x25c293[_0x5d140a(0x69c)](_0x21bce6,_0x4aef90,_0x1dcbb1)>=4.5){_0x430e20=_0x4aef90;break;}}return _0x183c7f[_0x5d140a(0x2d9)](_0x3a6a60,_0x430e20),_0x430e20;},_0xeaa9d3='#F5E69A',_0x292417=_0x54b7d9(0x52a),_0x46d053=_0x54b7d9(0x3f9),_0x54d7b4=['button[aria-label=\x22Stop\x20whispering\x20and\x20return\x20to\x20pad\x20chat\x22]','.mp-chat-log\x20[data-mp-w]\x20button',_0x324afc[_0x54b7d9(0x1af)],'button[data-mp-wb]',_0x54b7d9(0x4ce),_0x54b7d9(0x209)],_0x30ac0a=_0x324afc['bXpex']+_0x54b7d9(0x61e),_0xbff280=_0x698d22=>Boolean(_0x698d22&&_0x698d22[_0x54b7d9(0x306)]&&(_0x698d22[_0x54b7d9(0x5d9)](_0x54b7d9(0x465))==='Stop\x20whispering\x20and\x20return\x20to\x20pad\x20chat'||_0x698d22[_0x54b7d9(0x100)](_0x54b7d9(0x34b))||/whisper|reply/i['test']((_0x698d22['className']||'')+'\x20'+(_0x698d22[_0x54b7d9(0x5d9)](_0x54b7d9(0x465))||'')))),_0x3c28d9=()=>{const _0x340502=_0x54b7d9;if(_0x446a20['backgroundMode']==='light')return{'bg':_0x25c293['nGbXo'],'border':'#E04848','text':_0x340502(0x652),'self':'#242424','glow':_0x340502(0x25f)};if(_0x446a20[_0x340502(0x280)]===_0x340502(0x38d))return{'bg':'rgba(240,\x2096,\x2084,\x200.55)','border':_0x340502(0x5b1),'text':_0x25c293[_0x340502(0xfe)],'self':_0x340502(0x479),'glow':_0x292417,'logGlow':_0x46d053};return{'bg':'#4A1014','border':'#E04848','text':_0x25c293['QiGDk'],'self':'#E6E6E6','glow':'none'};},_0x55f494=_0x493140=>_0x5d49c6()&&_0x493140&&_0x493140[_0x54b7d9(0x5d9)](_0x54b7d9(0x132))==='true'?'#FFFFFF':_0x423189(),_0x70e331='0\x200\x203px\x20rgba(0,\x200,\x200,\x200.8)',_0x466af8=_0x70e331,_0xa5c000=(_0x7f7690,_0xdaa9a5,_0x5e3fd2)=>_0x5d49c6()&&_0xdaa9a5?_0x5e3fd2?_0x466af8:_0x70e331:_0x54b7d9(0x25f),_0x2e7324=()=>({'bg':'rgb(36,\x2036,\x2036)','text':'#FFFFFF','inner':_0x54b7d9(0x287),'glow':_0x54b7d9(0x25f)}),_0x51b509={'bg':_0x54b7d9(0x281),'border':_0x54b7d9(0x5b1),'text':'#FFFFFF','self':_0x54b7d9(0x287),'glow':_0x54b7d9(0x25f)},_0x4998c6=(_0xe99e2b,_0x40b479,_0x2ccd13)=>{const _0x4fc8a6=_0x54b7d9,_0x546024=_0x2e5093(_0xe99e2b),_0x33d7b9=_0x2e5093(_0x40b479);return _0x517e05(_0x546024['r']+_0x324afc[_0x4fc8a6(0x6a1)](_0x33d7b9['r'],_0x546024['r'])*_0x2ccd13,_0x546024['g']+_0x324afc['IHInm'](_0x33d7b9['g']-_0x546024['g'],_0x2ccd13),_0x546024['b']+(_0x33d7b9['b']-_0x546024['b'])*_0x2ccd13);},_0x1eaa11=_0x41bca4=>{if(!_0x8cf5ef())return _0x41bca4;const _0x23154d=_0x44793c[_0x41bca4]||_0x3bb149(_0x41bca4,_0x5d49c6()?'#EFECE4':_0x2a6b01());if(_0x41bca4===_0xeaa9d3)return _0x23154d;return _0x5d49c6()?_0x4998c6(_0x23154d,_0x41bca4,0.25):_0x23154d;},_0x15ac36=new Map(),_0x4d2d74=(_0x35d3bd,_0x5a4863)=>{const _0x59e5fe=_0x54b7d9,_0xbbca20=_0x35d3bd+'|'+_0x5a4863;if(_0x15ac36[_0x59e5fe(0x5a7)](_0xbbca20))return _0x15ac36['get'](_0xbbca20);let _0x131119=_0x5a4863;try{const _0x2d7bc4=document[_0x59e5fe(0x1a4)](_0x59e5fe(0x2a0))['style'];_0x2d7bc4[_0x59e5fe(0x4c8)](_0x35d3bd,_0x5a4863),_0x131119=_0x2d7bc4[_0x59e5fe(0x6dd)](_0x35d3bd);}catch(_0x1a5bfb){}if(_0x324afc['PXBaC'](_0x15ac36[_0x59e5fe(0x63f)],0xfa0))_0x15ac36[_0x59e5fe(0x1b7)]();return _0x15ac36['set'](_0xbbca20,_0x131119),_0x131119;},_0x115844=[_0x324afc[_0x54b7d9(0x6ed)],'background-image','background-repeat',_0x54b7d9(0x4a0),'background-attachment',_0x324afc['VbQsE'],_0x54b7d9(0x657),'background-position-x',_0x54b7d9(0x6c0)],_0x4b891c=new Map(),_0x51ba2a=(_0x4647a3,_0x21ee82,_0x6ddeb6)=>{const _0x3df807=_0x54b7d9,_0x4c8980=_0x21ee82+'|'+_0x6ddeb6;let _0x5c4d5a=_0x4b891c[_0x3df807(0x21a)](_0x4c8980);if(!_0x5c4d5a){try{const _0x32ac5b=document['createElement']('div')[_0x3df807(0x43b)];_0x32ac5b[_0x3df807(0x4c8)]('background',_0x21ee82,_0x6ddeb6),_0x5c4d5a=_0x115844['map'](_0x297b52=>_0x32ac5b[_0x3df807(0x6dd)](_0x297b52));}catch(_0x48c076){_0x5c4d5a=null;}if(_0x25c293[_0x3df807(0x52f)](_0x4b891c['size'],0x1f4))_0x4b891c[_0x3df807(0x1b7)]();_0x4b891c['set'](_0x4c8980,_0x5c4d5a||[]);}if(!_0x5c4d5a||!_0x5c4d5a[_0x3df807(0x3d1)]||_0x5c4d5a[_0x3df807(0x5f5)](_0x452849=>!_0x452849))return![];const _0x4dd929=(_0x7927b7,_0x140b63)=>_0x7927b7===_0x140b63||(_0x7927b7===_0x3df807(0x25f)||_0x7927b7==='initial')&&(_0x140b63===_0x3df807(0x25f)||_0x140b63===_0x3df807(0x6e5)),_0x19f6ec=(_0x40a276,_0x65e316)=>_0x40a276===_0x65e316||(_0x40a276===_0x3df807(0x660)||_0x40a276===_0x3df807(0x6e5))&&(_0x65e316===_0x3df807(0x660)||_0x65e316===_0x3df807(0x6e5));return _0x115844['every']((_0x3be381,_0x20ab41)=>{const _0x582dbd=_0x3df807,_0x34b4f3=_0x4647a3['style'][_0x582dbd(0x6dd)](_0x3be381),_0x41f413=_0x3be381===_0x582dbd(0x546)?_0x4dd929(_0x34b4f3,_0x5c4d5a[_0x20ab41]):_0x3be381===_0x582dbd(0x1a2)?_0x19f6ec(_0x34b4f3,_0x5c4d5a[_0x20ab41]):_0x34b4f3===_0x5c4d5a[_0x20ab41];return _0x41f413&&_0x25c293['uQJwY'](_0x4647a3[_0x582dbd(0x43b)]['getPropertyPriority'](_0x3be381),_0x6ddeb6);});},_0x323333=(_0x2ded33,_0x460204,_0x62c4ba,_0x1884b5=_0x54b7d9(0x4ac))=>{const _0x21a227=_0x54b7d9;if(!_0x2ded33||!_0x2ded33[_0x21a227(0x43b)])return;if((_0x460204===_0x21a227(0x41c)||_0x460204===_0x21a227(0x1a2))&&_0x62c4ba==='#242424')_0x62c4ba=_0x2a6b01();const _0x371811=_0x2ded33[_0x21a227(0x43b)]['getPropertyValue'](_0x460204),_0x4835ba=_0x2ded33[_0x21a227(0x43b)]['getPropertyPriority'](_0x460204);if(_0x4835ba===_0x1884b5&&(_0x371811===_0x62c4ba||_0x371811&&_0x371811===_0x25c293[_0x21a227(0x58a)](_0x4d2d74,_0x460204,_0x62c4ba)))return;if(_0x25c293[_0x21a227(0x565)](_0x460204,'background')&&_0x62c4ba&&_0x51ba2a(_0x2ded33,_0x62c4ba,_0x1884b5))return;if(_0x460204===_0x21a227(0x546)&&_0x62c4ba===_0x21a227(0x25f)&&_0x25c293['KNpah'](_0x371811,'initial')&&_0x4835ba===_0x1884b5)return;if(_0x25c293[_0x21a227(0x2b5)](_0x62c4ba,'')&&!_0x371811)return;_0x2ded33[_0x21a227(0x43b)][_0x21a227(0x4c8)](_0x460204,_0x62c4ba,_0x1884b5);},_0x5f1449=(_0x208882,_0x3c9c43)=>{const _0x401c60=_0x54b7d9;if(!_0x208882||!_0x208882['style'])return;_0x208882[_0x401c60(0x43b)][_0x401c60(0x6dd)](_0x3c9c43)&&_0x208882[_0x401c60(0x43b)]['removeProperty'](_0x3c9c43);},_0x3d79d8=()=>{const _0x3280e1=_0x54b7d9;try{localStorage[_0x3280e1(0x589)](_0x4ee6d0,JSON[_0x3280e1(0x544)](_0x446a20));}catch(_0x230fa4){}},_0x4a37d9=()=>{const _0x5411a8=_0x54b7d9;if(_0x446a20[_0x5411a8(0x2b4)]==='custom')return _0x324afc['oWaMB'](_0x2ef886,_0x446a20['customHex']);return _0x1674ef[_0x446a20[_0x5411a8(0x26f)]]||_0x1674ef[_0x5411a8(0x37d)];},_0x34553f=':not([id*=\x22shop\x22\x20i]):not([class*=\x22shop\x22\x20i]):not([id*=\x22shop\x22\x20i]\x20*):not([class*=\x22shop\x22\x20i]\x20*)',_0x57d4a6=_0x54b7d9(0x121),_0x14f737=_0x54b7d9(0x199),_0x5d2876=_0x54b7d9(0x4b4),_0x579d58=[_0x324afc['VWLHy'],':not(#edit-bar):not(#edit-bar\x20*)',_0x54b7d9(0x36f),_0x54b7d9(0x455),_0x54b7d9(0x58c),_0x54b7d9(0x3b6),_0x324afc['lZmzU'],':not(#pad-set-spawn):not(#pad-set-spawn\x20*)',_0x54b7d9(0x2be),':not([id*=\x22edit-mode\x22\x20i]):not([class*=\x22edit-mode\x22\x20i]):not([id*=\x22edit-mode\x22\x20i]\x20*):not([class*=\x22edit-mode\x22\x20i]\x20*)',':not([id*=\x22editmode\x22\x20i]):not([class*=\x22editmode\x22\x20i]):not([id*=\x22editmode\x22\x20i]\x20*):not([class*=\x22editmode\x22\x20i]\x20*)',':not([data-edit-mode=\x22true\x22]):not([data-edit-mode=\x22true\x22]\x20*)',_0x54b7d9(0x25a),':not(.editing):not(.editing\x20*):not(.is-editing):not(.is-editing\x20*)',_0x324afc[_0x54b7d9(0x16b)]][_0x54b7d9(0x6ae)](''),_0x138971=_0x54b7d9(0x6c6),_0xff4324=[':not([id*=\x22follow\x22\x20i]):not([class*=\x22follow\x22\x20i])',_0x54b7d9(0x684),':not([id*=\x22player-preview\x22\x20i]):not([class*=\x22player-preview\x22\x20i])',':not([id*=\x22player-preview\x22\x20i]\x20*):not([class*=\x22player-preview\x22\x20i]\x20*)',_0x324afc[_0x54b7d9(0x224)],_0x324afc[_0x54b7d9(0x6b1)]]['join'](''),_0x150618=_0x54b7d9(0x1f5),_0x101edd=':not([data-mp-locked-notice]):not([data-mp-locked-notice]\x20*)',_0x28cbda=[_0x54b7d9(0x27b),_0x54b7d9(0x170),'calendar','advent',_0x54b7d9(0x2ac),_0x54b7d9(0x51b),_0x54b7d9(0x389),'seasonal',_0x54b7d9(0x208),_0x324afc[_0x54b7d9(0x164)],_0x324afc['VpvQb']],_0x1cc948=_0x28cbda['map'](_0x75d7ef=>'[id*=\x22'+_0x75d7ef+'\x22\x20i],\x20[class*=\x22'+_0x75d7ef+'\x22\x20i]')['join'](',\x20'),_0x418174=_0x28cbda[_0x54b7d9(0x44d)](_0x19dde7=>_0x54b7d9(0x5b3)+_0x19dde7+'\x22\x20i]):not([class*=\x22'+_0x19dde7+_0x54b7d9(0x1b4)+_0x19dde7+_0x54b7d9(0x1dd)+_0x19dde7+_0x54b7d9(0x5d0))['join'](''),_0x5f31f5=''+_0x34553f+_0x57d4a6+_0x14f737+_0x5d2876+_0x579d58+_0xff4324+_0x150618+_0x101edd+_0x418174,_0xfb45c0=':not([data-mp-x]):not([data-mp-x]\x20*):not([data-mp-xs])',_0x47e491=[_0x54b7d9(0x1db),_0x54b7d9(0x676),'[id*=\x22community\x22\x20i]',_0x324afc['yOdig'],_0x324afc[_0x54b7d9(0x3ca)],'#clothes-panel',_0x54b7d9(0x578),'[id*=\x22trading\x22\x20i]',_0x54b7d9(0x15f),'#edit-bar',_0x324afc[_0x54b7d9(0x39a)],_0x54b7d9(0x6ef),_0x54b7d9(0x5f1),_0x324afc[_0x54b7d9(0x3b7)],_0x54b7d9(0x4c2),_0x54b7d9(0x5c9),_0x54b7d9(0x43d),_0x54b7d9(0x3a0),_0x54b7d9(0x14b),_0x54b7d9(0x4eb),'[class*=\x22editmode\x22\x20i]',_0x324afc['GgGqZ'],_0x54b7d9(0x5dc),_0x324afc['ZFDOB'],_0x54b7d9(0xfc),_0x54b7d9(0x648),'.mp-edit-mode',_0x324afc['EXLVt'],_0x324afc['MJBMV'],'[id*=\x22player-preview\x22\x20i]',_0x54b7d9(0x397),'[id*=\x22profile-preview\x22\x20i]','[class*=\x22profile-preview\x22\x20i]',_0x324afc[_0x54b7d9(0x182)],_0x324afc[_0x54b7d9(0x18a)],'[class*=\x22level-card\x22\x20i]',_0x54b7d9(0x21f)]['join'](',\x20'),_0x3bfaab=_0x324afc[_0x54b7d9(0x2c6)],_0x26baea=_0x54b7d9(0x222),_0x5e1e8a=_0x54b7d9(0x3e8),_0x451981='button[class*=\x22whisper\x22\x20i],\x20button[class*=\x22reply\x22\x20i],\x20button[aria-label*=\x22whisper\x22\x20i],\x20button[aria-label*=\x22reply\x22\x20i]',_0x117db5=_0x47e491+',\x20'+_0x3bfaab+',\x20'+_0x1cc948+',\x20'+_0x26baea+',\x20'+_0x5e1e8a+',\x20'+_0x451981,_0x4ed6d9=(_0x4dee44,_0x47d904,_0x5db47c)=>{const _0x4d1265=_0x54b7d9;if(_0x5db47c){if(!_0x4dee44[_0x4d1265(0x250)](_0x47d904))_0x4dee44['setAttribute'](_0x47d904,'');}else{if(_0x4dee44[_0x4d1265(0x250)](_0x47d904))_0x4dee44['removeAttribute'](_0x47d904);}},_0x3a1c87=new Map(),_0x1b3e61=_0x17e9fa=>{const _0x1c0d03=_0x54b7d9,_0x2d3f57=_0x324afc[_0x1c0d03(0x279)](_0x17e9fa,document[_0x1c0d03(0x451)])||_0x17e9fa===document[_0x1c0d03(0x385)],_0x32f708=(_0x2d3f57?'P':_0x17e9fa[_0x1c0d03(0x5de)])+'\x01'+_0x17e9fa['id']+'\x01'+(_0x17e9fa[_0x1c0d03(0x5d9)]('class')||'')+'\x01'+(_0x17e9fa[_0x1c0d03(0x5d9)](_0x1c0d03(0x41e))||'')+'\x01'+(_0x17e9fa[_0x1c0d03(0x5d9)](_0x1c0d03(0x497))||'')+'\x01'+(_0x17e9fa[_0x1c0d03(0x5d9)](_0x324afc[_0x1c0d03(0x575)])||'')+'\x01'+(_0x17e9fa[_0x1c0d03(0x5d9)](_0x1c0d03(0x3cf))||'')+'\x01'+(_0x17e9fa[_0x1c0d03(0x5d9)](_0x1c0d03(0x465))||'')+'\x01'+(_0x17e9fa[_0x1c0d03(0x250)]('data-mp-locked-notice')?0x1:0x0);let _0x32593d=_0x3a1c87[_0x1c0d03(0x21a)](_0x32f708);if(_0x32593d===undefined){const _0xac39d6=_0x324afc['oWaMB'](_0x1e9b26,_0x17e9fa);_0x32593d={'state':_0xac39d6,'w':_0x17e9fa[_0x1c0d03(0x306)](_0x26baea),'emo':_0x17e9fa[_0x1c0d03(0x306)](_0x5e1e8a),'wb':_0x17e9fa['matches'](_0x451981)};if(_0x3a1c87[_0x1c0d03(0x63f)]>0xfa0)_0x3a1c87[_0x1c0d03(0x1b7)]();_0x3a1c87[_0x1c0d03(0x2d9)](_0x32f708,_0x32593d);}return _0x32593d;},_0x1e9b26=_0x24024b=>{const _0x3468a0=_0x54b7d9,_0x4ce79c=_0x24024b===document[_0x3468a0(0x451)]||_0x24024b===document['body'];if(_0x24024b['matches'](_0x47e491)||!_0x4ce79c&&_0x24024b['matches'](_0x1cc948))return'x';if(_0x24024b[_0x3468a0(0x306)](_0x3bfaab)||_0x4ce79c&&_0x24024b['matches'](_0x1cc948))return'xs';return'';},_0x5ae107=_0x1299e6=>{const _0x56d6db=_0x54b7d9;if(!(_0x1299e6 instanceof Element))return;const _0x130918=_0x1b3e61(_0x1299e6),_0x336b8d=_0x130918[_0x56d6db(0x1e2)],_0x1a9149=_0x1299e6[_0x56d6db(0x250)](_0x25c293[_0x56d6db(0x444)]),_0x15e78e=_0x1299e6['hasAttribute'](_0x25c293[_0x56d6db(0x625)]);if(_0x336b8d==='x'){if(!_0x1a9149)_0x1299e6[_0x56d6db(0x29f)](_0x25c293[_0x56d6db(0x444)],'');if(_0x15e78e)_0x1299e6[_0x56d6db(0x66a)](_0x56d6db(0x3ea));}else{if(_0x336b8d==='xs'){if(!_0x15e78e)_0x1299e6['setAttribute'](_0x56d6db(0x3ea),'');if(_0x1a9149)_0x1299e6['removeAttribute'](_0x56d6db(0x13c));}else{if(_0x1a9149)_0x1299e6[_0x56d6db(0x66a)]('data-mp-x');if(_0x15e78e)_0x1299e6['removeAttribute'](_0x56d6db(0x3ea));}}_0x4ed6d9(_0x1299e6,_0x56d6db(0x346),_0x130918['w']),_0x4ed6d9(_0x1299e6,'data-mp-emo',_0x130918['emo']),_0x25c293[_0x56d6db(0x229)](_0x4ed6d9,_0x1299e6,'data-mp-wb',_0x130918['wb']);},_0x3b1625=_0x420950=>{const _0x50c666=_0x54b7d9;if(!(_0x420950 instanceof Element))return;if(_0x420950[_0x50c666(0x306)](_0x117db5)||_0x420950[_0x50c666(0x250)](_0x25c293[_0x50c666(0x444)])||_0x420950['hasAttribute'](_0x50c666(0x3ea))||_0x420950[_0x50c666(0x250)](_0x50c666(0x346))||_0x420950[_0x50c666(0x250)](_0x25c293[_0x50c666(0x25b)])||_0x420950[_0x50c666(0x250)]('data-mp-wb'))_0x5ae107(_0x420950);_0x420950['querySelectorAll'](_0x117db5)[_0x50c666(0x36d)](_0x5ae107);};let _0x2cce59=0x0;const _0x220a1b=()=>{const _0x2ba544=_0x54b7d9,_0x88ddca=performance[_0x2ba544(0x312)]();if(_0x2cce59&&_0x88ddca-_0x2cce59<0xbb8)return;_0x2cce59=_0x88ddca,_0x454b45();},_0x454b45=()=>{const _0x2cdbef=_0x54b7d9;document['querySelectorAll'](_0x2cdbef(0x6c3))[_0x2cdbef(0x36d)](_0x5ae107);if(document['documentElement'])_0x25c293[_0x2cdbef(0x10d)](_0x5ae107,document[_0x2cdbef(0x451)]);if(document[_0x2cdbef(0x385)])_0x5ae107(document['body']);document[_0x2cdbef(0x5e5)](_0x117db5)[_0x2cdbef(0x36d)](_0x5ae107);},_0x108560=''+_0xfb45c0+_0x138971,_0x140fef=[_0x54b7d9(0x44e),'#FFD1A8','#F5E69A',_0x54b7d9(0x144),_0x54b7d9(0x37f),_0x54b7d9(0x68c),_0x54b7d9(0x4e5),_0x54b7d9(0x36e),_0x54b7d9(0x3dc),'#F5B8D0'],_0x44793c={'#E8B8A8':_0x324afc['clsHt'],'#FFD1A8':'#CB6110','#F5E69A':_0x54b7d9(0x6c8),'#8FCB9B':_0x54b7d9(0x27d),'#A8E6CF':_0x54b7d9(0x6e7),'#A8E5E0':_0x54b7d9(0x2e0),'#A9D8F2':_0x324afc['Dvsbw'],'#B8C5F5':'#264CD9','#CDB8F5':_0x54b7d9(0x64d),'#F5B8D0':'#D02568'},_0x4a1d28=new Map();let _0x2a04e0=0x0;const _0x4c6731=_0x22e949=>{const _0x281bb4=_0x54b7d9;if(!_0x22e949||!_0x324afc[_0x281bb4(0x543)](_0x22e949,Element))return![];return Boolean(_0x22e949[_0x281bb4(0x100)]('[id*=\x22trade\x22\x20i],\x20[class*=\x22trade\x22\x20i],\x20[id*=\x22trading\x22\x20i],\x20[class*=\x22trading\x22\x20i],\x20[data-mode*=\x22trade\x22\x20i],\x20[data-screen*=\x22trade\x22\x20i],\x20[data-view*=\x22trade\x22\x20i]'));},_0x599957=_0xdeeda6=>{const _0x2a1c15=_0x54b7d9;if(!_0xdeeda6||!(_0xdeeda6 instanceof Element))return![];if(_0xdeeda6['closest'](_0x2a1c15(0x574)+'#pad-lock-button,\x20#pad-remove-item,\x20#pad-link-door,\x20#pad-set-spawn,\x20#pad-spawn-hint,\x20'+_0x2a1c15(0x491)+_0x25c293['fDlPb']))return!![];const _0x43f43d=Boolean(document['body']&&(document[_0x2a1c15(0x385)][_0x2a1c15(0x15c)][_0x2a1c15(0x382)](_0x2a1c15(0x161))||document['body'][_0x2a1c15(0x15c)][_0x2a1c15(0x382)](_0x2a1c15(0x1cf))||document['body'][_0x2a1c15(0x15c)]['contains'](_0x2a1c15(0x3f8))||document['body']['dataset'][_0x2a1c15(0x6ea)]===_0x2a1c15(0x6c4)||document[_0x2a1c15(0x385)][_0x2a1c15(0x664)]['editing']===_0x25c293['nnrQd']));return Boolean(_0x43f43d&&_0xdeeda6['closest'](_0x25c293['pPSlb']));},_0x281690=['[id*=\x22trade\x22\x20i],\x20[class*=\x22trade\x22\x20i],\x20[id*=\x22trading\x22\x20i],\x20[class*=\x22trading\x22\x20i],\x20[data-mode*=\x22trade\x22\x20i],\x20[data-screen*=\x22trade\x22\x20i],\x20[data-view*=\x22trade\x22\x20i]',_0x54b7d9(0x70a),_0x324afc[_0x54b7d9(0x6a2)],'[id*=\x22shop\x22\x20i],\x20[class*=\x22shop\x22\x20i],\x20[id*=\x22community\x22\x20i],\x20[class*=\x22community\x22\x20i],\x20[id*=\x22event\x22\x20i],\x20[class*=\x22event\x22\x20i],\x20#inventory-panel,\x20#clothes-panel']['join'](',\x20'),_0x268427='#places-panel,\x20#corner-tools,\x20[id*=\x22pad-\x22\x20i]';let _0x1faa8b=0x0,_0x375e36=0x0,_0x2f5294=![],_0x30e13c=![],_0x2f2140=new WeakMap(),_0x4db316=0x0,_0x5755e9=![],_0x1d1304=new WeakMap(),_0x32c192=null,_0x1b2ca8=0x0;const _0x1c555f=()=>{const _0x59d958=_0x54b7d9;_0x2f2140=new WeakMap(),_0x1d1304=new WeakMap(),_0x4db316=performance[_0x59d958(0x312)]();const _0x4bbe61=document['body'];_0x5755e9=_0x25c293['otmCh'](Boolean,_0x4bbe61&&(_0x4bbe61[_0x59d958(0x15c)][_0x59d958(0x382)]('edit-mode')||_0x4bbe61['classList']['contains']('mp-edit-mode')||_0x4bbe61[_0x59d958(0x15c)][_0x59d958(0x382)](_0x25c293[_0x59d958(0x3ae)])||_0x4bbe61[_0x59d958(0x664)][_0x59d958(0x6ea)]===_0x59d958(0x6c4)||_0x4bbe61[_0x59d958(0x664)][_0x59d958(0x3f8)]==='true'));},_0x4b52a7=_0x3d69a7=>{const _0x251e01=_0x54b7d9;if(!_0x3d69a7)return 0x0;const _0x5a0fd7=_0x2f2140[_0x251e01(0x21a)](_0x3d69a7);if(_0x5a0fd7!==undefined)return _0x5a0fd7;let _0x74fc3b=_0x3d69a7[_0x251e01(0x3a9)]?_0x4b52a7(_0x3d69a7['parentElement']):0x0;if(_0x3d69a7['hasAttribute']('data-mp-locked-notice'))_0x74fc3b|=0x1;if(_0x3d69a7['id']===_0x370e64||_0x324afc['Uqvhh'](_0x3d69a7['id'],_0xce46fb)||_0x3d69a7['id']===_0x324afc['xbizV'])_0x74fc3b|=0x2;if(_0x3d69a7[_0x251e01(0x306)](_0x281690))_0x74fc3b|=0x4;if(_0x3d69a7!==document['body']&&_0x3d69a7!==document[_0x251e01(0x451)]&&_0x3d69a7[_0x251e01(0x306)](_0x1cc948))_0x74fc3b|=0x4;if(_0x3d69a7[_0x251e01(0x306)](_0x268427))_0x74fc3b|=0x8;return _0x2f2140[_0x251e01(0x2d9)](_0x3d69a7,_0x74fc3b),_0x74fc3b;},_0x47cbad=_0x499b47=>{const _0x1b9513=_0x54b7d9;if(!_0x499b47||!(_0x499b47 instanceof Element))return!![];if(performance[_0x1b9513(0x312)]()-_0x4db316>0xfa)_0x1c555f();const _0x17f553=_0x4b52a7(_0x499b47);if(_0x17f553&0x1)return!![];if(_0x324afc[_0x1b9513(0x294)](_0x17f553,0x2))return![];return Boolean(_0x17f553&0x4||_0x5755e9&&_0x324afc[_0x1b9513(0x592)](_0x17f553,0x8));},_0x49d688=_0x62ac54=>{const _0x2ec08b=_0x54b7d9;if(!_0x62ac54||!(_0x62ac54 instanceof Element))return!![];if(_0x62ac54['closest'](_0x25c293[_0x2ec08b(0x633)]))return!![];if(_0x62ac54['id']===_0x370e64||_0x62ac54['id']===_0xce46fb||_0x62ac54['closest']('#'+_0x370e64+_0x2ec08b(0x1bf)+_0xce46fb))return![];if(_0x25c293[_0x2ec08b(0x528)](_0x62ac54['id'],'bottom-nav')||_0x62ac54[_0x2ec08b(0x100)](_0x2ec08b(0x654)))return![];if(_0x4c6731(_0x62ac54)||_0x25c293[_0x2ec08b(0x4e3)](_0x599957,_0x62ac54))return!![];for(let _0x1b47b8=_0x62ac54;_0x1b47b8&&_0x1b47b8!==document['body']&&_0x1b47b8!==document[_0x2ec08b(0x451)];_0x1b47b8=_0x1b47b8['parentElement']){if(_0x1b47b8[_0x2ec08b(0x306)](_0x1cc948))return!![];}return Boolean(_0x62ac54[_0x2ec08b(0x100)]('[id*=\x22shop\x22\x20i],\x20[class*=\x22shop\x22\x20i],\x20'+_0x2ec08b(0x17c)+'[id*=\x22event\x22\x20i],\x20[class*=\x22event\x22\x20i],\x20'+_0x2ec08b(0x4fe)));},_0x5d56d6=_0x16b76f=>(_0x16b76f||'')['toString']()[_0x54b7d9(0x19a)](/\s+/g,'\x20')[_0x54b7d9(0x1f0)]()['replace'](/^whisper(?:ing)?\s+(?:from|to)\s+/i,'')['replace'](/\s*\((?:whisper(?:s|ing)?|you|me)\)\s*$/i,'')['replace'](/[:：]+\s*$/,'')['trim']()['toLowerCase'](),_0x2b3416=()=>{const _0x4b4cd5=_0x54b7d9;if(_0x32c192&&performance[_0x4b4cd5(0x312)]()-_0x1b2ca8<0x7d0)return new Set(_0x32c192);const _0x44d624=new Set();return document['querySelectorAll'](_0x4b4cd5(0x205))[_0x4b4cd5(0x36d)](_0x232b6f=>{const _0x2237b=_0x4b4cd5;if(_0x47cbad(_0x232b6f))return;const _0x366fec=_0x5d56d6(_0x232b6f[_0x2237b(0x48c)]||'');if(_0x366fec&&_0x366fec[_0x2237b(0x3d1)]<=0x28)_0x44d624['add'](_0x366fec);}),_0x32c192=_0x44d624,_0x1b2ca8=performance['now'](),new Set(_0x44d624);},_0x56a87b=(_0x3bcbf1,_0x4dd544,_0x299eda)=>{const _0x54e25a=_0x54b7d9,_0x30e2a0=_0x5d56d6(_0x3bcbf1);if(_0x30e2a0&&_0x299eda['has'](_0x30e2a0))return!![];if(!_0x4dd544||!_0x4dd544['closest'])return![];if(performance[_0x54e25a(0x312)]()-_0x4db316>0xfa)_0x1c555f();const _0x5f2ab9=_0x1d1304['get'](_0x4dd544);if(_0x25c293['OoQtn'](_0x5f2ab9,undefined))return _0x5f2ab9;const _0x365d87=Boolean(_0x4dd544[_0x54e25a(0x100)](_0x54e25a(0x203)));return _0x1d1304[_0x54e25a(0x2d9)](_0x4dd544,_0x365d87),_0x365d87;},_0xedf550=new Array(_0x140fef[_0x54b7d9(0x3d1)])['fill'](0x0);let _0x499054=null;const _0x28da5e=_0x140fef[_0x54b7d9(0x44d)](_0x77d6a4=>_0x4d945a(_0x2e5093(_0x77d6a4))['h']),_0x337438=(_0x5735cf,_0x5c460a)=>{const _0x18eebd=_0x54b7d9,_0x35738a=_0x324afc[_0x18eebd(0x1fc)](Math[_0x18eebd(0x2a5)](_0x5735cf-_0x5c460a),0x168);return _0x35738a>0xb4?0x168-_0x35738a:_0x35738a;},_0x2a0391=()=>{const _0x2d1a35=_0x54b7d9,_0x1d09c2={'XgsYA':function(_0x107e85,_0x445f8f){const _0x3f5475=_hxa_0x4324;return _0x324afc[_0x3f5475(0x6a1)](_0x107e85,_0x445f8f);}};let _0x284d5f=Infinity,_0x582a45=[];_0xedf550[_0x2d1a35(0x36d)]((_0x438a78,_0x4fc3b2)=>{const _0x4a74c0=_0x2d1a35,_0x398497=_0x438a78+(_0x4fc3b2===_0x499054?0.5:0x0);if(_0x398497<_0x284d5f)_0x284d5f=_0x398497,_0x582a45=[_0x4fc3b2];else{if(_0x398497===_0x284d5f)_0x582a45[_0x4a74c0(0x569)](_0x4fc3b2);}});const _0x542522=_0xedf550['map']((_0x2f2dc8,_0x4169d5)=>_0x2f2dc8>0x0?_0x4169d5:-0x1)[_0x2d1a35(0x59f)](_0x33c901=>_0x33c901>=0x0);if(!_0x542522[_0x2d1a35(0x3d1)])return _0x582a45[Math[_0x2d1a35(0x216)](Math['random']()*_0x582a45[_0x2d1a35(0x3d1)])];let _0x56018c=-0x1,_0x1e2f9e=[];return _0x582a45[_0x2d1a35(0x36d)](_0x411cae=>{const _0x2da7df=_0x2d1a35,_0x4a631a=Math['min'](..._0x542522[_0x2da7df(0x59f)](_0x562cb9=>_0x562cb9!==_0x411cae)[_0x2da7df(0x44d)](_0x266802=>_0x337438(_0x28da5e[_0x411cae],_0x28da5e[_0x266802])),0x168);if(_0x4a631a>_0x56018c+0.5)_0x56018c=_0x4a631a,_0x1e2f9e=[_0x411cae];else{if(Math[_0x2da7df(0x2a5)](_0x1d09c2[_0x2da7df(0x3ad)](_0x4a631a,_0x56018c))<=0.5)_0x1e2f9e['push'](_0x411cae);}}),_0x1e2f9e[Math[_0x2d1a35(0x216)](_0x324afc['IHInm'](Math[_0x2d1a35(0x693)](),_0x1e2f9e[_0x2d1a35(0x3d1)]))];},_0x5c62a0=(_0x46813e,_0x1bbfda=![])=>{const _0x3d1684=_0x54b7d9,_0x4d6e20=_0x5d56d6(_0x46813e);if(!_0x4d6e20)return null;if(_0x4a1d28['has'](_0x4d6e20))return _0x4a1d28['get'](_0x4d6e20);let _0xf804ad;return _0x1bbfda?(_0xf804ad=_0x499054!==null?_0x499054:Math[_0x3d1684(0x216)](Math[_0x3d1684(0x693)]()*_0x140fef['length']),_0x499054=_0xf804ad):_0xf804ad=_0x2a0391(),_0xedf550[_0xf804ad]+=0x1,_0x4a1d28[_0x3d1684(0x2d9)](_0x4d6e20,_0xf804ad),_0xf804ad;},_0x5b2676=_0x54b7d9(0x39b),_0x1a600c=[_0x324afc['EQWRp'],'.mp-emoji-panel',_0x54b7d9(0x3a7),_0x324afc['SuOKN'],_0x324afc[_0x54b7d9(0x66f)],_0x324afc[_0x54b7d9(0x27f)],_0x324afc['ZttMV'],'#phone-chat\x20.mp-emoji-panel']['map'](_0x413969=>''+_0x413969+_0xfb45c0)[_0x54b7d9(0x6ae)](','),_0x2f94b6=['#mp-emoji-picker','.mp-emoji-picker',_0x54b7d9(0x607),'.emoji-picker','.emoji-panel'],_0x2868f4=_0x2f94b6[_0x54b7d9(0x3ee)](_0x6a8402=>[_0x6a8402+_0x54b7d9(0x181),_0x6a8402+_0x54b7d9(0x5fe),_0x6a8402+_0x54b7d9(0x722),_0x6a8402+_0x54b7d9(0x3cc)])[_0x54b7d9(0x44d)](_0x1f3ca3=>''+_0x1f3ca3+_0xfb45c0)['join'](','),_0x25c44b=[_0x54b7d9(0x6e6),_0x54b7d9(0x450),_0x324afc[_0x54b7d9(0x3e3)]],_0x2488d7=_0x25c44b[_0x54b7d9(0x6ae)](',\x20'),_0x14c162=_0x25c44b[_0x54b7d9(0x44d)](_0x599942=>''+_0x599942+_0x108560)['join'](','),_0x3f08c6=_0x25c44b[_0x54b7d9(0x3ee)](_0x12ae8f=>[_0x12ae8f+_0x54b7d9(0x36c)+_0x108560,_0x12ae8f+'\x20[class*=\x22sender\x22\x20i]'+_0x108560,_0x12ae8f+'\x20[class*=\x22author\x22\x20i]'+_0x108560,_0x12ae8f+'\x20>\x20header'+_0x108560])[_0x54b7d9(0x6ae)](','),_0x26a851=[_0x54b7d9(0x1a3)+_0xfb45c0,_0x54b7d9(0x2c0)+_0xfb45c0]['join'](','),_0x1aca88=[_0x54b7d9(0x3c4)+_0xfb45c0,'[data-mp-rate=\x22down\x22]'+_0xfb45c0][_0x54b7d9(0x6ae)](','),_0x563622=[_0x324afc[_0x54b7d9(0x51f)],'#player-hud-card\x20.hud-card',_0x54b7d9(0x5e6),'#player-hud-card\x20button',_0x54b7d9(0x375),'#top-hud\x20[role=\x22button\x22]','#player-hud-card\x20[role=\x22button\x22]',_0x54b7d9(0x728),_0x324afc['MEQFh'],_0x54b7d9(0x42d),_0x54b7d9(0x217),_0x54b7d9(0x570),_0x324afc[_0x54b7d9(0x2a8)]][_0x54b7d9(0x44d)](_0x391618=>''+_0x391618+_0xfb45c0)[_0x54b7d9(0x6ae)](','),_0x10d980=()=>{const _0x1b4038=_0x54b7d9;document[_0x1b4038(0x5e5)]('.room-vote-up')['forEach'](_0x29e816=>{const _0x3cf3ac=_0x1b4038;!_0x25c293['hFyft'](_0x47cbad,_0x29e816)&&_0x25c293[_0x3cf3ac(0x6d1)](_0x29e816[_0x3cf3ac(0x5d9)](_0x3cf3ac(0xff)),'up')&&_0x29e816[_0x3cf3ac(0x29f)]('data-mp-rate','up');}),document['querySelectorAll'](_0x1b4038(0x3c4))[_0x1b4038(0x36d)](_0x44735e=>{const _0x2bbe16=_0x1b4038;!_0x47cbad(_0x44735e)&&_0x25c293['INmkt'](_0x44735e[_0x2bbe16(0x5d9)]('data-mp-rate'),_0x2bbe16(0x33a))&&_0x44735e[_0x2bbe16(0x29f)](_0x25c293['MAUQN'],_0x25c293[_0x2bbe16(0x69a)]);});},_0x575604=(_0x57a508=null)=>{const _0x262164=_0x54b7d9,_0x3c2b41={'NLSPl':'7px\x2011px','WubOc':'border-box','gBhNB':_0x262164(0x1a2),'nIRJQ':_0x324afc['GDdoq'],'WjgdJ':function(_0x17c25e,_0x147556,_0x4b18b0,_0x2d5906){return _0x17c25e(_0x147556,_0x4b18b0,_0x2d5906);},'Msgkd':_0x262164(0x504),'uvdrQ':function(_0x525996,_0xa0f67b,_0x32a4d3,_0x38e2d4){return _0x525996(_0xa0f67b,_0x32a4d3,_0x38e2d4);},'ghmxr':_0x262164(0x604),'CCFKE':_0x262164(0x6aa)},_0x324ca1=_0x57a508?_0x57a508[_0x262164(0x5e5)](':scope\x20>\x20.mp-stacked-message.mp-whisper-message'):document[_0x262164(0x5e5)]('.mp-stacked-message.mp-whisper-message');if(!_0x324ca1[_0x262164(0x3d1)])return;const _0x3c0924=_0x2e7324(),_0x2b3361=_0x51b509;_0x324ca1[_0x262164(0x36d)](_0x54caf5=>{const _0x16e54e=_0x262164;if(_0x47cbad(_0x54caf5)||_0x54caf5[_0x16e54e(0x100)](_0x16e54e(0x46e)))return;const _0xd463f5=_0x57a508||_0x54caf5[_0x16e54e(0x100)]('.mp-bubble.mp-message-stack');if(_0xd463f5&&!_0x47cbad(_0xd463f5)){const _0xc0f34e='1|4|2|0|3'[_0x16e54e(0x430)]('|');let _0x31ca8e=0x0;while(!![]){switch(_0xc0f34e[_0x31ca8e++]){case'0':_0x323333(_0xd463f5,_0x16e54e(0x62b),_0x3c2b41['NLSPl']);continue;case'1':_0x323333(_0xd463f5,_0x16e54e(0x1a2),_0x3c0924['bg']);continue;case'2':_0x323333(_0xd463f5,_0x16e54e(0x1a8),_0x16e54e(0x18f));continue;case'3':_0x323333(_0xd463f5,_0x16e54e(0x512),_0x3c2b41[_0x16e54e(0x40a)]);continue;case'4':_0x323333(_0xd463f5,_0x16e54e(0x546),_0x16e54e(0x25f));continue;}break;}}_0x323333(_0x54caf5,_0x3c2b41[_0x16e54e(0x682)],_0x2b3361['bg']),_0x323333(_0x54caf5,_0x16e54e(0x546),_0x3c2b41[_0x16e54e(0x390)]),_0x323333(_0x54caf5,'color',_0x2b3361['text']),_0x323333(_0x54caf5,_0x16e54e(0x4cb),_0x2b3361[_0x16e54e(0x332)]),_0x3c2b41[_0x16e54e(0x150)](_0x323333,_0x54caf5,_0x16e54e(0x658),_0x16e54e(0x381)+_0x2b3361[_0x16e54e(0x658)]),_0x323333(_0x54caf5,'border-radius',_0x16e54e(0x215)),_0x323333(_0x54caf5,'box-sizing','border-box'),_0x323333(_0x54caf5,_0x3c2b41[_0x16e54e(0x418)],'block'),_0x3c2b41[_0x16e54e(0x11e)](_0x323333,_0x54caf5,_0x16e54e(0x459),_0x3c2b41['ghmxr']),_0x323333(_0x54caf5,'max-width',_0x3c2b41[_0x16e54e(0x4cd)]),_0x323333(_0x54caf5,_0x16e54e(0x3d4),'0'),_0x323333(_0x54caf5,_0x16e54e(0x62b),'7px\x2010px'),_0x54caf5[_0x16e54e(0x5e5)]('*')[_0x16e54e(0x36d)](_0x1005b7=>{const _0x5c98df=_0x16e54e;!_0x47cbad(_0x1005b7)&&!_0x1005b7[_0x5c98df(0x100)](_0x5c98df(0x29c))&&!_0x1005b7['hasAttribute']('data-mp-pastel-name')&&!_0x1005b7['hasAttribute']('data-mp-self-name')&&(_0x323333(_0x1005b7,'color',_0x2b3361['text']),_0x323333(_0x1005b7,'text-shadow',_0x2b3361[_0x5c98df(0x332)]));});});},_0x32408d=(_0x5bdf38=null,_0x255c6a=null)=>{const _0x50b931=_0x54b7d9,_0x21d5d1={'YIGlj':_0x324afc['hvCqW'],'QLMtP':_0x324afc['sEHmb'],'fLvdk':function(_0x1fa089,_0x39d9f6,_0x1e4ce6,_0x109336,_0xc047c7,_0x2bebba){return _0x1fa089(_0x39d9f6,_0x1e4ce6,_0x109336,_0xc047c7,_0x2bebba);}},_0x115ca8=(_0x4313b5,_0x5c515d)=>{const _0x5d9216=_hxa_0x4324;if(_0x4313b5&&_0x5c515d)return _0x21d5d1['YIGlj'];if(_0x4313b5)return _0x5d9216(0x3a4);if(_0x5c515d)return _0x5d9216(0x483);return _0x21d5d1[_0x5d9216(0x265)];},_0xaa9511=(_0x2efef8,_0x4dc9d8,_0x448448,_0x2ed2f1,_0x36629c=_0x115ca8)=>{const _0x1aef12=_hxa_0x4324,_0x32284f={'RNAsP':_0x1aef12(0x5ad),'oXUoa':function(_0x50df7b,_0x131766,_0x221e6d,_0xd32ed6){return _0x50df7b(_0x131766,_0x221e6d,_0xd32ed6);},'UIOeI':function(_0x3e85f1,_0x36c1ef){return _0x3e85f1(_0x36c1ef);}},_0x55f4a0=Array[_0x1aef12(0x3e0)](_0x2efef8)[_0x1aef12(0x59f)](_0xa385da=>!_0x47cbad(_0xa385da))['map'](_0x363537=>({'element':_0x363537,'player':_0x4dc9d8(_0x363537)?_0x448448(_0x363537):null,'whisper':_0x4dc9d8(_0x363537)}));_0x55f4a0[_0x1aef12(0x36d)]((_0x6f84ad,_0x985b4f)=>{const _0x1b342b=_0x1aef12,_0x1f1a83={'xfIZH':_0x32284f[_0x1b342b(0x232)],'AXDZf':function(_0x56e438,_0x136b5c,_0x19c206){return _0x56e438(_0x136b5c,_0x19c206);},'DjeaO':_0x1b342b(0x1aa),'GqvIi':function(_0x1fc2ec,_0x538afa,_0x27fb69,_0x4f37b8){return _0x32284f['oXUoa'](_0x1fc2ec,_0x538afa,_0x27fb69,_0x4f37b8);},'tJWQc':function(_0x6f2e7f,_0x385ede,_0x21782b){return _0x6f2e7f(_0x385ede,_0x21782b);}};if(!_0x6f84ad[_0x1b342b(0x6eb)])return;const _0x2aec96=_0x55f4a0[_0x985b4f-0x1],_0x47f7cc=_0x55f4a0[_0x985b4f+0x1],_0x23f02b=Boolean(_0x6f84ad['player']&&_0x2aec96?.[_0x1b342b(0x6eb)]&&_0x2aec96['player']===_0x6f84ad['player']),_0x455069=Boolean(_0x6f84ad[_0x1b342b(0x5af)]&&_0x47f7cc?.[_0x1b342b(0x6eb)]&&_0x47f7cc['player']===_0x6f84ad[_0x1b342b(0x5af)]);_0x32284f[_0x1b342b(0x460)](_0x2ed2f1,_0x6f84ad['element'])['forEach'](_0x64b14f=>{const _0x41225f=_0x1b342b;if(!_0x64b14f||_0x47cbad(_0x64b14f))return;_0x323333(_0x64b14f,_0x41225f(0x724),_0x36629c(_0x23f02b,_0x455069)),_0x23f02b?(_0x323333(_0x64b14f,_0x41225f(0x480),'0'),_0x323333(_0x64b14f,_0x41225f(0x1aa),_0x64b14f['closest']('#phone-pad-chat')?'0':_0x1f1a83[_0x41225f(0x5b5)])):(_0x1f1a83['AXDZf'](_0x5f1449,_0x64b14f,'border-top-width'),_0x1f1a83[_0x41225f(0x665)](_0x5f1449,_0x64b14f,_0x1f1a83[_0x41225f(0x712)])),_0x455069?(_0x1f1a83[_0x41225f(0x6b8)](_0x323333,_0x64b14f,_0x41225f(0x3c0),'0'),_0x323333(_0x64b14f,'margin-bottom','0')):(_0x1f1a83[_0x41225f(0x167)](_0x5f1449,_0x64b14f,_0x41225f(0x3c0)),_0x5f1449(_0x64b14f,_0x41225f(0x45a)));});});},_0x4e9667=_0x1062c7=>{const _0x38b58c=_hxa_0x4324,_0x23a6e3={'XprIO':'8px'};if(!_0x1062c7||_0x47cbad(_0x1062c7))return;_0x21d5d1[_0x38b58c(0x715)](_0xaa9511,_0x1062c7['children'],_0xc7da83=>_0xc7da83['matches']('.mp-whisper'),_0x364ba3=>(_0x364ba3['getAttribute'](_0x38b58c(0x218))||'')[_0x38b58c(0x1f0)]()[_0x38b58c(0x35c)]()+'|'+(_0x364ba3[_0x38b58c(0x5d9)](_0x38b58c(0x419))||'')[_0x38b58c(0x1f0)]()[_0x38b58c(0x35c)](),_0x19a34a=>[_0x19a34a],(_0x263df0,_0x1be668)=>{const _0xb6b2de=_0x38b58c;if(_0x263df0&&_0x1be668)return'0';if(_0x263df0)return _0xb6b2de(0x467);if(_0x1be668)return _0xb6b2de(0x3a2);return _0x23a6e3[_0xb6b2de(0x6c1)];});};if(_0x255c6a)_0x4e9667(_0x255c6a);else!_0x5bdf38&&document['querySelectorAll'](_0x324afc[_0x50b931(0x40c)])['forEach'](_0x4e9667);const _0xcf7c0a=_0x5bdf38?[_0x5bdf38]:_0x255c6a?[]:document[_0x50b931(0x5e5)](_0x50b931(0x6b2));_0xcf7c0a[_0x50b931(0x36d)](_0x554d0e=>{const _0x57ff5f=_0x50b931;if(_0x47cbad(_0x554d0e))return;const _0x411970=_0x554d0e['querySelector'](_0x25c293[_0x57ff5f(0x356)]);if(!_0x411970)return;const _0x5cf576=_0x554d0e['querySelector'](_0x57ff5f(0x2c1)),_0x414a01=(_0x5cf576?.[_0x57ff5f(0x48c)]||'')[_0x57ff5f(0x1f0)]()['replace'](/\s+/g,'\x20')[_0x57ff5f(0x35c)](),_0x213647=(_0x414a01||_0x554d0e[_0x57ff5f(0x5d9)](_0x25c293[_0x57ff5f(0x127)])||_0x554d0e['getAttribute'](_0x57ff5f(0x51a))||_0x554d0e[_0x57ff5f(0x5d9)](_0x57ff5f(0x2e7))||_0x554d0e['getAttribute'](_0x57ff5f(0x218))||'')[_0x57ff5f(0x1f0)]()['toLowerCase']();_0xaa9511(_0x554d0e[_0x57ff5f(0x43c)],_0x446c0e=>_0x446c0e[_0x57ff5f(0x306)](_0x57ff5f(0x12c)),()=>_0x213647,_0x418e10=>[_0x418e10],(_0x1db47c,_0x1dc6a7)=>{const _0x2a62e1=_0x57ff5f;if(_0x1db47c&&_0x1dc6a7)return'0';if(_0x1db47c)return _0x2a62e1(0x467);if(_0x1dc6a7)return'8px\x208px\x200\x200';return _0x2a62e1(0x215);});});},_0x396508=()=>{const _0x51d27e=_0x54b7d9,_0x5cf6f3={'EzuIp':'data-player','qMJBS':_0x25c293['HtnYc'],'NTelj':'border-box','FjSra':'text-shadow','knboQ':'background-image','dGioY':_0x51d27e(0x6c4),'JnWut':function(_0x2b04de,_0x34bc3a,_0x2ce36a){const _0x35b1b8=_0x51d27e;return _0x25c293[_0x35b1b8(0x134)](_0x2b04de,_0x34bc3a,_0x2ce36a);},'NYIFS':function(_0x946d0b,_0x4c66cd,_0x1abea9,_0x24ceb4){return _0x946d0b(_0x4c66cd,_0x1abea9,_0x24ceb4);},'vYPte':_0x51d27e(0x4b6),'MAcFb':function(_0x286f65,_0x37c6cc,_0x39d43a,_0x5a951b){return _0x286f65(_0x37c6cc,_0x39d43a,_0x5a951b);},'IZQki':function(_0x582c95,_0x1980fd){return _0x582c95(_0x1980fd);},'AxJKt':_0x51d27e(0x117),'FpYmF':_0x51d27e(0x6e6),'xZJqe':_0x51d27e(0x719),'WOrNc':'data-mp-pastel-name','mWrlQ':function(_0x580590,_0x2bea28){return _0x580590===_0x2bea28;}},_0x387f09=_0x4a37d9(),_0x38c386=_0x25c293[_0x51d27e(0x520)],_0x12e720=_0x2b3416();_0x12e720[_0x51d27e(0x36d)](_0x37fe43=>_0x5c62a0(_0x37fe43,!![]));const _0x5de812=new Set();document['querySelectorAll']('#phone-pad-chat\x20.mp-chat-log\x20>\x20div[data-player]\x20>\x20strong')[_0x51d27e(0x36d)](_0x3d5e8a=>{const _0x5c8d35=_0x51d27e,_0x3f8e39=_0x3d5e8a['parentElement']?.['getAttribute'](_0x5c8d35(0x218));_0x3f8e39&&!_0x3d5e8a[_0x5c8d35(0x3a9)][_0x5c8d35(0x306)](_0x5c8d35(0x523))&&_0x12e720['has'](_0x5d56d6(_0x3d5e8a['textContent']||''))&&_0x5de812['add'](_0x3f8e39);}),document[_0x51d27e(0x5e5)](_0x51d27e(0x41f))['forEach'](_0xa6c803=>{const _0x45c41e=_0x51d27e;_0x5de812[_0x45c41e(0x5a7)](_0xa6c803['getAttribute'](_0x5cf6f3['EzuIp']))?_0xa6c803[_0x45c41e(0x29f)](_0x45c41e(0x1e8),'true'):_0xa6c803[_0x45c41e(0x66a)](_0x45c41e(0x1e8));});const _0x18f508=_0x446a20['mode']+':'+_0x446a20['presetKey']+':'+_0x446a20['customHex']+':'+_0x446a20[_0x51d27e(0x280)]+':'+[..._0x12e720][_0x51d27e(0x6ae)](','),_0x4825b8=(_0x3d975f,_0x44451f)=>{const _0x101930=_0x51d27e,_0xd3b8ae={'JXLMH':'text-shadow','piVov':'-webkit-text-fill-color','MzKET':_0x101930(0x485)};if(!_0x3d975f||_0x47cbad(_0x3d975f))return;const _0x3625b0=(_0x44451f||'')[_0x101930(0x1f0)](),_0x1417dd=_0x5cf6f3[_0x101930(0x1c7)](Boolean,_0x3d975f[_0x101930(0x100)]('#phone-pad-chat\x20.mp-chat-log')),_0x2053ea=_0x1417dd?_0x12e720['has'](_0x5d56d6(_0x3625b0)):_0x5cf6f3[_0x101930(0x54c)](_0x56a87b,_0x3625b0,_0x3d975f,_0x12e720),_0x3fa4ba=Boolean(_0x3d975f[_0x101930(0x100)](_0x5cf6f3[_0x101930(0x1d3)])),_0x724225=_0x1417dd?null:_0x3d975f[_0x101930(0x100)](_0x5cf6f3['FpYmF']),_0x417269=Boolean(_0x724225&&(_0x724225[_0x101930(0x306)](_0x101930(0x4e7))||_0x724225['querySelector'](_0x101930(0x2c5)))),_0x2695b1=_0x5ec270=>_0x1417dd?!_0x3fa4ba||_0x8cf5ef()||_0x5d49c6()?_0x1eaa11(_0x5ec270):_0x5ec270:_0x5ec270,_0x4596e8=_0x18f508+'|'+_0x3625b0[_0x101930(0x35c)]()+'|'+(_0x2053ea?_0x5cf6f3['xZJqe']:'pastel')+'|'+(_0x1417dd?'pad':_0x101930(0x631))+'|'+(_0x3fa4ba?'w':'n')+'|'+(_0x417269?'wb':'nb');if(_0x3d975f['dataset']['mpSpeakerSig']===_0x4596e8)return;_0x3d975f['dataset']['mpSpeakerSig']=_0x4596e8,_0x3d975f[_0x101930(0x66a)](_0x5cf6f3['WOrNc']),_0x3d975f[_0x101930(0x66a)]('data-mp-self-name');const _0x9d1f29=[_0x3d975f,...Array[_0x101930(0x3e0)](_0x3d975f[_0x101930(0x5e5)]('*'))][_0x101930(0x59f)](_0x22b8ae=>!_0x47cbad(_0x22b8ae));if(_0x2053ea&&_0x1417dd){{const _0x5047a0=_0x5c62a0(_0x3625b0);if(_0x5047a0!==null){const _0x45be11=String(_0x5047a0),_0x278f17=_0x2695b1(_0x140fef[_0x5047a0]),_0x52a88e=_0xa5c000(_0x140fef[_0x5047a0],_0x1417dd,_0x3fa4ba);_0x3d975f['setAttribute'](_0x5cf6f3[_0x101930(0x17f)],_0x45be11),_0x9d1f29[_0x101930(0x36d)](_0x33e9b6=>{const _0x3cded9=_0x101930,_0x3a84d6='3|5|0|2|6|4|1'['split']('|');let _0x5c9290=0x0;while(!![]){switch(_0x3a84d6[_0x5c9290++]){case'0':_0x323333(_0x33e9b6,'color',_0x278f17);continue;case'1':_0x323333(_0x33e9b6,_0x5cf6f3[_0x3cded9(0x420)],_0x3cded9(0x485));continue;case'2':_0x323333(_0x33e9b6,'-webkit-text-fill-color',_0x278f17);continue;case'3':_0x33e9b6['setAttribute']('data-mp-pastel-name',_0x45be11);continue;case'4':_0x323333(_0x33e9b6,_0x3cded9(0x657),_0x5cf6f3[_0x3cded9(0x124)]);continue;case'5':_0x323333(_0x33e9b6,_0x5cf6f3['FjSra'],_0x52a88e);continue;case'6':_0x323333(_0x33e9b6,_0x5cf6f3[_0x3cded9(0x461)],'none');continue;}break;}});}return;}_0x3d975f[_0x101930(0x29f)](_0x101930(0x3e4),'true'),_0x9d1f29['forEach'](_0x1a07e3=>{const _0x31cfb0=_0x101930;_0x1a07e3['setAttribute'](_0x31cfb0(0x3e4),_0x5cf6f3[_0x31cfb0(0x5e8)]),_0x1417dd?(_0x5cf6f3[_0x31cfb0(0x47b)](_0x5f1449,_0x1a07e3,_0x5cf6f3[_0x31cfb0(0x461)]),_0x5f1449(_0x1a07e3,_0x31cfb0(0x657)),_0x5f1449(_0x1a07e3,'-webkit-background-clip'),_0x323333(_0x1a07e3,_0x31cfb0(0x352),'#E6E6E6'),_0x5cf6f3[_0x31cfb0(0x2fe)](_0x323333,_0x1a07e3,_0x5cf6f3[_0x31cfb0(0x39e)],_0x31cfb0(0x287))):(_0x5cf6f3[_0x31cfb0(0x54c)](_0x323333,_0x1a07e3,_0x31cfb0(0x352),'#E6E6E6'),_0x323333(_0x1a07e3,_0x31cfb0(0x4b6),'#E6E6E6'),_0x5f1449(_0x1a07e3,_0x31cfb0(0x546)),_0x5f1449(_0x1a07e3,'background-clip'),_0x5f1449(_0x1a07e3,_0x31cfb0(0x6fa)));});return;}const _0x153247=_0x5c62a0(_0x3625b0);if(_0x153247===null)return;const _0x552de6=_0x2695b1(_0x140fef[_0x153247]),_0x28dc9b=_0xa5c000(_0x140fef[_0x153247],_0x1417dd,_0x3fa4ba),_0x5e291a=String(_0x153247);_0x3d975f[_0x101930(0x29f)](_0x101930(0x409),_0x5e291a),_0x9d1f29[_0x101930(0x36d)](_0x4ce10d=>{const _0x11ea35=_0x101930;_0x4ce10d[_0x11ea35(0x29f)]('data-mp-pastel-name',_0x5e291a),_0x323333(_0x4ce10d,_0xd3b8ae['JXLMH'],_0x28dc9b),_0x323333(_0x4ce10d,_0x11ea35(0x352),_0x552de6),_0x323333(_0x4ce10d,_0xd3b8ae['piVov'],_0x552de6),_0x323333(_0x4ce10d,'background-image',_0x11ea35(0x25f)),_0x323333(_0x4ce10d,_0x11ea35(0x657),_0xd3b8ae['MzKET']),_0x323333(_0x4ce10d,_0x11ea35(0x6fa),_0xd3b8ae['MzKET']);});},_0x403d76=document[_0x51d27e(0x5e5)](_0x2488d7);_0x403d76[_0x51d27e(0x36d)](_0x3ff570=>{const _0x2f87a8=_0x51d27e,_0x5ef4a9={'rzzuw':function(_0x13cccb,_0x1cff22){return _0x5cf6f3['IZQki'](_0x13cccb,_0x1cff22);}};if(_0x47cbad(_0x3ff570)||_0x3ff570[_0x2f87a8(0x100)](_0x2f87a8(0x46e)))return;let _0x53a3f8=_0x3ff570[_0x2f87a8(0x1dc)](':scope\x20>\x20.mp-bubble-speaker')||_0x3ff570['querySelector'](_0x2f87a8(0x513))||_0x3ff570[_0x2f87a8(0x1dc)](_0x38c386);if(_0x53a3f8&&_0x47cbad(_0x53a3f8))_0x53a3f8=null;if(!_0x53a3f8){const _0x3e4561=Array[_0x2f87a8(0x3e0)](_0x3ff570['children'])['find'](_0x313d05=>{const _0x3dd89d=_0x2f87a8;if(_0x5ef4a9[_0x3dd89d(0x31d)](_0x47cbad,_0x313d05))return![];const _0x332d97=(_0x313d05['textContent']||'')[_0x3dd89d(0x1f0)]();return _0x332d97['length']>0x0&&_0x332d97[_0x3dd89d(0x3d1)]<=0x24&&_0x313d05[_0x3dd89d(0x43c)]['length']===0x0;});if(_0x3e4561&&_0x3ff570[_0x2f87a8(0x43c)][_0x2f87a8(0x3d1)]>0x1)_0x53a3f8=_0x3e4561;}const _0x5a3a22=_0x53a3f8&&(_0x53a3f8[_0x2f87a8(0x48c)]||'')[_0x2f87a8(0x1f0)]()||_0x3ff570[_0x2f87a8(0x5d9)](_0x2f87a8(0x37c))||_0x3ff570['getAttribute'](_0x2f87a8(0x51a))||_0x3ff570[_0x2f87a8(0x5d9)]('data-user')||_0x3ff570[_0x2f87a8(0x5d9)](_0x2f87a8(0x218))||'';if(_0x53a3f8)_0x4825b8(_0x53a3f8,_0x5a3a22);}),document[_0x51d27e(0x5e5)](_0x51d27e(0x46e))[_0x51d27e(0x36d)](_0x15caa1=>{const _0x266c30=_0x51d27e,_0x51ff69={'BHWgh':'phone-pad-chat','bmRNW':function(_0x1bb9df,_0x32bd20){return _0x1bb9df(_0x32bd20);},'UZdTy':function(_0x491251,_0x2fc80e,_0xc71ec8){const _0x2049e7=_hxa_0x4324;return _0x25c293[_0x2049e7(0x58a)](_0x491251,_0x2fc80e,_0xc71ec8);}};if(_0x47cbad(_0x15caa1))return;_0x15caa1[_0x266c30(0x5e5)](_0x38c386)[_0x266c30(0x36d)](_0x5f18c1=>{const _0x42bacf=_0x266c30;if(_0x15caa1['id']===_0x51ff69['BHWgh']&&_0x5f18c1[_0x42bacf(0x100)]('#phone-pad-chat\x20>\x20header'))return;if(_0x51ff69[_0x42bacf(0x258)](_0x47cbad,_0x5f18c1)||_0x5f18c1['closest']('#'+_0x370e64+_0x42bacf(0x1bf)+_0xce46fb+_0x42bacf(0x309)))return;const _0x155b05=(_0x5f18c1['textContent']||'')[_0x42bacf(0x1f0)]();if(!_0x155b05||_0x155b05[_0x42bacf(0x3d1)]>0x28)return;_0x51ff69[_0x42bacf(0x112)](_0x4825b8,_0x5f18c1,_0x155b05);}),_0x15caa1['id']===_0x266c30(0x469)&&_0x15caa1['querySelectorAll']('.mp-chat-log\x20>\x20div[data-player]\x20>\x20strong')[_0x266c30(0x36d)](_0x1ca839=>{const _0x157655=_0x266c30,_0x3b979b={'IPyFL':function(_0x1b7dc3,_0x3b31a9,_0x29c7b8,_0x271972){const _0x306bb7=_hxa_0x4324;return _0x5cf6f3[_0x306bb7(0x54c)](_0x1b7dc3,_0x3b31a9,_0x29c7b8,_0x271972);}};if(_0x47cbad(_0x1ca839))return;const _0x1e7ba5=(_0x1ca839['textContent']||'')['trim']();if(!_0x1e7ba5||_0x1e7ba5[_0x157655(0x3d1)]>0x28)return;const _0x5bbaa5=_0x1ca839['parentElement'];let _0xaf7671=_0x1e7ba5;_0x5bbaa5?.[_0x157655(0x306)](_0x157655(0x523))&&(_0xaf7671=_0x1e7ba5['replace'](/^whisper(?:ing)?\s+(?:from|to)\s+/i,'')[_0x157655(0x1f0)]()||_0x1e7ba5);_0x4825b8(_0x1ca839,_0xaf7671);if(_0x5bbaa5?.[_0x157655(0x306)](_0x157655(0x523))){const _0x4fcb05=/^\s*whisper\s+to\b/i[_0x157655(0x2dc)](_0x1e7ba5)?_0x5cf6f3[_0x157655(0x2a9)](_0x446a20[_0x157655(0x280)],_0x157655(0x70c))?_0x157655(0x1e4):_0x157655(0x479):/^\s*whisper\s+from\b/i['test'](_0x1e7ba5)?_0x446a20['backgroundMode']===_0x157655(0x70c)?_0x157655(0x655):'#F2627F':null;_0x4fcb05&&[_0x1ca839,...Array['from'](_0x1ca839[_0x157655(0x5e5)]('*'))][_0x157655(0x36d)](_0x2f4d7f=>{const _0x550e81=_0x157655;if(_0x47cbad(_0x2f4d7f))return;_0x323333(_0x2f4d7f,_0x550e81(0x352),_0x4fcb05),_0x3b979b[_0x550e81(0x5cf)](_0x323333,_0x2f4d7f,'-webkit-text-fill-color',_0x4fcb05);});}});}),_0x3b8f22=_0x403d76['length'];},_0xfca86=()=>{const _0x1b3f2c=_0x54b7d9,_0x4e6f19={'Tcumz':function(_0x4ae6cd,_0x505cd0,_0x36f524){return _0x4ae6cd(_0x505cd0,_0x36f524);}};document['querySelectorAll'](_0x1b3f2c(0x14d)+_0x248038+'):not(#'+_0x1aba45+'):not(.mp-emoji-toggle),\x20#bottom-nav\x20.nav-button,\x20#bottom-nav\x20[role=\x22button\x22]:not(#'+_0x248038+_0x1b3f2c(0x49b)+_0x248038+_0x1b3f2c(0x4d5)+_0x1aba45+_0x1b3f2c(0x3e6)+_0x248038+_0x1b3f2c(0x4d5)+_0x1aba45+'):not(.mp-emoji-toggle)')['forEach'](_0x5c3df0=>{const _0x22ad7c=_0x1b3f2c;if(!_0x5c3df0||_0x47cbad(_0x5c3df0))return;_0x5f1449(_0x5c3df0,'background'),_0x4e6f19[_0x22ad7c(0x58b)](_0x5f1449,_0x5c3df0,_0x22ad7c(0x1a2)),_0x5f1449(_0x5c3df0,_0x22ad7c(0x546));});},_0x370228=_0x2df49d=>{const _0x2fadb4=_0x54b7d9;if(!_0x2df49d||_0x47cbad(_0x2df49d))return;const _0x5be3c8=_0x2df49d['querySelector'](':scope\x20>\x20header');if(!_0x5be3c8||_0x25c293[_0x2fadb4(0x674)](_0x47cbad,_0x5be3c8))return;const _0x3d7b5d=document[_0x2fadb4(0x15a)](_0x5be3c8,NodeFilter[_0x2fadb4(0x3f4)]);let _0x8e26fe,_0x35cb0f=![],_0x2f42b5=null;while(_0x8e26fe=_0x3d7b5d['nextNode']()){if(/^\s*pad(?:\s+chat)?\s*$/i['test'](_0x8e26fe[_0x2fadb4(0x48c)]||'')){if(_0x8e26fe[_0x2fadb4(0x48c)]!==_0x2fadb4(0x233))_0x8e26fe[_0x2fadb4(0x48c)]=_0x2fadb4(0x233);_0x35cb0f=!![],_0x2f42b5=_0x8e26fe['parentElement'];break;}}if(!_0x35cb0f){const _0x1be4b0=Array['from'](_0x5be3c8['querySelectorAll']('*'))[_0x2fadb4(0x426)](_0x2cbcde=>!_0x47cbad(_0x2cbcde)&&_0x2cbcde['children']['length']===0x0&&/^\s*pad(?:\s+chat)?\s*$/i['test'](_0x2cbcde[_0x2fadb4(0x48c)]||''));if(_0x1be4b0){if(_0x25c293[_0x2fadb4(0x392)](_0x1be4b0['textContent'],_0x2fadb4(0x233)))_0x1be4b0['textContent']='Pad\x20Chat';_0x35cb0f=!![],_0x2f42b5=_0x1be4b0;}}if(!_0x35cb0f&&!_0x5be3c8['querySelector']('.mp-pad-chat-title')){const _0x159d60=document[_0x2fadb4(0x1a4)](_0x25c293[_0x2fadb4(0x324)]);_0x159d60[_0x2fadb4(0x1b0)]=_0x2fadb4(0x34f),_0x159d60['textContent']=_0x2fadb4(0x233),_0x5be3c8['insertBefore'](_0x159d60,_0x5be3c8['firstChild']);}const _0xd778a2=_0x5be3c8[_0x2fadb4(0x1dc)](_0x2fadb4(0x262));_0xd778a2&&!_0x25c293['nYzQV'](_0x47cbad,_0xd778a2)&&(_0x323333(_0xd778a2,'color',_0x25c293['uiLeJ'](_0x423189)),_0x25c293[_0x2fadb4(0x229)](_0x323333,_0xd778a2,_0x2fadb4(0x31a),'700'));const _0x2c1f3c=_0xd778a2||_0x2f42b5,_0x4cbb6e=_0x2c1f3c===_0x5be3c8?'true':_0x2fadb4(0x145);if(_0x5be3c8[_0x2fadb4(0x5d9)](_0x25c293[_0x2fadb4(0x21e)])!==_0x4cbb6e)_0x5be3c8[_0x2fadb4(0x29f)](_0x2fadb4(0x132),_0x4cbb6e);if(_0x2c1f3c&&!_0x47cbad(_0x2c1f3c)){if(_0x5d49c6())_0x323333(_0x2c1f3c,_0x2fadb4(0x352),_0x25c293[_0x2fadb4(0xfe)]),_0x323333(_0x2c1f3c,_0x2fadb4(0x4b6),_0x25c293[_0x2fadb4(0xfe)]),_0x323333(_0x2c1f3c,'text-shadow',_0x292417);else{if(_0x2c1f3c[_0x2fadb4(0x43b)][_0x2fadb4(0x6dd)](_0x2fadb4(0x4cb))){_0x2c1f3c[_0x2fadb4(0x43b)][_0x2fadb4(0x6c2)](_0x2fadb4(0x4cb)),_0x2c1f3c[_0x2fadb4(0x43b)][_0x2fadb4(0x6c2)](_0x25c293[_0x2fadb4(0x197)]);if(_0x2c1f3c===_0x5be3c8)_0x25c293['trBTr'](_0x323333,_0x2c1f3c,_0x2fadb4(0x352),_0x25c293[_0x2fadb4(0x508)](_0x55f494,_0x5be3c8));else _0x2c1f3c[_0x2fadb4(0x43b)][_0x2fadb4(0x6c2)](_0x2fadb4(0x352));}}}},_0x504e55=()=>{const _0x1615fb=_0x54b7d9;try{localStorage[_0x1615fb(0x589)](_0x3811c9,_0x37e266);}catch(_0x580a0c){}},_0x386342=(_0x479985,_0xbaf342,_0xb5a4b5=_0x54b7d9(0x214))=>{const _0x1bbfac=_0x54b7d9,_0x5c4d5e=_0x479985[_0x1bbfac(0x306)]('button,\x20.nav-button,\x20[role=\x22button\x22],\x20a')?_0x479985:_0x479985['querySelector'](_0x1bbfac(0x438)),_0x4161cc=_0x479985['id']||_0x5c4d5e?.['id']||_0x479985[_0x1bbfac(0x5d9)](_0x1bbfac(0x6b4))||_0x5c4d5e?.[_0x1bbfac(0x5d9)](_0x1bbfac(0x6b4));return _0xb5a4b5+':'+(_0x4161cc||'index-'+_0xbaf342);},_0x1d8581=_0x5202b3=>{const _0xe48efe=_0x54b7d9;if(!_0x5202b3||_0x37e266!==_0xe48efe(0x70d)||_0x5202b3['dataset'][_0xe48efe(0x340)])return![];const _0x4493a5=Array['from'](_0x5202b3['children'])['filter'](_0x401d4d=>_0x401d4d instanceof HTMLElement&&!_0x47cbad(_0x401d4d)&&!_0x401d4d['matches'](_0xe48efe(0x562))&&!_0x401d4d[_0xe48efe(0x100)]('#mp-theme-nav-item,\x20#mp-theme-nav-panel'));if(!_0x4493a5[_0xe48efe(0x3d1)])return![];const _0x5578a7=[];_0x4493a5[_0xe48efe(0x36d)]((_0x46e1a4,_0x5b88b7)=>{const _0x3f71a2=_0xe48efe,_0x343cd7=_0x46e1a4['getBoundingClientRect']();_0x343cd7[_0x3f71a2(0x459)]>=0x14&&_0x343cd7['height']>=0x14&&_0x5578a7[_0x3f71a2(0x569)]({'key':_0x386342(_0x46e1a4,_0x5b88b7,'card'),'width':Math['round'](_0x343cd7[_0x3f71a2(0x459)]),'height':Math[_0x3f71a2(0x468)](_0x343cd7[_0x3f71a2(0x2b3)])});const _0xe1be5a=_0x46e1a4['matches'](_0x25c293[_0x3f71a2(0x1c2)])?_0x46e1a4:_0x46e1a4['querySelector'](_0x3f71a2(0x438));if(_0xe1be5a&&!_0x25c293[_0x3f71a2(0x3d9)](_0x47cbad,_0xe1be5a)){const _0x197b43=_0xe1be5a['getBoundingClientRect']();_0x197b43[_0x3f71a2(0x459)]>=0x14&&_0x197b43[_0x3f71a2(0x2b3)]>=0x14&&_0x5578a7[_0x3f71a2(0x569)]({'key':_0x386342(_0x46e1a4,_0x5b88b7,'button'),'width':Math[_0x3f71a2(0x468)](_0x197b43['width']),'height':Math[_0x3f71a2(0x468)](_0x197b43[_0x3f71a2(0x2b3)])});}});if(!_0x5578a7['length'])return![];_0x1f7119=new Map(_0x5578a7[_0xe48efe(0x44d)](_0x353331=>[_0x353331['key'],_0x353331]));const _0x8b60b6=_0x5578a7['find'](_0x2dd699=>_0x2dd699[_0xe48efe(0x261)][_0xe48efe(0x436)]('button:')),_0x42d35e=_0x5578a7['find'](_0x17ab77=>_0x17ab77['key']['startsWith']('card:')),_0x29a573=_0x8b60b6||_0x42d35e;if(_0x29a573)_0x33011b={'width':_0x29a573[_0xe48efe(0x459)],'height':_0x29a573[_0xe48efe(0x2b3)]};try{localStorage['setItem'](_0xf6b9f4,JSON[_0xe48efe(0x544)]({'width':_0x33011b['width'],'height':_0x33011b[_0xe48efe(0x2b3)],'cards':_0x5578a7}));}catch(_0x5e8f9a){}return!![];},_0x3c0815=()=>{const _0x23ce62=_0x54b7d9,_0x4f2353={'RMpaU':function(_0x280895,_0x4ba0b7){const _0x28f5ff=_hxa_0x4324;return _0x25c293[_0x28f5ff(0x304)](_0x280895,_0x4ba0b7);},'YxasS':_0x23ce62(0x48e),'LPqQA':_0x23ce62(0x70d),'nlyuc':function(_0x32021f,_0x5c51b6){return _0x32021f===_0x5c51b6;},'PGgJu':function(_0x4e499b,_0x1cfaa8,_0x499ef3){return _0x4e499b(_0x1cfaa8,_0x499ef3);}};if(document['documentElement']['dataset'][_0x23ce62(0x1ce)]===_0x25c293['otobe'])return;document[_0x23ce62(0x451)][_0x23ce62(0x664)]['mpNavCycleHandler']=_0x23ce62(0x6f3);const _0x12a71f=_0x4d1e94=>{const _0x552cee=_0x23ce62,_0x17c7fe=_0x4f2353['RMpaU'](_0x4d1e94['target'],Element)?_0x4d1e94[_0x552cee(0x622)]:null;if(!_0x17c7fe)return;if(_0x17c7fe[_0x552cee(0x100)]('#'+_0x370e64+',\x20#'+_0xce46fb))return;const _0x1dd10f=_0x17c7fe['closest'](_0x4f2353[_0x552cee(0x66d)]);if(!_0x1dd10f||_0x47cbad(_0x1dd10f))return;_0x4d1e94[_0x552cee(0x4ca)](),_0x4d1e94[_0x552cee(0x43e)](),_0x4d1e94['stopImmediatePropagation']();const _0x1c32e9=document['getElementById'](_0x552cee(0x34a));if(!_0x1c32e9||_0x47cbad(_0x1c32e9))return;_0x37e266===_0x4f2353[_0x552cee(0x41d)]&&_0x1d8581(_0x1c32e9);_0x37e266=_0x4f2353['nlyuc'](_0x37e266,_0x552cee(0x195))?'left':'bottom',_0x4d82b8=!![],_0x1c32e9[_0x552cee(0x15c)][_0x552cee(0x56e)]('right',_0x552cee(0x5cb),'collapsed',_0x552cee(0x4cf),'hidden'),_0x504e55(),_0x5357f3(_0x1c32e9,{'measureCards':!![]});if(_0x270e00){const _0x40a0e5=document['getElementById'](_0x248038),_0x2e1deb=document[_0x552cee(0x4e1)](_0xce46fb);if(_0x40a0e5&&_0x2e1deb)_0x4f2353[_0x552cee(0x5dd)](_0x5db444,_0x40a0e5,_0x2e1deb);}};window[_0x23ce62(0x3bd)]('click',_0x12a71f,!![]);},_0x193c39=()=>{const _0x2a6e7c=_0x54b7d9,_0x58dc58=document[_0x2a6e7c(0x1dc)](_0x2a6e7c(0x417));if(!_0x58dc58||_0x47cbad(_0x58dc58))return;_0x323333(_0x58dc58,'position','fixed'),_0x323333(_0x58dc58,_0x2a6e7c(0x3d4),'0'),_0x324afc['wdByS'](_0x323333,_0x58dc58,_0x2a6e7c(0x406),_0x324afc['GDdoq']),_0x323333(_0x58dc58,'translate',_0x2a6e7c(0x25f)),_0x324afc[_0x2a6e7c(0x5fb)](_0x323333,_0x58dc58,_0x2a6e7c(0x2a7),_0x2a6e7c(0x44f));if(_0x5089eb){_0x323333(_0x58dc58,'display',_0x2a6e7c(0x25f));return;}_0x324afc['wdByS'](_0x323333,_0x58dc58,_0x2a6e7c(0x504),'');const _0x28dc8a=document['getElementById']('phone-pad-chat')||document['getElementById'](_0x324afc[_0x2a6e7c(0x6e8)]),_0x5732ee=0x8;if(_0x28dc8a&&!_0x324afc[_0x2a6e7c(0x62d)](_0x47cbad,_0x28dc8a)){const _0x1340e8=_0x28dc8a['getBoundingClientRect'](),_0x263aa8=_0x58dc58['offsetWidth']||0x24,_0x47e872=_0x58dc58[_0x2a6e7c(0x139)]||0x24;if(_0x1340e8[_0x2a6e7c(0x459)]>0x0&&_0x1340e8[_0x2a6e7c(0x2b3)]>0x0){const _0x89ee31=Math[_0x2a6e7c(0x105)](0x8,window[_0x2a6e7c(0x5c3)]-_0x263aa8-0x8),_0x12387d=Math['max'](0x8,_0x324afc['SPhdx'](window['innerHeight']-_0x47e872,0x8)),_0x4e8e20=Math[_0x2a6e7c(0x5e1)](_0x89ee31,Math[_0x2a6e7c(0x468)](_0x324afc[_0x2a6e7c(0x168)](_0x1340e8[_0x2a6e7c(0x67c)],_0x5732ee))),_0x3437f0=Math['max'](0x8,Math['min'](_0x12387d,Math['round'](_0x1340e8['bottom']-_0x47e872)));_0x323333(_0x58dc58,'left',_0x4e8e20+'px'),_0x323333(_0x58dc58,_0x2a6e7c(0x67c),_0x324afc[_0x2a6e7c(0x270)]),_0x323333(_0x58dc58,'top',_0x3437f0+'px'),_0x323333(_0x58dc58,_0x2a6e7c(0x195),'auto');return;}}_0x323333(_0x58dc58,'left',_0x324afc['uOJBY']),_0x323333(_0x58dc58,'right',_0x2a6e7c(0x604)),_0x323333(_0x58dc58,'top',_0x2a6e7c(0x604)),_0x323333(_0x58dc58,_0x2a6e7c(0x195),_0x324afc[_0x2a6e7c(0x628)]);};let _0x289b9c=((()=>{const _0x505d4c=_0x54b7d9;try{const _0x32b25e=Number(localStorage['getItem'](_0x34afe5));if(Number[_0x505d4c(0x254)](_0x32b25e)&&_0x32b25e>=0x14&&_0x32b25e<=0xc8)return Math['round'](_0x32b25e);}catch(_0x5780ec){}return 0x0;})()),_0x4d82b8=!![],_0x5bafc1=null,_0x1e6fd0=-0x1;const _0x1c4c6e=[_0x54b7d9(0x459),_0x324afc[_0x54b7d9(0x4d2)],_0x324afc['jbMFn'],_0x324afc[_0x54b7d9(0x538)],_0x54b7d9(0x386),_0x54b7d9(0x2d8),_0x324afc[_0x54b7d9(0x29b)],'aspect-ratio'],_0x2c9392=_0x276541=>_0x276541[_0x54b7d9(0x306)]('button,\x20.nav-button,\x20[role=\x22button\x22],\x20a')?_0x276541:_0x276541[_0x54b7d9(0x1dc)](_0x54b7d9(0x438)),_0x540f87=_0x13c30d=>{const _0x28c9c1=_0x54b7d9,_0x260c9f={'umGyK':function(_0x48ab69,_0x2f6baa){return _0x48ab69(_0x2f6baa);}};let _0x496005=0x0;return _0x13c30d[_0x28c9c1(0x36d)](_0x1a7922=>{const _0x3a4d74=_0x28c9c1;if(_0x1a7922['id']===_0x370e64)return;const _0x1e28c9=_0x260c9f['umGyK'](_0x2c9392,_0x1a7922),_0x3b2165=_0x1e28c9&&_0x1e28c9!==_0x1a7922?[_0x1a7922,_0x1e28c9]:[_0x1a7922],_0x239bd6=_0x3b2165[_0x3a4d74(0x44d)](_0x186877=>_0x1c4c6e['map'](_0x3e957c=>[_0x3e957c,_0x186877['style'][_0x3a4d74(0x6dd)](_0x3e957c),_0x186877[_0x3a4d74(0x43b)][_0x3a4d74(0x415)](_0x3e957c)]));_0x3b2165['forEach'](_0x4cc0a8=>_0x1c4c6e[_0x3a4d74(0x36d)](_0x550617=>_0x4cc0a8[_0x3a4d74(0x43b)][_0x3a4d74(0x6c2)](_0x550617)));const _0xa5f119=_0x1e28c9&&!_0x47cbad(_0x1e28c9)?_0x1e28c9:_0x1a7922,_0x53afec=_0xa5f119['getBoundingClientRect']()[_0x3a4d74(0x2b3)];if(_0x53afec>_0x496005)_0x496005=_0x53afec;_0x3b2165['forEach']((_0x34d8d3,_0x7f8037)=>_0x239bd6[_0x7f8037][_0x3a4d74(0x36d)](([_0x483ffc,_0x3246a1,_0x23927c])=>{const _0x3bc7a0=_0x3a4d74;if(_0x3246a1)_0x34d8d3[_0x3bc7a0(0x43b)]['setProperty'](_0x483ffc,_0x3246a1,_0x23927c);}));}),Math[_0x28c9c1(0x468)](_0x496005);},_0x3232c=(_0x105732,_0x20c6cd)=>{const _0x2ff254=_0x54b7d9,_0x4fd2d2=_0x4d82b8||_0x5bafc1!==_0x105732||_0x1e6fd0!==_0x20c6cd[_0x2ff254(0x3d1)];if(_0x4fd2d2){const _0x1b9423=_0x105732['getBoundingClientRect']();if(_0x1b9423[_0x2ff254(0x459)]>0x0&&_0x1b9423['height']>0x0){const _0x15a99a=_0x540f87(_0x20c6cd);if(_0x15a99a>=0x14&&_0x15a99a<=0xc8){_0x289b9c=_0x15a99a;try{localStorage[_0x2ff254(0x589)](_0x34afe5,_0x25c293['AirxE'](String,_0x15a99a));}catch(_0x59defe){}}_0x4d82b8=![],_0x5bafc1=_0x105732,_0x1e6fd0=_0x20c6cd[_0x2ff254(0x3d1)];}}return _0x289b9c||_0x400a09;},_0x1ccd8d=()=>{const _0x314a35=_0x54b7d9,_0x346c98=document['getElementById'](_0x25c293[_0x314a35(0x5b6)])||document[_0x314a35(0x4e1)]('phone-chat'),_0x422106=_0x346c98&&!_0x47cbad(_0x346c98)?Math[_0x314a35(0x105)](0x0,_0x346c98[_0x314a35(0x661)]()['right']):0x0,_0xfd6fa2=Math['min'](window[_0x314a35(0x5c3)]-0x18,Math[_0x314a35(0x105)](0xc,_0x422106+0xc)),_0x370e5b=window[_0x314a35(0x5c3)]-0xc,_0xc36db0=Math['max'](0xa0,_0x370e5b-_0xfd6fa2);return{'usableLeft':_0xfd6fa2,'usableWidth':_0xc36db0};},_0x3d586f=0xc,_0x5e5de8=0xc,_0x3c1b42=0x8,_0x41b628=0x31,_0x24190b=0x28,_0x1a297b=[_0x324afc['HuGqD'],_0x54b7d9(0x561),_0x54b7d9(0x728),_0x54b7d9(0x29a),_0x54b7d9(0x42d)],_0x198abf=[_0x324afc[_0x54b7d9(0x11f)],_0x54b7d9(0xfb),_0x54b7d9(0x5e0)],_0x2e5c81=()=>{const _0xfdb05b=_0x54b7d9,_0x19ef6f=window[_0xfdb05b(0x64b)],_0x2c6054=_0x3d586f,_0x4c96c9=_0x3d586f+0x2*_0xa10647+0x18,_0x14aa41=_0x161985=>_0x161985[_0xfdb05b(0x459)]>0x0&&_0x161985['height']>0x0&&_0x161985['left']<_0x4c96c9&&_0x161985[_0xfdb05b(0x67c)]>_0x2c6054;let _0x5d3791=_0x5e5de8,_0x28d6a1=_0x19ef6f-_0x5e5de8;_0x1a297b[_0xfdb05b(0x36d)](_0x3ab610=>{const _0x2d1845=_0xfdb05b,_0x14f701=document['querySelector'](_0x3ab610);if(!_0x14f701||_0x47cbad(_0x14f701))return;const _0x42931d=_0x14f701[_0x2d1845(0x661)]();if(_0x14aa41(_0x42931d)&&_0x25c293['juLAr'](_0x42931d['top'],_0x25c293['dZNBP'](_0x19ef6f,0x2)))_0x5d3791=Math['max'](_0x5d3791,_0x25c293[_0x2d1845(0x22b)](Math[_0x2d1845(0x468)](_0x42931d['bottom']),_0x3c1b42));}),_0x198abf['forEach'](_0x5f4d70=>{const _0x365a74=_0xfdb05b,_0x51c9b8=document[_0x365a74(0x1dc)](_0x5f4d70);if(!_0x51c9b8||_0x47cbad(_0x51c9b8))return;const _0x3a954c=_0x51c9b8[_0x365a74(0x661)]();if(_0x14aa41(_0x3a954c)&&_0x3a954c[_0x365a74(0x598)]>_0x25c293['VGCxX'](_0x19ef6f,0x2))_0x28d6a1=Math[_0x365a74(0x5e1)](_0x28d6a1,Math[_0x365a74(0x468)](_0x3a954c[_0x365a74(0x598)])-_0x3c1b42);});if(_0x324afc[_0xfdb05b(0x6a1)](_0x28d6a1,_0x5d3791)<0x78)_0x28d6a1=Math['min'](_0x19ef6f-_0x5e5de8,_0x324afc[_0xfdb05b(0x2f8)](_0x5d3791,0x78));return{'top':_0x5d3791,'bottom':_0x28d6a1,'height':_0x28d6a1-_0x5d3791};},_0x14550b=(_0x465146,_0x34fa0b)=>{const _0x3f12c0=_0x54b7d9,_0x47a6f0=_0x2e5c81(),_0x5ebde4=window[_0x3f12c0(0x35a)](_0x465146),_0x4aa5df=_0x324afc['KWNLP'](parseFloat(_0x5ebde4[_0x3f12c0(0x447)])||0x0,parseFloat(_0x5ebde4[_0x3f12c0(0x2a3)])||0x0)+(parseFloat(_0x5ebde4['borderTopWidth'])||0x0)+(parseFloat(_0x5ebde4['borderBottomWidth'])||0x0),_0x5aade4=_0x324afc['BPbhv'](parseFloat,_0x5ebde4['rowGap'])||0x0,_0x168f6e=_0x548c13=>Math['floor']((_0x47a6f0[_0x3f12c0(0x2b3)]-_0x4aa5df-Math['max'](0x0,_0x548c13-0x1)*_0x5aade4)/Math['max'](0x1,_0x548c13));let _0x4c8121=0x1,_0x29d185=Math[_0x3f12c0(0x105)](0x1,_0x34fa0b),_0x175856=_0x168f6e(_0x29d185);return _0x175856<_0x24190b&&(_0x4c8121=0x2,_0x29d185=Math[_0x3f12c0(0x105)](0x1,Math[_0x3f12c0(0x6ab)](_0x34fa0b/0x2)),_0x175856=_0x168f6e(_0x29d185)),_0x175856=Math['max'](_0x24190b,Math['min'](_0x41b628,_0x175856)),{'area':_0x47a6f0,'columns':_0x4c8121,'buttonHeight':_0x175856};},_0x572c5a=(_0xdb7b72,_0x574a8d)=>{const _0x315515=_0x54b7d9,_0x48c6ec=Math[_0x315515(0x105)](0x14,Math['min'](0x20,_0x574a8d-0x11));_0xdb7b72['querySelectorAll'](_0x315515(0x101))[_0x315515(0x36d)](_0x4726b1=>{const _0xb152e5=_0x315515;if(_0x25c293[_0xb152e5(0x6b3)](_0x47cbad,_0x4726b1))return;if(_0x4726b1['querySelector'](_0x25c293['TZFsJ'])){_0x323333(_0x4726b1,_0xb152e5(0x2b3),_0x48c6ec+'px'),_0x4726b1[_0xb152e5(0x5e5)](_0xb152e5(0x407))[_0xb152e5(0x36d)](_0x4cba04=>_0x323333(_0x4cba04,_0xb152e5(0x2d8),_0x48c6ec+'px'));return;}[_0xb152e5(0x459),'min-width','max-width',_0xb152e5(0x2b3),'min-height','max-height']['forEach'](_0x429b3c=>_0x323333(_0x4726b1,_0x429b3c,_0x48c6ec+'px')),_0x323333(_0x4726b1,_0xb152e5(0x42e),_0xb152e5(0x4ae)+_0x48c6ec+'px');});},_0x3b711a=_0x52b712=>{const _0x3fbd22=_0x54b7d9,_0x123ee1={'EZScp':_0x3fbd22(0x54f)};_0x52b712[_0x3fbd22(0x5e5)](_0x3fbd22(0x101))[_0x3fbd22(0x36d)](_0x2311b4=>{const _0x56811f=_0x3fbd22;[_0x56811f(0x459),'min-width',_0x123ee1[_0x56811f(0x2d5)],'height',_0x56811f(0x386),'max-height',_0x56811f(0x42e)]['forEach'](_0x51c031=>_0x5f1449(_0x2311b4,_0x51c031)),_0x2311b4[_0x56811f(0x5e5)]('img')[_0x56811f(0x36d)](_0x1b92c3=>_0x5f1449(_0x1b92c3,_0x56811f(0x2d8)));});},_0x163a5d=_0x28fee9=>{const _0x51b3e1=_0x54b7d9;if(!_0x28fee9||_0x19a8c0||_0x47cbad(_0x28fee9))return;const _0x97e1b9=_0x28fee9[_0x51b3e1(0x661)]();if(!_0x97e1b9['width']||!_0x97e1b9[_0x51b3e1(0x2b3)])return;if(_0x37e266==='bottom'){const {usableLeft:_0x3c973c,usableWidth:_0x175d15}=_0x25c293['PvVVV'](_0x1ccd8d),_0x274f46=Math['min'](_0x97e1b9['width'],_0x175d15),_0x10f4ca=_0x3c973c+_0x175d15/0x2-0x19;_0x323333(_0x28fee9,'left',Math['round'](_0x10f4ca-_0x25c293['cOuTo'](_0x274f46,0x2))+'px');}else{const _0x1d7288=_0x2e5c81(),_0x2062ca=Math[_0x51b3e1(0x5e1)](_0x97e1b9[_0x51b3e1(0x2b3)],_0x1d7288[_0x51b3e1(0x2b3)]);_0x323333(_0x28fee9,_0x51b3e1(0x598),Math[_0x51b3e1(0x105)](_0x1d7288[_0x51b3e1(0x598)],Math[_0x51b3e1(0x468)](_0x1d7288[_0x51b3e1(0x598)]+_0x25c293[_0x51b3e1(0x369)](_0x1d7288[_0x51b3e1(0x2b3)],_0x2062ca)/0x2))+'px');}},_0x586186=_0x500441=>{const _0xf2cddc=_0x54b7d9;if(!_0x500441||_0x19a8c0)return;const _0x290766=Array[_0xf2cddc(0x3e0)](document[_0xf2cddc(0x5e5)](_0xf2cddc(0x48e)))[_0xf2cddc(0x59f)](_0x4960d9=>!_0x47cbad(_0x4960d9)),_0x474a18=_0x290766[0x0]||null;if(!_0x474a18)return;for(let _0x145238=0x1;_0x324afc[_0xf2cddc(0x608)](_0x145238,_0x290766[_0xf2cddc(0x3d1)]);_0x145238++){const _0x37f68e=_0x290766[_0x145238];_0x324afc[_0xf2cddc(0x122)](_0x323333,_0x37f68e,_0xf2cddc(0x504),_0x324afc['GDdoq']),_0x323333(_0x37f68e,_0xf2cddc(0x603),_0x324afc[_0xf2cddc(0x110)]),_0x323333(_0x37f68e,'pointer-events',_0xf2cddc(0x25f));if(_0x37f68e[_0xf2cddc(0x5d9)](_0xf2cddc(0x6cb))!=='true')_0x37f68e[_0xf2cddc(0x29f)]('aria-hidden',_0xf2cddc(0x6c4));}if(_0x5089eb){_0x323333(_0x474a18,'display',_0x324afc['GDdoq']);return;}const _0x165a5b=document[_0xf2cddc(0x32a)],_0x1c2804=_0x10ba03[_0xf2cddc(0x21a)](_0x474a18);if(_0x165a5b&&!_0x47cbad(_0x165a5b)&&!_0x165a5b['contains'](_0x474a18))!_0x1c2804&&_0x10ba03['set'](_0x474a18,{'parent':_0x474a18[_0xf2cddc(0x547)],'nextSibling':_0x474a18['nextSibling']}),_0x165a5b[_0xf2cddc(0x343)](_0x474a18);else{if(!_0x165a5b&&_0x1c2804){const _0x51ec9b=_0x1c2804['parent'];if(_0x51ec9b&&_0x51ec9b[_0xf2cddc(0x4bb)]){const _0x1cdd22=_0x1c2804['nextSibling']&&_0x1c2804['nextSibling'][_0xf2cddc(0x547)]===_0x51ec9b?_0x1c2804['nextSibling']:null;_0x51ec9b[_0xf2cddc(0x4dd)](_0x474a18,_0x1cdd22);}else _0x500441['parentNode']&&_0x500441[_0xf2cddc(0x547)][_0xf2cddc(0x343)](_0x474a18);_0x10ba03[_0xf2cddc(0x5f0)](_0x474a18);}}const {accent:_0x26b63a}=_0x4a37d9();_0x323333(_0x474a18,'position','fixed'),_0x323333(_0x474a18,'display',_0x324afc['ncBfP']),_0x323333(_0x474a18,_0xf2cddc(0x3d7),'center'),_0x323333(_0x474a18,'justify-content','center'),_0x323333(_0x474a18,_0xf2cddc(0x4af),'1'),_0x324afc[_0xf2cddc(0x572)](_0x323333,_0x474a18,'pointer-events',_0xf2cddc(0x604)),_0x323333(_0x474a18,'z-index','2147483647'),_0x323333(_0x474a18,_0x324afc[_0xf2cddc(0x5c1)],_0xf2cddc(0x604)),_0x324afc['AKLIa'](_0x323333,_0x474a18,_0xf2cddc(0x195),'auto'),_0x323333(_0x474a18,_0xf2cddc(0x3d4),'0'),_0x323333(_0x474a18,'box-sizing',_0xf2cddc(0x485)),_0x323333(_0x474a18,_0xf2cddc(0x406),_0xf2cddc(0x25f)),_0x323333(_0x474a18,_0xf2cddc(0x579),'none'),_0x323333(_0x474a18,_0xf2cddc(0x61f),_0xf2cddc(0x25f)),_0x323333(_0x474a18,'background',_0x26b63a),_0x323333(_0x474a18,_0x324afc[_0xf2cddc(0x6ed)],_0x26b63a),_0x323333(_0x474a18,'background-image',_0x324afc[_0xf2cddc(0x19b)]),_0x323333(_0x474a18,'color',_0x16e467()),_0x323333(_0x474a18,_0xf2cddc(0x4b6),_0x16e467()),_0x323333(_0x474a18,_0x324afc[_0xf2cddc(0x3fe)],'1px\x20solid\x20#000000'),_0x323333(_0x474a18,'box-shadow','none'),_0x323333(_0x474a18,'outline',_0xf2cddc(0x25f)),_0x323333(_0x474a18,_0xf2cddc(0x724),_0xf2cddc(0x62e));const _0x523ef1=_0x500441[_0xf2cddc(0x661)]();if(!_0x523ef1[_0xf2cddc(0x459)]||!_0x523ef1[_0xf2cddc(0x2b3)])return;const _0x2b7d4f=_0x474a18[_0xf2cddc(0x61d)]||0x1c,_0x4bbcc5=_0x474a18['offsetHeight']||0x1c;let _0x55d45d=Math['round'](_0x523ef1[_0xf2cddc(0x67c)])-_0x487b71;_0x55d45d=Math['min'](_0x55d45d,window[_0xf2cddc(0x5c3)]-_0x2b7d4f-0x4);let _0x41e051=Math['round'](_0x523ef1['top']+(_0x523ef1[_0xf2cddc(0x2b3)]-_0x4bbcc5)/0x2);_0x41e051=Math['max'](0x4,Math[_0xf2cddc(0x5e1)](_0x41e051,window[_0xf2cddc(0x64b)]-_0x4bbcc5-0x4));let _0x13f48c=_0x474a18['__mpPlacementOffset']||{'x':0x0,'y':0x0};if(Math[_0xf2cddc(0x2a5)](_0x13f48c['x'])>0x3c||Math[_0xf2cddc(0x2a5)](_0x13f48c['y'])>0x3c)_0x13f48c={'x':0x0,'y':0x0};let _0x462a77=null;for(let _0x4017f6=0x0;_0x324afc['IlVoD'](_0x4017f6,0x2);_0x4017f6++){_0x323333(_0x474a18,_0xf2cddc(0x70d),_0x55d45d-_0x13f48c['x']+'px'),_0x323333(_0x474a18,_0x324afc[_0xf2cddc(0x179)],_0x41e051-_0x13f48c['y']+'px');const _0x247aaa=_0x474a18['getBoundingClientRect']();if(!_0x247aaa['width']&&!_0x247aaa[_0xf2cddc(0x2b3)])break;if(_0x462a77&&_0x462a77[_0xf2cddc(0x70d)]===_0x247aaa[_0xf2cddc(0x70d)]&&_0x462a77[_0xf2cddc(0x598)]===_0x247aaa['top']){_0x13f48c={'x':0x0,'y':0x0},_0x323333(_0x474a18,_0xf2cddc(0x70d),_0x55d45d+'px'),_0x323333(_0x474a18,_0x324afc[_0xf2cddc(0x179)],_0x41e051+'px');break;}_0x462a77={'left':_0x247aaa['left'],'top':_0x247aaa['top']};const _0x18e8f1=_0x324afc[_0xf2cddc(0x6a1)](Math[_0xf2cddc(0x468)](_0x247aaa[_0xf2cddc(0x70d)]),_0x55d45d),_0x59864c=_0x324afc['LHlWp'](Math[_0xf2cddc(0x468)](_0x247aaa[_0xf2cddc(0x598)]),_0x41e051);if(!_0x18e8f1&&!_0x59864c)break;_0x13f48c={'x':_0x324afc[_0xf2cddc(0x26c)](_0x13f48c['x'],_0x18e8f1),'y':_0x324afc[_0xf2cddc(0x22c)](_0x13f48c['y'],_0x59864c)};}_0x474a18[_0xf2cddc(0x540)]=_0x13f48c,_0x324afc[_0xf2cddc(0x249)](_0x474a18[_0xf2cddc(0x5d9)]('data-mp-position-ready'),_0xf2cddc(0x6c4))&&_0x474a18[_0xf2cddc(0x29f)]('data-mp-position-ready','true'),_0x323333(_0x474a18,_0x324afc[_0xf2cddc(0x5cd)],_0xf2cddc(0x354));},_0x2a0093=_0x59d23d=>{const _0x4bb114=_0x54b7d9;if(!_0x59d23d||_0x19a8c0||_0x47cbad(_0x59d23d))return;const _0x1309e3=_0x59d23d['getBoundingClientRect']();if(!_0x1309e3[_0x4bb114(0x459)]||!_0x1309e3[_0x4bb114(0x2b3)])return;let _0xac895f;_0x324afc['SVprB'](_0x37e266,_0x324afc[_0x4bb114(0x694)])?_0xac895f=_0x1309e3[_0x4bb114(0x459)]>=_0x324afc['FyGDB'](_0x1ccd8d)[_0x4bb114(0x4de)]-0x1:_0xac895f=_0x59d23d[_0x4bb114(0x141)]>_0x324afc['syMOe'](_0x59d23d['clientHeight'],0x2);if(!_0xac895f)_0x323333(_0x59d23d,_0x4bb114(0x3cd),_0x4bb114(0x354)),_0x323333(_0x59d23d,_0x324afc['oJIEQ'],_0x4bb114(0x354));else _0x324afc[_0x4bb114(0x54b)](_0x37e266,_0x4bb114(0x195))?(_0x323333(_0x59d23d,_0x324afc[_0x4bb114(0x492)],_0x4bb114(0x604)),_0x324afc['kuzUI'](_0x323333,_0x59d23d,_0x4bb114(0x3b3),_0x4bb114(0x595))):(_0x323333(_0x59d23d,'overflow-x',_0x324afc[_0x4bb114(0x110)]),_0x324afc['AKLIa'](_0x323333,_0x59d23d,_0x4bb114(0x3b3),_0x4bb114(0x604)));},_0x5cc7c4=_0x2edba0=>{const _0x22ca9a=_0x54b7d9;_0x2a0093(_0x2edba0),_0x163a5d(_0x2edba0),_0x25c293[_0x22ca9a(0x2c7)](_0x586186,_0x2edba0);};let _0x3561ef=null,_0x225c43=null;const _0x4f00a8=_0x5d655f=>{const _0x4073f0=_0x54b7d9;if(!_0x5d655f||_0x225c43===_0x5d655f||_0x324afc['ISyPM'](typeof ResizeObserver,_0x324afc['sntmA']))return;if(_0x3561ef)_0x3561ef[_0x4073f0(0x1e6)]();_0x225c43=_0x5d655f,_0x3561ef=new ResizeObserver(()=>{const _0xcb6eb1=_0x4073f0;if(!_0x5d655f[_0xcb6eb1(0x4bb)]||_0x19a8c0)return;_0x5cc7c4(_0x5d655f);}),_0x3561ef['observe'](_0x5d655f,{'box':_0x324afc[_0x4073f0(0x140)]});const _0x23dc3c=document[_0x4073f0(0x4e1)](_0x4073f0(0x3ac));if(_0x23dc3c)_0x3561ef['observe'](_0x23dc3c,{'box':_0x4073f0(0x485)});},_0xde9df7=()=>{const _0x4888cb=_0x54b7d9,_0x2437aa=document[_0x4888cb(0x4e1)](_0x324afc[_0x4888cb(0x1d0)]);if(_0x2437aa&&_0x2437aa[_0x4888cb(0x4bb)]&&!_0x19a8c0&&!_0x47cbad(_0x2437aa))_0x324afc['bLvzj'](_0x5cc7c4,_0x2437aa);};[0x96,0x190,0x384,0x640,0xbb8,0x1388][_0x54b7d9(0x36d)](_0x4dac68=>window['setTimeout'](_0xde9df7,_0x4dac68));let _0x474982=0x0;const _0x12fac6=()=>{const _0x435818={'NZyHS':function(_0x1348b2,_0x210498){const _0x1972ca=_hxa_0x4324;return _0x324afc[_0x1972ca(0x62c)](_0x1348b2,_0x210498);},'vFpDO':function(_0x384a49,_0x3c67de){return _0x324afc['bLvzj'](_0x384a49,_0x3c67de);}};if(_0x474982)return;_0x474982=window['requestAnimationFrame'](()=>{const _0x700f28=_hxa_0x4324;_0x474982=0x0;const _0x2c6797=document[_0x700f28(0x4e1)]('bottom-nav');if(!_0x2c6797||!_0x2c6797['isConnected']||_0x19a8c0||_0x435818['NZyHS'](_0x47cbad,_0x2c6797))return;_0x435818['vFpDO'](_0x5357f3,_0x2c6797);});};window[_0x54b7d9(0x3bd)](_0x324afc[_0x54b7d9(0x530)],_0x12fac6,{'passive':!![]});if(typeof ResizeObserver==='function'){const _0x1908de=new ResizeObserver(_0x12fac6),_0x426b2f=new WeakSet(),_0x4f6815=()=>{const _0x54630e=_0x54b7d9;[..._0x1a297b,..._0x198abf][_0x54630e(0x36d)](_0x5512d6=>{const _0x528032=_0x54630e,_0x145737=document[_0x528032(0x1dc)](_0x5512d6);_0x145737&&!_0x426b2f[_0x528032(0x5a7)](_0x145737)&&(_0x426b2f['add'](_0x145737),_0x1908de[_0x528032(0x394)](_0x145737));});};_0x4f6815(),[0x3e8,0xbb8,0x1770,0x2ee0][_0x54b7d9(0x36d)](_0x5d9074=>window['setTimeout'](_0x4f6815,_0x5d9074));}window[_0x54b7d9(0x3bd)](_0x54b7d9(0x6a4),()=>{const _0x79b11a=_0x54b7d9;_0xde9df7(),window[_0x79b11a(0x699)](_0xde9df7,0x12c);},{'once':!![]});try{if(document[_0x54b7d9(0x16e)]&&document['fonts']['ready'])document[_0x54b7d9(0x16e)]['ready']['then'](_0xde9df7)['catch'](()=>{});}catch(_0x45f4d1){}let _0x4b3150={'width':0x0,'height':0x0};const _0x405811=[_0x54b7d9(0x512),'width',_0x54b7d9(0x68b),_0x54b7d9(0x54f),_0x54b7d9(0x2b3),_0x54b7d9(0x386),_0x54b7d9(0x2d8),'flex',_0x54b7d9(0x5a0)],_0x37a003=_0x4427fb=>{const _0x39001a=_0x54b7d9,_0x15544d=document['getElementById'](_0x370e64),_0xc86bab=_0x15544d?_0x15544d[_0x39001a(0x1dc)]('#'+_0x248038):null;if(!_0x4427fb||!_0x15544d||!_0xc86bab||_0x15544d['parentElement']!==_0x4427fb)return;let _0x445bbe,_0x571ff5;if(_0x37e266===_0x324afc[_0x39001a(0x694)])_0x445bbe=_0xa10647,_0x571ff5=_0x289b9c||_0x400a09;else{const _0x241a8e=Array['from'](_0x4427fb[_0x39001a(0x43c)])['find'](_0x4dd17b=>_0x4dd17b instanceof HTMLElement&&_0x4dd17b['id']!==_0x370e64&&_0x4dd17b['id']!=='navigation-toggle'&&!_0x47cbad(_0x4dd17b)),_0x304e50=_0x241a8e?_0x2c9392(_0x241a8e)||_0x241a8e:null;if(_0x304e50){const _0x26b798=_0x304e50['getBoundingClientRect']();_0x324afc[_0x39001a(0x6da)](_0x26b798[_0x39001a(0x459)],0x20)&&_0x324afc['GPvzR'](_0x26b798['height'],0x20)&&(_0x4b3150={'width':Math[_0x39001a(0x468)](_0x26b798[_0x39001a(0x459)]),'height':Math['round'](_0x26b798['height'])});}_0x445bbe=_0x4b3150[_0x39001a(0x459)],_0x571ff5=_0x4b3150[_0x39001a(0x2b3)];if(!_0x445bbe||!_0x571ff5)return;}[_0xc86bab,_0x15544d][_0x39001a(0x36d)](_0x28801b=>{const _0x26119a=_0x39001a;_0x25c293[_0x26119a(0x511)](_0x323333,_0x28801b,'box-sizing',_0x25c293[_0x26119a(0x63b)]),_0x323333(_0x28801b,_0x26119a(0x459),_0x445bbe+'px'),_0x25c293['rahNa'](_0x323333,_0x28801b,_0x26119a(0x68b),_0x445bbe+'px'),_0x323333(_0x28801b,'max-width',_0x445bbe+'px'),_0x323333(_0x28801b,_0x25c293[_0x26119a(0x1f7)],_0x571ff5+'px'),_0x323333(_0x28801b,'min-height',_0x571ff5+'px'),_0x323333(_0x28801b,_0x25c293[_0x26119a(0x679)],_0x571ff5+'px'),_0x323333(_0x28801b,_0x26119a(0x42e),_0x26119a(0x4ae)+_0x445bbe+'px'),_0x25c293[_0x26119a(0x229)](_0x323333,_0x28801b,'aspect-ratio',_0x26119a(0x604));});},_0x5d2fc0=[[/^leaderboards?$/i,'Rankings']],_0x2efa93=_0x20de77=>{const _0x2c0ecd=_0x54b7d9;if(!_0x20de77)return;const _0x308e63=document[_0x2c0ecd(0x15a)](_0x20de77,NodeFilter[_0x2c0ecd(0x3f4)]);let _0x3a0dfe;while(_0x3a0dfe=_0x308e63['nextNode']()){const _0x1b3a3a=_0x3a0dfe[_0x2c0ecd(0x3a9)];if(!_0x1b3a3a||_0x1b3a3a['closest']('#'+_0x370e64+',\x20#navigation-toggle'))continue;const _0x46eadd=_0x3a0dfe[_0x2c0ecd(0x48c)]||'',_0x38c88f=_0x46eadd[_0x2c0ecd(0x1f0)]();if(!_0x38c88f)continue;for(const [_0x426e2d,_0x46f4a7]of _0x5d2fc0){if(_0x426e2d['test'](_0x38c88f)){const _0x2a18ec=_0x46eadd[_0x2c0ecd(0x19a)](_0x38c88f,_0x46f4a7);if(_0x2a18ec!==_0x46eadd)_0x3a0dfe[_0x2c0ecd(0x48c)]=_0x2a18ec;break;}}}},_0x5c166a=_0x1b35a4=>{const _0x5de136=_0x54b7d9,_0x262082={'WzRuj':function(_0x17919c,_0x3101ee){return _0x17919c<=_0x3101ee;},'nYFtD':function(_0x284b69,_0x25e5cd,_0x4623a4,_0x53d8b3){return _0x284b69(_0x25e5cd,_0x4623a4,_0x53d8b3);},'eGIgj':function(_0x4ed53d,_0x539833){return _0x324afc['SPhdx'](_0x4ed53d,_0x539833);},'aobHD':function(_0x501dd4,_0x4895a4){const _0x1b7237=_hxa_0x4324;return _0x324afc[_0x1b7237(0x46f)](_0x501dd4,_0x4895a4);},'OuBvj':function(_0xde92,_0x2dd97f){return _0xde92>_0x2dd97f;}};_0x1b35a4[_0x5de136(0x36d)](_0x543c0c=>{const _0x15ae95=_0x5de136,_0x3c3414={'RbPMy':function(_0x2cf52a,_0x551e07){return _0x262082['WzRuj'](_0x2cf52a,_0x551e07);},'KMXdW':_0x15ae95(0x6c4),'uQueg':function(_0x41f673,_0x507710,_0x5db0f5,_0x432be6){return _0x262082['nYFtD'](_0x41f673,_0x507710,_0x5db0f5,_0x432be6);},'DaGfj':'img,\x20picture,\x20video,\x20canvas','BJCkX':_0x15ae95(0x4a0),'iRfxq':_0x15ae95(0x645)},_0x50717b=_0x2c9392(_0x543c0c)||_0x543c0c,_0x33ddfd=_0x50717b[_0x15ae95(0x661)]();if(!_0x33ddfd[_0x15ae95(0x459)])return;const _0x9d6c3c=window['getComputedStyle'](_0x50717b),_0x3faea1=_0x262082[_0x15ae95(0x295)](_0x33ddfd[_0x15ae95(0x459)]-(parseFloat(_0x9d6c3c['paddingLeft'])||0x0)-(parseFloat(_0x9d6c3c['paddingRight'])||0x0),_0x262082['aobHD'](parseFloat,_0x9d6c3c[_0x15ae95(0x4bd)])||0x0)-(parseFloat(_0x9d6c3c[_0x15ae95(0x5bc)])||0x0);if(!_0x262082[_0x15ae95(0x666)](_0x3faea1,0x0))return;_0x50717b[_0x15ae95(0x5e5)]('*')[_0x15ae95(0x36d)](_0x288225=>{const _0x36501c=_0x15ae95;if(!_0x288225['dataset']||_0x288225['dataset']['mpFitWidth']==='true')return;if(_0x3c3414[_0x36501c(0x278)](_0x288225[_0x36501c(0x661)]()[_0x36501c(0x459)],_0x3faea1+0.5))return;_0x288225[_0x36501c(0x664)][_0x36501c(0x6f6)]=_0x3c3414[_0x36501c(0x120)],_0x3c3414['uQueg'](_0x323333,_0x288225,_0x36501c(0x54f),_0x36501c(0x6aa)),_0x323333(_0x288225,_0x36501c(0x68b),'0'),_0x288225['matches'](_0x3c3414['DaGfj'])&&(_0x323333(_0x288225,'height',_0x36501c(0x604)),_0x323333(_0x288225,'object-fit',_0x36501c(0x5fd))),window['getComputedStyle'](_0x288225)['backgroundImage']!==_0x36501c(0x25f)&&(_0x323333(_0x288225,_0x3c3414[_0x36501c(0x72a)],_0x36501c(0x5fd)),_0x3c3414[_0x36501c(0x1e5)](_0x323333,_0x288225,_0x36501c(0x5ee),_0x3c3414[_0x36501c(0x65e)]),_0x323333(_0x288225,_0x36501c(0x4a2),_0x36501c(0x38c)));});});},_0x5357f3=(_0x86019f,_0x5d04e0={})=>{const _0x19e9d3=_0x54b7d9,_0x47ad36={'WQuWq':function(_0x832177,_0x9adb93,_0x19871f,_0x4c8846){return _0x832177(_0x9adb93,_0x19871f,_0x4c8846);},'GIwQd':'visibility','AfmyP':function(_0x57dc86,_0x4529ac,_0x1cd8a0,_0x31f085){return _0x25c293['AJbEv'](_0x57dc86,_0x4529ac,_0x1cd8a0,_0x31f085);},'PujlL':_0x19e9d3(0x3bc),'GeopO':_0x19e9d3(0x642),'ravML':function(_0x3be65a,_0x45a414){return _0x3be65a!==_0x45a414;},'TeADV':'border-box','lUJSL':_0x19e9d3(0x459),'aaDGr':_0x19e9d3(0x5a0),'SQNzi':_0x19e9d3(0x354),'JjlZj':function(_0x5eb5fc,_0x150a43){return _0x5eb5fc(_0x150a43);},'VJGUl':_0x25c293[_0x19e9d3(0x24a)]};if(!_0x86019f)return;if(_0x19a8c0){_0x323333(_0x86019f,_0x19e9d3(0x504),_0x25c293['rhArL']),document[_0x19e9d3(0x5e5)]('#navigation-toggle')['forEach'](_0x2e4f6d=>{const _0x407b2f=_0x19e9d3;_0x47ad36['WQuWq'](_0x323333,_0x2e4f6d,'display',_0x407b2f(0x25f)),_0x323333(_0x2e4f6d,_0x47ad36['GIwQd'],'hidden'),_0x47ad36['AfmyP'](_0x323333,_0x2e4f6d,_0x407b2f(0x166),_0x407b2f(0x25f)),_0x2e4f6d[_0x407b2f(0x66a)](_0x47ad36[_0x407b2f(0x22d)]);});return;}if(_0x86019f['style'][_0x19e9d3(0x6dd)]('display')===_0x19e9d3(0x25f))_0x25c293[_0x19e9d3(0x363)](_0x5f1449,_0x86019f,_0x25c293[_0x19e9d3(0x1b3)]);if(_0x47cbad(_0x86019f))return;_0x2efa93(_0x86019f);const {measureCards:measureCards=![]}=_0x5d04e0,_0xaca517=_0x25c293[_0x19e9d3(0x55e)](_0x37e266,_0x25c293['JQKWs']),_0xf536ee=Array[_0x19e9d3(0x3e0)](_0x86019f[_0x19e9d3(0x43c)])[_0x19e9d3(0x59f)](_0x16c726=>_0x16c726 instanceof HTMLElement&&!_0x47cbad(_0x16c726)&&_0x16c726['id']!==_0x19e9d3(0x3ac)&&_0x16c726['id']!==_0x370e64);measureCards&&!_0xaca517&&_0x1d8581(_0x86019f);_0x25c293['rahNa'](_0x323333,_0x86019f,_0x19e9d3(0x1bd),'fixed'),_0x25c293['AJbEv'](_0x323333,_0x86019f,_0x19e9d3(0x2a7),_0x19e9d3(0x636)),_0x323333(_0x86019f,_0x19e9d3(0x512),'border-box'),_0x25c293['trBTr'](_0x323333,_0x86019f,'right','auto'),_0x323333(_0x86019f,_0x25c293['OYUwu'],'0'),_0x323333(_0x86019f,'transition','none'),_0x323333(_0x86019f,_0x19e9d3(0x406),_0x25c293[_0x19e9d3(0x128)]),_0x323333(_0x86019f,_0x19e9d3(0x579),'none');_0x57d07c||_0x5089eb?_0x25c293['rahNa'](_0x323333,_0x86019f,'display','none'):(_0x86019f[_0x19e9d3(0x15c)][_0x19e9d3(0x56e)](_0x19e9d3(0x1ba),_0x25c293['nFwqi'],_0x19e9d3(0x595)),_0x86019f['removeAttribute']('aria-hidden'),_0x323333(_0x86019f,_0x25c293[_0x19e9d3(0x1b3)],'grid'),_0x323333(_0x86019f,'visibility',_0x19e9d3(0x354)),_0x323333(_0x86019f,_0x19e9d3(0x4af),'1'),_0x323333(_0x86019f,_0x19e9d3(0x166),'auto'));if(_0xaca517){const _0x25c9b7=parseFloat(window[_0x19e9d3(0x35a)](_0x86019f)[_0x19e9d3(0x367)])||0x0;_0x323333(_0x86019f,_0x19e9d3(0x5f9),Math['round'](_0x25c9b7)+'px'),_0x323333(_0x86019f,_0x19e9d3(0x1e3),'0'),_0x323333(_0x86019f,_0x19e9d3(0x3de),'0'),_0x5f1449(_0x86019f,_0x19e9d3(0x662)),_0xf536ee[_0x19e9d3(0x36d)](_0xf798f0=>_0x3b711a(_0xf798f0)),_0x323333(_0x86019f,'grid-auto-flow',_0x19e9d3(0x236)),_0x323333(_0x86019f,'grid-auto-columns',_0xa10647+'px'),_0x323333(_0x86019f,_0x25c293['eKpIU'],_0x25c293[_0x19e9d3(0x4c5)]),_0x323333(_0x86019f,_0x19e9d3(0x21d),'center'),_0x323333(_0x86019f,_0x19e9d3(0x3d7),'center'),_0x323333(_0x86019f,'justify-content','start'),_0x323333(_0x86019f,_0x19e9d3(0x459),_0x19e9d3(0x1ad)),_0x323333(_0x86019f,'height',_0x25c293[_0x19e9d3(0x4c5)]);const _0x32f9bb=_0x3232c(_0x86019f,_0xf536ee),_0xb3f722=_0x4ec95c=>{const _0x2b7981=_0x19e9d3;if(!_0x4ec95c||_0x47cbad(_0x4ec95c))return;_0x323333(_0x4ec95c,_0x2b7981(0x512),_0x2b7981(0x485)),_0x323333(_0x4ec95c,'width',_0xa10647+'px'),_0x323333(_0x4ec95c,_0x2b7981(0x68b),_0xa10647+'px'),_0x323333(_0x4ec95c,_0x2b7981(0x54f),_0xa10647+'px'),_0x323333(_0x4ec95c,_0x47ad36['GeopO'],'visible'),_0x323333(_0x4ec95c,_0x2b7981(0x2b3),_0x32f9bb+'px'),_0x323333(_0x4ec95c,'min-height',_0x32f9bb+'px'),_0x323333(_0x4ec95c,_0x2b7981(0x2d8),_0x32f9bb+'px'),_0x323333(_0x4ec95c,'flex','0\x200\x20'+_0xa10647+'px'),_0x323333(_0x4ec95c,_0x2b7981(0x5a0),'auto');};_0xf536ee['forEach'](_0x44301e=>{const _0x591b69=_0x19e9d3;_0xb3f722(_0x44301e);const _0x18f7ac=_0x2c9392(_0x44301e);_0x18f7ac&&_0x47ad36[_0x591b69(0x709)](_0x18f7ac,_0x44301e)&&!_0x47cbad(_0x18f7ac)&&(_0xb3f722(_0x18f7ac),_0x323333(_0x18f7ac,_0x591b69(0x428),'0'),_0x323333(_0x18f7ac,'overflow',_0x591b69(0x354)));});const {usableWidth:_0x30c812}=_0x1ccd8d();_0x323333(_0x86019f,_0x19e9d3(0x598),_0x19e9d3(0x604)),_0x323333(_0x86019f,_0x19e9d3(0x195),_0x19e9d3(0x637)),_0x25c293[_0x19e9d3(0x20c)](_0x323333,_0x86019f,_0x19e9d3(0x54f),_0x30c812+'px'),_0x323333(_0x86019f,'max-height',_0x25c293['AEoGy']);}else{_0x5f1449(_0x86019f,_0x19e9d3(0x5f9)),_0x5f1449(_0x86019f,_0x19e9d3(0x1e3)),_0x5f1449(_0x86019f,_0x19e9d3(0x3de));const _0x56adde=document[_0x19e9d3(0x4e1)](_0x370e64),_0x133954=_0xf536ee[_0x19e9d3(0x3d1)]+(_0x56adde&&_0x56adde['parentElement']===_0x86019f?0x1:0x0),_0x194f90=_0x14550b(_0x86019f,_0x133954),_0x290875=_0x194f90[_0x19e9d3(0x533)],_0x34a45a=_0x1efa30=>{const _0x3658a2=_0x19e9d3,_0x20e9fa='10|5|9|6|2|1|0|3|11|7|4|8'[_0x3658a2(0x430)]('|');let _0x1dc46e=0x0;while(!![]){switch(_0x20e9fa[_0x1dc46e++]){case'0':_0x323333(_0x1efa30,'box-sizing',_0x47ad36[_0x3658a2(0x571)]);continue;case'1':_0x323333(_0x1efa30,'flex','0\x200\x20'+_0x290875+'px');continue;case'2':_0x323333(_0x1efa30,_0x3658a2(0x2d8),_0x290875+'px');continue;case'3':_0x323333(_0x1efa30,_0x47ad36[_0x3658a2(0x5ce)],_0xa10647+'px');continue;case'4':_0x323333(_0x1efa30,'min-inline-size','0');continue;case'5':_0x5f1449(_0x1efa30,_0x47ad36[_0x3658a2(0x518)]);continue;case'6':_0x323333(_0x1efa30,'min-height',_0x290875+'px');continue;case'7':_0x323333(_0x1efa30,'max-width',_0xa10647+'px');continue;case'8':_0x323333(_0x1efa30,_0x3658a2(0x642),_0x47ad36[_0x3658a2(0x44b)]);continue;case'9':_0x323333(_0x1efa30,'height',_0x290875+'px');continue;case'10':if(!_0x1efa30||_0x47ad36['JjlZj'](_0x47cbad,_0x1efa30))return;continue;case'11':_0x47ad36[_0x3658a2(0x234)](_0x323333,_0x1efa30,_0x47ad36['VJGUl'],_0xa10647+'px');continue;}break;}};_0xf536ee[_0x19e9d3(0x36d)](_0x37df42=>{_0x34a45a(_0x37df42);const _0x581a47=_0x2c9392(_0x37df42);if(_0x581a47&&!_0x47cbad(_0x581a47))_0x34a45a(_0x581a47);_0x572c5a(_0x37df42,_0x290875);}),_0x323333(_0x86019f,'grid-auto-flow',_0x19e9d3(0x672)),_0x323333(_0x86019f,_0x19e9d3(0x662),'repeat('+_0x194f90[_0x19e9d3(0x4e8)]+',\x20'+_0xa10647+'px)'),_0x323333(_0x86019f,'grid-auto-columns',_0x19e9d3(0x1ad)),_0x323333(_0x86019f,_0x19e9d3(0x481),_0x19e9d3(0x1ad)),_0x25c293[_0x19e9d3(0x3e1)](_0x323333,_0x86019f,_0x19e9d3(0x21d),'center'),_0x323333(_0x86019f,_0x19e9d3(0x3d7),_0x19e9d3(0x645)),_0x25c293[_0x19e9d3(0x20c)](_0x323333,_0x86019f,'width',_0x25c293['AEoGy']),_0x323333(_0x86019f,'height','max-content'),_0x323333(_0x86019f,'justify-content','start'),_0x323333(_0x86019f,_0x25c293['CwGJk'],_0x3d586f+'px'),_0x323333(_0x86019f,_0x19e9d3(0x195),_0x19e9d3(0x604)),_0x323333(_0x86019f,_0x25c293['jXNnE'],_0x25c293[_0x19e9d3(0x4c5)]),_0x323333(_0x86019f,'max-height',_0x194f90[_0x19e9d3(0x221)][_0x19e9d3(0x2b3)]+'px');}_0x5c166a(_0xf536ee),_0x37a003(_0x86019f),_0x193c39(),_0x25c293['NQPjl'](_0x5cc7c4,_0x86019f);},_0x54416f=()=>{const _0x322ac9=_0x54b7d9,_0x112cd5={'TmVur':function(_0x144ff5,_0x708c16){return _0x144ff5<=_0x708c16;}},_0x1ff5dc=document[_0x322ac9(0x4e1)](_0x322ac9(0x24c))||document[_0x322ac9(0x4e1)]('corner-tools');if(!_0x1ff5dc)return null;return Array['from'](_0x1ff5dc[_0x322ac9(0x5e5)](_0x25c293[_0x322ac9(0x18e)]))['filter'](_0x6f2227=>_0x6f2227['id']!=='corner-tools-toggle'&&!_0x6f2227['closest']('#corner-tools-toggle'))[_0x322ac9(0x426)](_0x375fe9=>{const _0x34bc9f=_0x322ac9,_0x21528a=(_0x375fe9[_0x34bc9f(0x48c)]||_0x375fe9[_0x34bc9f(0x5d9)]('aria-label')||'')[_0x34bc9f(0x1f0)]();return/^new\b/i['test'](_0x21528a)&&_0x112cd5[_0x34bc9f(0x5ab)](_0x21528a[_0x34bc9f(0x3d1)],0x10)&&_0x339b84(_0x375fe9);})||null;},_0x5d696f=()=>{const _0x2f3348=_0x54b7d9,_0x38d87e=document[_0x2f3348(0x4e1)]('corner-tools-toggle');if(!_0x38d87e||_0x5089eb)return;const _0x1c087b=document[_0x2f3348(0x4e1)](_0x324afc['YFqpS']),_0x1ce401=_0x38d87e['getAttribute']('aria-expanded')==='true'||_0x324afc[_0x2f3348(0x358)](Boolean,_0x1c087b&&!_0x1c087b[_0x2f3348(0x595)]&&window['getComputedStyle'](_0x1c087b)[_0x2f3348(0x504)]!==_0x324afc['GDdoq']),_0x5804db=_0x1ce401?_0x54416f():null,_0x53830f=_0x38d87e[_0x2f3348(0x649)]||{'x':0x0,'y':0x0};if(!_0x5804db){(_0x53830f['x']||_0x53830f['y'])&&(_0x5f1449(_0x38d87e,'translate'),_0x38d87e['__mpCornerShift']={'x':0x0,'y':0x0});return;}const _0x2e6f3a=_0x38d87e[_0x2f3348(0x661)](),_0x12d973=_0x5804db['getBoundingClientRect']();if(!_0x2e6f3a[_0x2f3348(0x459)]||!_0x12d973['width'])return;const _0x62a13d=_0x2e6f3a[_0x2f3348(0x70d)]-_0x53830f['x'],_0x33189b=_0x2e6f3a[_0x2f3348(0x598)]-_0x53830f['y'],_0xfda6d0=_0x12d973['left']+_0x12d973['width']/0x2-_0x324afc[_0x2f3348(0x6a0)](_0x62a13d,_0x2e6f3a[_0x2f3348(0x459)]/0x2),_0xb1584=_0x324afc[_0x2f3348(0x56c)](_0x12d973['top']+_0x12d973[_0x2f3348(0x2b3)]/0x2,_0x33189b+_0x324afc[_0x2f3348(0x18d)](_0x2e6f3a[_0x2f3348(0x2b3)],0x2));let _0x5c7212,_0x3593cc;_0x324afc[_0x2f3348(0x106)](Math['abs'](_0xfda6d0),Math[_0x2f3348(0x2a5)](_0xb1584))?(_0x5c7212=_0xfda6d0>0x0?_0x12d973[_0x2f3348(0x70d)]-_0x2e6f3a['width']+0x1:_0x12d973[_0x2f3348(0x67c)]-0x1,_0x3593cc=_0x12d973['top']+(_0x12d973[_0x2f3348(0x2b3)]-_0x2e6f3a[_0x2f3348(0x2b3)])/0x2):(_0x3593cc=_0x324afc['PXBaC'](_0xb1584,0x0)?_0x12d973[_0x2f3348(0x598)]-_0x2e6f3a['height']+0x1:_0x324afc[_0x2f3348(0x24f)](_0x12d973[_0x2f3348(0x195)],0x1),_0x5c7212=_0x12d973[_0x2f3348(0x70d)]+(_0x12d973[_0x2f3348(0x459)]-_0x2e6f3a[_0x2f3348(0x459)])/0x2);const _0x27c0ed={'x':Math[_0x2f3348(0x468)](_0x5c7212-_0x62a13d),'y':Math['round'](_0x3593cc-_0x33189b)};_0x38d87e[_0x2f3348(0x649)]=_0x27c0ed,_0x323333(_0x38d87e,_0x2f3348(0x579),_0x27c0ed['x']+'px\x20'+_0x27c0ed['y']+'px');};window[_0x54b7d9(0x3bd)](_0x324afc[_0x54b7d9(0x2dd)],_0xa85823=>{const _0x2dfcab=_0x54b7d9,_0x2dc344=_0xa85823['target']instanceof Element?_0xa85823['target']:null;if(!_0x2dc344||!_0x2dc344['closest']('#corner-tools-toggle'))return;[0x0,0x3c,0xb4,0x190][_0x2dfcab(0x36d)](_0x168142=>window[_0x2dfcab(0x699)](_0x5d696f,_0x168142));},!![]),window['addEventListener']('resize',()=>window[_0x54b7d9(0x699)](_0x5d696f,0x78),{'passive':!![]});let _0x43ce10=![],_0x1c102d=0x0,_0x5be3aa=null;const _0x1a0a13=()=>{const _0x11a5fc=_0x54b7d9,_0xa2a987=document[_0x11a5fc(0x4e1)](_0x11a5fc(0x63a)),_0x5a9be7=document[_0x11a5fc(0x4e1)](_0x324afc['YFqpS']);if(!_0xa2a987)return![];const _0x3b0126=_0xa2a987[_0x11a5fc(0x5d9)]('aria-expanded'),_0x31a42e=_0x5a9be7?Boolean(_0x5a9be7[_0x11a5fc(0x595)]||getComputedStyle(_0x5a9be7)[_0x11a5fc(0x504)]===_0x11a5fc(0x25f)):!![];return _0x3b0126===_0x324afc[_0x11a5fc(0x288)]&&_0x31a42e;},_0x2b47a6=_0x3c42bf=>{const _0x4f6def=_0x54b7d9,_0x20fa8c={'oabzy':_0x4f6def(0x406),'fGxhB':_0x4f6def(0x25f),'gLahL':_0x4f6def(0x645)};if(!_0x3c42bf)return;if(!_0x3c42bf['__mpCornerArrowObserver']){const _0x1ddeb3=new MutationObserver(()=>{const _0x715eab=_0x4f6def;if(_0x3c42bf[_0x715eab(0x4bb)])_0x25c293['IElSM'](_0x2b47a6,_0x3c42bf);});_0x1ddeb3[_0x4f6def(0x394)](_0x3c42bf,{'childList':!![],'characterData':!![],'subtree':!![],'attributes':!![],'attributeFilter':[_0x4f6def(0x368),_0x4f6def(0x43b),'aria-expanded']}),_0x3c42bf['__mpCornerArrowObserver']=_0x1ddeb3;}const _0xe17dde=document['getElementById'](_0x25c293['LeQfF']),_0x375175=_0x3c42bf['dataset'][_0x4f6def(0x560)]===_0x25c293[_0x4f6def(0x69b)]||_0x3c42bf[_0x4f6def(0x664)][_0x4f6def(0x560)]===_0x4f6def(0x70d),_0x19628e=_0x3c42bf[_0x4f6def(0x661)]();let _0x310719=_0x375175?_0x3c42bf[_0x4f6def(0x664)]['mpCornerMenuSide']==='right':_0x19628e['left']+_0x19628e['width']/0x2>window[_0x4f6def(0x5c3)]/0x2;!_0x375175&&(_0x3c42bf['dataset'][_0x4f6def(0x560)]=_0x310719?'right':'left');const _0x511863=!![];_0x3c42bf[_0x4f6def(0x5e5)](_0x25c293[_0x4f6def(0x331)])['forEach'](_0x5cbede=>{const _0x5428fe=_0x4f6def;_0x323333(_0x5cbede,_0x20fa8c[_0x5428fe(0x516)],_0x511863?_0x5428fe(0x64a):_0x20fa8c[_0x5428fe(0x496)]),_0x323333(_0x5cbede,_0x5428fe(0x6d2),_0x20fa8c['gLahL']);});const _0x52db39=Array[_0x4f6def(0x3e0)](_0x3c42bf[_0x4f6def(0x726)])[_0x4f6def(0x426)](_0x229217=>_0x229217['nodeType']===Node[_0x4f6def(0x6d4)]&&/^[←→‹›◀▶❮❯⟵⟶⮜⮞]$/['test']((_0x229217['textContent']||'')[_0x4f6def(0x1f0)]()));if(_0x52db39){const _0x3a1649={'←':'→','→':'←','‹':'›','›':'‹','◀':'▶','▶':'◀','❮':'❯','❯':'❮','⟵':'⟶','⟶':'⟵','⮜':'⮞','⮞':'⮜'},_0x179555=_0x52db39['textContent'][_0x4f6def(0x1f0)](),_0x4e58f7=_0x3c42bf['dataset']['mpCornerArrowGlyph']||_0x179555;_0x3c42bf['dataset'][_0x4f6def(0x186)]=_0x4e58f7;const _0x1d99f0=_0x511863?_0x3a1649[_0x4e58f7]:_0x4e58f7,_0x270b2b=_0x52db39[_0x4f6def(0x48c)][_0x4f6def(0x19a)](/[←→‹›◀▶❮❯⟵⟶⮜⮞]/,_0x1d99f0);_0x52db39[_0x4f6def(0x48c)]!==_0x270b2b&&(_0x52db39[_0x4f6def(0x48c)]=_0x270b2b);}_0x25c293[_0x4f6def(0x16c)](_0x323333,_0x3c42bf,'border-radius',_0x511863?'6px\x200\x200\x206px':_0x4f6def(0x62e));};window[_0x54b7d9(0x3bd)]('click',_0x132601=>{const _0xbdfc14=_0x54b7d9;if(!_0x132601[_0xbdfc14(0x1b6)])return;const _0x56a9b9=_0x132601[_0xbdfc14(0x622)]instanceof Element?_0x132601['target']:null;_0x56a9b9&&_0x56a9b9['closest'](_0x324afc['wigQP'])&&(_0x43ce10=!![],_0x5be3aa&&(clearInterval(_0x5be3aa),_0x5be3aa=null));},!![]);const _0x47a58f=()=>{const _0x5450a4=_0x54b7d9;[_0x5450a4(0x4ba),_0x5450a4(0x584),_0x324afc[_0x5450a4(0x271)],_0x324afc['Crfem'],_0x5450a4(0x476),'mp-corner-tools-boot-mask']['forEach'](_0x146824=>{const _0x2f67d2=document['getElementById'](_0x146824);if(_0x2f67d2)_0x2f67d2['remove']();}),document[_0x5450a4(0x451)]['classList'][_0x5450a4(0x56e)]('mp-corner-tools-startup-closed');if(_0x43ce10)return;const _0x1e711e=document[_0x5450a4(0x4e1)](_0x5450a4(0x63a));if(!_0x1e711e)return;if(_0x1a0a13()){_0x5be3aa&&(clearInterval(_0x5be3aa),_0x5be3aa=null);return;}const _0x278354=Date[_0x5450a4(0x312)]();_0x1e711e['getAttribute'](_0x324afc[_0x5450a4(0x630)])===_0x5450a4(0x6c4)&&_0x324afc[_0x5450a4(0x24f)](_0x278354,_0x1c102d)>=0xc8&&(_0x1c102d=_0x278354,_0x1e711e[_0x5450a4(0x593)]()),!_0x5be3aa&&(_0x5be3aa=setInterval(()=>{const _0x306b69=_0x5450a4;if(_0x43ce10||_0x1a0a13()){clearInterval(_0x5be3aa),_0x5be3aa=null;return;}const _0x11445f=document[_0x306b69(0x4e1)](_0x306b69(0x63a));_0x11445f&&_0x11445f[_0x306b69(0x5d9)](_0x306b69(0x192))===_0x25c293[_0x306b69(0x328)]&&Date[_0x306b69(0x312)]()-_0x1c102d>=0xc8&&(_0x1c102d=Date['now'](),_0x11445f[_0x306b69(0x593)]());},0xc8));},_0x400267=_0x54b7d9(0x6e4),_0x3a8c17=0x1c2,_0x226543=0xbb8;let _0x318474=0x0;const _0x339b84=_0x31525e=>{const _0x282177=_0x54b7d9;if(!_0x324afc[_0x282177(0x38a)](_0x31525e,Element)||!_0x31525e[_0x282177(0x4bb)])return![];const _0x18de11=window[_0x282177(0x35a)](_0x31525e);if(_0x324afc['Uqvhh'](_0x18de11['display'],_0x282177(0x25f))||_0x18de11[_0x282177(0x603)]===_0x282177(0x595))return![];if(_0x18de11['opacity']!==''&&Number(_0x18de11[_0x282177(0x4af)])===0x0)return![];const _0x389f58=_0x31525e['getBoundingClientRect']();if(_0x389f58[_0x282177(0x459)]<=0x0||_0x389f58['height']<=0x0)return![];return _0x389f58['bottom']>0x0&&_0x389f58['right']>0x0&&_0x389f58[_0x282177(0x598)]<window[_0x282177(0x64b)]&&_0x389f58[_0x282177(0x70d)]<window[_0x282177(0x5c3)];},_0x3daf7b=()=>{const _0x38bbc7=_0x54b7d9,_0x3bcbf6=document['body'];if(_0x3bcbf6&&(_0x3bcbf6['classList'][_0x38bbc7(0x382)](_0x38bbc7(0x161))||_0x3bcbf6[_0x38bbc7(0x15c)]['contains'](_0x38bbc7(0x1cf))||_0x3bcbf6[_0x38bbc7(0x15c)][_0x38bbc7(0x382)]('editing')||_0x25c293['KNpah'](_0x3bcbf6['dataset']['editMode'],_0x38bbc7(0x6c4))||_0x3bcbf6['dataset'][_0x38bbc7(0x3f8)]===_0x38bbc7(0x6c4)))return!![];return Array[_0x38bbc7(0x3e0)](document[_0x38bbc7(0x5e5)](_0x400267))[_0x38bbc7(0x15b)](_0x339b84);},_0x2de1db=_0x324afc[_0x54b7d9(0x716)],_0x3af26d=_0x48017f=>{const _0x2bbe3f=_0x54b7d9;if(!_0x324afc[_0x2bbe3f(0x402)](_0x48017f,Element)||!_0x48017f['isConnected'])return![];const _0xdfeae1=_0x48017f['getBoundingClientRect']();if(_0xdfeae1[_0x2bbe3f(0x459)]<=0x0||_0xdfeae1[_0x2bbe3f(0x2b3)]<=0x0)return![];if(!(_0xdfeae1['bottom']>0x0&&_0xdfeae1[_0x2bbe3f(0x67c)]>0x0&&_0xdfeae1[_0x2bbe3f(0x598)]<window[_0x2bbe3f(0x64b)]&&_0xdfeae1[_0x2bbe3f(0x70d)]<window[_0x2bbe3f(0x5c3)]))return![];for(let _0x52a2b3=_0x48017f;_0x52a2b3&&_0x324afc[_0x2bbe3f(0x279)](_0x52a2b3['nodeType'],0x1);_0x52a2b3=_0x52a2b3[_0x2bbe3f(0x3a9)]){const _0x2a99b3=window[_0x2bbe3f(0x35a)](_0x52a2b3);if(_0x2a99b3[_0x2bbe3f(0x504)]==='none'||_0x2a99b3[_0x2bbe3f(0x603)]===_0x2bbe3f(0x595))return![];if(_0x2a99b3['opacity']!==''&&Number(_0x2a99b3['opacity'])===0x0)return![];}return!![];},_0x45ebd8=()=>{const _0x41e858=_0x54b7d9,_0x4aea4d=Array[_0x41e858(0x3e0)](document[_0x41e858(0x5e5)](_0x2de1db));if(!_0x4aea4d[_0x41e858(0x3d1)])return null;return!_0x4aea4d['some'](_0x3af26d);},_0x438a9a=()=>{const _0x54d284=_0x54b7d9,_0x52ebfe=Date[_0x54d284(0x312)]()-_0x318474,_0x20075d=_0x3daf7b();if(_0x19a8c0&&!_0x20075d&&(_0x5089eb||_0x45ebd8()===!![]))return![];if(_0x19a8c0&&!_0x20075d&&_0x52ebfe>_0x3a8c17)return _0x19a8c0=![],!![];if(_0x25c293[_0x54d284(0x6e1)](!_0x19a8c0,_0x20075d)&&_0x52ebfe<=_0x226543)return _0x19a8c0=!![],!![];return![];},_0x140abc=()=>{const _0x3bc12b=_0x54b7d9,_0x5292a3=document[_0x3bc12b(0x4e1)](_0x3bc12b(0x34a));if(!_0x5292a3)return;if(_0x19a8c0){_0x5357f3(_0x5292a3);return;}if(_0x324afc[_0x3bc12b(0x3c1)](_0x57d07c,_0x5089eb))return;_0x5292a3[_0x3bc12b(0x66a)](_0x3bc12b(0x595)),_0x5292a3['removeAttribute'](_0x324afc['SpuXM']);for(const _0x44b655 of Array['from'](_0x5292a3[_0x3bc12b(0x15c)])){/^(is-)?(hidden|collapsed|closed|editing|edit-mode|editmode)$/i[_0x3bc12b(0x2dc)](_0x44b655)&&_0x5292a3['classList'][_0x3bc12b(0x56e)](_0x44b655);}_0x5f1449(_0x5292a3,'display'),_0x324afc[_0x3bc12b(0x488)](_0x5f1449,_0x5292a3,_0x3bc12b(0x603)),_0x5f1449(_0x5292a3,'opacity'),_0x5f1449(_0x5292a3,_0x3bc12b(0x166)),_0x5357f3(_0x5292a3),_0x5292a3[_0x3bc12b(0x43b)][_0x3bc12b(0x4c8)](_0x324afc[_0x3bc12b(0x651)],'grid',_0x3bc12b(0x4ac)),_0x5292a3[_0x3bc12b(0x43b)][_0x3bc12b(0x4c8)](_0x3bc12b(0x603),_0x3bc12b(0x354),_0x3bc12b(0x4ac)),_0x5292a3['style']['setProperty'](_0x3bc12b(0x4af),'1',_0x324afc['kUIQp']),_0x5292a3['style']['setProperty'](_0x3bc12b(0x166),_0x3bc12b(0x604),_0x3bc12b(0x4ac)),_0x5cc7c4(_0x5292a3);},_0x1b1eb0=()=>{const _0x454b08=_0x54b7d9,_0x422eeb={'vdalx':_0x454b08(0x595),'NuoUU':function(_0x1a5e33,_0x298a32){return _0x1a5e33===_0x298a32;},'szqFL':_0x454b08(0x25f)};if(window[_0x454b08(0x34d)])return;window['__mpNavEditVisibilityWatchdog22107']=!![];const _0x15054f=()=>{const _0x419c19=_0x454b08;if(_0x19a8c0||_0x57d07c||_0x5089eb)return;const _0x19ceac=document['getElementById'](_0x419c19(0x34a));if(!_0x19ceac)return;const _0x5bc378=window[_0x419c19(0x35a)](_0x19ceac),_0x5806df=_0x19ceac['hasAttribute'](_0x422eeb[_0x419c19(0x548)])||_0x19ceac['getAttribute'](_0x419c19(0x6cb))===_0x419c19(0x6c4)||_0x422eeb[_0x419c19(0x1b2)](_0x5bc378[_0x419c19(0x504)],_0x422eeb['szqFL'])||_0x5bc378[_0x419c19(0x603)]===_0x419c19(0x595);if(_0x5806df)_0x140abc();},_0xfec682=_0x508516=>{const _0x4f1fba=_0x454b08;if(!_0x508516||_0x508516[_0x4f1fba(0x6e0)])return;_0x508516[_0x4f1fba(0x6e0)]=!![],new MutationObserver(_0x15054f)[_0x4f1fba(0x394)](_0x508516,{'attributes':!![],'attributeFilter':[_0x4f1fba(0x368),_0x25c293['JidMS'],_0x25c293['ntjnt'],'aria-hidden']});};_0xfec682(document['getElementById']('bottom-nav')),new MutationObserver(_0x3f4bc6=>{const _0x5e3736=_0x454b08;for(const _0x2440f6 of _0x3f4bc6){for(const _0x51fc9 of _0x2440f6[_0x5e3736(0x717)]){if(_0x25c293['ebeBE'](_0x51fc9,Element)){if(_0x51fc9['matches']('#bottom-nav'))_0xfec682(_0x51fc9);const _0x4d867f=_0x51fc9[_0x5e3736(0x1dc)](_0x5e3736(0x654));if(_0x4d867f)_0x25c293[_0x5e3736(0x227)](_0xfec682,_0x4d867f);}}}_0x15054f();})[_0x454b08(0x394)](document[_0x454b08(0x451)],{'childList':!![],'subtree':!![]});};!window['__mpRoomEditToggleHandler22107']&&(window[_0x54b7d9(0x3d5)]=!![],document[_0x54b7d9(0x3bd)](_0x324afc[_0x54b7d9(0x2dd)],_0x89ac6a=>{const _0x5c36ba=_0x54b7d9,_0x1a1cb1=_0x89ac6a['target']instanceof Element?_0x89ac6a[_0x5c36ba(0x622)]:null;if(!_0x1a1cb1)return;const _0x2cc067=_0x1a1cb1[_0x5c36ba(0x100)](_0x5c36ba(0x335)),_0x327e00=_0x1a1cb1[_0x5c36ba(0x100)](_0x5c36ba(0x398)),_0x568612=_0x327e00?(_0x327e00['innerText']||_0x327e00['value']||_0x327e00[_0x5c36ba(0x5d9)]('aria-label')||_0x327e00[_0x5c36ba(0x5d9)]('title')||'')[_0x5c36ba(0x19a)](/\s+/g,'\x20')['trim']()[_0x5c36ba(0x35c)]():'',_0x3dd5c1=Boolean(_0x19a8c0&&_0x327e00&&/^(save|save changes|save room|cancel|cancel edit|discard|done|finish)$/[_0x5c36ba(0x2dc)](_0x568612));if(_0x2cc067)_0x19a8c0=!_0x3daf7b();else{if(_0x3dd5c1)_0x19a8c0=![];else return;}_0x318474=Date[_0x5c36ba(0x312)]();if(_0x19a8c0)_0x140abc();[0x0,0x50,0xfa,0x258,0x3e8,0x640][_0x5c36ba(0x36d)](_0x5c1771=>{window['setTimeout'](_0x140abc,_0x5c1771);}),[0x1f4,0x3e8,0x708,0xc1c]['forEach'](_0xc7654a=>{const _0x4b52c6={'CwbZc':function(_0x38b577){return _0x38b577();}};window['setTimeout'](()=>{if(_0x4b52c6['CwbZc'](_0x438a9a))_0x140abc();},_0xc7654a);}),_0x1b1eb0();},!![]));const _0x247217=/\b(?:pad|room)\b[^.!?\n]{0,60}\blocked\b|\blocked\b[^.!?\n]{0,30}\b(?:pad|room)\b/i,_0x2693e0=[_0x324afc['EZmoL'],'[role=\x22alertdialog\x22]',_0x54b7d9(0x4a9),_0x54b7d9(0x59e),_0x54b7d9(0x10b),_0x54b7d9(0x2a6),'[class*=\x22toast\x22\x20i]','[class*=\x22notice\x22\x20i]',_0x324afc[_0x54b7d9(0x4a6)],_0x54b7d9(0x4d1),'[class*=\x22alert\x22\x20i]',_0x54b7d9(0x549),_0x54b7d9(0x29e),_0x54b7d9(0x4ed),_0x54b7d9(0x55a),_0x324afc[_0x54b7d9(0x2f9)],'[id*=\x22toast\x22\x20i]','[id*=\x22notice\x22\x20i]',_0x54b7d9(0x372),_0x54b7d9(0x454),'[id*=\x22alert\x22\x20i]',_0x54b7d9(0x2f3),_0x324afc[_0x54b7d9(0x366)],_0x54b7d9(0x524)]['join'](',\x20'),_0x476bf6=_0x2693e0['split'](',\x20')[_0x54b7d9(0x44d)](_0x1170cc=>_0x1170cc+_0x54b7d9(0x6f4))[_0x54b7d9(0x6ae)](',\x20'),_0x3c2a2c=['#'+_0x370e64,'#'+_0xce46fb,_0x54b7d9(0x654),_0x54b7d9(0x48e),_0x324afc['hkCXJ'],_0x324afc['dgRnm'],_0x54b7d9(0x5e0),_0x324afc['zvfxB'],_0x54b7d9(0x15f),_0x54b7d9(0x5f1),'#mp-author-credit-banner',_0x54b7d9(0x5f8),_0x54b7d9(0x3b1)][_0x54b7d9(0x6ae)](',\x20'),_0x3a5858=[_0x54b7d9(0x352),'-webkit-text-fill-color',_0x324afc['HvrSe'],'background-color',_0x324afc['UwcMr'],_0x54b7d9(0x657),_0x324afc[_0x54b7d9(0x129)],'border',_0x54b7d9(0x1a8),_0x54b7d9(0x1d9),_0x54b7d9(0x724),_0x54b7d9(0x6f5),_0x324afc[_0x54b7d9(0x45f)],_0x54b7d9(0x60c),_0x324afc['CHXrq'],_0x54b7d9(0x308),'filter'],_0x284fc8=_0x2d1fa3=>{const _0x537592=_0x54b7d9;if(!(_0x2d1fa3 instanceof HTMLElement)||_0x2d1fa3['closest'](_0x3c2a2c))return![];const _0x30ff17=(_0x2d1fa3['textContent']||'')['trim']();return _0x25c293[_0x537592(0x1c9)](Boolean,_0x30ff17)&&_0x30ff17[_0x537592(0x3d1)]<=0x12c&&_0x247217[_0x537592(0x2dc)](_0x30ff17);},_0x362457=_0x187a54=>{const _0x2fe641=_0x54b7d9;[_0x187a54,..._0x187a54[_0x2fe641(0x5e5)]('*')]['forEach'](_0x28adc2=>{const _0x434095=_0x2fe641,_0x1ee4a4={'XsAsG':_0x434095(0x4ac)};if(!_0x28adc2['style'])return;_0x3a5858[_0x434095(0x36d)](_0x3562aa=>{if(_0x28adc2['style']['getPropertyPriority'](_0x3562aa)===_0x1ee4a4['XsAsG'])_0x28adc2['style']['removeProperty'](_0x3562aa);});});},_0x21e80d=_0x39b906=>{const _0x1e40cb=_0x54b7d9;if(_0x39b906[_0x1e40cb(0x250)]('data-mp-locked-notice')||!_0x284fc8(_0x39b906))return;_0x39b906[_0x1e40cb(0x29f)](_0x25c293[_0x1e40cb(0x163)],_0x25c293['nnrQd']),_0x5ae107(_0x39b906),_0x362457(_0x39b906);},_0xadbaa7=(_0x366a2b,_0x146326=![])=>{const _0x35b7cb=_0x54b7d9;if(!(_0x366a2b instanceof Element)||_0x366a2b['closest']('#phone-pad-chat,\x20#phone-chat,\x20.mp-bubble'))return;if(_0x146326){const _0x91fb7f=_0x366a2b[_0x35b7cb(0x100)](_0x476bf6);if(_0x91fb7f)_0x25c293['AirxE'](_0x21e80d,_0x91fb7f);return;}if(_0x366a2b[_0x35b7cb(0x306)](_0x476bf6))_0x21e80d(_0x366a2b);_0x366a2b[_0x35b7cb(0x5e5)](_0x476bf6)['forEach'](_0x21e80d);};let _0x47fdd7=0x0;const _0x110400=()=>{const _0x1ed9df=_0x54b7d9,_0x5de6d8={'DUDQs':function(_0x8f7fbd,_0x121af8){return _0x8f7fbd(_0x121af8);}},_0x4615b4=performance[_0x1ed9df(0x312)]();if(_0x47fdd7&&_0x4615b4-_0x47fdd7<0x3e8)return;_0x47fdd7=_0x4615b4,document[_0x1ed9df(0x5e5)](_0x1ed9df(0x21f))[_0x1ed9df(0x36d)](_0x299beb=>{const _0x50718b=_0x1ed9df;!_0x5de6d8['DUDQs'](_0x284fc8,_0x299beb)&&(_0x299beb[_0x50718b(0x66a)]('data-mp-locked-notice'),_0x5ae107(_0x299beb));}),document['querySelectorAll'](_0x476bf6)[_0x1ed9df(0x36d)](_0x4188b4=>{const _0x348dd9=_0x1ed9df;if(_0x4188b4[_0x348dd9(0x250)]('data-mp-locked-notice')||!_0x284fc8(_0x4188b4))return;_0x4188b4['setAttribute'](_0x25c293['DITOw'],_0x348dd9(0x6c4)),_0x5ae107(_0x4188b4),_0x362457(_0x4188b4);});};let _0x5dfa95=null;const _0x49928f=()=>{const _0x456bfc=_0x54b7d9,_0x54fece={'DbkpG':_0x456bfc(0x5d8),'ujhTe':function(_0x252663,_0x16317c){return _0x252663===_0x16317c;},'VtjCK':_0x456bfc(0x6e2),'AfZZb':'true','LGdaI':_0x456bfc(0x31f),'NBSim':_0x324afc[_0x456bfc(0x619)],'uItKP':_0x456bfc(0x658),'ixoJs':function(_0x36be95,_0x37c3df,_0x42dd24,_0x327da9){return _0x36be95(_0x37c3df,_0x42dd24,_0x327da9);},'oAmkz':_0x456bfc(0x6f5),'lpiCr':_0x456bfc(0x25f),'aILIa':_0x324afc['HvrSe'],'MJBUO':function(_0x382a94,_0xe6be4){return _0x382a94(_0xe6be4);},'qxuRh':function(_0x5c8912){return _0x5c8912();},'FZkUE':'color','QmhMm':function(_0x46f133,_0x21d95a){return _0x46f133!==_0x21d95a;},'rOmjx':'data-mp-pad-aux','EUQMp':_0x456bfc(0x18f)};_0x47a58f();const _0x5d9c74=_0x446a20['mode']+'|'+_0x446a20[_0x456bfc(0x26f)]+'|'+_0x446a20['customHex']+'|'+_0x446a20['backgroundMode'];_0x324afc['ISyPM'](_0x5d9c74,_0x5dfa95)&&(_0x5dfa95=_0x5d9c74,_0xfca86());const {accent:_0x2ae610}=_0x4a37d9(),_0x514eee=document[_0x456bfc(0x4e1)]('bottom-nav');_0x514eee&&!_0x47cbad(_0x514eee)&&(_0x323333(_0x514eee,_0x456bfc(0x41c),_0x324afc['cpMrR']),_0x324afc['LFDGP'](_0x323333,_0x514eee,_0x324afc[_0x456bfc(0x6ed)],'#242424'),_0x323333(_0x514eee,_0x456bfc(0x352),_0x773a4()),_0x323333(_0x514eee,_0x456bfc(0x1a8),_0x3038b4()),_0x324afc['vTXQH'](_0x5357f3,_0x514eee),_0x514eee['querySelectorAll']('button:not(#'+_0x248038+_0x456bfc(0x4d5)+_0x1aba45+_0x456bfc(0x40f)+_0x248038+'),\x20a')['forEach'](_0x456f54=>{const _0x348ab3=_0x456bfc,_0x64a8c1={'GeLMw':function(_0xcf78dd,_0x221b4a,_0x1c9e5b,_0x5bfad0){return _0xcf78dd(_0x221b4a,_0x1c9e5b,_0x5bfad0);},'OIXZx':_0x348ab3(0x352),'SmsnH':_0x348ab3(0x4b6)};if(_0x47cbad(_0x456f54))return;const _0x2e4f64=_0x456f54['classList'][_0x348ab3(0x382)](_0x54fece[_0x348ab3(0x345)])||_0x456f54['classList']['contains'](_0x348ab3(0x200))||_0x456f54[_0x348ab3(0x15c)][_0x348ab3(0x382)](_0x348ab3(0x529))||_0x54fece[_0x348ab3(0x601)](_0x456f54['getAttribute'](_0x54fece[_0x348ab3(0x2fc)]),_0x54fece['AfZZb'])||_0x54fece[_0x348ab3(0x601)](_0x456f54['getAttribute']('aria-pressed'),_0x348ab3(0x6c4))||_0x456f54['getAttribute']('aria-current')===_0x54fece[_0x348ab3(0x650)]||_0x456f54['dataset']['active']===_0x348ab3(0x6c4),_0x5a337e=[_0x456f54,..._0x456f54[_0x348ab3(0x5e5)]('*')];if(_0x2e4f64){const _0x2d7621='6|5|1|2|4|7|3|0'[_0x348ab3(0x430)]('|');let _0x470608=0x0;while(!![]){switch(_0x2d7621[_0x470608++]){case'0':_0x5a337e[_0x348ab3(0x36d)](_0xb52911=>{const _0x44ffa9=_0x348ab3;_0x64a8c1[_0x44ffa9(0x2ff)](_0x323333,_0xb52911,_0x64a8c1['OIXZx'],_0x44ffa9(0x479)),_0x323333(_0xb52911,_0x64a8c1['SmsnH'],_0x44ffa9(0x479));});continue;case'1':_0x323333(_0x456f54,_0x348ab3(0x1a2),_0x2ae610);continue;case'2':_0x323333(_0x456f54,_0x54fece['NBSim'],'none');continue;case'3':_0x323333(_0x456f54,'box-shadow','none');continue;case'4':_0x323333(_0x456f54,_0x54fece[_0x348ab3(0x57a)],'0');continue;case'5':_0x323333(_0x456f54,'background',_0x2ae610);continue;case'6':_0x456f54[_0x348ab3(0x29f)](_0x348ab3(0x602),'true');continue;case'7':_0x54fece['ixoJs'](_0x323333,_0x456f54,_0x54fece[_0x348ab3(0x427)],_0x54fece['lpiCr']);continue;}break;}}else _0x456f54['getAttribute'](_0x348ab3(0x602))===_0x348ab3(0x6c4)&&(_0x456f54[_0x348ab3(0x66a)]('data-mp-nav-selected'),[_0x54fece[_0x348ab3(0x28e)],'background-color',_0x348ab3(0x546),'border',_0x348ab3(0x6f5),_0x348ab3(0x60c)][_0x348ab3(0x36d)](_0x418cdc=>_0x5f1449(_0x456f54,_0x418cdc)),_0x5a337e['forEach'](_0x1cfec2=>{const _0x4af213=_0x348ab3;_0x5f1449(_0x1cfec2,_0x4af213(0x352)),_0x5f1449(_0x1cfec2,_0x4af213(0x4b6));}));}));const _0x368a07=document[_0x456bfc(0x4e1)](_0x324afc[_0x456bfc(0x43a)]);_0x368a07&&!_0x47cbad(_0x368a07)&&(_0x323333(_0x368a07,'box-sizing',_0x456bfc(0x485)),_0x323333(_0x368a07,_0x456bfc(0x41c),_0x456bfc(0x660)),_0x323333(_0x368a07,_0x456bfc(0x1a2),_0x324afc[_0x456bfc(0x1d6)]),_0x323333(_0x368a07,_0x456bfc(0x546),_0x456bfc(0x25f)),_0x323333(_0x368a07,_0x456bfc(0x658),'0'),_0x323333(_0x368a07,_0x456bfc(0x60c),_0x324afc[_0x456bfc(0x19b)]),_0x323333(_0x368a07,'padding','0'));_0x368a07&&_0x368a07['querySelectorAll']('button,\x20[role=\x22button\x22],\x20a,\x20label,\x20.menu-item,\x20button\x20*,\x20[role=\x22button\x22]\x20*,\x20a\x20*,\x20label\x20*,\x20.menu-item\x20*')[_0x456bfc(0x36d)](_0x10f60a=>{const _0x5a3c45=_0x456bfc;if(_0x10f60a[_0x5a3c45(0x100)](_0x25c293[_0x5a3c45(0x38f)]))return;!_0x47cbad(_0x10f60a)&&(_0x323333(_0x10f60a,_0x5a3c45(0x352),_0x25c293[_0x5a3c45(0x3d3)](_0x773a4)),_0x25c293[_0x5a3c45(0x20c)](_0x323333,_0x10f60a,_0x5a3c45(0x4b6),_0x773a4()));});const _0x2f20af=document['getElementById'](_0x456bfc(0x63a));_0x2f20af&&!_0x47cbad(_0x2f20af)&&(_0x5089eb?_0x323333(_0x2f20af,_0x456bfc(0x504),_0x456bfc(0x25f)):(_0x323333(_0x2f20af,_0x456bfc(0x504),''),_0x323333(_0x2f20af,'background',_0x2ae610),_0x323333(_0x2f20af,'background-color',_0x2ae610),_0x324afc['ZPGae'](_0x323333,_0x2f20af,'background-image',_0x324afc['GDdoq']),_0x323333(_0x2f20af,'color',_0x16e467()),_0x323333(_0x2f20af,_0x456bfc(0x4b6),_0x16e467()),_0x323333(_0x2f20af,_0x456bfc(0x658),_0x324afc[_0x456bfc(0x429)]),_0x2b47a6(_0x2f20af),_0x324afc[_0x456bfc(0x621)](_0x323333,_0x2f20af,_0x456bfc(0x60c),'none'),_0x323333(_0x2f20af,'outline','none'),_0x323333(_0x2f20af,_0x324afc['YMfAk'],'0'),_0x2f20af[_0x456bfc(0x5e5)]('svg,\x20svg\x20*,\x20i,\x20[class*=\x22icon\x22\x20i],\x20span')[_0x456bfc(0x36d)](_0x28c6d3=>{const _0x1827b1=_0x456bfc;_0x323333(_0x28c6d3,'color',_0x25c293['PvVVV'](_0x16e467)),_0x323333(_0x28c6d3,_0x25c293['SKkGa'],_0x25c293['uiLeJ'](_0x16e467)),_0x323333(_0x28c6d3,_0x1827b1(0x59f),_0x1827b1(0x25f)),_0x323333(_0x28c6d3,'text-shadow','none'),_0x28c6d3[_0x1827b1(0x306)](_0x1827b1(0x1ac))&&(_0x25c293[_0x1827b1(0x125)](_0x323333,_0x28c6d3,_0x1827b1(0x53d),_0x1827b1(0x5c2)),_0x323333(_0x28c6d3,_0x1827b1(0x316),''));}),_0x323333(_0x2f20af,'z-index',_0x456bfc(0x1d2)),_0x323333(_0x2f20af,'pointer-events',_0x324afc[_0x456bfc(0x270)])));_0x5d696f();const _0x251a09=document[_0x456bfc(0x4e1)](_0x456bfc(0x2e6));_0x251a09&&!_0x47cbad(_0x251a09)&&(_0x324afc['LFDGP'](_0x323333,_0x251a09,_0x324afc[_0x456bfc(0x612)],'transparent'),_0x323333(_0x251a09,'background-color',_0x456bfc(0x660)),_0x323333(_0x251a09,_0x456bfc(0x546),_0x456bfc(0x25f)),_0x323333(_0x251a09,'border',_0x456bfc(0x25f)),_0x323333(_0x251a09,_0x324afc[_0x456bfc(0x2ce)],'0'),_0x323333(_0x251a09,'box-shadow',_0x456bfc(0x25f)),_0x323333(_0x251a09,'outline',_0x456bfc(0x25f)));const _0x458387=document[_0x456bfc(0x4e1)]('phone-pad-chat');if(_0x458387&&!_0x47cbad(_0x458387)){_0x370228(_0x458387),_0x323333(_0x458387,_0x456bfc(0x41c),_0x324afc[_0x456bfc(0x689)]),_0x323333(_0x458387,_0x324afc[_0x456bfc(0x6ed)],_0x456bfc(0x652)),_0x323333(_0x458387,'color',_0x773a4()),_0x323333(_0x458387,_0x456bfc(0x1a8),_0x3038b4()),Array[_0x456bfc(0x3e0)](_0x458387[_0x456bfc(0x43c)])[_0x456bfc(0x36d)](_0x356dbf=>{const _0x289b76=_0x456bfc;if(_0x47cbad(_0x356dbf))return;const _0x4f165c=_0x356dbf['tagName']==='HEADER'?_0x2ae610:_0x25c293[_0x289b76(0x3d3)](_0x5cc773);_0x323333(_0x356dbf,_0x289b76(0x41c),_0x4f165c),_0x323333(_0x356dbf,'background-color',_0x4f165c),_0x323333(_0x356dbf,_0x289b76(0x546),'none'),_0x25c293['nXETz'](_0x323333,_0x356dbf,'color',_0x356dbf['tagName']===_0x289b76(0x3f2)?_0x55f494(_0x356dbf):_0x25c293['uiLeJ'](_0x773a4)),_0x323333(_0x356dbf,_0x289b76(0x1a8),_0x25c293[_0x289b76(0x528)](_0x356dbf[_0x289b76(0x5de)],_0x289b76(0x3f2))?_0x289b76(0x18f):_0x439ca6());}),_0x458387[_0x456bfc(0x5e5)]('.mp-whisper-target,\x20.mp-chat-log,\x20.mp-chat-form,\x20.mp-chat-input-wrap')[_0x456bfc(0x36d)](_0x3af625=>{const _0x82187=_0x456bfc;if(_0x47cbad(_0x3af625))return;_0x323333(_0x3af625,_0x25c293['jmoep'],_0x5cc773()),_0x323333(_0x3af625,'background-color',_0x5cc773()),_0x323333(_0x3af625,_0x25c293['koDtt'],_0x82187(0x25f)),_0x323333(_0x3af625,_0x82187(0x352),_0x773a4()),_0x323333(_0x3af625,'border-color',_0x25c293[_0x82187(0x333)](_0x439ca6));}),_0x458387[_0x456bfc(0x5e5)](_0x324afc[_0x456bfc(0x3d6)])[_0x456bfc(0x36d)](_0x588bea=>{const _0x3f4f0f=_0x456bfc,_0x4df307={'DqDst':'data-mp-pastel-name','cFZTY':function(_0x39fbc1,_0x14c139,_0x3b1acc,_0x1faaae){const _0x2e9127=_hxa_0x4324;return _0x54fece[_0x2e9127(0x489)](_0x39fbc1,_0x14c139,_0x3b1acc,_0x1faaae);}};if(_0x54fece[_0x3f4f0f(0x3ab)](_0x47cbad,_0x588bea))return;const _0x758757=_0x54fece[_0x3f4f0f(0x323)](_0x3c28d9),_0x10a11e=_0x588bea['getAttribute']('data-mp-self-whisper')===_0x54fece['AfZZb'],_0x21174e=_0x10a11e?_0x758757['self']:_0x758757['text'];_0x323333(_0x588bea,_0x54fece[_0x3f4f0f(0x28e)],_0x758757['bg']),_0x323333(_0x588bea,'background-color',_0x758757['bg']),_0x323333(_0x588bea,_0x54fece[_0x3f4f0f(0x539)],_0x3f4f0f(0x25f)),_0x323333(_0x588bea,_0x54fece['FZkUE'],_0x21174e),_0x323333(_0x588bea,_0x3f4f0f(0x1a8),_0x758757['border']),_0x323333(_0x588bea,'box-shadow',_0x3f4f0f(0x25f)),_0x323333(_0x588bea,'text-shadow',_0x758757[_0x3f4f0f(0x2a2)]||_0x758757['glow']),_0x588bea[_0x3f4f0f(0x5e5)]('*')['forEach'](_0x31f0aa=>{const _0xb873b5=_0x3f4f0f;if(_0x47cbad(_0x31f0aa)||_0x31f0aa['hasAttribute'](_0x4df307[_0xb873b5(0x4f5)])||_0x31f0aa[_0xb873b5(0x250)](_0xb873b5(0x3e4)))return;_0x323333(_0x31f0aa,_0xb873b5(0x352),_0x21174e),_0x4df307['cFZTY'](_0x323333,_0x31f0aa,'text-shadow',_0x758757[_0xb873b5(0x2a2)]||_0x758757[_0xb873b5(0x332)]);});}),_0x458387[_0x456bfc(0x5e5)](_0x456bfc(0x2f4))['forEach'](_0x167af3=>{const _0x2c50d0=_0x456bfc;if(_0x47cbad(_0x167af3))return;_0x323333(_0x167af3,'background',_0x54fece['qxuRh'](_0x230ea2)),_0x323333(_0x167af3,'background-color',_0x230ea2()),_0x323333(_0x167af3,_0x2c50d0(0x352),_0x773a4()),_0x323333(_0x167af3,_0x2c50d0(0x1a8),_0x439ca6());});const _0x37ca45=_0x192d23(_0x458387);_0x458387['querySelectorAll'](_0x456bfc(0x239))['forEach'](_0x1ef1b7=>{if(!_0x37ca45['has'](_0x1ef1b7))_0x1ef1b7['removeAttribute']('data-mp-pad-aux');}),_0x37ca45[_0x456bfc(0x36d)](_0x11d513=>{const _0x3cfd8c=_0x456bfc,_0x497107={'bCJSi':function(_0x4ebbf2,_0x266dd4,_0x4f406e,_0x129517){return _0x4ebbf2(_0x266dd4,_0x4f406e,_0x129517);},'WbapV':_0x3cfd8c(0x4b6)};if(_0x54fece['QmhMm'](_0x11d513['getAttribute'](_0x54fece[_0x3cfd8c(0x499)]),_0x3cfd8c(0x6c4)))_0x11d513[_0x3cfd8c(0x29f)](_0x54fece[_0x3cfd8c(0x499)],'true');const _0x1d8dc8=Boolean(_0x11d513[_0x3cfd8c(0x100)](_0x3cfd8c(0x445))),_0x1166f9=_0x423189();[_0x11d513,..._0x11d513['querySelectorAll']('*')]['forEach'](_0x36d72f=>{const _0xabb326=_0x3cfd8c;_0x323333(_0x36d72f,'color',_0x1166f9),_0x497107[_0xabb326(0x713)](_0x323333,_0x36d72f,_0x497107[_0xabb326(0x552)],_0x1166f9);}),_0x323333(_0x11d513,'border-color',_0x8cf5ef()?_0x1d8dc8?'rgba(255,\x20255,\x20255,\x200.45)':_0x54fece['EUQMp']:'#242424');}),_0x458387[_0x456bfc(0x5e5)](_0x456bfc(0x5a4)+_0x248038+_0x456bfc(0x4d5)+_0x1aba45+'):not(.mp-emoji-toggle):not(#mp-ios-faces-close):not(.mp-ios-face-item)')['forEach'](_0x1bae21=>{const _0x33588d=_0x456bfc;if(_0x1bae21['closest']('#'+_0x370e64+_0x33588d(0x1bf)+_0xce46fb+_0x33588d(0x6ce))||_0x47cbad(_0x1bae21))return;if(_0x25c293['bgZtB'](_0xbff280,_0x1bae21)){const _0xe72578=_0x3c28d9();_0x323333(_0x1bae21,_0x25c293[_0x33588d(0x189)],_0xe72578['bg']),_0x323333(_0x1bae21,_0x25c293['xvrYJ'],_0xe72578['bg']),_0x323333(_0x1bae21,_0x33588d(0x546),'none'),_0x323333(_0x1bae21,'color',_0xe72578[_0x33588d(0x376)]),_0x323333(_0x1bae21,_0x33588d(0x4b6),_0xe72578['text']),_0x323333(_0x1bae21,_0x25c293['QltOw'],_0xe72578['glow']),_0x323333(_0x1bae21,_0x25c293[_0x33588d(0x626)],_0xe72578[_0x33588d(0x658)]),_0x323333(_0x1bae21,_0x25c293[_0x33588d(0x5a6)],_0x33588d(0x381)+_0xe72578[_0x33588d(0x658)]);return;}_0x323333(_0x1bae21,_0x25c293[_0x33588d(0x189)],_0x2ae610),_0x323333(_0x1bae21,_0x33588d(0x1a2),_0x2ae610),_0x25c293[_0x33588d(0x431)](_0x323333,_0x1bae21,_0x33588d(0x546),'none');if(_0x37ca45[_0x33588d(0x5a7)](_0x1bae21))return;_0x25c293[_0x33588d(0x588)](_0x323333,_0x1bae21,_0x25c293[_0x33588d(0x1b5)],_0x33588d(0x479)),_0x323333(_0x1bae21,'border-color',_0x33588d(0x18f));});}document['querySelectorAll']('.mp-emoji-toggle')[_0x456bfc(0x36d)](_0x1535b6=>{const _0xc1a74f=_0x456bfc,_0x50180c='0|1|3|4|2'[_0xc1a74f(0x430)]('|');let _0x24743d=0x0;while(!![]){switch(_0x50180c[_0x24743d++]){case'0':if(_0x47cbad(_0x1535b6))return;continue;case'1':_0x323333(_0x1535b6,'background',_0xc1a74f(0x25f));continue;case'2':_0x323333(_0x1535b6,'box-shadow',_0x54fece[_0xc1a74f(0x2e9)]);continue;case'3':_0x54fece['ixoJs'](_0x323333,_0x1535b6,'background-color',_0xc1a74f(0x660));continue;case'4':_0x323333(_0x1535b6,_0xc1a74f(0x546),_0xc1a74f(0x25f));continue;}break;}}),_0x193c39();},_0x245192=_0x140fef[_0x54b7d9(0x44d)]((_0x5e8b97,_0x5ea467)=>'\x0a\x20\x20\x20\x20\x20\x20[data-mp-pastel-name=\x22'+_0x5ea467+'\x22]'+_0xfb45c0+_0x54b7d9(0x42a)+_0x5ea467+'\x22]'+_0xfb45c0+'\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x5e8b97+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20'+_0x5e8b97+_0x54b7d9(0x3fd))[_0x54b7d9(0x6ae)]('\x0a'),_0x1bfa74=()=>_0x140fef['map']((_0x187dba,_0x15be18)=>'\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-pastel-name=\x22'+_0x15be18+'\x22]'+_0xfb45c0+_0x54b7d9(0x42b)+_0x15be18+'\x22]'+_0xfb45c0+_0x54b7d9(0x53b)+_0x1eaa11(_0x187dba)+_0x54b7d9(0x16a)+_0x1eaa11(_0x187dba)+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]\x20[data-mp-pastel-name=\x22'+_0x15be18+'\x22]'+_0xfb45c0+_0x54b7d9(0x72b)+_0x15be18+'\x22]'+_0xfb45c0+_0x54b7d9(0x53b)+_0x187dba+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20'+_0x187dba+_0x54b7d9(0x680))[_0x54b7d9(0x6ae)]('\x0a'),_0x5a21b1=()=>{const _0x501cac=_0x54b7d9,_0x369d17=_0x4a37d9(),_0x2243c4=_0x369d17[_0x501cac(0x490)],_0xe033b3=_0x369d17[_0x501cac(0x1a6)],_0x26b843=_0x369d17[_0x501cac(0x4ef)]||_0x2243c4,_0x575d07=_0x369d17['borderGradient']||_0x2243c4,_0x4864e5=_0x369d17[_0x501cac(0x591)],_0x416377=_0x2a6b01(),_0x7257d4=_0x25c293[_0x501cac(0x3d3)](_0x773a4),_0x3bf1e0=_0x7257d4,_0x5bfdbd=_0x8cf5ef()?_0x501cac(0x652):_0x5d49c6()?'#FFFFFF':'#E6E6E6',_0x2677ed=_0x439ca6(),_0x286292=_0x25c293[_0x501cac(0x333)](_0x5d49c6)?_0x501cac(0x471):_0x8cf5ef()?'#DEDAD1':'#181818',_0x25cd01=_0x5cc773(),_0x20ec79=_0x230ea2(),_0x9951da=_0x2e7324(),_0x48d18a=_0x9951da['bg'],_0x4ceaad=_0x8cf5ef()?_0x25c293[_0x501cac(0x286)]:_0x5d49c6()?_0x501cac(0x479):'#C8C8C8',_0x1d6b51=_0x423189(),_0x12351e=_0x16e467(),_0x1e1a23=_0x8cf5ef()?'#000000':_0x25c293['XtMAV'],_0x3e7e77=_0x8cf5ef()?'rgba(255,\x20255,\x20255,\x200.45)':_0x501cac(0x652),_0x12ac22=_0x3c28d9();return _0x501cac(0x378)+_0xfb45c0+_0x501cac(0x56a)+_0xfb45c0+',\x20#currency-hud'+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20transparent\x20!important;\x20background-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20transparent\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20'+_0x5b2676+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x416377+'\x20!important;\x20background-color:\x20'+_0x416377+_0x501cac(0x5a5)+_0xfb45c0+_0x501cac(0x36b)+_0xfb45c0+',\x20.mp-nav-scrollable'+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20width:\x20max-content\x20!important;\x20max-width:\x20max-content\x20!important;\x20flex:\x200\x200\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20height:\x20max-content\x20!important;\x20min-height:\x200\x20!important;\x20max-height:\x20max-content\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20overflow-y:\x20visible\x20!important;\x20overflow-x:\x20visible\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20padding-top:\x203px\x20!important;\x20padding-bottom:\x204px\x20!important;\x20margin-bottom:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20align-items:\x20center\x20!important;\x20box-sizing:\x20border-box\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x416377+_0x501cac(0x3cb)+_0x416377+_0x501cac(0x296)+_0xfb45c0+'\x20*\x20{\x20color:\x20#FFFFFF\x20!important;\x20text-shadow:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+'\x20button:not(#'+_0x248038+'):not(#'+_0x1aba45+'):not(.mp-emoji-toggle),\x0a\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+_0x501cac(0x6c9)+_0xfb45c0+_0x501cac(0x52e)+_0x248038+')\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x25cd01+_0x501cac(0x3cb)+_0x25cd01+'\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x200\x20!important;\x20border-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+_0x501cac(0x2d0)+_0x248038+'):not(#'+_0x1aba45+_0x501cac(0x5c4)+_0xfb45c0+_0x501cac(0x35d)+_0xfb45c0+_0x501cac(0x52e)+_0x248038+_0x501cac(0x292)+_0xfb45c0+'\x20button.active,\x20#bottom-nav'+_0xfb45c0+_0x501cac(0x559)+_0xfb45c0+_0x501cac(0x49e)+_0xfb45c0+_0x501cac(0x4e2)+_0xfb45c0+'\x20.selected,\x0a\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+_0x501cac(0x681)+_0xfb45c0+_0x501cac(0x5bf)+_0xfb45c0+_0x501cac(0x4aa)+_0xfb45c0+_0x501cac(0x51e)+_0xfb45c0+_0x501cac(0x15e)+_0xfb45c0+_0x501cac(0x4df)+_0x26b843+_0x501cac(0x3cb)+_0x2243c4+_0x501cac(0x4f3)+(_0x369d17[_0x501cac(0x4ef)]?_0x369d17[_0x501cac(0x4ef)]:_0x501cac(0x25f))+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x200\x20!important;\x20border-color:\x20transparent\x20!important;\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Navigation\x20buttons\x20from\x20Home\x20through\x20Themes\x20have\x20no\x20individual\x20border\x20lines.\x20*/\x0a\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+'\x20>\x20button:not(#'+_0x248038+_0x501cac(0x4d5)+_0x1aba45+_0x501cac(0x393)+_0xfb45c0+'\x20button:not(#'+_0x248038+_0x501cac(0x4d5)+_0x1aba45+_0x501cac(0x393)+_0xfb45c0+_0x501cac(0x501)+_0xfb45c0+_0x501cac(0x52e)+_0x248038+_0x501cac(0x41a)+_0xfb45c0+_0x501cac(0x1b9)+_0xfb45c0+_0x501cac(0x4d9)+_0xfb45c0+_0x501cac(0x5e2)+_0xfb45c0+_0x501cac(0x70e)+_0xfb45c0+_0x501cac(0x41b)+_0xfb45c0+':active,\x20#navigation-toggle'+_0xfb45c0+':focus\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x26b843+'\x20!important;\x20background-color:\x20'+_0x2243c4+_0x501cac(0x4f3)+(_0x369d17['gradient']?_0x369d17['gradient']:'none')+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x12351e+'\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#corner-tools-toggle'+_0xfb45c0+',\x20#corner-tools-toggle'+_0xfb45c0+_0x501cac(0x17b)+_0xfb45c0+':active,\x20#corner-tools-toggle'+_0xfb45c0+':focus\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20position:\x20relative\x20!important;\x20z-index:\x202147483646\x20!important;\x20pointer-events:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x26b843+_0x501cac(0x3cb)+_0x2243c4+_0x501cac(0x4f3)+(_0x369d17['gradient']?_0x369d17[_0x501cac(0x4ef)]:_0x501cac(0x25f))+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x12351e+'\x20!important;\x20-webkit-text-fill-color:\x20'+_0x12351e+_0x501cac(0x360)+_0xfb45c0+'\x20*,\x20#corner-tools-toggle'+_0xfb45c0+_0x501cac(0x1a0)+_0xfb45c0+_0x501cac(0x6a3)+_0x12351e+'\x20!important;\x20-webkit-text-fill-color:\x20'+_0x12351e+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20fill:\x20currentColor\x20!important;\x20stroke:\x20currentColor\x20!important;\x20filter:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#navigation-toggle'+_0xfb45c0+'\x20*,\x20#navigation-toggle'+_0xfb45c0+_0x501cac(0x678)+_0xfb45c0+_0x501cac(0x6a3)+_0x12351e+_0x501cac(0x177)+_0x12351e+_0x501cac(0x594)+_0xfb45c0+'\x20svg,\x0a\x20\x20\x20\x20\x20\x20#corner-tools-toggle'+_0xfb45c0+_0x501cac(0x4b3)+_0x563622+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20--mp-ink:\x20#FFFFFF\x20!important;\x20--mp-orange:\x20'+_0x2243c4+'\x20!important;\x20--mp-gold:\x20'+_0x2243c4+_0x501cac(0x446)+_0x416377+'\x20!important;\x20--mp-gloss-orange:\x20'+_0x2243c4+_0x501cac(0x2c4)+_0x416377+_0x501cac(0x2fa)+_0x416377+_0x501cac(0x3cb)+_0x416377+_0x501cac(0x20d)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20padding:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#corner-tools'+_0xfb45c0+_0x501cac(0x668)+_0xfb45c0+_0x501cac(0x3a6)+_0xfb45c0+_0x501cac(0x435)+_0xfb45c0+',\x20#mailbox-button\x20*'+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20#random-room-button\x20*'+_0xfb45c0+_0x501cac(0x5d6)+_0xfb45c0+_0x501cac(0x441)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border-color:\x20#000000\x20!important;\x20outline-color:\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#my-rooms-button'+_0xfb45c0+',\x20#my-rooms-button'+_0xfb45c0+':hover,\x20#my-rooms-button'+_0xfb45c0+':active,\x20#my-rooms-button'+_0xfb45c0+_0x501cac(0x61c)+_0xfb45c0+_0x501cac(0x6ee)+_0xfb45c0+_0x501cac(0x11c)+_0xfb45c0+_0x501cac(0x5ae)+_0xfb45c0+_0x501cac(0x638)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x26b843+_0x501cac(0x3cb)+_0x2243c4+_0x501cac(0x4f3)+(_0x369d17['gradient']?_0x369d17[_0x501cac(0x4ef)]:_0x25c293['rhArL'])+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border-color:\x20'+(_0x369d17['gradient']?_0x501cac(0x660):_0x2243c4)+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-image:\x20'+_0x575d07+'\x201\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#current-room-panel\x20.room-vote-button'+_0xfb45c0+',\x20.room-vote-button'+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x25cd01+_0x501cac(0x264)+_0x26a851+',\x20'+_0x26a851+':hover,\x20'+_0x26a851+_0x501cac(0x2e4)+_0x26a851+_0x501cac(0x4f7)+_0xfb45c0+_0x501cac(0x4a4)+_0x1aca88+',\x20'+_0x1aca88+_0x501cac(0x26e)+_0x1aca88+':active,\x20'+_0x1aca88+':focus,\x0a\x20\x20\x20\x20\x20\x20#current-room-panel\x20.room-vote-down'+_0xfb45c0+_0x501cac(0x307)+_0x14c162+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#242424\x20!important;\x20background-color:\x20#242424\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20border:\x201px\x20solid\x20#000000\x20!important;\x20border-radius:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20padding:\x207px\x2011px\x20!important;\x20font-size:\x200.96em\x20!important;\x20line-height:\x201.32\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20'+_0x14c162+'\x20*:not([data-mp-pastel-name]):not([data-mp-self-name=\x22true\x22])\x20{\x20color:\x20#E6E6E6\x20!important;\x20box-shadow:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20'+_0x3f08c6+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20block\x20!important;\x20align-self:\x20flex-start\x20!important;\x20text-align:\x20left\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20font-size:\x200.74em\x20!important;\x20line-height:\x201.2\x20!important;\x20padding:\x200\x204px\x202px\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20margin:\x200\x200\x204px\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20No\x20accent\x20line\x20under\x20(or\x20beside)\x20the\x20name\x20inside\x20chat\x20bubbles.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x200\x20!important;\x20border-image:\x20none\x20!important;\x20outline:\x20none\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Overhead\x20whisper\x20bubbles:\x20always\x20charcoal\x20outside,\x20deep\x20red\x20inside.\x20*/\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack.mp-whisper-stack'+_0xfb45c0+_0x501cac(0x48b)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x48d18a+'\x20!important;\x20background-color:\x20'+_0x48d18a+_0x501cac(0x71d)+_0x9951da['text']+_0x501cac(0x50d)+_0xfb45c0+'\x20*:not([data-mp-pastel-name]):not([data-mp-self-name=\x22true\x22]),\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack:has(>\x20.mp-stacked-message.mp-whisper-message)'+_0xfb45c0+_0x501cac(0x517)+_0x9951da[_0x501cac(0x2f5)]+_0x501cac(0x25d)+_0x9951da[_0x501cac(0x332)]+_0x501cac(0x46d)+_0xfb45c0+_0x501cac(0x38e)+_0xfb45c0+_0x501cac(0x506)+_0xfb45c0+_0x501cac(0x725)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20position:\x20relative\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20>\x20.mp-stacked-message.mp-whisper-message\x20+\x20.mp-stacked-message.mp-whisper-message'+_0xfb45c0+'::before\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20content:\x20\x22\x22\x20!important;\x20position:\x20absolute\x20!important;\x20left:\x200\x20!important;\x20right:\x200\x20!important;\x20top:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20height:\x201px\x20!important;\x20background:\x20#ffffff40\x20!important;\x20pointer-events:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20Right\x20from\x20a\x20bubble\x27s\x20first\x20frame\x20(not\x20one\x20frame\x20later,\x20when\x20the\x20script\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20catches\x20up):\x20whisper\x20text\x20is\x20white,\x20and\x20back-to-back\x20whispers\x20already\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20form\x20one\x20red\x20block.\x20The\x20script\x20then\x20sets\x20the\x20same\x20values\x20inline.\x20*/\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20>\x20.mp-stacked-message.mp-whisper-message.mp-whisper-message.mp-whisper-message'+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20>\x20.mp-stacked-message.mp-whisper-message.mp-whisper-message.mp-whisper-message'+_0xfb45c0+'\x20*:not([data-mp-pastel-name]):not([data-mp-self-name=\x22true\x22])\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-bubble.mp-message-stack\x20>\x20.mp-stacked-message.mp-whisper-message\x20+\x20.mp-stacked-message.mp-whisper-message.mp-whisper-message'+_0xfb45c0+_0x501cac(0x448)+_0xfb45c0+_0x501cac(0x2c9)+_0xfb45c0+_0x501cac(0x361)+_0xfb45c0+_0x501cac(0x70b)+_0x245192+'\x0a\x20\x20\x20\x20\x20\x20#phone-chat'+_0xfb45c0+',\x20#pad-lock-button'+_0xfb45c0+_0x501cac(0x686)+_0xfb45c0+_0x501cac(0x18c)+_0xfb45c0+',\x20#phone-pad-chat.mp-chat'+_0xfb45c0+_0x501cac(0x28a)+_0x3bf1e0+_0x501cac(0x177)+_0x3bf1e0+_0x501cac(0x3f3)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201.5px\x20solid\x20#000000\x20!important;\x20outline:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20outline-offset:\x200\x20!important;\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#pad-lock-button.mp-room-locked'+_0xfb45c0+_0x501cac(0x449)+_0xfb45c0+',\x20#phone-pad-chat\x20>\x20div'+_0xfb45c0+_0x501cac(0x696)+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log'+_0xfb45c0+',\x20#phone-pad-chat\x20.mp-chat-form'+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-input-wrap'+_0xfb45c0+',\x20#phone-pad-chat\x20[class*=\x22chat\x22\x20i]:not(.mp-chat-emoji)'+_0xfb45c0+_0x501cac(0x4d6)+_0x2243c4+'\x20!important;\x20--mp-gold:\x20'+_0x2243c4+_0x501cac(0x10f)+_0x2243c4+_0x501cac(0x2fa)+_0x25cd01+'\x20!important;\x20background-color:\x20'+_0x25cd01+_0x501cac(0x6d5)+_0x3bf1e0+_0x501cac(0x582)+_0x2677ed+_0x501cac(0x24e)+_0xfb45c0+_0x501cac(0x4df)+_0x26b843+_0x501cac(0x3cb)+_0x2243c4+_0x501cac(0x4f3)+(_0x369d17['gradient']?_0x369d17[_0x501cac(0x4ef)]:'none')+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x1d6b51+_0x501cac(0x48d)+_0xfb45c0+_0x501cac(0x3e5)+_0xfb45c0+_0x501cac(0x5a3)+_0xfb45c0+'\x20{\x20border:\x201px\x20solid\x20#000000\x20!important;\x20border-radius:\x2012px\x20!important;\x20overflow:\x20hidden\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log'+_0xfb45c0+_0x501cac(0x412)+_0xfb45c0+_0x501cac(0x3bb)+_0x2677ed+'\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-input-wrap'+_0xfb45c0+_0x501cac(0x611)+_0x2677ed+_0x501cac(0x395)+_0xfb45c0+'\x20*:not([data-mp-pastel-name]):not([data-mp-self-name=\x22true\x22])\x20{\x20color:\x20'+_0x5bfdbd+_0x501cac(0x3b2)+_0xfb45c0+'\x20*:not([data-mp-pastel-name]):not([data-mp-self-name=\x22true\x22])\x20{\x20color:\x20#E6E6E6\x20!important;\x20box-shadow:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20\x22Send\x22\x20and\x20the\x20other\x20pad\x20chat\x20buttons\x20on\x20the\x20accent\x20color:\x20white\x20text.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20button:not([data-mp-rate]):not(.mp-swatch-btn):not(.mp-emoji-toggle)'+_0xfb45c0+_0x501cac(0x67f)+_0xfb45c0+_0x501cac(0x3ef)+_0xfb45c0+_0x501cac(0x63e)+_0xfb45c0+_0x501cac(0x3f5)+_0xfb45c0+',\x20#phone-pad-chat#phone-pad-chat\x20[data-mp-pad-aux=\x22true\x22]'+_0xfb45c0+_0x501cac(0x53b)+_0x1d6b51+_0x501cac(0x177)+_0x1d6b51+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20fill:\x20currentColor;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20/*\x20\x22Say\x20something...\x22\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20input::placeholder,\x20#phone-pad-chat\x20textarea::placeholder,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20input::-webkit-input-placeholder,\x20#phone-pad-chat\x20textarea::-webkit-input-placeholder\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x7257d4+_0x501cac(0x177)+_0x7257d4+_0x501cac(0x387)+(_0x5d49c6()?'\x0a\x20\x20\x20\x20\x20\x20/*\x20Glass:\x20\x22Say\x20something...\x22\x20is\x20the\x20same\x20gray\x20as\x20on\x20White\x20(charcoal\x20at\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x2070%),\x20with\x20no\x20glow.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20input::placeholder,\x20#phone-pad-chat\x20textarea::placeholder\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#242424\x20!important;\x20-webkit-text-fill-color:\x20#242424\x20!important;\x20opacity:\x200.7\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20input::-webkit-input-placeholder,\x20#phone-pad-chat\x20textarea::-webkit-input-placeholder\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#242424\x20!important;\x20-webkit-text-fill-color:\x20#242424\x20!important;\x20opacity:\x200.7\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}':'')+_0x501cac(0x58e)+_0x25c293['VAokC'](_0x1bfa74)+'\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-self-name=\x22true\x22],\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-self-name=\x22true\x22]\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x5bfdbd+_0x501cac(0x16a)+_0x5bfdbd+_0x501cac(0x4d4)+_0xfb45c0+_0x501cac(0x33c)+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]'+_0xfb45c0+_0x501cac(0x33c)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x12ac22['bg']+'\x20!important;\x20background-color:\x20'+_0x12ac22['bg']+_0x501cac(0x6d5)+_0x12ac22[_0x501cac(0x376)]+_0x501cac(0x177)+_0x12ac22['text']+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20'+_0x12ac22['border']+_0x501cac(0x1be)+(_0x12ac22[_0x501cac(0x2a2)]||_0x12ac22[_0x501cac(0x332)])+_0x501cac(0x68d)+_0xfb45c0+_0x501cac(0x228)+_0xfb45c0+'\x20*,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20[data-mp-w]'+_0xfb45c0+_0x501cac(0x228)+_0xfb45c0+'\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x12ac22[_0x501cac(0x376)]+'\x20!important;\x20-webkit-text-fill-color:\x20'+_0x12ac22['text']+_0x501cac(0x260)+(_0x12ac22[_0x501cac(0x2a2)]||_0x12ac22[_0x501cac(0x332)])+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20.mp-whisper[data-mp-self-whisper=\x22true\x22],\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log\x20.mp-whisper[data-mp-self-whisper=\x22true\x22]\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x12ac22[_0x501cac(0x719)]+_0x501cac(0x16a)+_0x12ac22['self']+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20input:not([type=\x22color\x22])'+_0xfb45c0+',\x20#phone-pad-chat\x20textarea'+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20#phone-chat\x20input:not([type=\x22color\x22])'+_0xfb45c0+_0x501cac(0x69f)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x20ec79+_0x501cac(0x3cb)+_0x20ec79+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x7257d4+_0x501cac(0x177)+_0x7257d4+_0x501cac(0x26b)+_0x7257d4+_0x501cac(0x4a8)+_0xfb45c0+_0x501cac(0x3fb)+_0xfb45c0+'\x20{\x20border-color:\x20'+_0x2677ed+_0x501cac(0x5fc)+_0x248038+'):not(#'+_0x1aba45+_0x501cac(0x212)+_0x30ac0a+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20#phone-chat\x20button:not([data-mp-rate]):not(.mp-swatch-btn):not(#'+_0x248038+'):not(#'+_0x1aba45+_0x501cac(0x212)+_0x30ac0a+_0xfb45c0+_0x501cac(0x4df)+_0x26b843+_0x501cac(0x3cb)+_0x2243c4+_0x501cac(0x4f3)+(_0x369d17[_0x501cac(0x4ef)]?_0x369d17['gradient']:'none')+_0x501cac(0x6f8)+_0x248038+_0x501cac(0x4d5)+_0x1aba45+_0x501cac(0x212)+_0x30ac0a+_0xfb45c0+_0x501cac(0x60d)+_0xfb45c0+_0x501cac(0x32b)+_0x1e1a23+'\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat#phone-pad-chat\x20>\x20header\x20[data-mp-pad-aux=\x22true\x22]'+_0xfb45c0+_0x501cac(0x32b)+_0x3e7e77+_0x501cac(0x50f)+_0xfb45c0+_0x501cac(0x53c)+_0xfb45c0+_0x501cac(0x4a5)+_0xfb45c0+_0x501cac(0x473)+_0x2677ed+_0x501cac(0x1df)+_0x54d7b4[_0x501cac(0x3ee)](_0x2c12c0=>[_0x501cac(0x2e5)+_0x2c12c0+_0xfb45c0,_0x501cac(0x327)+_0x2c12c0+_0xfb45c0])[_0x501cac(0x6ae)](_0x501cac(0x24b))+_0x501cac(0x4df)+_0x12ac22['bg']+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-color:\x20'+_0x12ac22['bg']+_0x501cac(0x541)+_0x12ac22['text']+_0x501cac(0x16a)+_0x12ac22[_0x501cac(0x376)]+_0x501cac(0x260)+_0x12ac22[_0x501cac(0x332)]+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20'+_0x12ac22['border']+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20'+_0x54d7b4[_0x501cac(0x3ee)](_0xe54cee=>[_0x501cac(0x2e5)+_0xe54cee+_0xfb45c0+'\x20*','#phone-chat\x20'+_0xe54cee+_0xfb45c0+'\x20*'])['join'](_0x25c293[_0x501cac(0x1fb)])+_0x501cac(0x28a)+_0x12ac22['text']+_0x501cac(0x177)+_0x12ac22[_0x501cac(0x376)]+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20'+_0x12ac22['glow']+_0x501cac(0x1df)+(_0x5d49c6()?'\x0a\x20\x20\x20\x20\x20\x20/*\x20Glass:\x20words\x20in\x20the\x20whisper\x20bar\x20(\x22Whisper\x20to\x20…\x22)\x20get\x20the\x20black\x20glow.\x20*/\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[data-mp-w]:not(.mp-chat-log\x20*):not(.mp-chat-log)'+_0xfb45c0+',\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[data-mp-w]:not(.mp-chat-log\x20*):not(.mp-chat-log)'+_0xfb45c0+'\x20*:not([data-mp-pastel-name])\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20'+_0x292417+_0x501cac(0x3ed):'')+'\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-toggle,\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-toggle:hover,\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-toggle:focus,\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-toggle:focus-visible,\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-toggle:active,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20button.mp-emoji-toggle,\x0a\x20\x20\x20\x20\x20\x20#phone-chat\x20button.mp-emoji-toggle,\x0a\x20\x20\x20\x20\x20\x20.mp-ui\x20.mp-chat-form\x20.mp-emoji-toggle,\x0a\x20\x20\x20\x20\x20\x20.mp-ui\x20.mp-chat-form\x20.mp-emoji-toggle:hover\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20'+_0x1a600c+'\x20{\x20background:\x20'+_0x416377+'\x20!important;\x20background-color:\x20'+_0x416377+'\x20!important;\x20border:\x201px\x20solid\x20'+_0x2677ed+'\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-search-input::placeholder,\x0a\x20\x20\x20\x20\x20\x20.mp-emoji-search-input::-webkit-input-placeholder\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x7257d4+_0x501cac(0x16a)+_0x7257d4+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20opacity:\x201\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20'+_0x2868f4+_0x501cac(0x6b9)+_0xfb45c0+_0x501cac(0x28d)+_0xfb45c0+_0x501cac(0x4df)+_0x4864e5+'\x20!important;\x20border-radius:\x206px\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#'+_0x370e64+_0x501cac(0x245)+_0x248038+_0x501cac(0x1bf)+_0x248038+_0x501cac(0x6c7)+_0x248038+_0x501cac(0x246)+_0x248038+_0x501cac(0x4fc)+_0x248038+_0x501cac(0x1eb)+_0x25cd01+_0x501cac(0x3cb)+_0x25cd01+_0x501cac(0x2f0)+_0x248038+_0x501cac(0x6c7)+_0x248038+_0x501cac(0x256)+_0x26b843+_0x501cac(0x3cb)+_0x2243c4+_0x501cac(0x439)+_0x248038+'\x20.mp-theme-emoji\x20{\x20font-size:\x2024px\x20!important;\x20line-height:\x201\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#'+_0x248038+_0x501cac(0x669)+_0xce46fb+_0x501cac(0x59a)+_0x416377+_0x501cac(0x3cb)+_0x416377+_0x501cac(0x522)+(_0x369d17[_0x501cac(0x4ef)]?_0x25c293['kRmBa']:_0x2243c4)+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border-image:\x20'+_0x575d07+'\x201\x20!important;\x20border-radius:\x208px\x20!important;\x20pointer-events:\x20auto\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#'+_0x1aba45+',\x20#'+_0x1aba45+_0x501cac(0x268)+_0x25cd01+_0x501cac(0x30a)+_0xce46fb+_0x501cac(0x433)+_0xce46fb+_0x501cac(0x3be)+_0x244e70+',\x20#'+_0x3dd316+_0x501cac(0x60e)+_0x244e70+'[data-active=\x22true\x22],\x20#'+_0x3dd316+'[data-active=\x22true\x22]\x20{\x20border:\x202px\x20solid\x20#FFFFFF\x20!important;\x20outline:\x201px\x20solid\x20#6AA8E8\x20!important;\x20outline-offset:\x201px\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#'+_0x10b6e5+',\x20#'+_0x4a49d7+_0x501cac(0x64e)+_0x416377+_0x501cac(0x3cb)+_0x416377+_0x501cac(0x16d)+(_0x25c293[_0x501cac(0x65c)](_0x8cf5ef)?'\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Light/custom\x20surface\x20text\x20inversion.\x20Chat\x20message\x20bubbles\x20are\x20deliberately\x20excluded.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+_0x501cac(0x315)+_0xfb45c0+'\x20button:not(#'+_0x248038+_0x501cac(0x4d5)+_0x1aba45+_0x501cac(0x2b1)+_0xfb45c0+'\x20.nav-button,\x20#bottom-nav'+_0xfb45c0+'\x20[role=\x22button\x22]:not(#'+_0x248038+_0x501cac(0x5a1)+_0xce46fb+',\x20#'+_0x1aba45+_0x501cac(0x1c6)+_0xfb45c0+_0x501cac(0x534)+_0xfb45c0+_0x501cac(0x3c5)+_0xfb45c0+_0x501cac(0x69f)+_0xfb45c0+_0x501cac(0x2d4)+_0x7257d4+'\x20!important;\x20-webkit-text-fill-color:\x20'+_0x7257d4+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+_0x501cac(0x1bf)+_0xce46fb+_0x501cac(0x423)+_0xfb45c0+',\x20#phone-chat\x20input'+_0xfb45c0+_0x501cac(0x3c5)+_0xfb45c0+_0x501cac(0x69f)+_0xfb45c0+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20border-color:\x20#C9C7C0\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Bottom-right\x20utility\x20menu\x20labels\x20(Settings,\x20Lock\x20Pad,\x20etc.)\x20use\x20ink\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20on\x20light\x20surfaces;\x20leave\x20their\x20backgrounds\x20and\x20chat\x20bubbles\x20untouched.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools\x20button,\x20#corner-tools\x20button\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools\x20[role=\x22button\x22],\x20#corner-tools\x20[role=\x22button\x22]\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools\x20a,\x20#corner-tools\x20a\x20*,\x20#corner-tools\x20label,\x20#corner-tools\x20label\x20*,\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools\x20.menu-item,\x20#corner-tools\x20.menu-item\x20*\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20color:\x20'+_0x7257d4+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20-webkit-text-fill-color:\x20'+_0x7257d4+_0x501cac(0x6cc)+_0x7257d4+_0x501cac(0x1d7)+_0x7257d4+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20#corner-tools-toggle\x20{\x20outline:\x20none\x20!important;\x20outline-offset:\x200\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Selected\x20or\x20hovered\x20menu\x20buttons\x20sit\x20on\x20the\x20accent\x20color:\x20white\x20words.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20'+['button.active',_0x501cac(0x355),_0x501cac(0x21b),'.is-active',_0x25c293[_0x501cac(0x365)],'[aria-pressed=\x22true\x22]',_0x25c293[_0x501cac(0x399)],_0x501cac(0x10c),'[data-mp-nav-selected=\x22true\x22]','button:not(#'+_0x248038+_0x501cac(0x4d5)+_0x1aba45+_0x501cac(0x23f),_0x501cac(0x63c),_0x501cac(0x28c)+_0x248038+_0x501cac(0x410)][_0x501cac(0x3ee)](_0x1e1057=>[_0x501cac(0x654)+_0xfb45c0+'\x20'+_0x1e1057,_0x501cac(0x654)+_0xfb45c0+'\x20'+_0x1e1057+'\x20*'])[_0x501cac(0x6ae)](_0x25c293[_0x501cac(0x5b4)])+'\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20color:\x20#FFFFFF\x20!important;\x20-webkit-text-fill-color:\x20#FFFFFF\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20':'')+_0x501cac(0x3f0)+_0xce46fb+'\x20{\x20scrollbar-width:\x20none\x20!important;\x20-ms-overflow-style:\x20none\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20#bottom-nav::-webkit-scrollbar,\x20#'+_0xce46fb+_0x501cac(0x557)+_0x2243c4+'\x20'+_0x286292+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20.mp-chat-log::-webkit-scrollbar,\x20#phone-chat\x20.mp-chat-log::-webkit-scrollbar,\x0a\x20\x20\x20\x20\x20\x20#phone-pad-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar,\x20#phone-chat\x20[class*=\x22chat-log\x22\x20i]::-webkit-scrollbar,\x0a\x20\x20\x20\x20\x20\x20.mp-ios-faces-grid::-webkit-scrollbar\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20display:\x20block\x20!important;\x20width:\x209px\x20!important;\x20height:\x209px\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20background:\x20'+_0x286292+_0x501cac(0x2ee)+_0x286292+_0x501cac(0x259)+_0x2677ed+_0x501cac(0x30e)+_0x2243c4+'\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20border:\x202px\x20solid\x20'+_0x286292+_0x501cac(0x396)+_0x2243c4+'\x20!important;\x0a\x20\x20\x20\x20\x20\x20}\x0a\x0a\x20\x20\x20\x20\x20\x20'+(_0x5d49c6()?'\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Glass\x20background:\x20frosted\x20blur\x20behind\x20the\x20outer\x20panels,\x20soft\x20light\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20outline\x20and\x20a\x20gentle\x20shadow.\x20Inner\x20parts\x20are\x20clear\x20(set\x20above).\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20#bottom-nav'+_0xfb45c0+_0x501cac(0x1bf)+_0xce46fb+_0x501cac(0x2d2)+_0xfb45c0+_0x501cac(0x207)+[_0x501cac(0x104),_0x501cac(0x3aa),_0x25c293[_0x501cac(0x5f3)],_0x501cac(0x728),'#mailbox-button',_0x501cac(0x42d),_0x25c293['trkLv'],'#settings-button']['map'](_0x33fe1a=>''+_0x33fe1a+_0xfb45c0)['join'](',\x20')+',\x0a\x20\x20\x20\x20\x20\x20\x20\x20'+_0x2f94b6[_0x501cac(0x6ae)](',\x20')+',\x20html\x20body\x20#mp-perf-launcher#mp-perf-launcher,\x20'+_0x5b2676+_0x501cac(0x2bc)+_0xfb45c0+'\x20{\x20border-color:\x20#000000\x20!important;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Glass:\x20the\x20bottom-right\x20menu\x20buttons\x20(NEW,\x20Lock\x20pad,\x20Socials,\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20Settings)\x20get\x20the\x20same\x20frosted\x20glass\x20as\x20the\x20other\x20buttons.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20html\x20body\x20#corner-tools\x20#corner-tools-list\x20>\x20button\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20-webkit-backdrop-filter:\x20blur(16px)\x20saturate(115%)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20backdrop-filter:\x20blur(16px)\x20saturate(115%)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20#000000\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x200\x208px\x2024px\x20rgba(0,\x200,\x200,\x200.14)\x20!important;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20All\x20UI\x20text\x20on\x20Glass:\x20white\x20with\x20a\x20slight\x20black\x20glow.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20'+[_0x501cac(0x654),'#'+_0xce46fb,_0x501cac(0x104),_0x25c293['SRspw'],'#currency-hud\x20button',_0x501cac(0x728),_0x501cac(0x29a),_0x501cac(0x42d),_0x25c293[_0x501cac(0x66b)],_0x25c293[_0x501cac(0x2ad)],_0x501cac(0x217),'#phone-pad-chat',..._0x2f94b6][_0x501cac(0x3ee)](_0x58d3ca=>[_0x501cac(0x5e3)+_0x58d3ca+_0xfb45c0,_0x501cac(0x5e3)+_0x58d3ca+_0xfb45c0+'\x20*:not([data-mp-pastel-name]):not([data-mp-w]):not([data-mp-w]\x20*)'])['join'](_0x501cac(0x207))+_0x501cac(0x472)+_0xfb45c0+'\x20.mp-chat-log\x20*:not([data-mp-pastel-name]):not([data-mp-w]):not([data-mp-w]\x20*)\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20text-shadow:\x20'+_0x46d053+_0x501cac(0x291):'')+_0x501cac(0x3df)+_0xfb45c0+_0x501cac(0x379)+_0x4ceaad+'\x20!important;\x20-webkit-text-fill-color:\x20'+_0x4ceaad+_0x501cac(0x6dc);},_0x55d401=()=>{const _0x59ec98=_0x54b7d9,_0x2a2be7=_0x5a21b1(),_0xad4117=document['head']||document[_0x59ec98(0x451)];if(!_0xad4117)return;let _0x1f2742=document[_0x59ec98(0x4e1)](_0x1d0176);if(!_0x1f2742)_0x1f2742=document[_0x59ec98(0x1a4)](_0x25c293[_0x59ec98(0x277)]),_0x1f2742['id']=_0x1d0176,_0x1f2742['textContent']=_0x2a2be7,_0xad4117[_0x59ec98(0x343)](_0x1f2742);else _0x1f2742['textContent']!==_0x2a2be7&&(_0x1f2742[_0x59ec98(0x48c)]=_0x2a2be7);},_0x343311=(_0x292f94,_0x371047)=>{const _0x2b97b9=_0x54b7d9;if(_0x25c293[_0x2b97b9(0x1f9)](!_0x292f94,!_0x371047))return;const _0x45cc11=_0x371047[_0x2b97b9(0x661)]();if(!_0x45cc11[_0x2b97b9(0x459)]||!_0x45cc11[_0x2b97b9(0x2b3)])return;const _0x273fd5={'position':'fixed','left':Math['round'](_0x45cc11[_0x2b97b9(0x70d)])+'px','top':Math[_0x2b97b9(0x468)](_0x45cc11[_0x2b97b9(0x598)])+'px','width':Math[_0x2b97b9(0x105)](0x12,Math[_0x2b97b9(0x468)](_0x45cc11['width']))+'px','height':Math[_0x2b97b9(0x105)](0x12,Math[_0x2b97b9(0x468)](_0x45cc11[_0x2b97b9(0x2b3)]))+'px','opacity':'0','visibility':'visible','pointer-events':'none','z-index':_0x2b97b9(0x54d)};Object['entries'](_0x273fd5)[_0x2b97b9(0x36d)](([_0x24079c,_0x196f68])=>{const _0x24c24c=_0x2b97b9;_0x292f94['style'][_0x24c24c(0x4c8)](_0x24079c,_0x196f68,_0x24c24c(0x4ac));});},_0x559679=(_0x36c908,_0x4f84fe)=>{const _0x59317e=_0x54b7d9,_0x202539=_0x59317e(0x31e)[_0x59317e(0x430)]('|');let _0x48040a=0x0;while(!![]){switch(_0x202539[_0x48040a++]){case'0':_0x36c908[_0x59317e(0x593)]();continue;case'1':if(typeof _0x36c908[_0x59317e(0x6a7)]===_0x59317e(0x6bf))try{_0x36c908['showPicker']();return;}catch(_0x34a386){}continue;case'2':if(!_0x36c908)return;continue;case'3':void _0x36c908[_0x59317e(0x661)]();continue;case'4':_0x25c293[_0x59317e(0x587)](_0x343311,_0x36c908,_0x4f84fe);continue;}break;}},_0x36c3ef=_0x41d1ff=>{const _0x18f586=_0x54b7d9;if(_0x324afc[_0x18f586(0x714)](_0x41d1ff,'charcoal')&&_0x41d1ff!=='light'&&_0x41d1ff!=='glass')return;_0x446a20={..._0x446a20,'backgroundMode':_0x41d1ff},_0x324afc['rrAqV'](_0x3d79d8),_0x324afc[_0x18f586(0x358)](_0x9c7757,{'force':!![]});},_0x5921f8=_0x5b67f2=>{const _0x83bbd=_0x54b7d9;if(!/^#[0-9a-fA-F]{6}$/[_0x83bbd(0x2dc)](_0x5b67f2||''))return;_0x446a20={..._0x446a20,'backgroundMode':_0x83bbd(0x2fb),'backgroundHex':_0x5b67f2[_0x83bbd(0x452)]()},_0x25c293[_0x83bbd(0x302)](_0x3d79d8),_0x9c7757({'force':!![]});},_0x2f3b84=_0x4c72ef=>{const _0x7bfcfe=_0x54b7d9;if(!_0x1674ef[_0x4c72ef])return;_0x446a20={..._0x446a20,'mode':_0x7bfcfe(0x30b),'presetKey':_0x4c72ef},_0x3d79d8(),_0x9c7757({'force':!![]});},_0xe20d16='miplanet_theme_saved_colors_v1',_0x3f8ad1='mp-saved-custom-colors',_0x15400c=()=>{const _0x5a9bae=_0x54b7d9;try{const _0x1281ee=JSON['parse'](localStorage['getItem'](_0xe20d16)||'[]');return Array['isArray'](_0x1281ee)?_0x1281ee[_0x5a9bae(0x59f)](_0x432ab9=>/^#[0-9A-F]{6}$/[_0x5a9bae(0x2dc)](_0x432ab9))['slice'](0x0,0xc):[];}catch{return[];}},_0x345f02=_0x2c796b=>{const _0x3f369b=_0x54b7d9;if(!_0x2c796b)return;const _0x35e451=_0x15400c();if(_0x2c796b['dataset']['colors']===_0x35e451['join'](','))return;_0x2c796b[_0x3f369b(0x664)][_0x3f369b(0x272)]=_0x35e451[_0x3f369b(0x6ae)](','),_0x2c796b['replaceChildren'](..._0x35e451[_0x3f369b(0x44d)](_0x1f4e16=>{const _0x18ab2b=_0x3f369b,_0x57bb25=document['createElement']('option');return _0x57bb25[_0x18ab2b(0x5bd)]=_0x1f4e16[_0x18ab2b(0x35c)](),_0x57bb25;}));},_0x3f951d=_0x2d16d3=>{const _0x10060c=_0x54b7d9;if(!/^#[0-9a-fA-F]{6}$/[_0x10060c(0x2dc)](_0x2d16d3||''))return;const _0x442665=_0x2d16d3['toUpperCase'](),_0x4fb724=[_0x442665,..._0x15400c()['filter'](_0x4a430e=>_0x4a430e!==_0x442665)][_0x10060c(0x13a)](0x0,0xc);try{localStorage['setItem'](_0xe20d16,JSON[_0x10060c(0x544)](_0x4fb724));}catch{}_0x345f02(document[_0x10060c(0x4e1)](_0x3f8ad1));},_0x1e4a00=_0x5cd90f=>{const _0x18bf6d=_0x54b7d9;if(!/^#[0-9a-fA-F]{6}$/[_0x18bf6d(0x2dc)](_0x5cd90f||''))return;_0x446a20={..._0x446a20,'mode':'custom','customHex':_0x5cd90f[_0x18bf6d(0x452)]()},_0x25c293['PvVVV'](_0x3d79d8),_0x9c7757({'force':!![]});};window[_0x54b7d9(0x23b)]=_0x228388=>{const _0x5d44d9=_0x54b7d9;if(typeof _0x228388==='string'&&/^#[0-9a-fA-F]{6}$/[_0x5d44d9(0x2dc)](_0x228388['trim']()))_0x1e4a00(_0x228388[_0x5d44d9(0x1f0)]());else _0x1674ef[_0x228388]&&_0x2f3b84(_0x228388);};typeof GM_registerMenuCommand==='function'&&([[_0x54b7d9(0x2db),'Charcoal'],[_0x54b7d9(0x70c),_0x54b7d9(0x293)],[_0x54b7d9(0x38d),_0x54b7d9(0x188)]][_0x54b7d9(0x36d)](([_0x42bddb,_0x581500])=>{const _0x38e40d=_0x54b7d9;_0x324afc['IUCUB'](GM_registerMenuCommand,_0x38e40d(0x462)+_0x581500,()=>_0x36c3ef(_0x42bddb));}),Object[_0x54b7d9(0x721)](_0x1674ef)[_0x54b7d9(0x36d)](([_0x46ce9d,_0x25d8bc])=>{const _0x4838cc=_0x54b7d9;GM_registerMenuCommand('Theme\x20Color:\x20'+_0x25d8bc[_0x4838cc(0x585)],()=>_0x2f3b84(_0x46ce9d));}));const _0x5a49cc=_0x128dde=>{if(!_0x128dde||_0x47cbad(_0x128dde))return;_0x37a003(_0x128dde);},_0x5db444=(_0x5b6135,_0x162343)=>{const _0x38bc28=_0x54b7d9;if(!_0x5b6135||!_0x162343||!_0x270e00||_0x5089eb)return;const _0x1921e6=_0x5b6135[_0x38bc28(0x661)]();if(!_0x1921e6||_0x1921e6[_0x38bc28(0x459)]===0x0&&_0x1921e6[_0x38bc28(0x2b3)]===0x0)return;_0x323333(_0x162343,'display',_0x38bc28(0x42e)),_0x323333(_0x162343,_0x25c293[_0x38bc28(0x12e)],'visible'),_0x323333(_0x162343,_0x25c293['yFOig'],'1');if(_0x37e266===_0x38bc28(0x195)){_0x323333(_0x162343,'flex-direction',_0x38bc28(0x672)),_0x323333(_0x162343,_0x38bc28(0x65a),'nowrap'),_0x323333(_0x162343,_0x38bc28(0x3d7),'center'),_0x323333(_0x162343,_0x38bc28(0x54f),'calc(100vw\x20-\x2016px)'),_0x25c293[_0x38bc28(0x588)](_0x323333,_0x162343,_0x38bc28(0x3cd),_0x25c293['aSyFt']),_0x25c293[_0x38bc28(0x297)](_0x323333,_0x162343,'overflow-y',_0x25c293[_0x38bc28(0x31c)]);const _0x1f1850=_0x162343[_0x38bc28(0x661)](),_0x4b0bb7=Math[_0x38bc28(0x5e1)](_0x1f1850[_0x38bc28(0x459)]||0x104,window['innerWidth']-0x10),_0x19c47e=_0x1f1850['height']||0x22,_0x5edca3=Math['max'](0x8,Math[_0x38bc28(0x5e1)](_0x25c293['cOcbZ'](_0x25c293[_0x38bc28(0x3c2)](window['innerWidth'],_0x4b0bb7),0x8),_0x1921e6[_0x38bc28(0x70d)]+_0x25c293[_0x38bc28(0x135)](_0x1921e6[_0x38bc28(0x459)],0x2)-_0x25c293[_0x38bc28(0x50a)](_0x4b0bb7,0x2))),_0x1cfab8=Math[_0x38bc28(0x105)](0x8,_0x25c293[_0x38bc28(0x3c2)](_0x1921e6[_0x38bc28(0x598)]-_0x19c47e,0x8));_0x25c293['nqRWQ'](_0x323333,_0x162343,'top',Math['round'](_0x1cfab8)+'px'),_0x25c293['tbzHr'](_0x323333,_0x162343,'left',Math[_0x38bc28(0x468)](_0x5edca3)+'px');}else{_0x25c293[_0x38bc28(0x431)](_0x323333,_0x162343,'flex-direction',_0x38bc28(0x236)),_0x323333(_0x162343,_0x38bc28(0x65a),_0x38bc28(0x4da)),_0x5f1449(_0x162343,'max-width'),_0x323333(_0x162343,'overflow-x','visible'),_0x25c293['VCsXb'](_0x323333,_0x162343,'overflow-y','auto'),_0x323333(_0x162343,_0x25c293[_0x38bc28(0x679)],_0x25c293['oWchT']);const _0xa3e1=_0x162343[_0x38bc28(0x661)](),_0x1a15f8=_0xa3e1[_0x38bc28(0x459)]||0x22,_0x53bb84=Math['min'](_0xa3e1[_0x38bc28(0x2b3)]||0x104,window[_0x38bc28(0x64b)]-0x10),_0x2ef819=document['getElementById'](_0x38bc28(0x34a)),_0x420127=_0x2ef819?_0x2ef819[_0x38bc28(0x661)]():null,_0x557d54=_0x420127&&_0x420127['height']>0x0?_0x420127[_0x38bc28(0x195)]-_0x53bb84:_0x1921e6[_0x38bc28(0x598)]+_0x1921e6[_0x38bc28(0x2b3)]/0x2-_0x53bb84/0x2,_0xe29a92=Math[_0x38bc28(0x105)](0x8,Math[_0x38bc28(0x5e1)](window['innerHeight']-_0x53bb84-0x8,_0x557d54)),_0x41efda=_0x1921e6[_0x38bc28(0x67c)]+0x8,_0x546f8d=_0x1921e6['left']-_0x1a15f8-0x8,_0x29325c=_0x41efda+_0x1a15f8<=window[_0x38bc28(0x5c3)]-0x8?_0x41efda:Math[_0x38bc28(0x105)](0x8,_0x546f8d);_0x323333(_0x162343,_0x38bc28(0x598),Math[_0x38bc28(0x468)](_0xe29a92)+'px'),_0x323333(_0x162343,_0x38bc28(0x70d),Math[_0x38bc28(0x468)](_0x29325c)+'px');}_0x323333(_0x162343,_0x38bc28(0x195),_0x38bc28(0x604)),_0x323333(_0x162343,_0x38bc28(0x67c),'auto'),_0x323333(_0x162343,_0x38bc28(0x406),_0x38bc28(0x25f));},_0x23dcf1=_0x3d0cba=>{const _0x580c3c=_0x54b7d9,_0x1218c6={'nBVIw':_0x25c293[_0x580c3c(0x3f7)],'zkoJN':_0x580c3c(0x25f),'ykxPT':_0x580c3c(0x546),'IscMm':function(_0x5bf6e3,_0x2d73b1){return _0x5bf6e3===_0x2d73b1;}},_0x2ce9c1=_0x3d0cba||document[_0x580c3c(0x4e1)](_0x370e64),_0x2009c4=document[_0x580c3c(0x4e1)](_0xce46fb),_0x256363=_0x2ce9c1&&_0x2ce9c1[_0x580c3c(0x1dc)]('#'+_0x248038)||document[_0x580c3c(0x4e1)](_0x248038);if(_0x2ce9c1)_0x323333(_0x2ce9c1,_0x580c3c(0x504),_0x5089eb?_0x25c293['rhArL']:_0x580c3c(0x4dc));const _0x7d809d=Boolean(_0x270e00&&!_0x5089eb);if(_0x2009c4){if(_0x7d809d){const _0x3e977a=_0x25c293['jdLcV']['split']('|');let _0x5a4568=0x0;while(!![]){switch(_0x3e977a[_0x5a4568++]){case'0':_0x5db444(_0x256363,_0x2009c4);continue;case'1':_0x323333(_0x2009c4,'pointer-events','auto');continue;case'2':_0x323333(_0x2009c4,_0x25c293['ZlLgc'],_0x580c3c(0x354));continue;case'3':_0x323333(_0x2009c4,_0x580c3c(0x4af),'1');continue;case'4':_0x25c293['DHQoC'](_0x323333,_0x2009c4,_0x25c293['iGXfz'],'flex');continue;}break;}}else _0x323333(_0x2009c4,_0x580c3c(0x504),'none');}_0x256363&&_0x256363[_0x580c3c(0x5d9)]('aria-expanded')!==(_0x7d809d?_0x25c293[_0x580c3c(0x328)]:_0x580c3c(0x145))&&_0x256363['setAttribute'](_0x580c3c(0x192),_0x7d809d?'true':_0x580c3c(0x145));const _0x40f2d2=_0x2009c4||_0x2ce9c1;if(_0x40f2d2){_0x40f2d2[_0x580c3c(0x5e5)]('.mp-surface-choice')[_0x580c3c(0x36d)](_0x48a35f=>{const _0x509f8a=_0x580c3c,_0x238469=_0x48a35f['dataset']['surfaceMode']===(_0x446a20['backgroundMode']||_0x509f8a(0x2db));_0x48a35f[_0x509f8a(0x43b)]['outline']=_0x238469?_0x1218c6[_0x509f8a(0x34e)]:_0x1218c6[_0x509f8a(0x640)],_0x48a35f[_0x509f8a(0x43b)][_0x509f8a(0x172)]=_0x238469?_0x509f8a(0x440):'0',_0x48a35f[_0x509f8a(0x43b)][_0x509f8a(0x658)]=_0x238469?_0x509f8a(0x2f1):_0x509f8a(0x55d);}),_0x40f2d2['querySelectorAll']('.mp-swatch-btn')[_0x580c3c(0x36d)](_0x54991c=>{const _0x3288d8=_0x580c3c,_0x576edc=_0x54991c[_0x3288d8(0x664)]['accentKey'],_0x5759d7=_0x1674ef[_0x576edc];_0x5759d7&&(_0x323333(_0x54991c,_0x3288d8(0x41c),_0x5759d7['swatch']||_0x5759d7['accent']),_0x323333(_0x54991c,'background-color',_0x5759d7[_0x3288d8(0x490)]),_0x323333(_0x54991c,_0x1218c6['ykxPT'],_0x5759d7['swatch']?_0x5759d7[_0x3288d8(0x456)]:_0x1218c6['zkoJN']));const _0x5abc3d=_0x1218c6[_0x3288d8(0x3eb)](_0x446a20['mode'],_0x3288d8(0x30b))&&_0x1218c6['IscMm'](_0x576edc,_0x446a20[_0x3288d8(0x26f)])?'true':_0x3288d8(0x145);if(_0x54991c[_0x3288d8(0x664)][_0x3288d8(0x5d8)]!==_0x5abc3d)_0x54991c[_0x3288d8(0x664)][_0x3288d8(0x5d8)]=_0x5abc3d;});const _0x320a55=_0x40f2d2['querySelector']('#'+_0x10b6e5),_0x3877d2=_0x40f2d2['querySelector']('#'+_0x244e70);if(_0x320a55&&_0x3877d2){const _0x3e607c=_0x446a20[_0x580c3c(0x280)]==='custom';_0x3877d2[_0x580c3c(0x664)]['active']=_0x3e607c?_0x580c3c(0x6c4):_0x580c3c(0x145);if(_0x25c293[_0x580c3c(0x4f4)](_0x320a55[_0x580c3c(0x5bd)],_0x446a20[_0x580c3c(0x2b7)]))_0x320a55[_0x580c3c(0x5bd)]=_0x446a20['backgroundHex']||_0x580c3c(0x193);}const _0x3e58db=_0x40f2d2['querySelector']('#'+_0x4a49d7),_0x155d97=_0x40f2d2[_0x580c3c(0x1dc)]('#'+_0x3dd316);if(_0x3e58db&&_0x155d97){const _0x1b1747=_0x25c293['wFJoY'](_0x446a20['mode'],_0x580c3c(0x2fb))?_0x25c293[_0x580c3c(0x328)]:_0x25c293[_0x580c3c(0x12f)];_0x155d97['dataset'][_0x580c3c(0x5d8)]=_0x1b1747;if(_0x3e58db[_0x580c3c(0x5bd)]!==_0x446a20[_0x580c3c(0x573)])_0x3e58db[_0x580c3c(0x5bd)]=_0x446a20['customHex'];}}},_0xb27d63=_0x54b7d9(0x432);function _0x31d4f6(_0x25f948,_0x285df7=_0x54b7d9(0x3ba)){const _0x28c624=_0x54b7d9;if(!_0x25f948||document['getElementById'](_0x28c624(0x1a5)))return;if(window[_0x285df7])return;window[_0x285df7]=!![];const _0x431f23=document[_0x28c624(0x1a4)]('div');_0x431f23['id']='mp-author-credit-banner',_0x431f23[_0x28c624(0x48c)]=_0xb27d63,Object['assign'](_0x431f23[_0x28c624(0x43b)],{'all':_0x28c624(0x6e5),'display':_0x28c624(0x6a8),'position':'fixed','width':_0x28c624(0x1ad),'maxWidth':'calc(100vw\x20-\x2012px)','boxSizing':_0x25c293[_0x28c624(0x63b)],'whiteSpace':_0x28c624(0x4da),'margin':'0','padding':_0x25c293['YbDCI'],'color':_0x28c624(0x479),'background':_0x25c293[_0x28c624(0x286)],'border':_0x25c293['eQCwi'],'borderRadius':_0x25c293[_0x28c624(0x159)],'fontFamily':_0x28c624(0x1fa),'fontSize':_0x25c293['wocEo'],'fontWeight':_0x25c293[_0x28c624(0x317)],'textAlign':_0x25c293[_0x28c624(0x71c)],'opacity':'0','transform':_0x25c293[_0x28c624(0x6db)],'transition':_0x25c293[_0x28c624(0x50c)],'zIndex':_0x25c293['NbMpl'],'pointerEvents':_0x28c624(0x25f)}),(document['documentElement']||document['body'])['appendChild'](_0x431f23),requestAnimationFrame(()=>{const _0x50d894=_0x28c624,_0xc264da=_0x25f948[_0x50d894(0x661)](),_0x5a8c0d=_0x431f23[_0x50d894(0x661)](),_0x2c4d98=Math[_0x50d894(0x105)](0x6,Math[_0x50d894(0x5e1)](_0x25c293['qGpaK'](window[_0x50d894(0x5c3)],_0x5a8c0d[_0x50d894(0x459)])-0x6,_0xc264da[_0x50d894(0x70d)]+(_0xc264da['width']-_0x5a8c0d[_0x50d894(0x459)])/0x2));_0x431f23['style']['left']=_0x2c4d98+'px';const _0x2953ec=_0xc264da[_0x50d894(0x598)]-_0x5a8c0d['height']-0x3;_0x431f23[_0x50d894(0x43b)][_0x50d894(0x598)]=Math[_0x50d894(0x105)](0x6,_0x2953ec)+'px',_0x431f23[_0x50d894(0x43b)]['opacity']='1',_0x431f23['style'][_0x50d894(0x406)]=_0x50d894(0x458);}),setTimeout(()=>{const _0x43864b=_0x28c624;_0x431f23[_0x43864b(0x43b)]['opacity']='0',_0x431f23['style'][_0x43864b(0x406)]=_0x43864b(0x6ca),setTimeout(()=>_0x431f23[_0x43864b(0x56e)](),0x12c);},0x7d0);}const _0x4df205=_0x2930b4=>{const _0x23814b=_0x54b7d9,_0x444f9e=_0x270e00;_0x270e00=Boolean(_0x2930b4);_0x324afc[_0x23814b(0x554)](_0x270e00,!_0x444f9e)&&_0x31d4f6(document[_0x23814b(0x4e1)](_0xce46fb));const _0x5442a1=document['getElementById'](_0x23814b(0x34a)),_0x4f8139=document['getElementById'](_0x370e64),_0x5b2563=document[_0x23814b(0x4e1)](_0x248038);_0x5442a1&&_0x5b2563&&!_0x47cbad(_0x5442a1)&&!_0x47cbad(_0x5b2563)&&_0x5a49cc(_0x5442a1),_0x23dcf1(_0x4f8139),_0x55d401();},_0x49840f=()=>{const _0x1df94b=_0x54b7d9,_0x134561={'hFpTF':function(_0x108174,_0x2af88b){return _0x324afc['BMcju'](_0x108174,_0x2af88b);},'qGvOx':'button','GAHfz':_0x1df94b(0x4ac)},_0xecdca3=document['createElement']('div');_0xecdca3['id']=_0x370e64;const _0x168e17=document[_0x1df94b(0x1a4)]('button');_0x168e17['type']=_0x1df94b(0x370),_0x168e17['id']=_0x248038,_0x168e17[_0x1df94b(0x231)]=_0x1df94b(0x12a),_0x168e17[_0x1df94b(0x29f)](_0x1df94b(0x465),_0x324afc['ShUqz']),_0x168e17['setAttribute']('aria-expanded',_0x270e00?_0x1df94b(0x6c4):_0x1df94b(0x145));const _0x2d2a97=document[_0x1df94b(0x1a4)](_0x1df94b(0x253));_0x2d2a97['className']=_0x1df94b(0x111),_0x2d2a97['setAttribute'](_0x324afc['SpuXM'],_0x1df94b(0x6c4)),_0x2d2a97['textContent']='🎨',[_0x1df94b(0x4cb),'filter',_0x1df94b(0x60c),_0x1df94b(0x617)][_0x1df94b(0x36d)](_0x5e1fa1=>{const _0xc6e32b=_0x1df94b;_0x2d2a97['style']['setProperty'](_0x5e1fa1,_0xc6e32b(0x25f),_0x25c293['pfkco']);});const _0x439f49=document[_0x1df94b(0x1a4)](_0x1df94b(0x253));_0x439f49[_0x1df94b(0x1b0)]=_0x1df94b(0x301),_0x439f49[_0x1df94b(0x48c)]=_0x1df94b(0x12a),_0x168e17[_0x1df94b(0x343)](_0x2d2a97),_0x168e17[_0x1df94b(0x343)](_0x439f49);const _0x2a1da6=document[_0x1df94b(0x4e1)](_0xce46fb)||document[_0x1df94b(0x1a4)](_0x1df94b(0x2a0));_0x2a1da6['id']=_0xce46fb,_0x2a1da6[_0x1df94b(0x5df)](),_0x168e17['addEventListener'](_0x1df94b(0x5d7),_0x2ff0d8=>{const _0x115f2d=_0x1df94b;_0x2ff0d8[_0x115f2d(0x43e)](),_0x2ff0d8[_0x115f2d(0x3b4)]();},!![]),_0x168e17[_0x1df94b(0x3bd)](_0x1df94b(0x593),_0x1d453b=>{const _0x1af45b=_0x1df94b;_0x1d453b[_0x1af45b(0x4ca)](),_0x1d453b['stopPropagation'](),_0x1d453b[_0x1af45b(0x3b4)](),_0x134561[_0x1af45b(0x495)](_0x4df205,!_0x270e00);},!![]);const _0x593659=document[_0x1df94b(0x1a4)](_0x1df94b(0x370));_0x593659[_0x1df94b(0x32e)]=_0x1df94b(0x370),_0x593659['id']=_0x1aba45,_0x593659[_0x1df94b(0x231)]=_0x1df94b(0x3ce),_0x593659[_0x1df94b(0x29f)](_0x1df94b(0x465),_0x324afc['EbRlS']),_0x593659['textContent']='✕',_0x593659[_0x1df94b(0x3bd)]('pointerdown',_0x5263a0=>_0x5263a0['stopPropagation'](),!![]),_0x593659['addEventListener']('click',_0x29f23d=>{const _0x385833=_0x1df94b;_0x29f23d['preventDefault'](),_0x29f23d[_0x385833(0x43e)](),_0x29f23d[_0x385833(0x3b4)](),_0x4df205(![]);},!![]),_0x2a1da6['appendChild'](_0x593659),[{'key':_0x1df94b(0x2db),'label':'Charcoal','color':_0x1df94b(0x652)},{'key':'light','label':_0x324afc[_0x1df94b(0x2d1)],'color':_0x1df94b(0x193)},{'key':_0x324afc[_0x1df94b(0x600)],'label':'Glass','color':_0x1df94b(0x5a2)}]['forEach'](_0x2b6193=>{const _0x40fdb4=_0x1df94b,_0xa9cb4=document['createElement'](_0x134561[_0x40fdb4(0x6ba)]);_0xa9cb4[_0x40fdb4(0x32e)]=_0x40fdb4(0x370),_0xa9cb4[_0x40fdb4(0x1b0)]='mp-swatch-btn\x20mp-surface-choice',_0xa9cb4[_0x40fdb4(0x664)][_0x40fdb4(0x414)]=_0x2b6193[_0x40fdb4(0x261)],_0xa9cb4['title']=_0x2b6193['label'],_0xa9cb4[_0x40fdb4(0x29f)](_0x40fdb4(0x465),'Set\x20background\x20to\x20'+_0x2b6193[_0x40fdb4(0x585)]),_0xa9cb4['style']['setProperty'](_0x40fdb4(0x41c),_0x2b6193[_0x40fdb4(0x352)],'important'),_0xa9cb4[_0x40fdb4(0x43b)]['setProperty'](_0x40fdb4(0x1a2),_0x2b6193['color'],_0x134561[_0x40fdb4(0x71b)]),_0xa9cb4['addEventListener'](_0x40fdb4(0x5d7),_0x50ee0f=>_0x50ee0f[_0x40fdb4(0x43e)](),!![]),_0xa9cb4[_0x40fdb4(0x3bd)]('click',_0x579de6=>{const _0x29e6ce=_0x40fdb4;_0x579de6[_0x29e6ce(0x4ca)](),_0x579de6[_0x29e6ce(0x43e)](),_0x579de6[_0x29e6ce(0x3b4)](),_0x36c3ef(_0x2b6193['key']);},!![]),_0x2a1da6[_0x40fdb4(0x343)](_0xa9cb4);});const _0x2cb099=document[_0x1df94b(0x1a4)](_0x324afc['LcVjv']);_0x2cb099[_0x1df94b(0x1b0)]=_0x1df94b(0x505),_0x2cb099[_0x1df94b(0x43b)][_0x1df94b(0x13b)]=_0x324afc['QqRlc'],_0x2a1da6[_0x1df94b(0x343)](_0x2cb099),Object[_0x1df94b(0x721)](_0x1674ef)[_0x1df94b(0x36d)](([_0x5dc98a,_0x4361ce])=>{const _0x6b7316=_0x1df94b,_0x85b3bb=document[_0x6b7316(0x1a4)]('button');_0x85b3bb[_0x6b7316(0x32e)]='button',_0x85b3bb['className']='mp-swatch-btn',_0x85b3bb[_0x6b7316(0x664)][_0x6b7316(0x711)]=_0x5dc98a,_0x85b3bb[_0x6b7316(0x231)]=_0x4361ce['label'],_0x85b3bb[_0x6b7316(0x29f)](_0x6b7316(0x465),_0x6b7316(0x38b)+_0x4361ce[_0x6b7316(0x585)]),_0x85b3bb['style']['setProperty']('background',_0x4361ce[_0x6b7316(0x456)]||_0x4361ce[_0x6b7316(0x490)],'important'),_0x85b3bb['style'][_0x6b7316(0x4c8)](_0x6b7316(0x1a2),_0x4361ce['accent'],_0x6b7316(0x4ac)),_0x85b3bb['style'][_0x6b7316(0x4c8)]('background-image',_0x4361ce[_0x6b7316(0x456)]?_0x4361ce[_0x6b7316(0x456)]:_0x6b7316(0x25f),_0x25c293[_0x6b7316(0x322)]),_0x85b3bb[_0x6b7316(0x3bd)](_0x6b7316(0x5d7),_0x2f10c0=>_0x2f10c0[_0x6b7316(0x43e)](),!![]),_0x85b3bb['addEventListener'](_0x6b7316(0x593),_0x4f6b70=>{const _0x1e8418=_0x6b7316;_0x4f6b70[_0x1e8418(0x4ca)](),_0x4f6b70[_0x1e8418(0x43e)](),_0x4f6b70['stopImmediatePropagation'](),_0x2f3b84(_0x5dc98a);},!![]),_0x2a1da6[_0x6b7316(0x343)](_0x85b3bb);});const _0x569a65=document[_0x1df94b(0x1a4)](_0x1df94b(0x6ec));_0x569a65[_0x1df94b(0x32e)]=_0x1df94b(0x352),_0x569a65['id']=_0x4a49d7,_0x569a65[_0x1df94b(0x231)]=_0x1df94b(0x274),_0x569a65[_0x1df94b(0x29f)]('aria-label',_0x1df94b(0x532)),_0x569a65[_0x1df94b(0x5bd)]=_0x446a20[_0x1df94b(0x573)],_0x569a65[_0x1df94b(0x1b0)]=_0x1df94b(0x486);const _0x3db040=_0x15b4df=>{const _0x1ae04c=_0x1df94b;_0x15b4df[_0x1ae04c(0x43e)](),_0x15b4df['stopImmediatePropagation'](),_0x1e4a00(_0x15b4df[_0x1ae04c(0x622)][_0x1ae04c(0x5bd)]);if(_0x15b4df['type']==='change')_0x3f951d(_0x15b4df['target'][_0x1ae04c(0x5bd)]);};_0x569a65['addEventListener'](_0x1df94b(0x6ec),_0x3db040,!![]),_0x569a65['addEventListener']('change',_0x3db040,!![]),_0x569a65[_0x1df94b(0x3bd)]('click',_0x17d50f=>_0x17d50f['stopPropagation'](),!![]);const _0x5ee4dc=document[_0x1df94b(0x4e1)](_0x3f8ad1)||document[_0x1df94b(0x1a4)](_0x324afc[_0x1df94b(0x237)]);_0x5ee4dc['id']=_0x3f8ad1,_0x345f02(_0x5ee4dc),_0x569a65['setAttribute'](_0x1df94b(0x326),_0x3f8ad1);const _0x560462=document[_0x1df94b(0x1a4)](_0x324afc['hoUse']);_0x560462['type']=_0x1df94b(0x370),_0x560462['id']=_0x3dd316,_0x560462['title']=_0x1df94b(0x5e7),_0x560462[_0x1df94b(0x29f)](_0x324afc['gnBZG'],_0x1df94b(0x545)),_0x560462[_0x1df94b(0x3bd)](_0x1df94b(0x5d7),_0xb69b85=>{_0x343311(_0x569a65,_0x560462),_0xb69b85['stopPropagation']();},!![]),_0x560462[_0x1df94b(0x3bd)]('click',_0x44f850=>{const _0x4294dc=_0x1df94b;_0x44f850[_0x4294dc(0x4ca)](),_0x44f850['stopPropagation'](),_0x44f850[_0x4294dc(0x3b4)](),_0x559679(_0x569a65,_0x560462);},!![]),_0x2a1da6[_0x1df94b(0x343)](_0x560462),_0x2a1da6['appendChild'](_0x569a65),_0x2a1da6[_0x1df94b(0x343)](_0x5ee4dc),_0xecdca3['appendChild'](_0x168e17);if(document[_0x1df94b(0x385)]&&_0x2a1da6[_0x1df94b(0x3a9)]!==document['body'])document[_0x1df94b(0x385)]['appendChild'](_0x2a1da6);else!document[_0x1df94b(0x385)]&&_0x2a1da6[_0x1df94b(0x3a9)]!==_0xecdca3&&_0xecdca3[_0x1df94b(0x343)](_0x2a1da6);return _0x23dcf1(_0xecdca3),_0xecdca3;},_0x2f5f74=(_0x1d485f={})=>{const _0x3d5cfe=_0x54b7d9,_0x47c7e9=document[_0x3d5cfe(0x4e1)]('bottom-nav'),_0x566b19=document[_0x3d5cfe(0x4e1)](_0x370e64),_0xc2eae6=document['getElementById'](_0xce46fb);if(!_0x47c7e9||_0x47cbad(_0x47c7e9)){if(_0x566b19)_0x566b19[_0x3d5cfe(0x56e)]();if(_0xc2eae6&&!_0x270e00)_0xc2eae6[_0x3d5cfe(0x56e)]();return;}const _0x521adb=_0x566b19||_0x25c293[_0x3d5cfe(0x4ee)](_0x49840f);if(_0x25c293[_0x3d5cfe(0x67e)](_0x521adb[_0x3d5cfe(0x3a9)],_0x47c7e9))_0x47c7e9[_0x3d5cfe(0x343)](_0x521adb);_0x3c0815(),_0x5357f3(_0x47c7e9,_0x1d485f);const _0x182a84=document['getElementById'](_0xce46fb);_0x182a84&&document['body']&&_0x182a84[_0x3d5cfe(0x3a9)]!==document['body']&&document[_0x3d5cfe(0x385)][_0x3d5cfe(0x343)](_0x182a84);const _0x309a21=_0x521adb[_0x3d5cfe(0x1dc)]('#'+_0x248038);_0x5a49cc(_0x47c7e9),_0x5cc7c4(_0x47c7e9),_0x4f00a8(_0x47c7e9),_0x23dcf1(_0x521adb);},_0x577d37=()=>{const _0x119b30=_0x54b7d9,_0x1fd561={'tkAtn':function(_0x29515e,_0x5cb677){return _0x29515e instanceof _0x5cb677;},'oYTGX':function(_0x2c3b6a,_0x56625d,_0x430ba2,_0x73b6f2){return _0x2c3b6a(_0x56625d,_0x430ba2,_0x73b6f2);},'VqKlk':'none'},_0x41c8ea=Array[_0x119b30(0x3e0)](document['querySelectorAll'](_0x25c293[_0x119b30(0x321)]))[_0x119b30(0x59f)](_0x412edc=>_0x412edc instanceof HTMLElement&&!_0x412edc['closest'](_0x119b30(0x21f))&&!_0x412edc['closest']('[id*=\x22follow\x22\x20i],\x20[class*=\x22follow\x22\x20i],\x20[id*=\x22player-preview\x22\x20i],\x20[class*=\x22player-preview\x22\x20i],\x20[id*=\x22profile-preview\x22\x20i],\x20[class*=\x22profile-preview\x22\x20i]'));if(!_0x41c8ea['length'])return;const _0x3eaf74=_0x4eba9d=>{const _0x4fb5a7=_0x119b30;if(!_0x4eba9d)return _0x4eba9d;return _0x4eba9d['replace'](/\bunlcok\b/gi,_0x11079d=>_0x11079d[0x0]===_0x11079d[0x0]['toUpperCase']()?'Unlock':_0x4fb5a7(0x6b6))['replace'](/\bunlokc\b/gi,_0x53b90b=>_0x53b90b[0x0]===_0x53b90b[0x0][_0x4fb5a7(0x452)]()?_0x4fb5a7(0x59c):_0x4fb5a7(0x6b6))[_0x4fb5a7(0x19a)](/\bunlocak\b/gi,_0x55becd=>_0x55becd[0x0]===_0x55becd[0x0][_0x4fb5a7(0x452)]()?_0x4fb5a7(0x59c):_0x4fb5a7(0x6b6))[_0x4fb5a7(0x19a)](/\blocak\b/gi,_0x17c19b=>_0x17c19b[0x0]===_0x17c19b[0x0][_0x4fb5a7(0x452)]()?_0x4fb5a7(0x313):_0x4fb5a7(0x337))['replace'](/\bloack\b/gi,_0x32e2a4=>_0x32e2a4[0x0]===_0x32e2a4[0x0]['toUpperCase']()?'Lock':'lock')[_0x4fb5a7(0x19a)](/\blokc\b/gi,_0x4fbfa6=>_0x4fbfa6[0x0]===_0x4fbfa6[0x0][_0x4fb5a7(0x452)]()?_0x4fb5a7(0x313):_0x4fb5a7(0x337));};_0x41c8ea['forEach'](_0x2a5c0d=>{const _0x528a85=_0x119b30,_0x67b60=document[_0x528a85(0x15a)](_0x2a5c0d,NodeFilter[_0x528a85(0x3f4)]);let _0x2668a9;while(_0x2668a9=_0x67b60['nextNode']()){const _0x31094d=_0x3eaf74(_0x2668a9[_0x528a85(0x48c)]||'');if(_0x25c293['YPfuA'](_0x31094d,_0x2668a9['textContent']))_0x2668a9[_0x528a85(0x48c)]=_0x31094d;}[_0x25c293['elnQw'],_0x528a85(0x231)][_0x528a85(0x36d)](_0x4ae64d=>{const _0xfe7a5c=_0x528a85,_0x1e383e=_0x2a5c0d[_0xfe7a5c(0x5d9)](_0x4ae64d);if(_0x1e383e){const _0x51f555=_0x3eaf74(_0x1e383e);if(_0x51f555!==_0x1e383e)_0x2a5c0d[_0xfe7a5c(0x29f)](_0x4ae64d,_0x51f555);}});const _0x44c9c3=_0x25c293['AqXXM'](_0x773a4);_0x323333(_0x2a5c0d,_0x528a85(0x352),_0x44c9c3),_0x323333(_0x2a5c0d,'-webkit-text-fill-color',_0x44c9c3),_0x2a5c0d['querySelectorAll']('*')[_0x528a85(0x36d)](_0x371267=>{const _0x3c3610=_0x528a85;if(!_0x1fd561['tkAtn'](_0x371267,HTMLElement))return;_0x323333(_0x371267,_0x3c3610(0x352),_0x44c9c3),_0x323333(_0x371267,'-webkit-text-fill-color',_0x44c9c3),_0x1fd561['oYTGX'](_0x323333,_0x371267,_0x3c3610(0x546),_0x1fd561[_0x3c3610(0x53a)]);});const _0x1bb122=((_0x2a5c0d[_0x528a85(0x48c)]||'')+'\x20'+(_0x2a5c0d['getAttribute'](_0x25c293['elnQw'])||'')+'\x20'+(_0x2a5c0d[_0x528a85(0x5d9)]('title')||'')+'\x20'+(_0x2a5c0d['className']||''))['toLowerCase'](),_0x403f8c=Array[_0x528a85(0x3e0)](_0x2a5c0d['querySelectorAll'](_0x528a85(0x407)))[_0x528a85(0x15b)](_0x1e80ab=>/(?:^|\/)pad-lock\.svg(?:[?#]|$)/i[_0x528a85(0x2dc)](_0x1e80ab['getAttribute'](_0x528a85(0x22a))||'')),_0x21864e=Array[_0x528a85(0x3e0)](_0x2a5c0d[_0x528a85(0x5e5)](_0x528a85(0x407)))[_0x528a85(0x15b)](_0x3a93df=>/(?:^|\/)pad-unlock\.svg(?:[?#]|$)/i[_0x528a85(0x2dc)](_0x3a93df[_0x528a85(0x5d9)](_0x528a85(0x22a))||'')),_0x5511d4=_0x25c293[_0x528a85(0x1f9)](_0x403f8c,_0x21864e),_0x1708d2=_0x5511d4?_0x403f8c:_0x25c293[_0x528a85(0x2b5)](_0x2a5c0d[_0x528a85(0x664)]['locked'],'true')||_0x2a5c0d[_0x528a85(0x5d9)]('aria-pressed')===_0x528a85(0x6c4)||_0x2a5c0d['classList']['contains'](_0x528a85(0x6fe))||_0x2a5c0d[_0x528a85(0x15c)]['contains']('is-locked')||Boolean(document['body']&&(document['body'][_0x528a85(0x664)][_0x528a85(0x283)]===_0x528a85(0x6c4)||document['body'][_0x528a85(0x15c)]['contains'](_0x25c293[_0x528a85(0x434)])))||/\broom\s+is\s+locked\b|\blocked\b/['test'](_0x1bb122['replace'](/\bunlocked\b/g,''));_0x2a5c0d[_0x528a85(0x15c)][_0x528a85(0x382)](_0x528a85(0x213))!==Boolean(_0x1708d2)&&_0x2a5c0d[_0x528a85(0x15c)][_0x528a85(0x627)](_0x528a85(0x213),Boolean(_0x1708d2)),_0x323333(_0x2a5c0d,_0x528a85(0x658),_0x1708d2?_0x528a85(0x17a):'1.5px\x20solid\x20#000000'),_0x323333(_0x2a5c0d,_0x528a85(0x6f5),_0x1708d2?_0x528a85(0x17a):_0x528a85(0x25f)),_0x323333(_0x2a5c0d,_0x25c293[_0x528a85(0x453)],'0'),_0x323333(_0x2a5c0d,_0x528a85(0x60c),_0x1708d2?_0x25c293['VWhFw']:'none'),_0x323333(_0x2a5c0d,_0x528a85(0x308),_0x1708d2?_0x528a85(0x5f7):_0x528a85(0x25f));});},_0x43d80f=()=>{const _0x97cdad=_0x54b7d9;document[_0x97cdad(0x5e5)](_0x25c293['CAFLs'])[_0x97cdad(0x36d)](_0x41efe1=>{const _0x2f473e=_0x97cdad;if(!(_0x41efe1 instanceof HTMLElement)||_0x25c293[_0x2f473e(0x597)](_0x47cbad,_0x41efe1))return;_0x323333(_0x41efe1,_0x25c293[_0x2f473e(0x189)],'#F07818'),_0x323333(_0x41efe1,'background-color',_0x25c293['hhQRE']),_0x323333(_0x41efe1,_0x2f473e(0x546),_0x25c293[_0x2f473e(0x128)]);});},_0xb58acd={'😀':_0x54b7d9(0x60f),'😃':'grinning\x20face\x20big\x20eyes\x20smile\x20happy','😄':_0x54b7d9(0x3fc),'😁':_0x54b7d9(0x408),'😆':_0x54b7d9(0x610),'😅':_0x324afc['HJuRM'],'🤣':_0x54b7d9(0x639),'😂':_0x54b7d9(0x4b9),'🙂':_0x54b7d9(0x68f),'🙃':_0x54b7d9(0x3f1),'😉':_0x54b7d9(0x705),'😊':_0x324afc[_0x54b7d9(0x251)],'😇':_0x54b7d9(0x65d),'🥰':_0x54b7d9(0x5b0),'😍':'smiling\x20face\x20with\x20heart\x20eyes\x20love\x20crush','🤩':'star\x20struck\x20excited\x20eyes','😘':'face\x20blowing\x20a\x20kiss\x20love\x20kiss','😗':'kissing\x20face\x20kiss','☺️':'smiling\x20face\x20warm\x20blush','😚':_0x54b7d9(0x238),'😙':_0x54b7d9(0x27e),'🥲':_0x54b7d9(0x357),'😋':_0x54b7d9(0x58f),'😛':_0x324afc[_0x54b7d9(0x1c4)],'😜':_0x54b7d9(0x56f),'🤪':'zany\x20face\x20goofy\x20wild\x20crazy','😝':_0x324afc['Atioq'],'🤑':_0x324afc[_0x54b7d9(0x1ff)],'🤗':'smiling\x20face\x20with\x20open\x20hands\x20hug','🤭':_0x54b7d9(0x4d8),'🫢':'face\x20with\x20open\x20eyes\x20and\x20hand\x20over\x20mouth\x20gasp','🫣':_0x324afc['GksCW'],'🤫':_0x54b7d9(0x5a8),'🤔':'thinking\x20face\x20hmm\x20think','🫡':_0x54b7d9(0x241),'🤐':'zipper\x20mouth\x20face\x20quiet\x20secret','🤨':_0x324afc[_0x54b7d9(0x695)],'😐':_0x54b7d9(0x318),'😑':_0x54b7d9(0x5d3),'😶':'face\x20without\x20mouth\x20silent\x20mute','🫥':_0x54b7d9(0x2b2),'😏':'smirking\x20face\x20smirk\x20smug','😒':_0x54b7d9(0x45d),'🙄':_0x324afc['abStJ'],'😬':'grimacing\x20face\x20awkward\x20yikes\x20cringe','😮‍💨':'face\x20exhaling\x20sigh\x20relief','🤥':_0x324afc[_0x54b7d9(0x1f4)],'😌':_0x54b7d9(0x6a5),'😔':'pensive\x20face\x20sad\x20down','😪':_0x54b7d9(0x687),'🤤':_0x54b7d9(0x383),'😴':_0x54b7d9(0x62a),'😷':_0x54b7d9(0x4ad),'🤒':_0x54b7d9(0x629),'🤕':_0x324afc[_0x54b7d9(0x3e9)],'🤢':_0x324afc[_0x54b7d9(0x5ec)],'🤮':_0x54b7d9(0x5c5),'🤧':_0x54b7d9(0x15d),'🥵':'hot\x20face\x20sweating\x20heat','🥶':_0x54b7d9(0x49c),'🥴':'woozy\x20face\x20dizzy\x20drunk','😵':_0x324afc[_0x54b7d9(0x11d)],'😵‍💫':_0x324afc[_0x54b7d9(0x67a)],'🤯':_0x54b7d9(0x614),'🤠':_0x54b7d9(0x6b5),'🥳':_0x324afc['sqRmu'],'🥸':_0x54b7d9(0x21c),'😎':_0x54b7d9(0x3d8),'🤓':_0x54b7d9(0x576),'🧐':_0x54b7d9(0x4b8),'😕':'confused\x20face\x20puzzled','🫤':_0x54b7d9(0x374),'😟':_0x54b7d9(0x3a8),'🙁':'slightly\x20frowning\x20face\x20sad','☹️':_0x54b7d9(0x11b),'😮':_0x54b7d9(0x33b),'😯':_0x54b7d9(0x5b8),'😲':_0x54b7d9(0x5c7),'😳':_0x54b7d9(0x2f7),'🥺':_0x54b7d9(0x16f),'🥹':_0x54b7d9(0x1ae),'😦':'frowning\x20face\x20with\x20open\x20mouth','😧':'anguished\x20face\x20distressed','😨':'fearful\x20face\x20scared\x20fear','😰':_0x324afc[_0x54b7d9(0x677)],'😥':_0x54b7d9(0x17d),'😢':_0x324afc[_0x54b7d9(0x24d)],'😭':'loudly\x20crying\x20face\x20sobbing\x20bawling\x20sad','😱':_0x324afc[_0x54b7d9(0x1c8)],'😖':'confounded\x20face\x20frustrated','😣':'persevering\x20face\x20struggling','😞':_0x54b7d9(0x30c),'😓':_0x54b7d9(0x3db),'😩':_0x324afc['JBjbQ'],'😫':'tired\x20face\x20exhausted','🥱':'yawning\x20face\x20sleepy\x20bored','😤':_0x324afc[_0x54b7d9(0x4ff)],'😡':'enraged\x20face\x20angry\x20mad\x20red','😠':'angry\x20face\x20mad','🤬':_0x54b7d9(0x162),'😈':_0x54b7d9(0x5ac),'👿':_0x324afc[_0x54b7d9(0x2e3)],'💀':_0x54b7d9(0x198),'☠️':_0x324afc['YxzSQ'],'💩':_0x54b7d9(0x255),'🤡':_0x54b7d9(0x57b),'👹':'ogre\x20monster\x20mask\x20red','👺':'goblin\x20monster\x20mask\x20tengu','👻':'ghost\x20spooky\x20halloween\x20boo','👽':'alien\x20ufo\x20extraterrestrial\x20space','👾':'alien\x20monster\x20space\x20invader\x20arcade\x20game','🤖':'robot\x20face\x20bot\x20machine','❤️':_0x324afc['gcVAK'],'🧡':_0x324afc[_0x54b7d9(0x183)],'💛':_0x54b7d9(0x151),'💚':_0x54b7d9(0x252),'💙':_0x324afc[_0x54b7d9(0x442)],'💜':_0x54b7d9(0x103),'🖤':_0x54b7d9(0x35e),'🤍':'white\x20heart\x20love','🤎':_0x54b7d9(0x269),'💔':_0x54b7d9(0x40b),'❤️‍🔥':_0x54b7d9(0x3c9),'💕':_0x324afc[_0x54b7d9(0x5d4)],'💖':_0x54b7d9(0x60a),'💗':_0x54b7d9(0x190),'💘':_0x324afc[_0x54b7d9(0x3a3)],'👍':_0x54b7d9(0x4d3),'👎':_0x54b7d9(0x153),'👏':_0x54b7d9(0x4e0),'🙌':_0x54b7d9(0x581),'🙏':_0x54b7d9(0x6fb),'🤝':_0x324afc[_0x54b7d9(0x169)],'✌️':_0x324afc[_0x54b7d9(0x4f9)],'🤞':_0x54b7d9(0x235),'🤟':_0x54b7d9(0x1c3),'🤘':_0x324afc['dgAOm'],'👌':'ok\x20hand\x20okay\x20nice','🤌':_0x54b7d9(0x457),'👈':_0x54b7d9(0x624),'👉':'backhand\x20index\x20pointing\x20right','👆':_0x54b7d9(0x416),'👇':_0x54b7d9(0x46b),'☝️':_0x324afc['RTgUk'],'✋':_0x54b7d9(0x599),'🖐️':_0x324afc[_0x54b7d9(0x568)],'👋':_0x324afc[_0x54b7d9(0x244)],'🤙':_0x54b7d9(0x4a3),'💪':_0x54b7d9(0x230),'🔥':'fire\x20flame\x20lit\x20hot','⭐':_0x54b7d9(0x2d3),'🌟':_0x54b7d9(0x126),'✨':_0x54b7d9(0x3e2),'⚡':_0x54b7d9(0x403),'💥':'collision\x20boom\x20explosion\x20bang','💦':_0x54b7d9(0x4c1),'💧':'droplet\x20tear\x20water','🌈':'rainbow\x20pride\x20color','☀️':_0x54b7d9(0x158),'🌙':_0x54b7d9(0x25c),'🐶':_0x54b7d9(0x353),'🐱':_0x54b7d9(0x2c3),'🐭':_0x324afc['Uzhgn'],'🐹':_0x54b7d9(0x43f),'🐰':_0x54b7d9(0x19c),'🦊':_0x54b7d9(0x4f6),'🐻':'bear\x20face','🐼':'panda\x20bear','🐨':_0x54b7d9(0x6df),'🐯':_0x54b7d9(0x20b),'🦁':_0x324afc[_0x54b7d9(0x475)],'🐮':_0x54b7d9(0x4f1),'🐷':'pig\x20face','🐸':'frog\x20face','🐵':_0x324afc[_0x54b7d9(0x226)],'🐔':_0x54b7d9(0x344),'🐧':_0x324afc[_0x54b7d9(0x1da)],'🐦':_0x54b7d9(0x2b8),'🦅':_0x54b7d9(0x27c),'🦉':'owl','🦇':_0x324afc[_0x54b7d9(0x137)],'🐺':'wolf','🐴':'horse\x20face','🦄':_0x54b7d9(0x49a),'🐝':_0x54b7d9(0x4ab),'🦋':'butterfly','🐍':_0x54b7d9(0x47d),'🦖':_0x54b7d9(0x5ba),'🐙':_0x54b7d9(0x566),'🦈':'shark','🍕':_0x54b7d9(0x6fd),'🍔':_0x54b7d9(0x2fd),'🍟':'french\x20fries\x20food','🌭':_0x54b7d9(0x400),'🌮':_0x324afc['LmiOO'],'🌯':_0x54b7d9(0x4db),'🍗':_0x54b7d9(0x2ec),'🍖':_0x54b7d9(0x303),'🍣':'sushi\x20food','🍜':_0x324afc[_0x54b7d9(0x6d7)],'🍩':_0x324afc['GndWh'],'🍪':'cookie\x20sweet','🎂':_0x54b7d9(0x525),'🍦':_0x54b7d9(0x32d),'☕':'hot\x20beverage\x20coffee\x20tea','🍺':_0x324afc['WzaiO'],'🍻':_0x54b7d9(0x325),'🥤':'cup\x20with\x20straw\x20drink','🎉':_0x324afc[_0x54b7d9(0x45c)],'🎊':'confetti\x20ball\x20party','🎈':_0x54b7d9(0x556),'🎁':_0x54b7d9(0x2b6),'🏆':'trophy\x20winner\x20award','🥇':_0x324afc[_0x54b7d9(0x58d)],'🎮':_0x324afc[_0x54b7d9(0x65f)],'🎲':_0x324afc['sscxo'],'🎵':'musical\x20note\x20music','🎶':'musical\x20notes\x20music','🎤':'microphone\x20singing','🎧':_0x54b7d9(0x5bb),'📱':'mobile\x20phone\x20smartphone','💻':'laptop\x20computer','📷':_0x54b7d9(0x555),'🔑':'key\x20lock','🔒':_0x54b7d9(0x285),'🔓':_0x324afc['LeLxO'],'💣':_0x54b7d9(0x590),'🔫':'water\x20pistol\x20gun','⚔️':_0x54b7d9(0x2aa),'🛡️':_0x324afc[_0x54b7d9(0x503)],'🚀':'rocket\x20space\x20launch','🚗':'automobile\x20car','✈️':_0x54b7d9(0x314),'⚓':_0x54b7d9(0x5cc)},_0x583047=_0x54b7d9(0x2a4),_0xc83a64={'p':_0x54b7d9(0x613),'n':_0x54b7d9(0x1cd),'d':_0x324afc[_0x54b7d9(0x521)],'o':'objects','g':_0x54b7d9(0x663)},_0x4f32e8=_0x54b7d9(0x33d),_0x487227=0x18,_0x640110=_0x324afc[_0x54b7d9(0x6a9)],_0xda4e95=_0x4b250f=>{const _0x486a81=_0x54b7d9,_0x47d8cf=navigator['userAgent']+'|'+_0x4b250f[_0x486a81(0x3d1)];try{const _0x3abdba=JSON['parse'](localStorage[_0x486a81(0x371)](_0x640110)||_0x324afc[_0x486a81(0x6f7)]);if(_0x3abdba&&_0x3abdba[_0x486a81(0x261)]===_0x47d8cf&&Array[_0x486a81(0x13e)](_0x3abdba[_0x486a81(0x30f)]))return new Set(_0x3abdba[_0x486a81(0x30f)]);}catch(_0xda7f05){}const _0x3c8f08=new Set();try{const _0x21ded5=0x20,_0x199c2e=document[_0x486a81(0x1a4)]('canvas');_0x199c2e['width']=_0x21ded5,_0x199c2e[_0x486a81(0x2b3)]=_0x21ded5;const _0xde586e=_0x199c2e[_0x486a81(0x160)]('2d',{'willReadFrequently':!![]});if(!_0xde586e)return _0x3c8f08;const _0x15e6db=document[_0x486a81(0x385)]&&window[_0x486a81(0x35a)](document[_0x486a81(0x385)])[_0x486a81(0x692)]||_0x324afc[_0x486a81(0x1d4)];_0xde586e[_0x486a81(0x424)]='24px\x20'+_0x15e6db+',\x20\x22Apple\x20Color\x20Emoji\x22,\x20\x22Segoe\x20UI\x20Emoji\x22,\x20\x22Noto\x20Color\x20Emoji\x22,\x20sans-serif',_0xde586e[_0x486a81(0x113)]='top';const _0x20cbde=_0x29aa37=>{const _0x34a576=_0x486a81;_0xde586e['clearRect'](0x0,0x0,_0x21ded5,_0x21ded5),_0xde586e['fillText'](_0x29aa37,0x2,0x2);const _0x4e127e=_0xde586e[_0x34a576(0x52c)](0x0,0x0,_0x21ded5,_0x21ded5)['data'];let _0x429b73=0x0;for(let _0x25ac2b=0x0;_0x25c293[_0x34a576(0x10a)](_0x25ac2b,_0x4e127e['length']);_0x25ac2b+=0x4)_0x429b73=_0x25c293[_0x34a576(0x3c7)](_0x429b73*0x1f+_0x4e127e[_0x25ac2b]+_0x4e127e[_0x25ac2b+0x1]*0x3,_0x4e127e[_0x25c293['QqrTN'](_0x25ac2b,0x2)]*0x7)+_0x4e127e[_0x25ac2b+0x3]*0xb|0x0;return _0x429b73;},_0x10208c=_0xde586e['measureText']('😀')[_0x486a81(0x459)];if(!_0x10208c)return _0x3c8f08;const _0x154262=_0x20cbde('􏿽'),_0x532d80=_0x20cbde('􏿼'),_0x1fdf13=_0x154262===_0x532d80&&_0x154262===_0x20cbde('􏿽');_0x4b250f[_0x486a81(0x36d)](_0x89ce86=>{const _0x3f1a72=_0x486a81,_0x1783cc=_0xde586e[_0x3f1a72(0xfd)](_0x89ce86['e'])['width'];if(!_0x1783cc||_0x1783cc>_0x10208c*1.6){_0x3c8f08['add'](_0x89ce86['e']);return;}_0x1fdf13&&Array['from'](_0x89ce86['e'][_0x3f1a72(0x19a)](/\uFE0F/g,''))['length']===0x1&&_0x20cbde(_0x89ce86['e'])===_0x154262&&_0x3c8f08['add'](_0x89ce86['e']);});if(_0x3c8f08[_0x486a81(0x63f)]>_0x4b250f[_0x486a81(0x3d1)]*0.5)_0x3c8f08[_0x486a81(0x1b7)]();}catch(_0x418c78){_0x3c8f08[_0x486a81(0x1b7)]();}try{localStorage['setItem'](_0x640110,JSON[_0x486a81(0x544)]({'key':_0x47d8cf,'bad':[..._0x3c8f08]}));}catch(_0x41dbd4){}return _0x3c8f08;},_0x19e4f1={'🇺🇸':'usa\x20us\x20america\x20american','🇬🇧':_0x54b7d9(0x6be),'🇦🇪':_0x54b7d9(0x542),'🇰🇷':_0x54b7d9(0x5fa),'🇨🇳':_0x54b7d9(0x477),'🇳🇱':'holland\x20dutch','🇨🇭':_0x54b7d9(0x2ed),'🇩🇪':_0x54b7d9(0x263),'🇫🇷':_0x324afc[_0x54b7d9(0x5db)],'🇲🇽':_0x54b7d9(0x32c),'🇨🇦':_0x54b7d9(0x63d),'🇯🇵':_0x324afc[_0x54b7d9(0x51c)],'🇮🇹':'italian','🇪🇸':_0x54b7d9(0x359),'😂':_0x54b7d9(0x2ca),'🤣':_0x54b7d9(0x45b),'💀':'dead\x20lmao','🙏':'thanks\x20please\x20pray','👍':_0x54b7d9(0x1d5),'👎':'dislike\x20no','🔥':_0x54b7d9(0x220),'💯':_0x324afc['qQAXe'],'😭':'crying\x20sob'},_0x1627c7=()=>{const _0x29a14a=_0x54b7d9,_0x275526=_0x583047['split']('\x0a')['map'](_0x283313=>{const _0x4919c0=_hxa_0x4324,[_0x58c82f,_0x4891b4,_0x1909dd,_0x9822df]=_0x283313['split']('\x09'),_0x44ef67=_0x4891b4[_0x4919c0(0x19a)](/\uFE0F/g,''),_0x21d94b=(_0xb58acd[_0x4891b4]||_0xb58acd[_0x44ef67]||'')+'\x20'+(_0x19e4f1[_0x4891b4]||_0x19e4f1[_0x44ef67]||''),_0x409b56=_0x1909dd['split']('\x20')[_0x4919c0(0x59f)](Boolean),_0xdcfd85=((_0x9822df||'')+'\x20'+_0x21d94b)[_0x4919c0(0x35c)]()['split'](/[^a-z0-9]+/)[_0x4919c0(0x59f)](Boolean);return{'e':_0x4891b4,'g':_0xc83a64[_0x58c82f],'label':_0x1909dd,'labelWords':_0x409b56,'otherWords':_0xdcfd85};}),_0x27c256=_0xda4e95(_0x275526),_0x1c1beb=_0x275526[_0x29a14a(0x59f)](_0x44b27a=>!_0x27c256['has'](_0x44b27a['e'])),_0x39b4a5={'all':_0x1c1beb,'faces':[],'nature':[],'food':[],'objects':[],'flags':[],'byEmoji':new Map()};return _0x1c1beb['forEach'](_0x4c51ae=>{_0x39b4a5[_0x4c51ae['g']]['push'](_0x4c51ae),_0x39b4a5['byEmoji']['set'](_0x4c51ae['e'],_0x4c51ae);}),_0x39b4a5;};let _0x1bcec1=null;const _0x3ba201=()=>{if(!_0x1bcec1)_0x1bcec1=_0x1627c7();return _0x1bcec1;},_0x5f2cc2=(_0x31ee4b,_0x17669e)=>{const _0xd48ae2=_0x54b7d9;let _0x4f1c74=0x0;for(const _0x247991 of _0x17669e){if(_0x31ee4b['e']===_0x247991){_0x4f1c74+=0x64;continue;}let _0x15b09b=0x0;for(const _0x26d3df of _0x31ee4b[_0xd48ae2(0x191)]){if(_0x26d3df===_0x247991)_0x15b09b=Math[_0xd48ae2(0x105)](_0x15b09b,0x28);else{if(_0x26d3df[_0xd48ae2(0x436)](_0x247991))_0x15b09b=Math[_0xd48ae2(0x105)](_0x15b09b,0x19);else{if(_0x247991['length']>=0x3&&_0x26d3df['includes'](_0x247991))_0x15b09b=Math[_0xd48ae2(0x105)](_0x15b09b,0x8);}}}for(const _0x563c9a of _0x31ee4b['otherWords']){if(_0x563c9a===_0x247991)_0x15b09b=Math[_0xd48ae2(0x105)](_0x15b09b,0x1e);else{if(_0x563c9a[_0xd48ae2(0x436)](_0x247991))_0x15b09b=Math[_0xd48ae2(0x105)](_0x15b09b,0xc);else{if(_0x247991[_0xd48ae2(0x3d1)]>=0x3&&_0x563c9a[_0xd48ae2(0x26a)](_0x247991))_0x15b09b=Math[_0xd48ae2(0x105)](_0x15b09b,0x5);}}}if(!_0x15b09b)return 0x0;_0x4f1c74+=_0x15b09b;}return _0x4f1c74-_0x31ee4b[_0xd48ae2(0x191)][_0xd48ae2(0x3d1)]*0.1;};!window[_0x54b7d9(0x66e)]&&(window[_0x54b7d9(0x66e)]=!![],['pointerdown',_0x324afc[_0x54b7d9(0x267)],_0x54b7d9(0x515),_0x54b7d9(0x509),_0x54b7d9(0x1c0),_0x54b7d9(0x710),_0x54b7d9(0x593)][_0x54b7d9(0x36d)](_0x13c6a4=>{const _0x3f1ca1=_0x54b7d9,_0x5e3fd0={'ngrjs':_0x3f1ca1(0x515),'kBxYS':function(_0x144a35,_0x1ad401){return _0x144a35===_0x1ad401;}};window[_0x3f1ca1(0x3bd)](_0x13c6a4,_0x164430=>{const _0x460ad6=_0x3f1ca1,_0x5ed768=_0x164430[_0x460ad6(0x622)]instanceof Element?_0x164430['target']['closest'](_0x460ad6(0x257)):null;if(!_0x5ed768)return;_0x164430[_0x460ad6(0x3b4)]();if(_0x13c6a4===_0x5e3fd0[_0x460ad6(0x702)])_0x164430[_0x460ad6(0x4ca)]();if(_0x13c6a4===_0x460ad6(0x593)){_0x164430['preventDefault']();if(_0x5e3fd0['kBxYS'](typeof _0x5ed768[_0x460ad6(0x364)],_0x460ad6(0x6bf)))_0x5ed768[_0x460ad6(0x364)]();}},!![]);}));const _0x355226=()=>{const _0x3684f6=_0x54b7d9;try{const _0x15ecbb=JSON[_0x3684f6(0x156)](localStorage[_0x3684f6(0x371)](_0x4f32e8)||'[]');return Array['isArray'](_0x15ecbb)?_0x15ecbb['filter'](_0x557c35=>_0x557c35&&typeof _0x557c35['key']===_0x3684f6(0x670))['slice'](0x0,_0x487227):[];}catch(_0x42b7d2){return[];}},_0x19ad53=_0x112314=>{const _0x5daec0=_0x54b7d9;if(!_0x112314||!_0x112314['key'])return;const _0x26854a={'key':_0x112314[_0x5daec0(0x261)],'kind':_0x112314[_0x5daec0(0x644)],'text':_0x112314['text']||'','src':_0x112314[_0x5daec0(0x22a)]||'','label':_0x112314[_0x5daec0(0x585)]||''},_0x37b31c=_0x355226()[_0x5daec0(0x59f)](_0x3e80d8=>_0x3e80d8[_0x5daec0(0x261)]!==_0x26854a['key']);_0x37b31c['unshift'](_0x26854a);try{localStorage['setItem'](_0x4f32e8,JSON['stringify'](_0x37b31c[_0x5daec0(0x13a)](0x0,_0x487227)));}catch(_0x4a2a19){}},_0x4f94c7=(_0x6b211d,_0x442420)=>{const _0x5e50f2=_0x54b7d9,_0x2e0b73={'ApQeZ':function(_0x44f61c,_0x85d78f){return _0x44f61c instanceof _0x85d78f;},'ivRQI':function(_0x4f9756,_0x23ca06){return _0x4f9756===_0x23ca06;},'jGeHZ':_0x5e50f2(0x606),'HtBKp':function(_0x20a79d,_0x33aa26){return _0x20a79d===_0x33aa26;}},_0x59e486=_0x120085=>Boolean(_0x120085)&&!_0x120085[_0x5e50f2(0x100)](_0x5e50f2(0x347)),_0x353ef2=_0x6b211d&&(_0x6b211d['closest']('#phone-pad-chat,\x20#phone-chat,\x20form,\x20.mp-chat-form')||_0x6b211d[_0x5e50f2(0x3a9)])||document,_0x3a9294=(_0x354f91,_0xbb720d)=>Array['from'](_0x354f91['querySelectorAll'](_0xbb720d))[_0x5e50f2(0x426)](_0x59e486)||null,_0x160b57=_0x3a9294(_0x353ef2,_0x5e50f2(0x3dd))||_0x3a9294(document,_0x5e50f2(0x52d));if(!(_0x160b57 instanceof HTMLInputElement||_0x160b57 instanceof HTMLTextAreaElement))return![];const _0x2ca53f=_0x402cff=>{const _0x39bef3=_0x5e50f2,_0x898d34=_0x2e0b73['ApQeZ'](_0x160b57,HTMLTextAreaElement)?HTMLTextAreaElement[_0x39bef3(0x174)]:HTMLInputElement[_0x39bef3(0x174)],_0x3ceec1=Object['getOwnPropertyDescriptor'](_0x898d34,_0x39bef3(0x5bd))?.['set'];if(_0x3ceec1)_0x3ceec1[_0x39bef3(0x1cc)](_0x160b57,_0x402cff);else _0x160b57[_0x39bef3(0x5bd)]=_0x402cff;_0x160b57[_0x39bef3(0x155)](new Event('input',{'bubbles':!![]}));},_0x38a9b5=_0x160b57['value'];_0x2ca53f(_0x442420);const _0x179dbe=_0x160b57[_0x5e50f2(0x100)]('form'),_0x34987b=_0x179dbe||_0x160b57['closest']('#phone-pad-chat,\x20#phone-chat,\x20.mp-chat-form')||_0x160b57[_0x5e50f2(0x3a9)]||document,_0x2aefa4=Array['from'](_0x34987b['querySelectorAll'](_0x324afc[_0x5e50f2(0x6ad)]))[_0x5e50f2(0x426)](_0x15ed70=>{const _0x2798d8=_0x5e50f2;if(!_0x59e486(_0x15ed70)||_0x15ed70['matches'](_0x2798d8(0x493)))return![];const _0x4a00e4=((_0x15ed70['textContent']||'')+'\x20'+(_0x15ed70[_0x2798d8(0x5d9)](_0x2798d8(0x465))||'')+'\x20'+(_0x15ed70[_0x2798d8(0x231)]||'')+'\x20'+(_0x15ed70[_0x2798d8(0x5bd)]||''))['trim']();return _0x2e0b73['ivRQI'](_0x15ed70[_0x2798d8(0x32e)],_0x2798d8(0x142))||/\bsend\b/i[_0x2798d8(0x2dc)](_0x4a00e4);});if(_0x2aefa4)_0x2aefa4['click']();else _0x179dbe&&typeof _0x179dbe[_0x5e50f2(0x116)]===_0x5e50f2(0x6bf)?_0x179dbe['requestSubmit']():['keydown','keypress',_0x5e50f2(0x4c7)]['forEach'](_0x18b17d=>{const _0x478284=_0x5e50f2;_0x160b57['dispatchEvent'](new KeyboardEvent(_0x18b17d,{'key':_0x2e0b73[_0x478284(0x29d)],'code':_0x478284(0x606),'keyCode':0xd,'which':0xd,'bubbles':!![]}));});if(_0x38a9b5){const _0x4db931=()=>{const _0x280409=_0x5e50f2;if(_0x2e0b73[_0x280409(0x55c)](_0x160b57[_0x280409(0x5bd)],''))return _0x2ca53f(_0x38a9b5),!![];return![];};window['setTimeout'](()=>{if(!_0x4db931())window['setTimeout'](_0x4db931,0xfa);},0x0);}return!![];},_0x1ebd09=(_0x3d05b6,_0xd1cca6)=>{const _0x2d98aa=_0x54b7d9,_0x26ae10=_0x3d05b6&&(_0x3d05b6[_0x2d98aa(0x100)](_0x2d98aa(0x4e9))||_0x3d05b6[_0x2d98aa(0x3a9)])||document,_0x2570e2=_0x38a2b9=>Boolean(_0x38a2b9)&&!_0x38a2b9['closest']('.mp-emoji-search-wrap,\x20.mp-emoji-picker,\x20#mp-emoji-picker,\x20.emoji-picker,\x20.mp-emoji-panel,\x20.emoji-panel'),_0x25c52f=(_0x569dd3,_0x4e961f)=>Array[_0x2d98aa(0x3e0)](_0x569dd3['querySelectorAll'](_0x4e961f))[_0x2d98aa(0x426)](_0x2570e2)||null,_0x3b07c9=_0x25c52f(_0x26ae10,_0x2d98aa(0x3dd))||_0x25c52f(document,'#phone-pad-chat\x20input:not([type=\x22search\x22]),\x20#phone-pad-chat\x20textarea,\x20#phone-chat\x20input:not([type=\x22search\x22]),\x20#phone-chat\x20textarea,\x20input[type=\x22text\x22],\x20textarea');if(_0x3b07c9 instanceof HTMLInputElement||_0x3b07c9 instanceof HTMLTextAreaElement){_0x3b07c9[_0x2d98aa(0x507)]();const _0x525f97=_0x324afc[_0x2d98aa(0x2cd)](typeof _0x3b07c9[_0x2d98aa(0x34c)],_0x2d98aa(0x1b1))?_0x3b07c9['selectionStart']:_0x3b07c9[_0x2d98aa(0x5bd)][_0x2d98aa(0x3d1)],_0x28da68=typeof _0x3b07c9['selectionEnd']===_0x2d98aa(0x1b1)?_0x3b07c9[_0x2d98aa(0x248)]:_0x3b07c9['value'][_0x2d98aa(0x3d1)];_0x3b07c9['value']=_0x3b07c9[_0x2d98aa(0x5bd)]['slice'](0x0,_0x525f97)+_0xd1cca6+_0x3b07c9[_0x2d98aa(0x5bd)]['slice'](_0x28da68);const _0x1811cb=_0x324afc['syMOe'](_0x525f97,_0xd1cca6['length']);typeof _0x3b07c9['setSelectionRange']===_0x2d98aa(0x6bf)&&_0x3b07c9[_0x2d98aa(0x2cb)](_0x1811cb,_0x1811cb);_0x3b07c9[_0x2d98aa(0x155)](new Event('input',{'bubbles':!![]})),_0x3b07c9[_0x2d98aa(0x155)](new Event(_0x2d98aa(0x685),{'bubbles':!![]}));return;}const _0x12aff0=_0x26ae10[_0x2d98aa(0x1dc)](_0x2d98aa(0x526))||document[_0x2d98aa(0x1dc)](_0x2d98aa(0x526));_0x12aff0 instanceof HTMLElement&&(_0x12aff0[_0x2d98aa(0x507)](),document['execCommand'](_0x2d98aa(0x1c1),![],_0xd1cca6));},_0x1bca65=(_0x1ccd57,_0x909ff8)=>{const _0x2d206e=_0x54b7d9;if(!_0x324afc['HDjxT'](_0x1ccd57,HTMLElement))return;const _0x5aad68=new Set([_0x1ccd57[_0x2d206e(0x1dc)]('.mp-ios-faces-tab-bar'),_0x1ccd57['querySelector']('.mp-emoji-search-wrap'),_0x1ccd57[_0x2d206e(0x1dc)]('.mp-emoji-cat-bar'),_0x1ccd57['querySelector']('.mp-ios-faces-grid')][_0x2d206e(0x59f)](Boolean));Array[_0x2d206e(0x3e0)](_0x1ccd57[_0x2d206e(0x43c)])[_0x2d206e(0x36d)](_0xefb0d5=>{const _0x45ef62=_0x2d206e,_0x464bd4={'Smunl':'display'};if(!(_0xefb0d5 instanceof HTMLElement)||_0x5aad68[_0x45ef62(0x5a7)](_0xefb0d5))return;if(_0x909ff8){_0xefb0d5[_0x45ef62(0x43b)]['removeProperty'](_0x45ef62(0x146)),_0xefb0d5['style'][_0x45ef62(0x6c2)](_0x45ef62(0x1bb)),_0xefb0d5[_0x45ef62(0x43b)]['removeProperty']('justify-content'),_0xefb0d5[_0x45ef62(0x43b)][_0x45ef62(0x6c2)]('align-content'),_0xefb0d5[_0x45ef62(0x43b)]['removeProperty']('text-align');return;}const _0x45fb8e=(_0xefb0d5[_0x45ef62(0x48c)]||'')['trim'](),_0x4be144=_0xefb0d5[_0x45ef62(0x1dc)]('button,\x20[role=\x22button\x22],\x20.emoji-item,\x20.emoji-btn,\x20.mp-emoji');if(!_0x4be144&&/^emojis?$/i[_0x45ef62(0x2dc)](_0x45fb8e)){_0xefb0d5[_0x45ef62(0x43b)][_0x45ef62(0x4c8)](_0x25c293['iGXfz'],_0x45ef62(0x25f),_0x45ef62(0x4ac));return;}_0xefb0d5['querySelectorAll'](_0x45ef62(0x3a1))['forEach'](_0x1dc54f=>{const _0x1d5f28=_0x45ef62;if(!(_0x1dc54f instanceof HTMLElement)||_0x5aad68[_0x1d5f28(0x5a7)](_0x1dc54f))return;if(_0x1dc54f['querySelector']('button,\x20[role=\x22button\x22],\x20.emoji-item,\x20.emoji-btn,\x20.mp-emoji'))return;const _0x40d73d=(_0x1dc54f[_0x1d5f28(0x48c)]||'')['trim']();/^emojis?$/i[_0x1d5f28(0x2dc)](_0x40d73d)&&_0x1dc54f[_0x1d5f28(0x43b)][_0x1d5f28(0x4c8)](_0x464bd4[_0x1d5f28(0x6ac)],_0x1d5f28(0x25f),_0x1d5f28(0x4ac));}),_0xefb0d5[_0x45ef62(0x43b)][_0x45ef62(0x4c8)](_0x45ef62(0x146),_0x45ef62(0x604),'important'),_0xefb0d5[_0x45ef62(0x43b)]['setProperty'](_0x45ef62(0x1bb),_0x45ef62(0x604),'important'),_0xefb0d5['style'][_0x45ef62(0x4c8)]('justify-content',_0x45ef62(0x645),_0x25c293[_0x45ef62(0x322)]),_0xefb0d5[_0x45ef62(0x43b)][_0x45ef62(0x4c8)](_0x45ef62(0x1cb),_0x25c293['oqbeH'],_0x25c293[_0x45ef62(0x322)]),_0xefb0d5['style'][_0x45ef62(0x4c8)]('text-align',_0x25c293['oqbeH'],_0x45ef62(0x4ac));});},_0x248d8d=_0x54b7d9(0x6f9),_0x474133=0x5dc;let _0x326253=0x0;const _0x57d2c8=()=>{const _0x3d055e=_0x54b7d9;_0x326253=Date['now'](),_0x545ab3(),window[_0x3d055e(0x699)](()=>{const _0x38229f=_0x3d055e;document[_0x38229f(0x5e5)](_0x248d8d)['forEach'](_0x1657d8=>{const _0x106835=_0x38229f;if(_0x1657d8['dataset'][_0x106835(0x196)]!=='true')_0x1657d8['dataset']['mpUserOpened']=_0x106835(0x6c4);});},0x0);},_0x1c6a85=_0x1078f6=>{const _0x1f8d65=_0x54b7d9;if(_0x1078f6[_0x1f8d65(0x664)]['mpForceClosed']===_0x1f8d65(0x6c4))return![];if(_0x25c293['JjZaL'](_0x1078f6[_0x1f8d65(0x664)]['mpUserOpened'],_0x25c293['nnrQd']))return!![];if(Date[_0x1f8d65(0x312)]()-_0x326253<_0x474133)return _0x1078f6[_0x1f8d65(0x664)]['mpUserOpened']=_0x1f8d65(0x6c4),!![];return![];};let _0x290aae=![];document['addEventListener'](_0x54b7d9(0x5d7),_0x4e04b1=>{const _0x46627b=_0x54b7d9,_0x2fdf32=_0x4e04b1[_0x46627b(0x622)]instanceof Element?_0x4e04b1[_0x46627b(0x622)]:null;if(!_0x2fdf32||!_0x4e04b1[_0x46627b(0x1b6)])return;const _0x28cfac=_0x2fdf32[_0x46627b(0x100)]('.mp-emoji-toggle,\x20[id*=\x22emoji\x22\x20i][id*=\x22toggle\x22\x20i],\x20[class*=\x22emoji\x22\x20i][class*=\x22toggle\x22\x20i],\x20[aria-label*=\x22emoji\x22\x20i]');if(!_0x28cfac||_0x28cfac[_0x46627b(0x100)](_0x248d8d))return;const _0x5ae5af=Array[_0x46627b(0x3e0)](document[_0x46627b(0x5e5)](_0x248d8d)),_0x3e2c6=_0x5ae5af['filter'](_0xa0711=>_0xa0711[_0x46627b(0x664)][_0x46627b(0x20e)]==='true'&&_0xa0711['dataset']['mpForceClosed']!==_0x46627b(0x6c4)&&_0x339b84(_0xa0711));if(_0x3e2c6['length']){const _0x47f2ef=_0x324afc[_0x46627b(0x6a6)]['split']('|');let _0x4663ee=0x0;while(!![]){switch(_0x47f2ef[_0x4663ee++]){case'0':_0x290aae=!![];continue;case'1':_0x3e2c6[_0x46627b(0x36d)](_0x4a89ec=>{const _0xb4c8ff=_0x46627b;_0x4a89ec['dataset'][_0xb4c8ff(0x196)]=_0xb4c8ff(0x6c4),_0x4a89ec[_0xb4c8ff(0x664)]['mpUserOpened']='false',_0x4a89ec['style'][_0xb4c8ff(0x4c8)]('visibility',_0xb4c8ff(0x595),_0xb4c8ff(0x4ac)),_0x4a89ec[_0xb4c8ff(0x43b)][_0xb4c8ff(0x4c8)]('pointer-events',_0xb4c8ff(0x25f),_0xb4c8ff(0x4ac));});continue;case'2':_0x326253=0x0;continue;case'3':window['setTimeout'](()=>{_0x290aae=![];},0x190);continue;case'4':return;}break;}}_0x290aae=![],_0x57d2c8();},!![]);const _0x5c4ecc=_0x3dd886=>{const _0x5058a7=_0x54b7d9;if(!(_0x3dd886 instanceof HTMLElement)||!_0x1c6a85(_0x3dd886))return![];if(window[_0x5058a7(0x35a)](_0x3dd886)[_0x5058a7(0x504)]===_0x5058a7(0x25f))return![];const _0x5adae0=_0x3dd886[_0x5058a7(0x661)]();if(!_0x5adae0['width']||!_0x5adae0['height'])return![];const _0x329fbc=_0x5adae0[_0x5058a7(0x459)],_0x49cacb=_0x5adae0[_0x5058a7(0x2b3)],_0x36e3f1=_0x3dd886['closest'](_0x5058a7(0x46e))||document[_0x5058a7(0x4e1)](_0x5058a7(0x469))||document[_0x5058a7(0x4e1)](_0x5058a7(0x55b)),_0x471986=_0x36e3f1?_0x36e3f1[_0x5058a7(0x1dc)](_0x5058a7(0x69e))||_0x36e3f1:null;let _0x55d857=(window[_0x5058a7(0x5c3)]-_0x329fbc)/0x2;if(_0x471986){const _0x1de972=_0x471986[_0x5058a7(0x661)]();if(_0x1de972[_0x5058a7(0x459)]>0x0)_0x55d857=_0x1de972['left']+(_0x1de972[_0x5058a7(0x459)]-_0x329fbc)/0x2-0x2;}_0x55d857=Math['round'](Math['max'](0x8,Math['min'](window[_0x5058a7(0x5c3)]-_0x329fbc-0x8,_0x55d857)));const _0x51f41a=_0x3dd886[_0x5058a7(0x100)](_0x5058a7(0x2b0))||_0x36e3f1&&_0x36e3f1['querySelector'](_0x5058a7(0x223)),_0x483d8b=_0x51f41a||_0x36e3f1&&_0x36e3f1['querySelector'](_0x324afc[_0x5058a7(0x123)]);let _0x931443;if(_0x483d8b){const _0x28aec9=_0x483d8b[_0x5058a7(0x661)]();_0x931443=_0x324afc['aZxjc']((_0x28aec9[_0x5058a7(0x2b3)]?_0x28aec9[_0x5058a7(0x598)]:_0x5adae0['top']+_0x49cacb)-_0x49cacb,0x6);}else _0x931443=_0x5adae0[_0x5058a7(0x598)];_0x931443=Math[_0x5058a7(0x468)](Math['max'](0x8,Math[_0x5058a7(0x5e1)](window[_0x5058a7(0x64b)]-_0x49cacb-0x8,_0x931443)));let _0x30b62d=_0x3dd886[_0x5058a7(0x1d8)]||{'x':0x0,'y':0x0};if(Math['abs'](_0x30b62d['x'])>0xfa0||Math['abs'](_0x30b62d['y'])>0xfa0)_0x30b62d={'x':0x0,'y':0x0};for(let _0xd581a5=0x0;_0xd581a5<0x3;_0xd581a5++){const _0x41c5bc=_0x324afc[_0x5058a7(0x3ff)](_0x55d857,_0x30b62d['x'])+'px',_0x136c1e=_0x931443-_0x30b62d['y']+'px';(_0x3dd886['style'][_0x5058a7(0x6dd)]('left')!==_0x41c5bc||_0x3dd886['style'][_0x5058a7(0x415)]('left')!=='important')&&_0x3dd886[_0x5058a7(0x43b)][_0x5058a7(0x4c8)]('left',_0x41c5bc,'important');(_0x3dd886[_0x5058a7(0x43b)][_0x5058a7(0x6dd)](_0x5058a7(0x598))!==_0x136c1e||_0x3dd886[_0x5058a7(0x43b)][_0x5058a7(0x415)](_0x5058a7(0x598))!==_0x324afc[_0x5058a7(0x342)])&&_0x3dd886[_0x5058a7(0x43b)]['setProperty'](_0x5058a7(0x598),_0x136c1e,'important');if(_0x324afc['kLMGH'](_0x3dd886[_0x5058a7(0x43b)][_0x5058a7(0x6dd)](_0x5058a7(0x195)),_0x324afc['ANpkw']))_0x3dd886['style']['setProperty'](_0x324afc['jHdoW'],'auto',_0x5058a7(0x4ac));const _0x465881=_0x3dd886[_0x5058a7(0x661)](),_0x7a57e5=Math[_0x5058a7(0x468)](_0x465881['left'])-_0x55d857,_0x2acaf1=Math[_0x5058a7(0x468)](_0x465881['top'])-_0x931443;if(_0x324afc['wukXo'](!_0x7a57e5,!_0x2acaf1))break;_0x30b62d={'x':_0x30b62d['x']+_0x7a57e5,'y':_0x30b62d['y']+_0x2acaf1};}return _0x3dd886[_0x5058a7(0x1d8)]=_0x30b62d,_0x3dd886[_0x5058a7(0x664)][_0x5058a7(0x4b0)]=_0x3dd886[_0x5058a7(0x43b)]['getPropertyValue'](_0x324afc[_0x5058a7(0x4a7)]),_0x3dd886[_0x5058a7(0x664)][_0x5058a7(0x618)]=_0x3dd886[_0x5058a7(0x43b)][_0x5058a7(0x6dd)]('top'),!![];},_0x545ab3=()=>{[0x0,0x28,0x78,0xfa,0x1f4,0x384]['forEach'](_0xe6336a=>{window['setTimeout'](()=>{const _0x25f41f=_hxa_0x4324;document[_0x25f41f(0x5e5)](_0x248d8d)['forEach'](_0x2e2687=>{if(_0x1c6a85(_0x2e2687))_0x5c4ecc(_0x2e2687);});},_0xe6336a);});},_0x374702=()=>{const _0x585d8f=_0x54b7d9,_0x25a678={'VKqTI':'.mp-emoji-grid\x20.mp-emoji-choice,\x20.mp-emoji-grid\x20button,\x20.mp-emoji-choice','GdUye':_0x585d8f(0x71f),'iBoSy':_0x585d8f(0x2a0),'lhYYm':function(_0x1969a2,_0x417cc7){return _0x1969a2===_0x417cc7;},'yHQop':_0x324afc[_0x585d8f(0x288)],'VWAZR':_0x585d8f(0x593),'ZRbRO':function(_0x1f1156){return _0x1f1156();},'BIQiF':_0x324afc['mNqIZ'],'aaRSF':_0x324afc[_0x585d8f(0x1ec)],'ivaUv':_0x585d8f(0x4ac),'hMUnq':function(_0x2cf814,_0x3793c8,_0x144d62,_0x5f5786){return _0x2cf814(_0x3793c8,_0x144d62,_0x5f5786);},'QruwI':function(_0x33a872,_0xf9dc6e){const _0x472547=_0x585d8f;return _0x324afc[_0x472547(0x543)](_0x33a872,_0xf9dc6e);},'pOwzL':'max-width'},_0x4b3766=Array[_0x585d8f(0x3e0)](document[_0x585d8f(0x5e5)](_0x585d8f(0x6f9)))['filter'](_0x17fb44=>_0x17fb44 instanceof HTMLElement&&!_0x47cbad(_0x17fb44)),_0xe8a82e=_0x4b3766[_0x585d8f(0x3d1)]?_0x3ba201():null,{accent:_0xd33392,hoverTint:_0x91c6bf}=_0x324afc[_0x585d8f(0x4fd)](_0x4a37d9),_0x5337d0=_0x2a6b01(),_0x26578d=_0x773a4(),_0x153bea=_0x5cc773(),_0x257863=_0x230ea2();_0x4b3766['forEach'](_0x1f7d4e=>{const _0xfa7e77=_0x585d8f,_0x1f44c6={'PYgoq':_0xfa7e77(0x5c6),'oIuXu':'aria-label','gyUoC':_0xfa7e77(0x377),'oeECS':_0xfa7e77(0x4c3),'zRbDG':_0x25c293[_0xfa7e77(0x679)],'DGErX':_0xfa7e77(0x4ac),'eFnkg':_0xfa7e77(0x51d),'CXbiR':function(_0x39aaec,_0x50daab){return _0x25c293['KNpah'](_0x39aaec,_0x50daab);},'mgZot':_0x25c293['PBehc'],'uhDuS':_0x25c293['ZlLgc'],'Xgjpv':_0x25c293['tYKpo'],'gjSbm':'click','ZBPGb':_0x25c293['nnrQd'],'DeCjV':_0xfa7e77(0x145),'XXbFD':_0xfa7e77(0x504),'DIzNF':_0xfa7e77(0x14a),'veQwJ':_0xfa7e77(0x20f),'QWDNd':function(_0x8ef56b,_0xc84667){return _0x8ef56b instanceof _0xc84667;},'kbWcK':function(_0x4acff6,_0x2424b7){return _0x4acff6(_0x2424b7);},'EZukN':_0xfa7e77(0x660),'OZpqT':function(_0x5e8034,_0x5543bb,_0x88984d,_0x341d27){return _0x5e8034(_0x5543bb,_0x88984d,_0x341d27);},'HVPHU':_0xfa7e77(0x1fd),'wlYLJ':function(_0x1e7c12,_0x107407){return _0x1e7c12===_0x107407;}};if(!_0x1f7d4e[_0xfa7e77(0x664)][_0xfa7e77(0x5eb)]){const _0x1276a2=_0x2d1ed3=>{const _0xc2b6bc=_0xfa7e77;_0x2d1ed3[_0xc2b6bc(0x43e)]();};['pointerdown','mousedown',_0xfa7e77(0x593),'touchstart',_0xfa7e77(0x710)][_0xfa7e77(0x36d)](_0x3e4bd1=>{_0x1f7d4e['addEventListener'](_0x3e4bd1,_0x1276a2,![]);}),_0x1f7d4e[_0xfa7e77(0x664)][_0xfa7e77(0x5eb)]='true';}let _0x1bb4b0=null,_0x1cd6dd=_0x1f7d4e['querySelector'](_0xfa7e77(0x39c)),_0x3ae981=_0x1cd6dd?_0x1cd6dd['querySelector'](_0x25c293[_0xfa7e77(0x23c)]):null,_0x15f7c7=_0x1cd6dd?_0x1cd6dd[_0xfa7e77(0x1dc)]('button'):null,_0x48fe47=_0x1f7d4e[_0xfa7e77(0x1dc)](_0x25c293[_0xfa7e77(0x276)]),_0xaf41b3=_0x1f7d4e[_0xfa7e77(0x1dc)]('.mp-ios-faces-grid');if(_0x1f7d4e[_0xfa7e77(0x664)][_0xfa7e77(0x1f1)]!=='true'){let _0x10dbb3=_0xfa7e77(0x334),_0x22f295='';_0x1cd6dd=document[_0xfa7e77(0x1a4)](_0x25c293['aWUoJ']),_0x1cd6dd[_0xfa7e77(0x1b0)]=_0xfa7e77(0x1f3),_0x3ae981=document['createElement'](_0x25c293['tgYpa']),_0x3ae981[_0xfa7e77(0x32e)]=_0x25c293[_0xfa7e77(0x688)],_0x3ae981[_0xfa7e77(0x1b0)]='mp-emoji-search-input',_0x3ae981['placeholder']=_0x25c293[_0xfa7e77(0x115)],_0x3ae981[_0xfa7e77(0x29f)](_0xfa7e77(0x465),'Search...'),_0x15f7c7=document[_0xfa7e77(0x1a4)](_0xfa7e77(0x370)),_0x15f7c7['type']='button',_0x15f7c7['className']=_0x25c293[_0xfa7e77(0x6e3)],_0x15f7c7['textContent']='✕',_0x15f7c7['title']=_0xfa7e77(0x20a),_0x1cd6dd[_0xfa7e77(0x343)](_0x3ae981),_0x1cd6dd['appendChild'](_0x15f7c7),_0x48fe47=document['createElement'](_0xfa7e77(0x2a0)),_0x48fe47[_0xfa7e77(0x1b0)]=_0x25c293[_0xfa7e77(0x596)],_0xaf41b3=document['createElement'](_0x25c293['aWUoJ']),_0xaf41b3[_0xfa7e77(0x1b0)]=_0x25c293['zoXTj'];const _0x344d94=()=>{const _0x16036c=_0xfa7e77,_0x12a824=Array['from'](_0x1f7d4e['querySelectorAll'](_0x25a678[_0x16036c(0x698)]))['filter'](_0x5616d3=>{const _0x2ef62d=_0x16036c;if(!(_0x5616d3 instanceof HTMLElement)||_0x47cbad(_0x5616d3))return![];if(_0x5616d3['closest'](_0x2ef62d(0x537)))return![];return!![];}),_0x2e0813=new Set(),_0x194763=[];return _0x12a824[_0x16036c(0x36d)]((_0x474d09,_0x9020e4)=>{const _0x40e6af=_0x16036c,_0x32e7e0=_0x474d09['tagName']===_0x1f44c6[_0x40e6af(0x5e9)]?_0x474d09:_0x474d09['querySelector'](_0x40e6af(0x407)),_0xa598d5=(_0x32e7e0 instanceof HTMLImageElement?_0x32e7e0[_0x40e6af(0x42c)]||_0x32e7e0[_0x40e6af(0x5d9)]('src')||'':'')['trim'](),_0x4690e5=(_0x474d09['getAttribute'](_0x1f44c6['oIuXu'])||_0x474d09[_0x40e6af(0x5d9)]('title')||_0x474d09[_0x40e6af(0x5d9)](_0x1f44c6['gyUoC'])||_0x474d09[_0x40e6af(0x5d9)](_0x1f44c6[_0x40e6af(0x484)])||_0x474d09['getAttribute']('data-name')||(_0x32e7e0 instanceof HTMLImageElement?_0x32e7e0[_0x40e6af(0x5d9)]('alt')||_0x32e7e0['getAttribute'](_0x40e6af(0x231))||'':'')||(_0x474d09['textContent']||'')[_0x40e6af(0x1f0)]())['trim'](),_0x3bbf98=_0xa598d5||_0x4690e5||'choice-'+_0x9020e4;if(_0x2e0813['has'](_0x3bbf98))return;_0x2e0813[_0x40e6af(0x225)](_0x3bbf98);const _0x429b10=(_0x4690e5+'\x20'+_0xa598d5+'\x20'+(_0x474d09['className']||'')+'\x20game\x20custom\x20miplanet')[_0x40e6af(0x35c)]();_0x194763['push']({'kind':_0x40e6af(0x71f),'key':_0x3bbf98,'label':_0x4690e5||'Game\x20Emoji\x20'+(_0x9020e4+0x1),'src':_0xa598d5,'text':_0xa598d5?'':(_0x474d09[_0x40e6af(0x48c)]||'')[_0x40e6af(0x1f0)](),'sourceEl':_0x474d09,'searchText':_0x429b10});}),_0x194763;},_0x23ad43=_0x41dfbe=>({'kind':_0xfa7e77(0x3da),'key':'u:'+_0x41dfbe['e'],'label':_0x41dfbe['label'],'text':_0x41dfbe['e'],'src':'','sourceEl':null,'entry':_0x41dfbe}),_0x36289d=_0x57a38d=>{const _0x458bd8=_0xfa7e77,_0x35c982=document[_0x458bd8(0x1a4)]('div');return _0x35c982[_0x458bd8(0x1b0)]='mp-emoji-section-label',_0x35c982['textContent']=_0x57a38d,_0x35c982[_0x458bd8(0x43b)]['cssText']=_0x458bd8(0x266),_0x35c982;},_0x44131c=()=>{const _0x38dacd=_0xfa7e77,_0x9d1bda={'ANeSF':function(_0x4d5bed,_0x3c09eb,_0x503fac){return _0x4d5bed(_0x3c09eb,_0x503fac);},'mqiCm':_0x38dacd(0x152),'FXCZe':_0x38dacd(0x2d6)},_0x3812b6=_0x22f295[_0x38dacd(0x1f0)]()[_0x38dacd(0x35c)](),_0x382b91=_0x3812b6[_0x38dacd(0x430)](/\s+/)[_0x38dacd(0x59f)](Boolean),_0x3ccbfc=_0x344d94();_0x1f7d4e['dataset']['mpGameEmojiCount']=String(_0x3ccbfc[_0x38dacd(0x3d1)]);const _0x4997a6=[];if(_0x382b91[_0x38dacd(0x3d1)]){const _0x4c3c95=[];_0xe8a82e[_0x38dacd(0x334)]['forEach']((_0x12a500,_0x40cbda)=>{const _0x54aac7=_0x38dacd,_0x4568d9=_0x9d1bda['ANeSF'](_0x5f2cc2,_0x12a500,_0x382b91);if(_0x4568d9>0x0)_0x4c3c95[_0x54aac7(0x569)]({'item':_0x23ad43(_0x12a500),'score':_0x4568d9,'index':_0x40cbda});}),_0x3ccbfc[_0x38dacd(0x36d)]((_0x5010fb,_0x67fe67)=>{const _0x3fef15=_0x38dacd;if(_0x382b91[_0x3fef15(0x5f5)](_0x56132a=>_0x5010fb[_0x3fef15(0x147)][_0x3fef15(0x26a)](_0x56132a)))_0x4c3c95[_0x3fef15(0x569)]({'item':_0x5010fb,'score':0x1e,'index':-0x3e8+_0x67fe67});}),_0x4c3c95[_0x38dacd(0x59d)]((_0x57f676,_0xdbbf71)=>_0xdbbf71['score']-_0x57f676[_0x38dacd(0x4b5)]||_0x57f676[_0x38dacd(0x133)]-_0xdbbf71['index']),_0x4997a6['push']({'title':null,'items':_0x4c3c95[_0x38dacd(0x44d)](_0x509706=>_0x509706['item'])});}else{if(_0x10dbb3===_0x25a678[_0x38dacd(0x4be)])_0x4997a6[_0x38dacd(0x569)]({'title':null,'items':_0x3ccbfc});else{if(_0x10dbb3===_0x38dacd(0x334)){const _0x2b7610=_0x355226()[_0x38dacd(0x44d)](_0x153bb1=>{const _0x384651=_0x38dacd;if(_0x153bb1[_0x384651(0x644)]==='game')return _0x3ccbfc[_0x384651(0x426)](_0x18aa15=>_0x18aa15['key']===_0x153bb1['key'])||null;const _0x1f5ca6=_0xe8a82e[_0x384651(0x1ab)][_0x384651(0x21a)](_0x153bb1['text']);return _0x1f5ca6?_0x23ad43(_0x1f5ca6):null;})[_0x38dacd(0x59f)](Boolean);if(_0x2b7610['length'])_0x4997a6['push']({'title':_0x38dacd(0x12b),'items':_0x2b7610});_0x4997a6[_0x38dacd(0x569)]({'title':_0x2b7610['length']?'All\x20emojis':null,'items':[..._0x3ccbfc,..._0xe8a82e['all'][_0x38dacd(0x44d)](_0x23ad43)]});}else _0x4997a6[_0x38dacd(0x569)]({'title':null,'items':(_0xe8a82e[_0x10dbb3]||_0xe8a82e[_0x38dacd(0x334)])[_0x38dacd(0x44d)](_0x23ad43)});}}const _0x2aadc5=document[_0x38dacd(0x5c0)](),_0x3722e2=_0x4997a6[_0x38dacd(0x466)]((_0x2cfcfa,_0x4fcba1)=>_0x2cfcfa+_0x4fcba1[_0x38dacd(0x178)][_0x38dacd(0x3d1)],0x0);if(!_0x3722e2){const _0x1c3698=document[_0x38dacd(0x1a4)](_0x25a678['iBoSy']);_0x1c3698[_0x38dacd(0x48c)]='No\x20matches',_0x1c3698['style']['cssText']='grid-column:1/-1;text-align:center;padding:12px\x206px;font-size:11px;color:'+_0x26578d+';',_0x2aadc5['appendChild'](_0x1c3698);}_0x4997a6[_0x38dacd(0x36d)](_0x51b1b5=>{const _0x6e637e=_0x38dacd;if(_0x51b1b5[_0x6e637e(0x231)]&&_0x51b1b5[_0x6e637e(0x178)][_0x6e637e(0x3d1)])_0x2aadc5[_0x6e637e(0x343)](_0x36289d(_0x51b1b5[_0x6e637e(0x231)]));_0x51b1b5['items'][_0x6e637e(0x36d)](_0x137f78=>{const _0x3da142=_0x6e637e,_0x43d6e9=document['createElement'](_0x3da142(0x370));_0x43d6e9[_0x3da142(0x32e)]=_0x3da142(0x370),_0x43d6e9['className']=_0x9d1bda['mqiCm'],_0x43d6e9[_0x3da142(0x231)]=_0x137f78[_0x3da142(0x585)],_0x43d6e9['style'][_0x3da142(0x13b)]=_0x3da142(0x6d3)+_0x26578d+_0x3da142(0x48a);if(_0x137f78[_0x3da142(0x22a)]){const _0x5052c3=document[_0x3da142(0x1a4)](_0x3da142(0x253));_0x5052c3['className']='mp-chat-emoji',_0x5052c3[_0x3da142(0x43b)][_0x3da142(0x13b)]=_0x9d1bda[_0x3da142(0x5ca)];const _0x2275a0=document[_0x3da142(0x1a4)](_0x3da142(0x407));_0x2275a0[_0x3da142(0x22a)]=_0x137f78['src'],_0x2275a0[_0x3da142(0x57f)]=_0x137f78[_0x3da142(0x585)],_0x2275a0['loading']=_0x3da142(0x47e),_0x2275a0['style'][_0x3da142(0x13b)]=_0x3da142(0x605),_0x5052c3[_0x3da142(0x343)](_0x2275a0),_0x43d6e9[_0x3da142(0x343)](_0x5052c3);}else _0x43d6e9[_0x3da142(0x48c)]=_0x137f78[_0x3da142(0x376)];_0x43d6e9[_0x3da142(0x3bd)]('pointerenter',()=>{const _0x4dd9f2=_0x3da142;_0x43d6e9['style'][_0x4dd9f2(0x3af)]=_0x91c6bf;}),_0x43d6e9[_0x3da142(0x3bd)](_0x3da142(0x55f),()=>{const _0x2de9c1=_0x3da142;_0x43d6e9[_0x2de9c1(0x43b)]['backgroundColor']=_0x2de9c1(0x660);}),_0x43d6e9['__mpChoose']=()=>{const _0x3fe174=_0x3da142,_0x3b335f={'Nrlft':_0x3fe174(0x6c4),'dQtrT':_0x3fe174(0x504),'lpWtU':'none','WuonP':'important','IOIQS':'visibility','tGAAP':_0x3fe174(0x166),'KvWkY':function(_0x2560c6,_0x3031ee){return _0x2560c6===_0x3031ee;}};_0x19ad53(_0x137f78);if(_0x137f78[_0x3fe174(0x644)]===_0x3fe174(0x71f)){const _0x275a09=_0x137f78[_0x3fe174(0x5ef)];if(_0x275a09&&_0x275a09['isConnected']){const _0x1fab06=_0x275a09[_0x3fe174(0x306)]('button,\x20[role=\x22button\x22]')?_0x275a09:_0x275a09[_0x3fe174(0x1dc)](_0x3fe174(0x341))||_0x275a09;_0x1fab06[_0x3fe174(0x593)]();}}else _0x4f94c7(_0x1f7d4e,_0x137f78[_0x3fe174(0x376)]);window['setTimeout'](()=>{const _0xe05b51=_0x3fe174;_0x1f7d4e[_0xe05b51(0x664)]['mpForceClosed']=_0x3b335f['Nrlft'],delete _0x1f7d4e['dataset']['mpLockedLeft'],_0x1f7d4e['style']['setProperty'](_0x3b335f[_0xe05b51(0x6d9)],_0x3b335f[_0xe05b51(0x3b5)],_0x3b335f['WuonP']),_0x1f7d4e[_0xe05b51(0x43b)]['setProperty'](_0x3b335f[_0xe05b51(0x28b)],'hidden',_0xe05b51(0x4ac)),_0x1f7d4e[_0xe05b51(0x43b)][_0xe05b51(0x4c8)](_0x3b335f[_0xe05b51(0x311)],_0xe05b51(0x25f),_0xe05b51(0x4ac));const _0x3d0576=_0x1bbbc7();if(_0x3d0576){if(_0x3b335f[_0xe05b51(0x273)](_0x3d0576[_0xe05b51(0x5d9)]('aria-expanded'),_0x3b335f['Nrlft']))_0x3d0576[_0xe05b51(0x593)]();_0x3d0576['setAttribute']('aria-expanded','false');}_0x44131c();},0x0);},_0x2aadc5[_0x3da142(0x343)](_0x43d6e9);});}),_0xaf41b3['replaceChildren'](_0x2aadc5),_0xaf41b3['style']['gridTemplateColumns']='repeat(6,minmax(0,1fr))',_0xaf41b3[_0x38dacd(0x43b)][_0x38dacd(0x219)]=_0x38dacd(0x25f),_0xaf41b3[_0x38dacd(0x43b)]['gridAutoRows']='min-content',_0xaf41b3[_0x38dacd(0x43b)]['gridAutoFlow']=_0x38dacd(0x672),_0xaf41b3['scrollTop']=0x0;},_0x2784dd=[['all',_0xfa7e77(0x536)],[_0xfa7e77(0x613),_0x25c293[_0xfa7e77(0x284)]],[_0x25c293['evlWy'],_0x25c293['MQxCX']],['food',_0x25c293['qLYeT']],[_0xfa7e77(0x1ef),_0x25c293[_0xfa7e77(0x4fa)]],['flags',_0xfa7e77(0x109)]],_0x5ed1e6=[];_0x2784dd[_0xfa7e77(0x36d)](([_0x3212e5,_0x38deb3],_0x2c9fc1)=>{const _0x3e05b7=_0xfa7e77,_0x3bf8d0=document[_0x3e05b7(0x1a4)]('button');_0x3bf8d0['type']='button',_0x3bf8d0[_0x3e05b7(0x48c)]=_0x38deb3,_0x3bf8d0[_0x3e05b7(0x664)]['catKey']=_0x3212e5,_0x3bf8d0['dataset']['active']=_0x25a678[_0x3e05b7(0x727)](_0x2c9fc1,0x0)?_0x3e05b7(0x6c4):_0x25a678['yHQop'],_0x3bf8d0['style'][_0x3e05b7(0x13b)]=_0x3e05b7(0x4ea)+_0x26578d+_0x3e05b7(0x35f),_0x3bf8d0['addEventListener'](_0x25a678[_0x3e05b7(0x37b)],_0x3c8830=>{const _0x49caa8=_0x3e05b7;_0x3c8830['preventDefault'](),_0x3c8830[_0x49caa8(0x43e)](),_0x10dbb3=_0x3212e5,_0x5ed1e6['forEach'](_0x4a5757=>{const _0x1daf10=_0x49caa8;_0x4a5757[_0x1daf10(0x664)]['active']=_0x4a5757===_0x3bf8d0?_0x1daf10(0x6c4):'false',_0x4a5757[_0x1daf10(0x43b)][_0x1daf10(0x3af)]=_0x4a5757===_0x3bf8d0?_0xd33392:_0x257863;}),_0x44131c();}),_0x5ed1e6[_0x3e05b7(0x569)](_0x3bf8d0),_0x48fe47[_0x3e05b7(0x343)](_0x3bf8d0);}),_0x3ae981['addEventListener']('keydown',_0x463a90=>{const _0x1ba84a=_0xfa7e77;_0x463a90[_0x1ba84a(0x43e)]();}),_0x3ae981[_0xfa7e77(0x3bd)](_0xfa7e77(0x6ec),_0x3e147b=>{const _0x50ffcb=_0xfa7e77;_0x3e147b[_0x50ffcb(0x43e)](),_0x22f295=_0x3ae981[_0x50ffcb(0x5bd)]||'',_0x25a678[_0x50ffcb(0x53f)](_0x44131c);}),_0x15f7c7['addEventListener']('click',_0x15ccfc=>{const _0x2a53fe=_0xfa7e77;_0x15ccfc[_0x2a53fe(0x4ca)](),_0x15ccfc[_0x2a53fe(0x43e)](),_0x22f295='',_0x3ae981[_0x2a53fe(0x5bd)]='',_0x44131c(),_0x3ae981[_0x2a53fe(0x507)]();});const _0x15d4a3=()=>{const _0x2c9b68=_0xfa7e77;_0x1f7d4e['dataset'][_0x2c9b68(0x647)]='all';const _0x9efb40=[_0x2c9b68(0x504),'flex-direction',_0x1f44c6['zRbDG'],'overflow',_0x2c9b68(0x386)];!_0x1f7d4e['dataset']['mpOriginalLayout']&&(_0x1f7d4e['dataset']['mpOriginalLayout']=JSON['stringify'](_0x9efb40[_0x2c9b68(0x44d)](_0x4fb355=>[_0x4fb355,_0x1f7d4e['style']['getPropertyValue'](_0x4fb355),_0x1f7d4e[_0x2c9b68(0x43b)][_0x2c9b68(0x415)](_0x4fb355)])));_0x1f7d4e[_0x2c9b68(0x43b)]['setProperty'](_0x2c9b68(0x504),'flex','important'),_0x1f7d4e[_0x2c9b68(0x43b)][_0x2c9b68(0x4c8)]('flex-direction',_0x2c9b68(0x236),_0x1f44c6['DGErX']),_0x1f7d4e['style'][_0x2c9b68(0x4c8)](_0x1f44c6['zRbDG'],_0x1f44c6['eFnkg'],'important'),_0x1f7d4e['style']['setProperty']('max-height',_0x2c9b68(0x4c9),_0x1f44c6['DGErX']),_0x1f7d4e[_0x2c9b68(0x43b)]['setProperty'](_0x2c9b68(0x642),'hidden',_0x1f44c6[_0x2c9b68(0x510)]),_0x1f7d4e[_0x2c9b68(0x43b)]['setProperty'](_0x2c9b68(0x386),'0',_0x2c9b68(0x4ac)),_0x1cd6dd[_0x2c9b68(0x43b)]['display']='flex',_0x48fe47[_0x2c9b68(0x43b)][_0x2c9b68(0x504)]='flex',_0xaf41b3['style'][_0x2c9b68(0x504)]=_0x2c9b68(0x154);if(_0x1f44c6[_0x2c9b68(0x3d0)](_0xaf41b3[_0x2c9b68(0x3f6)],0x0))_0x44131c();Array[_0x2c9b68(0x3e0)](_0x1f7d4e[_0x2c9b68(0x43c)])[_0x2c9b68(0x36d)](_0x12ae4d=>{const _0x3c06aa=_0x2c9b68;if(_0x12ae4d===_0x1cd6dd||_0x12ae4d===_0x48fe47||_0x12ae4d===_0xaf41b3)return;if(_0x12ae4d instanceof HTMLElement)_0x12ae4d[_0x3c06aa(0x43b)][_0x3c06aa(0x4c8)]('display','none',_0x3c06aa(0x4ac));});},_0x1e0da8=()=>{const _0x1cb3e6=_0xfa7e77;_0x1f7d4e[_0x1cb3e6(0x43b)][_0x1cb3e6(0x6c2)](_0x1cb3e6(0x504)),_0x1f7d4e[_0x1cb3e6(0x43b)][_0x1cb3e6(0x6c2)](_0x1cb3e6(0x603)),_0x1f7d4e[_0x1cb3e6(0x43b)][_0x1cb3e6(0x6c2)]('flex-direction'),_0x1f7d4e[_0x1cb3e6(0x43b)][_0x1cb3e6(0x6c2)](_0x25a678[_0x1cb3e6(0x2a1)]),_0x1f7d4e[_0x1cb3e6(0x43b)][_0x1cb3e6(0x6c2)]('overflow'),_0x1f7d4e['style']['removeProperty'](_0x25a678[_0x1cb3e6(0x61b)]),delete _0x1f7d4e['dataset'][_0x1cb3e6(0x184)];},_0x1bbbc7=()=>{const _0x34fc06=_0xfa7e77,_0x9db632={'rhqym':'mp-emoji-toggle'},_0xd3da85=_0x1f7d4e[_0x34fc06(0x100)](_0x34fc06(0x14a))||document,_0x208ea9=Array[_0x34fc06(0x3e0)](_0xd3da85['querySelectorAll'](_0x1f44c6['mgZot']))['filter'](_0x295f63=>{const _0x44b343=_0x34fc06;if(!(_0x295f63 instanceof HTMLElement)||_0x1f7d4e['contains'](_0x295f63))return![];const _0x312ffc=(_0x295f63['id']||'')[_0x44b343(0x35c)](),_0x158a7f=(_0x295f63['className']||'')['toString']()['toLowerCase'](),_0x3057fa=((_0x295f63['getAttribute']('aria-label')||'')+'\x20'+(_0x295f63['title']||''))['toLowerCase']();return _0x295f63[_0x44b343(0x15c)]['contains'](_0x9db632[_0x44b343(0x32f)])||_0x312ffc['includes'](_0x44b343(0x2eb))||_0x158a7f[_0x44b343(0x26a)]('emoji')||_0x3057fa[_0x44b343(0x26a)](_0x44b343(0x2eb));});return _0x208ea9[_0x34fc06(0x426)](_0x59ceaa=>_0x59ceaa[_0x34fc06(0x5d9)](_0x34fc06(0x192))===_0x34fc06(0x6c4))||_0x208ea9[0x0]||null;},_0x3ef7a9=()=>{const _0x33b8d6=_0xfa7e77;delete _0x1f7d4e[_0x33b8d6(0x664)][_0x33b8d6(0x44a)],_0x1f7d4e['dataset']['mpForceClosed']=_0x33b8d6(0x6c4),_0x25a678['ZRbRO'](_0x15d4a3),_0x1e0da8(),Array['from'](_0x1f7d4e['children'])['forEach'](_0x294335=>{const _0x5e041a=_0x33b8d6;_0x294335 instanceof HTMLElement&&_0x294335!==_0x1bb4b0&&_0x294335[_0x5e041a(0x43b)]['removeProperty'](_0x5e041a(0x504));});const _0x172088=_0x1bbbc7();_0x172088&&_0x172088[_0x33b8d6(0x5d9)](_0x33b8d6(0x192))==='true'&&_0x172088[_0x33b8d6(0x593)](),_0x1f7d4e[_0x33b8d6(0x43b)][_0x33b8d6(0x4c8)]('display',_0x33b8d6(0x25f),_0x33b8d6(0x4ac)),_0x1f7d4e[_0x33b8d6(0x43b)]['setProperty'](_0x33b8d6(0x603),'hidden',_0x25a678['ivaUv']),_0x1f7d4e['style']['setProperty'](_0x33b8d6(0x166),_0x33b8d6(0x25f),'important');},_0x22b423=()=>{const _0x3d27b5=_0xfa7e77,_0xa2489e='5|2|4|3|1|0'[_0x3d27b5(0x430)]('|');let _0x1378dc=0x0;while(!![]){switch(_0xa2489e[_0x1378dc++]){case'0':_0x1e0da8();continue;case'1':_0x1f7d4e[_0x3d27b5(0x43b)][_0x3d27b5(0x6c2)](_0x3d27b5(0x166));continue;case'2':delete _0x1f7d4e['dataset'][_0x3d27b5(0x196)];continue;case'3':_0x1f7d4e[_0x3d27b5(0x43b)][_0x3d27b5(0x6c2)](_0x1f44c6[_0x3d27b5(0x56b)]);continue;case'4':_0x1f7d4e[_0x3d27b5(0x43b)][_0x3d27b5(0x6c2)]('display');continue;case'5':delete _0x1f7d4e[_0x3d27b5(0x664)]['mpLockedLeft'];continue;}break;}},_0x3cb9cb=()=>{const _0x440d17=_0xfa7e77,_0x514879={'DjLfe':_0x1f44c6[_0x440d17(0x510)]},_0x38d5a6=_0x1bbbc7();if(!(_0x38d5a6 instanceof HTMLElement)||_0x38d5a6['dataset'][_0x440d17(0x1e1)])return;_0x38d5a6[_0x440d17(0x664)][_0x440d17(0x1e1)]='true',_0x38d5a6[_0x440d17(0x3bd)](_0x1f44c6[_0x440d17(0x1a7)],_0x297cfb=>{const _0x501ac5=_0x440d17;if(!_0x297cfb['isTrusted'])return;if(_0x290aae)return;_0x57d2c8(),_0x22b423(),_0x1f7d4e[_0x501ac5(0x43b)][_0x501ac5(0x4c8)]('visibility',_0x501ac5(0x595),'important'),_0x1f7d4e[_0x501ac5(0x43b)]['setProperty']('transform',_0x501ac5(0x25f),'important'),_0x1f7d4e[_0x501ac5(0x43b)][_0x501ac5(0x4c8)]('transition','none',_0x514879[_0x501ac5(0x683)]),_0x1f7d4e[_0x501ac5(0x43b)]['setProperty'](_0x501ac5(0x308),_0x501ac5(0x25f),_0x501ac5(0x4ac));},!![]),_0x38d5a6[_0x440d17(0x3bd)](_0x1f44c6['gjSbm'],()=>{const _0x43e537=_0x440d17;window[_0x43e537(0x699)](_0x374702,0x0),requestAnimationFrame(()=>requestAnimationFrame(_0x374702));});};_0x3cb9cb(),_0x1f7d4e['insertBefore'](_0x1cd6dd,_0x1f7d4e[_0xfa7e77(0x5e4)]),_0x1f7d4e[_0xfa7e77(0x4dd)](_0x48fe47,_0x1cd6dd[_0xfa7e77(0x6c5)]),_0x1f7d4e[_0xfa7e77(0x343)](_0xaf41b3),_0x1f7d4e[_0xfa7e77(0x664)]['mpIosEmojiBuilt']=_0xfa7e77(0x6c4),_0x15d4a3();}if(_0x1f7d4e[_0xfa7e77(0x664)]['mpDismissAnywhereBound']!=='true'){_0x1f7d4e['dataset'][_0xfa7e77(0x667)]=_0xfa7e77(0x6c4);const _0x1a5da5=()=>{const _0x3ed68a=_0xfa7e77,_0x3e320a=getComputedStyle(_0x1f7d4e);return _0x3e320a['display']!==_0x3ed68a(0x25f)&&_0x3e320a['visibility']!==_0x3ed68a(0x595)&&_0x3e320a['pointerEvents']!=='none'&&_0x1f7d4e[_0x3ed68a(0x664)]['mpForceClosed']!==_0x1f44c6[_0x3ed68a(0x3a5)]&&_0x1f7d4e[_0x3ed68a(0x664)][_0x3ed68a(0x20e)]===_0x3ed68a(0x6c4)&&_0x339b84(_0x1f7d4e);};document['addEventListener'](_0xfa7e77(0x5d7),()=>{const _0x17b3be=_0xfa7e77;_0x1f7d4e[_0x17b3be(0x664)]['mpWasOpenAtPointerDown']=_0x1a5da5()?_0x1f44c6['ZBPGb']:_0x1f44c6['DeCjV'];},!![]),document['addEventListener'](_0x25c293[_0xfa7e77(0x48f)],_0x459ac2=>{const _0x52ce15=_0xfa7e77,_0x21c633={'SsAoK':'emoji','BFnWC':function(_0x4e4c30,_0x505248){return _0x4e4c30===_0x505248;},'lACGU':_0x1f44c6[_0x52ce15(0x4f0)],'UAwgH':_0x1f44c6[_0x52ce15(0x2df)],'XuTfO':'aria-expanded'};if(_0x1f7d4e[_0x52ce15(0x664)][_0x52ce15(0x173)]!==_0x1f44c6[_0x52ce15(0x3a5)])return;_0x1f7d4e['dataset']['mpWasOpenAtPointerDown']=_0x52ce15(0x145);const _0x4195a6=_0x459ac2['target']instanceof Element?_0x459ac2[_0x52ce15(0x622)]:null,_0x5aea30=Boolean(_0x4195a6&&_0x4195a6[_0x52ce15(0x100)](_0x1f44c6['veQwJ']));if(_0x4195a6&&_0x1f7d4e[_0x52ce15(0x382)](_0x4195a6)&&!_0x5aea30)return;window[_0x52ce15(0x699)](()=>{const _0x695b8a=_0x52ce15;if(_0x21c633[_0x695b8a(0x1d1)](_0x1f7d4e['dataset'][_0x695b8a(0x196)],'true'))return;_0x1f7d4e['dataset']['mpForceClosed']=_0x695b8a(0x6c4),delete _0x1f7d4e[_0x695b8a(0x664)][_0x695b8a(0x44a)],_0x1f7d4e['style'][_0x695b8a(0x4c8)](_0x21c633[_0x695b8a(0x6d8)],'none',_0x695b8a(0x4ac)),_0x1f7d4e[_0x695b8a(0x43b)][_0x695b8a(0x4c8)](_0x695b8a(0x603),_0x695b8a(0x595),_0x695b8a(0x4ac)),_0x1f7d4e[_0x695b8a(0x43b)]['setProperty'](_0x695b8a(0x166),_0x695b8a(0x25f),'important');const _0x45eb42=_0x1f7d4e[_0x695b8a(0x100)](_0x21c633[_0x695b8a(0x635)])||document,_0x58a4f4=Array['from'](_0x45eb42[_0x695b8a(0x5e5)]('.mp-emoji-toggle,\x20button,\x20[role=\x22button\x22]'))['find'](_0x429c85=>{const _0x155ba8=_0x695b8a;if(!(_0x429c85 instanceof HTMLElement)||_0x1f7d4e['contains'](_0x429c85))return![];const _0x480bba=(_0x429c85['id']||'')['toLowerCase'](),_0x2a3817=(_0x429c85[_0x155ba8(0x1b0)]||'')['toString']()['toLowerCase'](),_0x57b3b1=((_0x429c85['getAttribute'](_0x155ba8(0x465))||'')+'\x20'+(_0x429c85['title']||''))[_0x155ba8(0x35c)]();return _0x429c85[_0x155ba8(0x15c)][_0x155ba8(0x382)](_0x155ba8(0x50b))||_0x480bba['includes'](_0x155ba8(0x2eb))||_0x2a3817[_0x155ba8(0x26a)](_0x21c633[_0x155ba8(0x36a)])||_0x57b3b1[_0x155ba8(0x26a)]('emoji');});if(_0x58a4f4){const _0x57789d=Boolean(_0x4195a6&&_0x58a4f4['contains'](_0x4195a6));if(!_0x57789d&&_0x58a4f4[_0x695b8a(0x5d9)]('aria-expanded')===_0x695b8a(0x6c4))_0x58a4f4['click']();_0x58a4f4[_0x695b8a(0x29f)](_0x21c633[_0x695b8a(0x45e)],_0x695b8a(0x145));}},0x0);},!![]);}_0x1f7d4e['dataset'][_0xfa7e77(0x1f1)]=_0xfa7e77(0x6c4);const _0x246bb7=_0x1f7d4e[_0xfa7e77(0x5e5)](_0xfa7e77(0x47f))[_0xfa7e77(0x3d1)],_0x21247e=_0x1f7d4e['querySelector'](_0xfa7e77(0x336));if(_0x21247e&&_0x1f7d4e[_0xfa7e77(0x664)]['mpEmojiTab']===_0x25c293['bFDXY']&&String(_0x246bb7)!==(_0x1f7d4e[_0xfa7e77(0x664)]['mpGameEmojiCount']||'')){const _0x3e6546=_0x1f7d4e['querySelector'](_0x25c293['ENHRf']);if(_0x3e6546)_0x3e6546[_0xfa7e77(0x593)]();}_0x1f7d4e[_0xfa7e77(0x5e5)]('.mp-emoji-heading')[_0xfa7e77(0x36d)](_0x34eac9=>{const _0xe2103b=_0xfa7e77;_0x34eac9 instanceof HTMLElement&&_0x34eac9['style'][_0xe2103b(0x4c8)](_0xe2103b(0x504),_0xe2103b(0x25f),_0x1f44c6['DGErX']);});const _0x529064=Boolean(_0x1f7d4e[_0xfa7e77(0x100)](_0xfa7e77(0x46e))),_0x2465c7=_0x529064?Math[_0xfa7e77(0x5e1)](0x122,window['innerWidth']-0x18):Math[_0xfa7e77(0x5e1)](0x140,_0x25c293['MOAzu'](window['innerWidth'],0x18)),_0x4f6391=_0x529064?Math['min'](0x104,window[_0xfa7e77(0x64b)]-0x30):Math['min'](0x12c,window[_0xfa7e77(0x64b)]-0x20);_0x323333(_0x1f7d4e,_0xfa7e77(0x512),'border-box'),_0x323333(_0x1f7d4e,_0xfa7e77(0x459),Math['max'](0xc8,_0x2465c7)+'px'),_0x25c293[_0xfa7e77(0x511)](_0x323333,_0x1f7d4e,_0xfa7e77(0x54f),Math['max'](0xc8,_0x2465c7)+'px'),_0x323333(_0x1f7d4e,_0xfa7e77(0x2b3),Math[_0xfa7e77(0x105)](0xb4,_0x4f6391)+'px'),_0x323333(_0x1f7d4e,_0xfa7e77(0x2d8),Math['max'](0xb4,_0x4f6391)+'px'),_0x323333(_0x1f7d4e,_0xfa7e77(0x504),_0x25c293[_0xfa7e77(0x12d)]),_0x25c293[_0xfa7e77(0x431)](_0x323333,_0x1f7d4e,'flex-direction',_0xfa7e77(0x236)),_0x323333(_0x1f7d4e,'overflow',_0xfa7e77(0x595)),_0x323333(_0x1f7d4e,_0x25c293[_0xfa7e77(0x10e)],'0'),_0x323333(_0x1f7d4e,'transition',_0x25c293['rhArL']),_0x323333(_0x1f7d4e,_0x25c293[_0xfa7e77(0x2da)],'none'),_0x25c293[_0xfa7e77(0x229)](_0x323333,_0x1f7d4e,'margin-left','0'),_0x323333(_0x1f7d4e,'margin-right','0'),_0x323333(_0x1f7d4e,_0x25c293[_0xfa7e77(0x691)],'none'),_0x323333(_0x1f7d4e,_0xfa7e77(0x67c),_0xfa7e77(0x604)),_0x5c4ecc(_0x1f7d4e);_0x1f7d4e['dataset'][_0xfa7e77(0x196)]!==_0x25c293[_0xfa7e77(0x328)]&&(_0x323333(_0x1f7d4e,_0x25c293[_0xfa7e77(0x12e)],_0x25c293['tRPZJ']),!window['__MP_EMOJI_BANNER_SHOWN__']&&_0x25c293['sRqcR'](_0x1c6a85,_0x1f7d4e)&&requestAnimationFrame(()=>{_0x1c6a85(_0x1f7d4e)&&_0x339b84(_0x1f7d4e)&&_0x31d4f6(_0x1f7d4e,'__MP_EMOJI_BANNER_SHOWN__');}));const _0x47bcce=!![];_0x1f7d4e[_0xfa7e77(0x664)]['mpEmojiTab']='all',_0x1f7d4e[_0xfa7e77(0x5e5)](_0xfa7e77(0x6d0))['forEach'](_0x23b9ae=>_0x23b9ae['remove']()),_0x1bca65(_0x1f7d4e,!![]),Array[_0xfa7e77(0x3e0)](_0x1f7d4e['children'])[_0xfa7e77(0x36d)](_0x50aa79=>{const _0x1060b4=_0xfa7e77;if(!(_0x50aa79 instanceof HTMLElement))return;if(_0x50aa79===_0x1cd6dd||_0x50aa79===_0x48fe47||_0x50aa79===_0xaf41b3)return;_0x25a678[_0x1060b4(0x4c6)](_0x323333,_0x50aa79,'display','none');}),_0x323333(_0x1f7d4e,'background',_0x5337d0),_0x25c293[_0xfa7e77(0x148)](_0x323333,_0x1f7d4e,_0xfa7e77(0x1a2),_0x5337d0),_0x323333(_0x1f7d4e,_0xfa7e77(0x352),_0x26578d);_0x1cd6dd&&(_0x1cd6dd[_0xfa7e77(0x43b)]['color']=_0x26578d,_0x1cd6dd['style'][_0xfa7e77(0x504)]=_0x47bcce?_0xfa7e77(0x42e):_0xfa7e77(0x25f),_0x1cd6dd[_0xfa7e77(0x43b)][_0xfa7e77(0x2e8)]=_0xfa7e77(0x645),_0x1cd6dd['style'][_0xfa7e77(0x33f)]='6px',_0x1cd6dd['style'][_0xfa7e77(0x62b)]=_0x25c293[_0xfa7e77(0x46a)],_0x1cd6dd[_0xfa7e77(0x43b)]['background']=_0x153bea,_0x1cd6dd[_0xfa7e77(0x43b)][_0xfa7e77(0x498)]='1px\x20solid\x20'+_0x25c293[_0xfa7e77(0x4d7)](_0x439ca6));if(_0x3ae981){if(_0x3ae981['placeholder']!==_0xfa7e77(0x535))_0x3ae981['placeholder']=_0xfa7e77(0x535);if(_0x3ae981['getAttribute']('aria-label')!=='Search...')_0x3ae981['setAttribute']('aria-label',_0xfa7e77(0x535));_0x323333(_0x3ae981,_0x25c293['HQWSG'],'1'),_0x323333(_0x3ae981,'min-width','0'),_0x323333(_0x3ae981,'padding',_0x25c293[_0xfa7e77(0x329)]),_0x323333(_0x3ae981,_0xfa7e77(0x23a),_0xfa7e77(0x637)),_0x323333(_0x3ae981,_0xfa7e77(0x724),_0xfa7e77(0x338)),_0x323333(_0x3ae981,_0xfa7e77(0x658),_0xfa7e77(0x381)+_0x439ca6()),_0x323333(_0x3ae981,_0xfa7e77(0x41c),_0x257863),_0x323333(_0x3ae981,_0x25c293[_0xfa7e77(0x1e9)],_0x257863),_0x323333(_0x3ae981,_0x25c293[_0xfa7e77(0x1b5)],_0x26578d),_0x323333(_0x3ae981,'-webkit-text-fill-color',_0x26578d),_0x25c293['zQuSk'](_0x323333,_0x3ae981,_0x25c293['EBCJN'],_0x26578d),_0x323333(_0x3ae981,_0xfa7e77(0x6f5),_0xfa7e77(0x25f)),_0x323333(_0x3ae981,'box-shadow','none');}if(_0x15f7c7){const _0x54961e=_0xfa7e77(0x577)+_0x439ca6()+_0xfa7e77(0x3fa)+_0x257863+';color:'+_0x26578d+';cursor:pointer;box-shadow:none;',_0x693e75=document[_0xfa7e77(0x1a4)]('span')[_0xfa7e77(0x43b)];_0x693e75[_0xfa7e77(0x13b)]=_0x54961e;if(_0x15f7c7['style'][_0xfa7e77(0x13b)]!==_0x693e75['cssText'])_0x15f7c7['style'][_0xfa7e77(0x13b)]=_0x54961e;}Array[_0xfa7e77(0x3e0)](_0x1f7d4e[_0xfa7e77(0x43c)])[_0xfa7e77(0x36d)](_0x2907e0=>{const _0x36a1e4=_0xfa7e77;if(!_0x25a678[_0x36a1e4(0x56d)](_0x2907e0,HTMLElement))return;if(_0x2907e0===_0x1cd6dd||_0x2907e0===_0x48fe47||_0x2907e0===_0xaf41b3)return;!_0x47bcce&&(_0x2907e0[_0x36a1e4(0x43b)]['removeProperty'](_0x36a1e4(0x146)),_0x2907e0['style'][_0x36a1e4(0x6c2)]('margin-right'),_0x2907e0[_0x36a1e4(0x43b)][_0x36a1e4(0x6c2)](_0x36a1e4(0x70d)),_0x2907e0['style'][_0x36a1e4(0x6c2)]('transform'),_0x323333(_0x2907e0,_0x25a678['pOwzL'],_0x36a1e4(0x6aa)),_0x323333(_0x2907e0,'box-sizing',_0x36a1e4(0x485)));}),_0x25c293[_0xfa7e77(0x5da)](_0x323333,_0x1f7d4e,_0xfa7e77(0x146),'0'),_0x25c293[_0xfa7e77(0x297)](_0x323333,_0x1f7d4e,_0xfa7e77(0x1bb),'0'),_0x323333(_0x1f7d4e,_0x25c293['peLJh'],_0x25c293[_0xfa7e77(0x128)]),_0x1f7d4e[_0xfa7e77(0x5e5)](_0xfa7e77(0x701))[_0xfa7e77(0x36d)](_0x27e639=>{const _0x5cb688=_0xfa7e77;if(!_0x1f44c6[_0x5cb688(0x298)](_0x27e639,HTMLElement))return;if(_0x27e639[_0x5cb688(0x15c)][_0x5cb688(0x382)](_0x5cb688(0x210)))return;if(_0x27e639[_0x5cb688(0x100)]('.mp-emoji-search-wrap,\x20.mp-emoji-cat-bar'))return;const _0x45a637=(_0x27e639['textContent']||'')[_0x5cb688(0x1f0)]();if(!_0x45a637)return;const _0x3d9dd4=_0x27e639[_0x5cb688(0x15c)]['contains'](_0x5cb688(0x152))||_0x1f44c6[_0x5cb688(0x143)](Boolean,_0x27e639[_0x5cb688(0x100)](_0x5cb688(0x336)))||/\p{Emoji}/u[_0x5cb688(0x2dc)](_0x45a637);_0x3d9dd4&&(_0x323333(_0x27e639,_0x5cb688(0x41c),_0x1f44c6[_0x5cb688(0x2ae)]),_0x323333(_0x27e639,_0x5cb688(0x1a2),_0x5cb688(0x660)),_0x323333(_0x27e639,_0x5cb688(0x546),_0x5cb688(0x25f)),_0x323333(_0x27e639,_0x5cb688(0x658),_0x5cb688(0x25f)),_0x323333(_0x27e639,_0x5cb688(0x6f5),_0x5cb688(0x25f)),_0x1f44c6[_0x5cb688(0x482)](_0x323333,_0x27e639,_0x5cb688(0x60c),'none'),_0x27e639[_0x5cb688(0x29f)](_0x1f44c6[_0x5cb688(0x149)],''));}),_0x48fe47&&(_0x48fe47[_0xfa7e77(0x43b)]['color']=_0x26578d,_0x48fe47[_0xfa7e77(0x43b)][_0xfa7e77(0x504)]=_0x47bcce?_0xfa7e77(0x42e):'none',_0x48fe47[_0xfa7e77(0x43b)]['flexWrap']=_0xfa7e77(0x17e),_0x48fe47[_0xfa7e77(0x43b)][_0xfa7e77(0x33f)]='4px',_0x48fe47[_0xfa7e77(0x43b)]['padding']=_0xfa7e77(0x26d),_0x48fe47['style'][_0xfa7e77(0x41c)]=_0x153bea,_0x48fe47[_0xfa7e77(0x43b)][_0xfa7e77(0x498)]='1px\x20solid\x20'+_0x439ca6(),_0x48fe47[_0xfa7e77(0x5e5)](_0xfa7e77(0x370))['forEach'](_0x4846a6=>{const _0x20376b=_0xfa7e77,_0x5c88d9=_0x1f44c6[_0x20376b(0x1f2)](_0x4846a6['dataset']['active'],'true');_0x4846a6['style']['backgroundColor']=_0x5c88d9?_0xd33392:_0x257863,_0x4846a6[_0x20376b(0x43b)]['color']=_0x26578d,_0x4846a6['style'][_0x20376b(0x658)]=_0x20376b(0x381)+_0x439ca6(),_0x4846a6[_0x20376b(0x43b)]['borderRadius']='6px';})),_0xaf41b3&&(_0xaf41b3[_0xfa7e77(0x43b)][_0xfa7e77(0x4c8)](_0xfa7e77(0x504),_0xfa7e77(0x154),_0xfa7e77(0x4ac)),_0xaf41b3['style'][_0xfa7e77(0x6bd)]='repeat(6,minmax(0,1fr))',_0xaf41b3[_0xfa7e77(0x43b)][_0xfa7e77(0x219)]=_0xfa7e77(0x25f),_0xaf41b3['style']['gridAutoRows']='min-content',_0xaf41b3[_0xfa7e77(0x43b)]['gridAutoFlow']=_0x25c293[_0xfa7e77(0x2ea)],_0xaf41b3['style']['flex']=_0xfa7e77(0x704),_0xaf41b3['style']['minHeight']='0',_0xaf41b3['style']['gap']=_0xfa7e77(0x6bb),_0xaf41b3[_0xfa7e77(0x43b)]['padding']=_0x25c293[_0xfa7e77(0x3d2)],_0xaf41b3['style'][_0xfa7e77(0x646)]=_0x25c293[_0xfa7e77(0x300)],_0xaf41b3[_0xfa7e77(0x43b)][_0xfa7e77(0x2b3)]=_0xfa7e77(0x6aa),_0xaf41b3['style']['overflowY']='auto',_0xaf41b3['style'][_0xfa7e77(0x720)]=_0xfa7e77(0x5fd),_0xaf41b3[_0xfa7e77(0x43b)][_0xfa7e77(0x41c)]=_0x153bea);});},_0x486193=()=>{const _0xb46d31=_0x54b7d9,_0xf8e96d=document['querySelector']('#player-hud-card\x20>\x20.mp-nav-count');if(!(_0xf8e96d instanceof HTMLElement))return;const _0x417b5f=_0x324afc[_0xb46d31(0x6ff)](_0x5d49c6)?_0x324afc['GzvPe']:_0x2a6b01();_0x324afc[_0xb46d31(0x384)](_0x323333,_0xf8e96d,_0xb46d31(0x2ba),_0xb46d31(0x388)),_0x323333(_0xf8e96d,'border-width',_0x324afc['hvCqW']),_0x323333(_0xf8e96d,_0xb46d31(0x1a8),_0x417b5f),_0x323333(_0xf8e96d,'color','#FFFFFF'),_0x323333(_0xf8e96d,_0xb46d31(0x4b6),'#FFFFFF'),_0x324afc['ZPGae'](_0x323333,_0xf8e96d,'text-shadow',_0xb46d31(0x25f));},_0x173e04=()=>{const _0x22b567=_0x54b7d9,_0x5805d7=document['getElementById'](_0x22b567(0x5d5)),_0x54ea39=document[_0x22b567(0x4e1)](_0x324afc['HIXDo']);if(!_0x5805d7||!_0x54ea39)return;const _0x1eb1dd=_0x5805d7[_0x22b567(0x661)]();if(!_0x1eb1dd[_0x22b567(0x459)]||!_0x1eb1dd['height'])return;const _0x35f5f1=0x8;_0x323333(_0x54ea39,'position',_0x22b567(0x40e)),_0x323333(_0x54ea39,_0x324afc[_0x22b567(0x4a7)],Math[_0x22b567(0x468)](_0x1eb1dd[_0x22b567(0x67c)]+_0x35f5f1)+'px'),_0x323333(_0x54ea39,_0x324afc[_0x22b567(0x179)],Math[_0x22b567(0x468)](_0x1eb1dd['top'])+'px'),_0x323333(_0x54ea39,'right','auto'),_0x323333(_0x54ea39,_0x22b567(0x195),_0x22b567(0x604)),_0x323333(_0x54ea39,'margin','0'),_0x323333(_0x54ea39,_0x22b567(0x406),_0x22b567(0x25f)),_0x323333(_0x54ea39,_0x324afc[_0x22b567(0x290)],'1000');},_0x887ba0=[_0x54b7d9(0x654),_0x324afc['AnXCE'],'#'+_0x370e64,'#'+_0xce46fb,'#'+_0x597454,'#'+_0x42e76b,_0x54b7d9(0xfb),_0x54b7d9(0x5e0),_0x54b7d9(0x330),'#currency-hud',_0x324afc[_0x54b7d9(0x131)],_0x54b7d9(0x728),'#corner-tools',_0x54b7d9(0x4e6),_0x54b7d9(0x443),'#places-panel','#mailbox-button',_0x54b7d9(0x42d),_0x54b7d9(0x2ef),'#my-rooms-button',_0x54b7d9(0x335),'#edit-bar','#edit-items',_0x54b7d9(0x194),'#edit-bar-title',_0x324afc['PcZOZ'],'#pad-remove-item',_0x54b7d9(0x4c2),_0x54b7d9(0x5c9),'#pad-spawn-hint',_0x54b7d9(0x5ff),_0x54b7d9(0x118),'#hud-xp-fill',_0x54b7d9(0x620),_0x54b7d9(0x551),_0x324afc[_0x54b7d9(0x703)],_0x54b7d9(0x19d),_0x324afc[_0x54b7d9(0x180)],_0x54b7d9(0x6de),_0x54b7d9(0x653),'.mp-emoji-panel',_0x54b7d9(0x3a7),_0x324afc[_0x54b7d9(0x61a)],'[data-mp-locked-notice]'][_0x54b7d9(0x6ae)](',\x20'),_0x2b80fe=_0x54b7d9(0x136);let _0x3fde47=new WeakMap(),_0x2c386c=new Set(),_0xe45003=0x0,_0x4f71b9=null;const _0x439c8f=new WeakSet(),_0x278fda=new WeakSet(),_0x144568=()=>{const _0xbba19=_0x54b7d9;if(!_0x4f71b9){if(_0x25c293['iXIDo'](typeof _0x170152,'function'))return;_0x4f71b9=new MutationObserver(_0x170152);}const _0x51e9f6=Array[_0xbba19(0x3e0)](document['querySelectorAll'](_0x887ba0));_0x51e9f6['forEach'](_0x34fa15=>{const _0x58b280=_0xbba19;for(let _0x584242=_0x34fa15[_0x58b280(0x3a9)];_0x584242;_0x584242=_0x584242['parentElement']){if(_0x278fda['has'](_0x584242)||_0x439c8f['has'](_0x584242))continue;_0x278fda['add'](_0x584242),_0x4f71b9[_0x58b280(0x394)](_0x584242,{'attributes':!![],'attributeFilter':[_0x58b280(0x43b)]});}}),_0x51e9f6[_0xbba19(0x36d)](_0x11b84a=>{const _0x182430=_0xbba19;if(_0x439c8f['has'](_0x11b84a))return;_0x439c8f['add'](_0x11b84a),_0x4f71b9[_0x182430(0x394)](_0x11b84a,{'attributes':!![],'subtree':!![],'attributeFilter':[_0x182430(0x43b)]});});},_0x52ab4a=()=>{const _0x3a1b82=_0x54b7d9;_0x3fde47=new WeakMap(),_0x275fba=new WeakMap(),_0x2c386c=new Set(),document[_0x3a1b82(0x5e5)](_0x887ba0)[_0x3a1b82(0x36d)](_0x15aff0=>{const _0x1bf975=_0x3a1b82;for(let _0x139283=_0x15aff0[_0x1bf975(0x3a9)];_0x139283&&!_0x2c386c[_0x1bf975(0x5a7)](_0x139283);_0x139283=_0x139283[_0x1bf975(0x3a9)])_0x2c386c[_0x1bf975(0x225)](_0x139283);}),_0xe45003=performance[_0x3a1b82(0x312)]();if(_0x4f71b9)_0x144568();},_0x363d02=_0x1b61b5=>{const _0x2b6f1e=_0x54b7d9;let _0x5ec39c=_0x3fde47[_0x2b6f1e(0x21a)](_0x1b61b5);return _0x5ec39c===undefined&&(_0x5ec39c=_0x2c386c[_0x2b6f1e(0x5a7)](_0x1b61b5)||Boolean(_0x1b61b5[_0x2b6f1e(0x100)](_0x887ba0)),_0x3fde47[_0x2b6f1e(0x2d9)](_0x1b61b5,_0x5ec39c)),_0x5ec39c;};let _0x275fba=new WeakMap();const _0x1c4c96=_0x58a67c=>{const _0x4c0eef=_0x54b7d9;let _0x40e100=_0x275fba[_0x4c0eef(0x21a)](_0x58a67c);return _0x40e100===undefined&&(_0x40e100=Boolean(_0x58a67c[_0x4c0eef(0x100)](_0x887ba0)),_0x275fba['set'](_0x58a67c,_0x40e100)),_0x40e100;};let _0x42f4c0=new WeakMap();const _0x135d79=_0x5f2948=>{const _0x4d69d7=_0x54b7d9;let _0x23046b=_0x42f4c0[_0x4d69d7(0x21a)](_0x5f2948);return _0x23046b===undefined&&(_0x23046b=_0x5f2948[_0x4d69d7(0x306)](_0x476bf6),_0x42f4c0['set'](_0x5f2948,_0x23046b)),_0x23046b;},_0x9c7757=(_0xac5156={})=>{const _0x4d9532=_0x54b7d9;if(_0x270d15)return;_0x270d15=!![],_0x1faa8b=performance['now']();try{_0x1c555f();performance[_0x4d9532(0x312)]()-_0xe45003>0x1f4&&(_0x52ab4a(),_0x42f4c0=new WeakMap());_0x110400(),_0x324afc['uEqsd'](_0x220a1b);const _0x13a23d=!_0x2f5294;_0x324afc['FyGDB'](_0x1c555f);if(_0x438a9a())_0x1b1eb0();_0x324afc[_0x4d9532(0x53e)](_0x43d80f),_0x324afc[_0x4d9532(0x23e)](_0x577d37),_0x10d980(),_0x396508(),_0x575604(),_0x324afc[_0x4d9532(0x4fd)](_0x55d401),_0x49928f(),_0x32408d(),_0x2f5f74(_0xac5156),_0x374702(),_0x324afc['FyGDB'](_0x193c39),_0x173e04(),_0x486193(),_0x13a23d&&(_0x2f5294=!![],_0x454b45());}finally{_0x270d15=![];}};if(_0x37e266!=='left'&&_0x37e266!==_0x54b7d9(0x195))_0x37e266=_0x54b7d9(0x70d);_0x504e55(),_0x324afc['vTXQH'](_0x9c7757,{'measureCards':!![]});let _0x3fee1f=null,_0x18c855=null,_0x4e4766={};const _0xa2f560=(_0x2947ed={},_0x361ab1=0x50,_0x172778=![])=>{const _0x869356=_0x54b7d9,_0x31fce6={'ruWIB':function(_0x19fc70,_0x3d2c79){const _0x37ba51=_hxa_0x4324;return _0x324afc[_0x37ba51(0x68a)](_0x19fc70,_0x3d2c79);}};if(_0x270d15)return;_0x4e4766={'measureCards':Boolean(_0x4e4766[_0x869356(0x350)]||_0x2947ed['measureCards'])};const _0xa7f5d6=performance['now']();!_0x18c855&&(_0x375e36=_0xa7f5d6,_0x30e13c=_0x324afc['gSZmo'](_0x172778,_0x869356(0x33e)));if(_0x172778===_0x869356(0x33e)&&_0x18c855&&!_0x30e13c)return;if(_0x172778!=='quiet')_0x30e13c=![];let _0x1de766=_0x324afc['JIgng'](_0xa7f5d6,_0x361ab1);_0x172778===!![]&&(_0x1de766=Math[_0x869356(0x105)](_0x1de766,_0x1faa8b+0xfa),_0x1de766=Math['min'](_0x1de766,_0x375e36+0x3e8));if(_0x18c855)clearTimeout(_0x18c855);_0x18c855=setTimeout(()=>{const _0x1a2588=_0x869356;_0x18c855=null;if(_0x3fee1f!==null)return;_0x3fee1f=_0x25c293[_0x1a2588(0x3b9)](requestAnimationFrame,()=>{_0x3fee1f=null;const _0x3031e2=_0x4e4766;_0x4e4766={},_0x31fce6['ruWIB'](_0x9c7757,_0x3031e2);});},Math[_0x869356(0x105)](0x0,_0x1de766-_0xa7f5d6));};let _0x529a33=null;window['addEventListener'](_0x54b7d9(0x5aa),()=>{_0x529a33===null&&(_0x529a33=requestAnimationFrame(()=>{_0x529a33=null,_0x374702();})),_0x33011b={'width':0x45,'height':0x2b},_0xd81c81={'width':0x0,'height':0x0},_0x4d82b8=!![],_0xa2f560({'measureCards':!![]},0x64);}),window['addEventListener'](_0x54b7d9(0x14c),()=>{const _0x4a3573=_0x54b7d9,_0x47ed6e=document['getElementById'](_0x248038),_0x4c5f48=document[_0x4a3573(0x4e1)](_0xce46fb);_0x270e00&&!_0x5089eb&&_0x47ed6e&&_0x4c5f48&&_0x5db444(_0x47ed6e,_0x4c5f48),_0x193c39();},{'capture':!![],'passive':!![]}),document['addEventListener']('fullscreenchange',()=>{_0x4d82b8=!![],_0xa2f560({'measureCards':!![]},0x32);});const _0x1e6584=_0x1e9db1=>{if(_0x1e9db1===_0x5089eb)return;_0x5089eb=_0x1e9db1;if(_0x5089eb)_0x326ecd=_0x270e00,_0x270e00=![];else _0x326ecd&&(_0x270e00=!![],_0x326ecd=![]);_0x9c7757({'force':!![]});};window[_0x54b7d9(0x3bd)](_0x54b7d9(0x1c5),_0x2c97c4=>{const _0x178d6f=_0x54b7d9;if(_0x324afc[_0x178d6f(0x68e)](_0x2c97c4['key'],_0x324afc[_0x178d6f(0x6bc)]))return;const _0x19f687=document['activeElement']&&document['activeElement']['tagName'];if(_0x324afc[_0x178d6f(0x405)](_0x19f687,_0x178d6f(0x5a9))||_0x19f687===_0x178d6f(0x62f)||_0x19f687===_0x178d6f(0x2bd))return;if(_0x45ebd8()===null){_0x1e6584(!_0x5089eb);return;}const _0x1c1535=()=>{const _0x596e8a=_0x45ebd8();if(_0x596e8a!==null)_0x1e6584(_0x596e8a);};[0x0,0x3c,0xb4,0x190,0x320][_0x178d6f(0x36d)](_0x3ffe1e=>window['setTimeout'](_0x1c1535,_0x3ffe1e));},!![]);let _0x117994=null;const _0x15c25f=new Set(),_0x28630d=new Set(),_0xc86485=_0x5c9ca7=>{const _0x16d1e9=_0x54b7d9;if(!(_0x5c9ca7 instanceof Element))return null;const _0x5b7225=_0x5c9ca7['matches'](_0x16d1e9(0x6b2))?_0x5c9ca7:_0x5c9ca7[_0x16d1e9(0x100)](_0x324afc['NeeOU']);if(!_0x5b7225||_0x47cbad(_0x5b7225))return null;return Array['from'](_0x5b7225[_0x16d1e9(0x43c)])['some'](_0x2efedf=>_0x2efedf['matches'](_0x16d1e9(0x12c)))?_0x5b7225:null;},_0x29e80e=_0x3766ef=>{const _0x4f3fdd=_0x54b7d9;if(!(_0x3766ef instanceof Element))return null;const _0x192c43=_0x3766ef['matches'](_0x4f3fdd(0x494))?_0x3766ef:_0x3766ef[_0x4f3fdd(0x100)](_0x25c293[_0x4f3fdd(0x2bb)]);return _0x192c43&&!_0x47cbad(_0x192c43)?_0x192c43:null;},_0x216e01=()=>{const _0x296bc8=_0x54b7d9,_0x25b30c={'mhnIu':function(_0x2eae44){return _0x2eae44();}};if(_0x324afc[_0x296bc8(0x68e)](_0x117994,null))return;_0x117994=_0x324afc['bLvzj'](requestAnimationFrame,()=>{const _0x249cdd=_0x296bc8;_0x117994=null;if(_0x270d15){_0x25b30c[_0x249cdd(0x18b)](_0x216e01);return;}const _0x52a868=Array['from'](_0x15c25f),_0x14a1fa=Array[_0x249cdd(0x3e0)](_0x28630d);_0x15c25f['clear'](),_0x28630d[_0x249cdd(0x1b7)](),_0x270d15=!![];try{_0x52a868['forEach'](_0x434a8d=>{const _0x1458a1=_0x249cdd;if(!_0x434a8d[_0x1458a1(0x4bb)])return;_0x575604(_0x434a8d),_0x32408d(_0x434a8d);}),_0x14a1fa['forEach'](_0x360d75=>{if(_0x360d75['isConnected'])_0x32408d(null,_0x360d75);});if(_0x14a1fa['some'](_0x2dbe94=>_0x2dbe94['isConnected']))_0x396508();}finally{_0x270d15=![];}if(_0x15c25f['size']||_0x28630d['size'])_0x216e01();});},_0x3f03cc=_0x3da186=>{const _0xc14acd=_0x54b7d9;if(!_0x3da186||!_0x3da186[_0xc14acd(0x4bb)])return;_0x15c25f[_0xc14acd(0x225)](_0x3da186),_0x216e01();},_0x220a95=_0xb8f6ea=>{const _0x414ff5=_0x54b7d9;if(!_0xb8f6ea||!_0xb8f6ea[_0x414ff5(0x4bb)])return;_0x28630d['add'](_0xb8f6ea),_0x324afc[_0x414ff5(0x4cc)](_0x216e01);},_0x170152=_0x2e4cfb=>{const _0x161b9d=_0x54b7d9;if(_0x25c293[_0x161b9d(0x5b9)](performance[_0x161b9d(0x312)]()-_0xe45003,0x7d0))_0x52ab4a();for(const _0x36bf4e of _0x2e4cfb){if(_0x36bf4e[_0x161b9d(0x32e)]==='childList'){let _0x160e4a=![];for(const _0x251ddb of _0x36bf4e[_0x161b9d(0x717)]){if(_0x251ddb instanceof Element)_0x3b1625(_0x251ddb),_0xadbaa7(_0x251ddb);else{if(_0x251ddb['nodeType']===0x3)_0x160e4a=!![];}}if(_0x160e4a&&_0x25c293[_0x161b9d(0x5ea)](_0x36bf4e[_0x161b9d(0x622)],Element))_0xadbaa7(_0x36bf4e[_0x161b9d(0x622)],!![]);}else _0x36bf4e['type']===_0x161b9d(0x373)&&_0x36bf4e[_0x161b9d(0x2c2)]!==_0x161b9d(0x43b)&&_0x36bf4e[_0x161b9d(0x2c2)]!==_0x161b9d(0x595)&&_0x36bf4e[_0x161b9d(0x2c2)]!==_0x161b9d(0x6cb)&&_0x5ae107(_0x36bf4e[_0x161b9d(0x622)]);}if(_0x270d15)return;let _0x54a6db=![],_0x2c1331=![],_0x441dd5=![],_0x41f796=![],_0x20c667=![];for(const _0x267069 of _0x2e4cfb){const _0x5af3ba=_0x267069[_0x161b9d(0x622)]instanceof Element?_0x267069[_0x161b9d(0x622)]:_0x267069[_0x161b9d(0x622)]['parentElement'];if(!_0x5af3ba)continue;if(_0x25c293['uQJwY'](_0x267069[_0x161b9d(0x32e)],_0x161b9d(0x1a1))){const _0xd32347=[..._0x267069['addedNodes'],..._0x267069[_0x161b9d(0x49d)]];if(!_0xd32347[_0x161b9d(0x15b)](_0x1317eb=>_0x1317eb['nodeType']===0x1)&&_0x5af3ba[_0x161b9d(0x100)](_0x2b80fe))continue;if(!_0x5af3ba[_0x161b9d(0x100)](_0x161b9d(0x6e6))&&!_0x25c293['oKXmF'](_0x1c4c96,_0x5af3ba)){const _0x5ccebf=_0xd32347['filter'](_0x5624c8=>_0x5624c8[_0x161b9d(0x1b8)]===0x1),_0x3dfb3d=_0x5ccebf[_0x161b9d(0x15b)](_0x149041=>_0x149041[_0x161b9d(0x306)](_0x887ba0)||_0x149041[_0x161b9d(0x1dc)](_0x887ba0));if(!_0x3dfb3d){let _0x2d6725=_0x5ccebf['length']>0x0;_0x267069[_0x161b9d(0x717)]['forEach'](_0x4432fb=>{const _0xbb6cde=_0x161b9d,_0x5b9f2a={'rXzwA':function(_0x238e51,_0x2f2c73){return _0x238e51(_0x2f2c73);}};if(_0x4432fb[_0xbb6cde(0x1b8)]!==0x1)return;const _0xc9448=_0x4432fb['matches'](_0xbb6cde(0x6b2))?[_0x4432fb]:Array[_0xbb6cde(0x3e0)](_0x4432fb[_0xbb6cde(0x5e5)]('.mp-bubble.mp-message-stack'));if(_0xc9448[_0xbb6cde(0x3d1)])_0x20c667=!![],_0xc9448[_0xbb6cde(0x36d)](_0x4b0bb6=>{const _0x549579=_0xbb6cde,_0x2187b8=_0x5b9f2a[_0x549579(0x64f)](_0xc86485,_0x4b0bb6);if(_0x2187b8)_0x5b9f2a['rXzwA'](_0x3f03cc,_0x2187b8);});else _0x2d6725=![];}),_0x267069[_0x161b9d(0x49d)][_0x161b9d(0x36d)](_0x374f64=>{const _0x1b2d43=_0x161b9d;if(_0x374f64['nodeType']===0x1&&!(_0x374f64[_0x1b2d43(0x306)](_0x25c293[_0x1b2d43(0x65b)])||_0x374f64[_0x1b2d43(0x1dc)](_0x1b2d43(0x6e6))))_0x2d6725=![];});if(!_0x2d6725)_0x2c1331=!![];continue;}}}if(_0x267069[_0x161b9d(0x32e)]===_0x25c293['JBWAL']&&_0x25c293[_0x161b9d(0x1de)](_0x267069['attributeName'],'class')&&!_0x363d02(_0x5af3ba)&&!_0x5af3ba[_0x161b9d(0x100)](_0x161b9d(0x6e6))){if(_0x135d79(_0x5af3ba))_0x21e80d(_0x5af3ba);_0x2c1331=!![];continue;}_0x267069['type']==='attributes'&&(_0x267069['attributeName']===_0x161b9d(0x43b)||_0x267069[_0x161b9d(0x2c2)]===_0x25c293[_0x161b9d(0x64c)])&&_0x5af3ba[_0x161b9d(0x306)]('#mp-emoji-picker,\x20.mp-emoji-picker,\x20.mp-emoji-panel,\x20.emoji-picker,\x20.emoji-panel')&&(_0x25c293['iXIDo'](_0x5af3ba['dataset']['mpFirstCenterPass'],_0x25c293['nnrQd'])||_0x267069[_0x161b9d(0x2c2)]==='class'&&_0x5af3ba[_0x161b9d(0x664)][_0x161b9d(0x20e)]===_0x161b9d(0x6c4)||_0x5af3ba[_0x161b9d(0x664)]['mpUserOpened']==='true'&&_0x5af3ba['dataset'][_0x161b9d(0x196)]!==_0x161b9d(0x6c4)&&_0x5af3ba['dataset'][_0x161b9d(0x4b0)]!==undefined&&(_0x5af3ba[_0x161b9d(0x43b)]['getPropertyValue'](_0x161b9d(0x70d))!==_0x5af3ba[_0x161b9d(0x664)][_0x161b9d(0x4b0)]||_0x5af3ba[_0x161b9d(0x43b)][_0x161b9d(0x6dd)]('top')!==_0x5af3ba['dataset']['mpPlacedTop']))&&(_0x5af3ba['dataset']['mpFirstCenterPass']=_0x25c293['nnrQd'],_0x41f796=!![]);if(_0x267069[_0x161b9d(0x32e)]===_0x161b9d(0x373)&&_0x267069[_0x161b9d(0x2c2)]===_0x25c293[_0x161b9d(0x277)]&&_0x5af3ba['closest'](_0x248d8d))continue;const _0x4df876=_0x29e80e(_0x5af3ba),_0x546a18=_0x5af3ba['id']===_0x370e64||_0x25c293['wtCQr'](_0x5af3ba['id'],_0xce46fb)||_0x5af3ba['id']===_0x597454||_0x25c293[_0x161b9d(0x2b5)](_0x5af3ba['id'],_0x42e76b)||_0x5af3ba['id']===_0x161b9d(0x3ac)||_0x5af3ba[_0x161b9d(0x100)]('#'+_0x597454+_0x161b9d(0x1bf)+_0x42e76b+_0x161b9d(0x641)+_0x370e64+_0x161b9d(0x1bf)+_0xce46fb)||_0x5af3ba['id']===_0x161b9d(0x34a)&&_0x5af3ba['dataset']?.['mpIsDragging']===_0x161b9d(0x6c4);if(_0x546a18)continue;if(_0x267069['type']===_0x161b9d(0x373)&&_0x267069[_0x161b9d(0x2c2)]==='style'){const _0x307b1c=_0xc86485(_0x5af3ba);if(_0x307b1c||_0x4df876)continue;}let _0x3632dd=![];if(_0x4df876){_0x220a95(_0x4df876),_0x3632dd=!![];if(_0x267069['type']===_0x161b9d(0x1a1)&&_0x267069['addedNodes'][_0x161b9d(0x3d1)])_0x20c667=!![];}const _0x351f46=_0xc86485(_0x5af3ba);_0x351f46&&(_0x3f03cc(_0x351f46),_0x3632dd=!![]);_0x267069[_0x161b9d(0x32e)]===_0x161b9d(0x1a1)&&(_0x5af3ba[_0x161b9d(0x100)](_0x161b9d(0x6b2))&&(_0x20c667=!![]),_0x267069[_0x161b9d(0x717)][_0x161b9d(0x36d)](_0x4058c8=>{const _0x4800eb=_0x161b9d;if(!(_0x4058c8 instanceof Element))return;(_0x4058c8['matches']('.mp-bubble.mp-message-stack')||_0x4058c8['querySelector'](_0x4800eb(0x6b2)))&&(_0x20c667=!![]);(_0x4058c8[_0x4800eb(0x306)](_0x4800eb(0x6f9))||_0x4058c8['querySelector'](_0x25c293['yRIXm']))&&(_0x441dd5=!![]);const _0x1064ef=_0x29e80e(_0x4058c8);if(_0x1064ef)_0x220a95(_0x1064ef),_0x3632dd=!![];else _0x4df876&&(_0x220a95(_0x4df876),_0x3632dd=!![]);const _0x521058=_0xc86485(_0x4058c8);if(_0x521058)_0x25c293['rXfdl'](_0x3f03cc,_0x521058),_0x3632dd=!![];else{if(_0x4058c8[_0x4800eb(0x306)](_0x4800eb(0x12c))){const _0x101b90=_0xc86485(_0x4058c8[_0x4800eb(0x3a9)]);_0x101b90&&(_0x3f03cc(_0x101b90),_0x3632dd=!![]);}}}));if(!_0x3632dd)_0x54a6db=!![];}if(_0x20c667)_0x25c293['uiLeJ'](_0x396508);if(_0x441dd5||_0x41f796)_0x25c293['PvVVV'](_0x374702);if(_0x54a6db)_0xa2f560({},0x5a,!![]);else{if(_0x2c1331)_0xa2f560({},0x190,_0x25c293[_0x161b9d(0x39d)]);}},_0x2ebf56=new MutationObserver(_0x170152);_0x2ebf56[_0x54b7d9(0x394)](document['documentElement'],{'childList':!![],'subtree':!![],'attributes':!![],'attributeFilter':[_0x324afc['IZAKh'],'hidden','aria-hidden','id',_0x324afc[_0x54b7d9(0x413)],_0x54b7d9(0x497),_0x54b7d9(0x67b),_0x54b7d9(0x3cf)]}),_0x324afc['ZSirG'](_0x144568);let _0x156da8=_0x324afc['IUCUB'](setInterval,()=>{const _0x40e9b1=_0x54b7d9,_0x45af67=document['getElementById'](_0x40e9b1(0x211)),_0x4fb737=document[_0x40e9b1(0x4e1)]('corner-tools-toggle');if(_0x324afc[_0x40e9b1(0x19f)](!_0x45af67,!_0x4fb737))return;clearInterval(_0x156da8),_0x156da8=null,_0xa2f560({},0x0);},0xfa);window['addEventListener'](_0x54b7d9(0x5aa),_0x173e04,{'passive':!![]}),document[_0x54b7d9(0x3bd)]('click',_0x1bc3c7=>{const _0x3aa0b1=_0x54b7d9;if(_0x270d15)return;if(_0x1bc3c7[_0x3aa0b1(0x622)]&&_0x1bc3c7[_0x3aa0b1(0x622)][_0x3aa0b1(0x100)]&&_0x1bc3c7[_0x3aa0b1(0x622)][_0x3aa0b1(0x100)]('#'+_0x370e64+_0x3aa0b1(0x1bf)+_0xce46fb))return;_0xa2f560({},0x5a);},![]);})());}
+  function partNightShift() {
+(() => {
+  'use strict';
+  // Only ever run on the game itself, even if a userscript manager is set to
+  // inject everywhere.
+  if (!/(^|\.)miplanetgame\.com$/i.test(location.hostname)) return;
+  // Only one copy of Night Shift may run. Two copies (e.g. an old version left
+  // enabled next to a new one) fight over the same menu and Themes panel.
+  if (document.documentElement.dataset.mpNightShiftRunning) {
+    console.warn('[Night Shift] Another copy is already running (' + document.documentElement.dataset.mpNightShiftRunning + '); this copy is not starting. Disable the extra copy in your userscript manager.');
+    return;
+  }
+  document.documentElement.dataset.mpNightShiftRunning = '2.21.51';
+
+  const STYLE_ID = 'miplanet-dark-mode-test';
+  // Hide the native navigation toggle immediately; reveal it only after final positioning.
+  (() => {
+    const target = document.head || document.documentElement;
+    if (!target || document.getElementById(STYLE_ID)) return;
+    const earlyStyle = document.createElement('style');
+    earlyStyle.id = STYLE_ID;
+    earlyStyle.textContent = '#navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; }';
+    target.appendChild(earlyStyle);
+  })();
+  const NAV_ITEM_ID = 'mp-theme-nav-item';
+  const TOGGLE_ID = 'mp-theme-nav-btn';
+  const PANEL_ID = 'mp-theme-nav-panel';
+  const CLOSE_BTN_ID = 'mp-theme-panel-close';
+  const COLOR_WHEEL_ID = 'mp-color-wheel-input';
+  const BACKGROUND_WHEEL_ID = 'mp-background-color-input';
+  const BACKGROUND_RAINBOW_BTN_ID = 'mp-background-rainbow-button';
+  const ACCENT_RAINBOW_BTN_ID = 'mp-accent-rainbow-button';
+  const STORAGE_KEY = 'miplanet_theme_state_v2200';
+  const NAV_POSITION_KEY = 'miplanet_nav_position_v1';
+  const NAV_CARD_DIMS_KEY = 'miplanet_nav_left_card_dims_v1';
+  const BOTTOM_NAV_BUTTON_WIDTH = 69;
+  // Single source of truth for the bottom-dock button height (measured from the
+  // game's own buttons, never from a previously squeezed layout).
+  const BOTTOM_NAV_HEIGHT_KEY = 'miplanet_nav_bottom_button_height_v1';
+  const BOTTOM_NAV_DEFAULT_HEIGHT = 43;
+  // The arrow overlaps the menu by 1px so their black borders merge into one
+  // line. This also hides any sub-pixel gap.
+  const NAV_TOGGLE_OVERLAP_PX = 1;
+  const NAV_CLOSED_KEY = 'miplanet_nav_closed_v2';
+  const NAV_CONTROLS_ID = 'mp-nav-position-controls';
+  const NAV_REOPEN_BTN_ID = 'mp-nav-position-reopen';
+  const navToggleOriginalLocations = new WeakMap();
+
+  const ACCENT_PRESETS = {
+    orange: { label: 'Orange', accent: '#F07818', hoverTint: 'rgba(240, 120, 24, 0.22)', selfName: '#F5BC8C' },
+    red: { label: 'Red', accent: '#E04848', hoverTint: 'rgba(224, 72, 72, 0.22)', selfName: '#F4A6A6' },
+    blue: { label: 'Blue', accent: '#6AA8E8', hoverTint: 'rgba(106, 168, 232, 0.22)', selfName: '#B9D8F7' },
+    green: { label: 'Green', accent: '#2EA043', hoverTint: 'rgba(46, 160, 67, 0.22)', selfName: '#9FD8B8' },
+    purple: { label: 'Purple', accent: '#8B5CF6', hoverTint: 'rgba(139, 92, 246, 0.22)', selfName: '#C8B6F8' },
+    pink: { label: 'Pink', accent: '#E07AA5', hoverTint: 'rgba(224, 122, 165, 0.22)', selfName: '#F3C2D6' },
+    amber: { label: 'Amber', accent: '#D98A1C', hoverTint: 'rgba(217, 138, 28, 0.22)', selfName: '#EED096' },
+    charcoal: { label: 'Charcoal', accent: '#181818', hoverTint: 'rgba(24, 24, 24, 0.40)', selfName: '#E0E0E0' }
+  };
+
+  const hexToRgb = (hex) => {
+    const clean = (hex || '').replace('#', '').trim();
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 240, g: 120, b: 24 };
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16)
+    };
+  };
+
+  const rgbToHex = (r, g, b) => {
+    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    return (
+      '#' +
+      [clamp(r), clamp(g), clamp(b)]
+        .map((n) => n.toString(16).padStart(2, '0'))
+        .join('')
+        .toUpperCase()
+    );
+  };
+
+  const derivePastelFromHex = (hex) => {
+    const { r, g, b } = hexToRgb(hex);
+    return rgbToHex(r + (255 - r) * 0.52, g + (248 - g) * 0.52, b + (240 - b) * 0.52);
+  };
+
+  const buildCustomPreset = (hex) => {
+    const cleanHex = /^#[0-9a-fA-F]{6}$/.test(hex || '') ? hex.toUpperCase() : '#6AA8E8';
+    const { r, g, b } = hexToRgb(cleanHex);
+    return {
+      label: 'Custom',
+      accent: cleanHex,
+      hoverTint: `rgba(${r}, ${g}, ${b}, 0.22)`,
+      selfName: derivePastelFromHex(cleanHex)
+    };
+  };
+
+  const loadSavedThemeState = () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const mode = parsed && parsed.mode === 'custom' ? 'custom' : 'preset';
+        const presetKey = parsed && ACCENT_PRESETS[parsed.presetKey] ? parsed.presetKey : 'orange';
+        const customHex = parsed && /^#[0-9a-fA-F]{6}$/.test(parsed.customHex || '')
+          ? parsed.customHex.toUpperCase()
+          : '#6AA8E8';
+        // Only charcoal or white. A saved custom background becomes whichever
+        // of the two it was closer to.
+        let backgroundMode = parsed && ['light', 'glass'].includes(parsed.backgroundMode) ? parsed.backgroundMode : 'charcoal';
+        if (parsed && parsed.backgroundMode === 'custom' && /^#[0-9a-fA-F]{6}$/.test(parsed.backgroundHex || '')) {
+          const { r, g, b } = hexToRgb(parsed.backgroundHex);
+          backgroundMode = (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55 ? 'light' : 'charcoal';
+        }
+        const backgroundHex = '#EFECE4';
+        return { mode, presetKey, customHex, backgroundMode, backgroundHex };
+      }
+    } catch (_) {}
+    return { mode: 'preset', presetKey: 'orange', customHex: '#6AA8E8', backgroundMode: 'charcoal', backgroundHex: '#EFECE4' };
+  };
+
+  let themeState = loadSavedThemeState();
+  let isPanelOpen = false;
+  let isHudTabHidden = false;
+  let panelWasOpenBeforeTab = false;
+  let navPosition = (() => {
+    try {
+      const saved = localStorage.getItem(NAV_POSITION_KEY);
+      return saved === 'left' || saved === 'bottom' ? saved : 'left';
+    } catch (_) { return 'left'; }
+  })();
+  let navClosed = false;
+  // The game hides the navigation bar natively when Edit is toggled on.
+  // Track the exact Edit button because our important inline grid style can
+  // otherwise override the game's native hidden state.
+  let roomEditModeActive = false;
+
+  const savedNavCardMeasurements = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(NAV_CARD_DIMS_KEY) || 'null');
+      if (saved && Array.isArray(saved.cards)) return saved.cards;
+    } catch (_) {}
+    return [];
+  })();
+  let cachedNavCardMeasurements = new Map(
+    savedNavCardMeasurements
+      .filter((entry) => entry && typeof entry.key === 'string')
+      .map((entry) => [entry.key, entry])
+  );
+  let cachedCardDims = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(NAV_CARD_DIMS_KEY) || 'null');
+      if (saved && Number.isFinite(saved.width) && Number.isFinite(saved.height) &&
+          saved.width >= 20 && saved.height >= 20) {
+        return { width: Math.round(saved.width), height: Math.round(saved.height) };
+      }
+    } catch (_) {}
+    return { width: 69, height: 43 };
+  })();
+  let cachedToggleDims = { width: 0, height: 0 };
+  let lastSpeakerPassCount = -1;
+  let isApplying = false;
+
+  // Glass: a clear, light frost (like standard iOS glass); the blur is added in
+  // the CSS. Text on it is charcoal, as on the White background.
+  const GLASS_TINT = 'rgba(255, 255, 255, 0.16)';
+  const isGlass = () => themeState.backgroundMode === 'glass';
+  const getSurfaceColor = () => themeState.backgroundMode === 'light' ? '#EFECE4' : isGlass() ? GLASS_TINT : '#242424';
+  // Parts inside a glass panel are clear, so the panel reads as one sheet of
+  // glass instead of darkening where layers stack. Typing fields get a faint
+  // frost so they still look like fields.
+  const getInnerSurfaceColor = () => isGlass() ? 'transparent' : getSurfaceColor();
+  const getFieldSurfaceColor = () => isGlass() ? 'rgba(255, 255, 255, 0.30)' : getSurfaceColor();
+  // Outer outlines: black on every background, glass included.
+  const getOuterLineColor = () => '#000000';
+  // Text is charcoal on light surfaces and white on dark ones. Custom backgrounds
+  // are judged by brightness so a dark custom color keeps white text.
+  // Only White is a light surface. On Glass all text is white (names keep
+  // their colors).
+  const isLightSurface = () => themeState.backgroundMode === 'light';
+  const getSurfaceTextColor = () => isLightSurface() ? '#242424' : '#FFFFFF';
+  // Lines inside pad chat and the emoji picker.
+  // Black or very dark accent: anything drawn on the accent turns white.
+  const isAccentDark = () => {
+    const { r, g, b } = hexToRgb(getActivePreset().accent);
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.25;
+  };
+  // The arrow drawn on the accent-colored arrow buttons: the background color,
+  // or white when the accent is very dark.
+  const getArrowGlyphColor = () => (isAccentDark() || isGlass()) ? '#FFFFFF' : getSurfaceColor();
+  const getPadLineColor = () => isGlass() ? 'rgba(0, 0, 0, 0.14)' : isLightSurface() ? '#B4B2AC' : '#000000';
+  // "Pad Chat" and the Expand/Collapse/new-messages buttons.
+  const getPadHeaderInk = () => (isLightSurface() || isAccentDark() || isGlass()) ? '#FFFFFF' : '#242424';
+  const PAD_AUX_WORDS = /^[\s↓↑▼▲⌄⌃›‹•·()\d]*(?:expand|collapse|new\s+messages?|jump\s+to\s+(?:latest|bottom)|scroll\s+to\s+(?:latest|bottom))[\s↓↑▼▲⌄⌃›‹•·()\d!]*$/i;
+  const findPadChatAuxControls = (padChat) => {
+    const found = new Set();
+    padChat.querySelectorAll('*').forEach((el) => {
+      if (el.closest('.mp-chat-log > div[data-player], .mp-emoji-picker, #mp-emoji-picker, .emoji-picker, .mp-emoji-panel, .emoji-panel, .mp-chat-form')) return;
+      const own = (el.children.length === 0 ? (el.textContent || '') : '').trim();
+      const named = `${el.getAttribute('aria-label') || ''}`.trim() || `${el.title || ''}`.trim();
+      if (!(own && own.length <= 30 && PAD_AUX_WORDS.test(own)) && !(named && named.length <= 30 && PAD_AUX_WORDS.test(named))) return;
+      // Style the clickable control, not just the word inside it.
+      const control = el.closest('button, [role="button"], a') || el;
+      if (padChat.contains(control) && control !== padChat) found.add(control);
+    });
+    // Every button in the header counts too.
+    padChat.querySelectorAll(':scope > header button, :scope > header [role="button"]').forEach((el) => found.add(el));
+    return found;
+  };
+  const PAD_AUX_LABEL = /\b(expand|collapse|new\s+messages?|jump\s+to\s+(latest|bottom)|scroll\s+to\s+(latest|bottom))\b/i;
+  // Pastel speaker names are unreadable on a light pad chat, so they use a
+  // deeper shade of the same hue there.
+  // Keeps the hue, gives it enough saturation to stay colorful, then lowers
+  // lightness only until it reads well (WCAG 4.5:1) on the current light
+  // background. Dimming RGB equally, as before, turned pastels gray.
+  const rgbToHsl = ({ r, g, b }) => {
+    const rn = r / 255, gn = g / 255, bn = b / 255;
+    const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn);
+    const l = (max + min) / 2;
+    if (max === min) return { h: 0, s: 0, l };
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let h;
+    if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+    else if (max === gn) h = (bn - rn) / d + 2;
+    else h = (rn - gn) / d + 4;
+    return { h: h * 60, s, l };
+  };
+  const hslToHex = ({ h, s, l }) => {
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = l - c / 2;
+    let rgb;
+    if (h < 60) rgb = [c, x, 0];
+    else if (h < 120) rgb = [x, c, 0];
+    else if (h < 180) rgb = [0, c, x];
+    else if (h < 240) rgb = [0, x, c];
+    else if (h < 300) rgb = [x, 0, c];
+    else rgb = [c, 0, x];
+    return rgbToHex((rgb[0] + m) * 255, (rgb[1] + m) * 255, (rgb[2] + m) * 255);
+  };
+  const relativeLuminance = (hex) => {
+    const { r, g, b } = hexToRgb(hex);
+    const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  };
+  const contrastRatio = (a, b) => {
+    const la = relativeLuminance(a), lb = relativeLuminance(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  };
+  const deepNameColorCache = new Map();
+  const deepenForLightSurface = (hex, surfaceHex) => {
+    const key = `${hex}|${surfaceHex}`;
+    if (deepNameColorCache.has(key)) return deepNameColorCache.get(key);
+    const { h, s } = rgbToHsl(hexToRgb(hex));
+    const sat = Math.min(0.7, Math.max(0.55, s));
+    let out = hslToHex({ h, s: sat, l: 0.18 });
+    for (let l = 0.5; l >= 0.18; l -= 0.01) {
+      const candidate = hslToHex({ h, s: sat, l });
+      if (contrastRatio(candidate, surfaceHex) >= 4.5) { out = candidate; break; }
+    }
+    deepNameColorCache.set(key, out);
+    return out;
+  };
+  // Yellow on White/Glass is Steelers gold, with no outline.
+  const YELLOW_PASTEL = '#F5E69A';
+  // Names in the pad chat log on Glass: a very slight white glow.
+  // Glass: white text with a slight black glow.
+  const GLASS_TEXT_GLOW = '0 0 3px rgba(0, 0, 0, 0.75)';
+  // Words in the pad chat log on Glass: a very slightly stronger black glow.
+  const GLASS_LOG_TEXT_GLOW = '0 0 3px rgba(0, 0, 0, 0.85)';
+  // Whisper rows in the pad chat log. Charcoal keeps the deep red; White and
+  // Glass use a lighter, fairer red that suits their brighter surfaces.
+  // Buttons that belong to whispers: the "Pad chat" (stop whispering) button,
+  // Reply buttons on whisper rows, and any button inside a whisper element.
+  const WHISPER_BUTTON_SELECTOR = [
+    'button[aria-label="Stop whispering and return to pad chat"]',
+    '.mp-chat-log [data-mp-w] button',
+    '.mp-whisper-target button', 'button[data-mp-wb]',
+    '.mp-chat-log .mp-whisper button', 'button.mp-whisper-reply'
+  ];
+  // Added to the accent button rules so whisper buttons never get the accent, even for a frame.
+  const NOT_WHISPER_BUTTON = ':not(.mp-whisper-reply):not(.mp-whisper button):not(.mp-whisper-target button)' +
+    ':not([aria-label="Stop whispering and return to pad chat"]):not([data-mp-wb])';
+  const isWhisperButton = (btn) => Boolean(btn && btn.matches && (
+    btn.getAttribute('aria-label') === 'Stop whispering and return to pad chat' ||
+    btn.closest('.mp-chat-log [class*="whisper" i], .mp-whisper-target') ||
+    /whisper|reply/i.test(`${btn.className || ''} ${btn.getAttribute('aria-label') || ''}`)));
+  const getPadWhisperColors = () => {
+    if (themeState.backgroundMode === 'light') {
+      return { bg: '#F6D6D3', border: '#E04848', text: '#242424', self: '#242424', glow: 'none' };
+    }
+    if (themeState.backgroundMode === 'glass') {
+      return { bg: 'rgba(240, 96, 84, 0.55)', border: '#E04848', text: '#FFFFFF', self: '#FFFFFF', glow: GLASS_TEXT_GLOW, logGlow: GLASS_LOG_TEXT_GLOW };
+    }
+    return { bg: '#4A1014', border: '#E04848', text: '#FFFFFF', self: '#E6E6E6', glow: 'none' };
+  };
+  // The pad chat header's own color. When the game puts the "Pad Chat" words
+  // straight inside the header, Glass makes them white (same as the title).
+  const getPadHeaderTextInk = (header) =>
+    (isGlass() && header && header.getAttribute('data-mp-title-host') === 'true') ? '#FFFFFF' : getPadHeaderInk();
+  // On Glass, every pad chat log name gets a soft black glow behind it, just
+  // enough to read clearly. Overhead bubbles are never themed, so their names
+  // get none.
+  const NAME_GLASS_GLOW = '0 0 3px rgba(0, 0, 0, 0.8)';
+  const NAME_GLASS_WHISPER_GLOW = NAME_GLASS_GLOW;
+  const nameOutlineFor = (pastelHex, isPadChatName, onWhisperRow) =>
+    (isGlass() && isPadChatName) ? (onWhisperRow ? NAME_GLASS_WHISPER_GLOW : NAME_GLASS_GLOW) : 'none';
+  // Overhead chat bubbles (whispers included) are always the charcoal look,
+  // whatever the background.
+  // (Written as rgb() on purpose: setStylePropIfChanged swaps a literal
+  // '#242424' background for the current background color.)
+  const getWorldBubbleColors = () => ({ bg: 'rgb(36, 36, 36)', text: '#FFFFFF', inner: '#E6E6E6', glow: 'none' });
+  const WORLD_WHISPER_COLORS = { bg: '#4A1014', border: '#E04848', text: '#FFFFFF', self: '#E6E6E6', glow: 'none' };
+  // Mix two colors (amount 0 = a, 1 = b).
+  const mixHex = (a, b, amount) => {
+    const x = hexToRgb(a); const y = hexToRgb(b);
+    return rgbToHex(x.r + (y.r - x.r) * amount, x.g + (y.g - x.g) * amount, x.b + (y.b - x.b) * amount);
+  };
+  const padChatNameColor = (hex) => {
+    // Charcoal and Glass keep the normal name colors; only White deepens them.
+    if (!isLightSurface()) return hex;
+    const shade = NAME_LIGHT_SHADES[hex] || deepenForLightSurface(hex, isGlass() ? '#EFECE4' : getSurfaceColor());
+    // On Glass, a little lighter (a quarter of the way toward the pastel);
+    // Steelers gold stays exactly gold.
+    if (hex === YELLOW_PASTEL) return shade;
+    return isGlass() ? mixHex(shade, hex, 0.25) : shade;
+  };
+
+  // "#000000" and "rgb(0, 0, 0)", or "0" and "0px", are the same value. Compare
+  // in the browser's own form so an unchanged value is never written again.
+  // (Rewriting identical values looked like a page change and made the script
+  // run again about every tenth of a second, nonstop.)
+  const normalizedCssCache = new Map();
+  const normalizeCssValue = (prop, value) => {
+    const key = `${prop}|${value}`;
+    if (normalizedCssCache.has(key)) return normalizedCssCache.get(key);
+    let out = value;
+    try {
+      const probe = document.createElement('div').style;
+      probe.setProperty(prop, value);
+      out = probe.getPropertyValue(prop);
+    } catch (_) {}
+    if (normalizedCssCache.size > 4000) normalizedCssCache.clear();
+    normalizedCssCache.set(key, out);
+    return out;
+  };
+  // Chrome writes the "background" shorthand differently once a longhand such
+  // as background-image is also set ("none transparent" vs "transparent"), so
+  // a plain text compare never matches and the value gets rewritten forever.
+  // Compare the longhands the shorthand expands to instead.
+  const BACKGROUND_LONGHANDS = ['background-color', 'background-image', 'background-repeat', 'background-size',
+    'background-attachment', 'background-origin', 'background-clip', 'background-position-x', 'background-position-y'];
+  const backgroundLonghandCache = new Map();
+  const backgroundMatches = (el, value, priority) => {
+    const key = `${value}|${priority}`;
+    let expected = backgroundLonghandCache.get(key);
+    if (!expected) {
+      try {
+        const probe = document.createElement('div').style;
+        probe.setProperty('background', value, priority);
+        expected = BACKGROUND_LONGHANDS.map((p) => probe.getPropertyValue(p));
+      } catch (_) { expected = null; }
+      if (backgroundLonghandCache.size > 500) backgroundLonghandCache.clear();
+      backgroundLonghandCache.set(key, expected || []);
+    }
+    if (!expected || !expected.length || expected.every((v) => !v)) return false;
+    const sameImage = (a, b) => a === b || ((a === 'none' || a === 'initial') && (b === 'none' || b === 'initial'));
+    const sameColor = (a, b) => a === b || ((a === 'transparent' || a === 'initial') && (b === 'transparent' || b === 'initial'));
+    return BACKGROUND_LONGHANDS.every((p, i) => {
+      const cur = el.style.getPropertyValue(p);
+      const ok = p === 'background-image' ? sameImage(cur, expected[i])
+        : p === 'background-color' ? sameColor(cur, expected[i]) : cur === expected[i];
+      return ok && el.style.getPropertyPriority(p) === priority;
+    });
+  };
+  const setStylePropIfChanged = (el, prop, value, priority = 'important') => {
+    if (!el || !el.style) return;
+    if ((prop === 'background' || prop === 'background-color') && value === '#242424') value = getSurfaceColor();
+    const current = el.style.getPropertyValue(prop);
+    const currentPrio = el.style.getPropertyPriority(prop);
+    if (currentPrio === priority && (current === value || (current && current === normalizeCssValue(prop, value)))) return;
+    if (prop === 'background' && value && backgroundMatches(el, value, priority)) return;
+    // After the "background" shorthand is set, Chrome reports background-image
+    // as "initial", which means the same as "none".
+    if (prop === 'background-image' && value === 'none' && current === 'initial' && currentPrio === priority) return;
+    if (value === '' && !current) return;
+    el.style.setProperty(prop, value, priority);
+  };
+
+  const removeStylePropIfPresent = (el, prop) => {
+    if (!el || !el.style) return;
+    if (el.style.getPropertyValue(prop)) {
+      el.style.removeProperty(prop);
+    }
+  };
+
+  const saveThemeState = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(themeState)); } catch (_) {}
+  };
+
+  const getActivePreset = () => {
+    if (themeState.mode === 'custom') return buildCustomPreset(themeState.customHex);
+    return ACCENT_PRESETS[themeState.presetKey] || ACCENT_PRESETS.orange;
+  };
+
+  const noShop = ':not([id*="shop" i]):not([class*="shop" i]):not([id*="shop" i] *):not([class*="shop" i] *)';
+  const noCommunityOrEvent = ':not([id*="community" i]):not([class*="community" i]):not([id*="community" i] *):not([id*="community" i] *):not([id*="event" i]):not([class*="event" i]):not([id*="event" i] *):not([id*="event" i] *)';
+  const noInventoryOrClothes = ':not(#inventory-panel):not(#inventory-panel *):not(#clothes-panel):not(#clothes-panel *)';
+  const noTrading = ':not([id*="trade" i]):not([class*="trade" i]):not([id*="trade" i] *):not([id*="trade" i] *):not([id*="trading" i]):not([class*="trading" i]):not([id*="trading" i] *):not([id*="trading" i] *)';
+  const noEditMode = [
+    ':not(#edit-items):not(#edit-items *)',
+    ':not(#edit-bar):not(#edit-bar *)',
+    ':not(#edit-bar-header):not(#edit-bar-header *)',
+    ':not(#edit-bar-title):not(#edit-bar-title *)',
+    ':not(#pad-lock-button):not(#pad-lock-button *)',
+    ':not(#pad-remove-item):not(#pad-remove-item *)',
+    ':not(#pad-link-door):not(#pad-link-door *)',
+    ':not(#pad-set-spawn):not(#pad-set-spawn *)',
+    ':not(#pad-spawn-hint):not(#pad-spawn-hint *)',
+    ':not([id*="edit-mode" i]):not([class*="edit-mode" i]):not([id*="edit-mode" i] *):not([class*="edit-mode" i] *)',
+    ':not([id*="editmode" i]):not([class*="editmode" i]):not([id*="editmode" i] *):not([class*="editmode" i] *)',
+    ':not([data-edit-mode="true"]):not([data-edit-mode="true"] *)',
+    ':not([data-editing="true"]):not([data-editing="true"] *)',
+    ':not(.editing):not(.editing *):not(.is-editing):not(.is-editing *)',
+    ':not(.edit-mode):not(.edit-mode *):not(.mp-edit-mode):not(.mp-edit-mode *)'
+  ].join('');
+  const notInPhoneChats = ':not(#phone-pad-chat):not(#phone-pad-chat *):not(#phone-chat):not(#phone-chat *)';
+  const noFollowPreview = [
+    ':not([id*="follow" i]):not([class*="follow" i])',
+    ':not([id*="follow" i] *):not([class*="follow" i] *)',
+    ':not([id*="player-preview" i]):not([class*="player-preview" i])',
+    ':not([id*="player-preview" i] *):not([class*="player-preview" i] *)',
+    ':not([id*="profile-preview" i]):not([class*="profile-preview" i])',
+    ':not([id*="profile-preview" i] *):not([class*="profile-preview" i] *)'
+  ].join('');
+
+  const noLevelCard = ':not(#hud-level):not(#hud-level *):not([id*="level-card" i]):not([id*="level-card" i] *):not([class*="level-card" i]):not([class*="level-card" i] *)';
+  // Game notices such as "this pad is locked" keep the game's own styling.
+  const noLockedNotice = ':not([data-mp-locked-notice]):not([data-mp-locked-notice] *)';
+  // Holiday and seasonal UI (Christmas calendar, candy canes, gifts…) keeps the
+  // game's own look, like the shop, events and trading already do.
+  const SEASONAL_WORDS = ['christmas', 'xmas', 'calendar', 'advent', 'holiday', 'candy', 'gift', 'seasonal', 'festive', 'winter', 'snow'];
+  const SEASONAL_SELECTOR = SEASONAL_WORDS.map((w) => `[id*="${w}" i], [class*="${w}" i]`).join(', ');
+  // The page itself (html/body) is ignored: a holiday class on the whole page
+  // must not switch the entire theme off.
+  const noSeasonal = SEASONAL_WORDS
+    .map((w) => `:not([id*="${w}" i]):not([class*="${w}" i]):not([id*="${w}" i]:not(html):not(body) *):not([class*="${w}" i]:not(html):not(body) *)`)
+    .join('');
+  // The CSS used to carry all of the exclusions above on every selector
+  // (over 100 :not() clauses each, ~50,000 in total, most of them ancestor
+  // walks on substring class matches that the browser cannot speed up). That
+  // made every style recalculation in the game slow. Now the script marks the
+  // excluded elements itself and the CSS checks one attribute:
+  //   data-mp-x  = this element and everything inside it is left alone
+  //   data-mp-xs = only this element is left alone
+  // (exactly the same areas the old clauses covered; see markGuard below).
+  const LEGACY_GUARD = `${noShop}${noCommunityOrEvent}${noInventoryOrClothes}${noTrading}${noEditMode}${noFollowPreview}${noLevelCard}${noLockedNotice}${noSeasonal}`;
+  const guard = ':not([data-mp-x]):not([data-mp-x] *):not([data-mp-xs])';
+  const GUARD_TREE_SELECTOR = [
+    '[id*="shop" i]', '[class*="shop" i]', '[id*="community" i]', '[id*="event" i]',
+    '#inventory-panel', '#clothes-panel', '[id*="trade" i]', '[id*="trading" i]',
+    '#edit-items', '#edit-bar', '#edit-bar-header', '#edit-bar-title', '#pad-lock-button',
+    '#pad-remove-item', '#pad-link-door', '#pad-set-spawn', '#pad-spawn-hint',
+    '[id*="edit-mode" i]', '[class*="edit-mode" i]', '[id*="editmode" i]', '[class*="editmode" i]',
+    '[data-edit-mode="true"]', '[data-editing="true"]', '.editing', '.is-editing', '.edit-mode', '.mp-edit-mode',
+    '[id*="follow" i]', '[class*="follow" i]', '[id*="player-preview" i]', '[class*="player-preview" i]',
+    '[id*="profile-preview" i]', '[class*="profile-preview" i]',
+    '#hud-level', '[id*="level-card" i]', '[class*="level-card" i]', '[data-mp-locked-notice]'
+  ].join(', ');
+  // (The old clauses excluded only the element itself for these four.)
+  const GUARD_SELF_SELECTOR = '[class*="community" i], [class*="event" i], [class*="trade" i], [class*="trading" i]';
+  // Whisper and emoji elements are tagged too, so the CSS never has to match
+  // class names as text in an ancestor position (that made the browser
+  // restyle the whole subtree under ANY element whose class changed).
+  const WHISPER_TAG_SELECTOR = '[class*="whisper" i], [id*="whisper" i], [data-type="whisper"], [data-message-type="whisper"]';
+  const EMOJI_TAG_SELECTOR = '[class*="emoji" i]';
+  const WHISPER_BUTTON_TAG_SELECTOR = 'button[class*="whisper" i], button[class*="reply" i], button[aria-label*="whisper" i], button[aria-label*="reply" i]';
+  const GUARD_ANY_SELECTOR = `${GUARD_TREE_SELECTOR}, ${GUARD_SELF_SELECTOR}, ${SEASONAL_SELECTOR}, ${WHISPER_TAG_SELECTOR}, ${EMOJI_TAG_SELECTOR}, ${WHISPER_BUTTON_TAG_SELECTOR}`;
+  const setFlagAttr = (el, name, on) => {
+    if (on) { if (!el.hasAttribute(name)) el.setAttribute(name, ''); }
+    else if (el.hasAttribute(name)) el.removeAttribute(name);
+  };
+  // Every check below looks only at the element's own tag/id/class/data
+  // attributes, so the answer is cached by those (a moving avatar that keeps
+  // toggling the same classes costs one lookup).
+  const guardFlagCache = new Map();
+  const guardFlagsFor = (el) => {
+    const isPage = el === document.documentElement || el === document.body;
+    const key = `${isPage ? 'P' : el.tagName}\u0001${el.id}\u0001${el.getAttribute('class') || ''}\u0001${el.getAttribute('data-edit-mode') || ''}\u0001${el.getAttribute('data-editing') || ''}\u0001${el.getAttribute('data-type') || ''}\u0001${el.getAttribute('data-message-type') || ''}\u0001${el.getAttribute('aria-label') || ''}\u0001${el.hasAttribute('data-mp-locked-notice') ? 1 : 0}`;
+    let flags = guardFlagCache.get(key);
+    if (flags === undefined) {
+      const state = guardStateFor(el);
+      flags = { state, w: el.matches(WHISPER_TAG_SELECTOR), emo: el.matches(EMOJI_TAG_SELECTOR), wb: el.matches(WHISPER_BUTTON_TAG_SELECTOR) };
+      if (guardFlagCache.size > 4000) guardFlagCache.clear();
+      guardFlagCache.set(key, flags);
+    }
+    return flags;
+  };
+  const guardStateFor = (el) => {
+    const isPage = el === document.documentElement || el === document.body;
+    if (el.matches(GUARD_TREE_SELECTOR) || (!isPage && el.matches(SEASONAL_SELECTOR))) return 'x';
+    if (el.matches(GUARD_SELF_SELECTOR) || (isPage && el.matches(SEASONAL_SELECTOR))) return 'xs';
+    return '';
+  };
+  const setGuardState = (el) => {
+    if (!(el instanceof Element)) return;
+    const flags = guardFlagsFor(el);
+    const state = flags.state;
+    const hasX = el.hasAttribute('data-mp-x');
+    const hasXs = el.hasAttribute('data-mp-xs');
+    if (state === 'x') { if (!hasX) el.setAttribute('data-mp-x', ''); if (hasXs) el.removeAttribute('data-mp-xs'); }
+    else if (state === 'xs') { if (!hasXs) el.setAttribute('data-mp-xs', ''); if (hasX) el.removeAttribute('data-mp-x'); }
+    else { if (hasX) el.removeAttribute('data-mp-x'); if (hasXs) el.removeAttribute('data-mp-xs'); }
+    setFlagAttr(el, 'data-mp-w', flags.w);
+    setFlagAttr(el, 'data-mp-emo', flags.emo);
+    setFlagAttr(el, 'data-mp-wb', flags.wb);
+  };
+  // Mark a newly added subtree (called from the observer, before paint).
+  const markGuardIn = (root) => {
+    if (!(root instanceof Element)) return;
+    if (root.matches(GUARD_ANY_SELECTOR) || root.hasAttribute('data-mp-x') || root.hasAttribute('data-mp-xs') ||
+        root.hasAttribute('data-mp-w') || root.hasAttribute('data-mp-emo') || root.hasAttribute('data-mp-wb')) setGuardState(root);
+    root.querySelectorAll(GUARD_ANY_SELECTOR).forEach(setGuardState);
+  };
+  // Full refresh: mark everything that matches, unmark what no longer does.
+  // The observer keeps the marks current as the page changes, so this sweep
+  // is only a safety net: on the first pass and then at most every 3 s.
+  let lastGuardSweep = 0;
+  const markGuardAllThrottled = () => {
+    const now = performance.now();
+    if (lastGuardSweep && now - lastGuardSweep < 3000) return;
+    lastGuardSweep = now;
+    markGuardAll();
+  };
+  const markGuardAll = () => {
+    document.querySelectorAll('[data-mp-x], [data-mp-xs], [data-mp-w], [data-mp-emo], [data-mp-wb]').forEach(setGuardState);
+    if (document.documentElement) setGuardState(document.documentElement);
+    if (document.body) setGuardState(document.body);
+    document.querySelectorAll(GUARD_ANY_SELECTOR).forEach(setGuardState);
+  };
+  const worldBubbleGuard = `${guard}${notInPhoneChats}`;
+
+  // Ten clearly different name colors, spread around the color wheel (all from
+  // the original set). Fewer, more distinct colors means two people never end
+  // up with look-alike shades.
+  const pastelPalette = [
+    '#E8B8A8', // coral
+    '#FFD1A8', // peach / orange
+    '#F5E69A', // yellow
+    '#8FCB9B', // pool-table felt green
+    '#A8E6CF', // mint
+    '#A8E5E0', // turquoise
+    '#A9D8F2', // sky blue
+    '#B8C5F5', // periwinkle
+    '#CDB8F5', // lavender
+    '#F5B8D0'  // pink
+  ];
+  // The same colors on White and Glass: hand-picked deeper shades that read well
+  // on light backgrounds and stay clearly apart (yellow becomes a clean gold
+  // instead of a muddy olive).
+  const NAME_LIGHT_SHADES = {
+    '#E8B8A8': '#C8392E', '#FFD1A8': '#CB6110', '#F5E69A': '#FFB612', '#8FCB9B': '#1B6F35',
+    '#A8E6CF': '#1C8059', '#A8E5E0': '#12807D', '#A9D8F2': '#1D74A5', '#B8C5F5': '#264CD9',
+    '#CDB8F5': '#6A2FD0', '#F5B8D0': '#D02568'
+  };
+
+  const speakerPastelMap = new Map();
+  let nextPastelIndex = 0;
+
+  const isTradingElement = (el) => {
+    if (!el || !(el instanceof Element)) return false;
+    return Boolean(
+      el.closest('[id*="trade" i], [class*="trade" i], [id*="trading" i], [class*="trading" i], [data-mode*="trade" i], [data-screen*="trade" i], [data-view*="trade" i]')
+    );
+  };
+
+  const isEditModeElement = (el) => {
+    if (!el || !(el instanceof Element)) return false;
+    if (
+      el.closest(
+        '#edit-items, #edit-bar, #edit-bar-header, #edit-bar-title, ' +
+        '#pad-lock-button, #pad-remove-item, #pad-link-door, #pad-set-spawn, #pad-spawn-hint, ' +
+        '[id*="edit-mode" i], [class*="edit-mode" i], [id*="editmode" i], [class*="editmode" i], ' +
+        '[data-edit-mode="true"], [data-editing="true"], .editing, .is-editing, .edit-mode, .mp-edit-mode'
+      )
+    ) return true;
+
+    const bodyEditActive = Boolean(
+      document.body &&
+      (
+        document.body.classList.contains('edit-mode') ||
+        document.body.classList.contains('mp-edit-mode') ||
+        document.body.classList.contains('editing') ||
+        document.body.dataset.editMode === 'true' ||
+        document.body.dataset.editing === 'true'
+      )
+    );
+
+    return Boolean(bodyEditActive && el.closest('#places-panel, #corner-tools, [id*="pad-" i]'));
+  };
+
+  // isExcluded() runs for nearly every element the script touches, and the
+  // original walked every ancestor several times with long substring
+  // selectors. Here each element is classified once (its own flags combined
+  // with its parent's cached result), so a whole pass costs about one check
+  // per element. The cache is rebuilt at the start of every pass and is never
+  // trusted for longer than 250 ms.
+  const EXCLUDE_BAD_SELECTOR = [
+    '[id*="trade" i], [class*="trade" i], [id*="trading" i], [class*="trading" i], [data-mode*="trade" i], [data-screen*="trade" i], [data-view*="trade" i]',
+    '#edit-items, #edit-bar, #edit-bar-header, #edit-bar-title, #pad-lock-button, #pad-remove-item, #pad-link-door, #pad-set-spawn, #pad-spawn-hint',
+    '[id*="edit-mode" i], [class*="edit-mode" i], [id*="editmode" i], [class*="editmode" i], [data-edit-mode="true"], [data-editing="true"], .editing, .is-editing, .edit-mode, .mp-edit-mode',
+    '[id*="shop" i], [class*="shop" i], [id*="community" i], [class*="community" i], [id*="event" i], [class*="event" i], #inventory-panel, #clothes-panel'
+  ].join(', ');
+  const EXCLUDE_EDIT_ZONE_SELECTOR = '#places-panel, #corner-tools, [id*="pad-" i]';
+  // (Declared up here: applyStyle can run before the scheduler code below.)
+  let lastApplyAt = 0;
+  let firstPendingAt = 0;
+  let firstPassDone = false;
+  let pendingIsQuiet = false;
+  let excludeCache = new WeakMap();
+  let excludeCacheTime = 0;
+  let excludeBodyEdit = false;
+  let selfAncestorCache = new WeakMap();
+  let currentUserNamesCache = null;
+  let currentUserNamesAt = 0;
+  const resetExcludeCache = () => {
+    excludeCache = new WeakMap();
+    selfAncestorCache = new WeakMap();
+    excludeCacheTime = performance.now();
+    const body = document.body;
+    excludeBodyEdit = Boolean(body && (
+      body.classList.contains('edit-mode') || body.classList.contains('mp-edit-mode') ||
+      body.classList.contains('editing') || body.dataset.editMode === 'true' || body.dataset.editing === 'true'));
+  };
+  // Flags: 1 locked notice, 2 theme UI (never excluded), 4 bad area,
+  // 8 edit zone (bad only while the page is in edit mode).
+  const exclusionFlags = (el) => {
+    if (!el) return 0;
+    const cached = excludeCache.get(el);
+    if (cached !== undefined) return cached;
+    let flags = el.parentElement ? exclusionFlags(el.parentElement) : 0;
+    if (el.hasAttribute('data-mp-locked-notice')) flags |= 1;
+    if (el.id === NAV_ITEM_ID || el.id === PANEL_ID || el.id === 'bottom-nav') flags |= 2;
+    if (el.matches(EXCLUDE_BAD_SELECTOR)) flags |= 4;
+    if (el !== document.body && el !== document.documentElement && el.matches(SEASONAL_SELECTOR)) flags |= 4;
+    if (el.matches(EXCLUDE_EDIT_ZONE_SELECTOR)) flags |= 8;
+    excludeCache.set(el, flags);
+    return flags;
+  };
+  const isExcluded = (el) => {
+    if (!el || !(el instanceof Element)) return true;
+    if (performance.now() - excludeCacheTime > 250) resetExcludeCache();
+    const flags = exclusionFlags(el);
+    if (flags & 1) return true;
+    if (flags & 2) return false;
+    return Boolean((flags & 4) || (excludeBodyEdit && (flags & 8)));
+  };
+  // The original check, kept for reference and for the self-test below.
+  const isExcludedUncached = (el) => {
+    if (!el || !(el instanceof Element)) return true;
+    if (el.closest('[data-mp-locked-notice]')) return true;
+    if (el.id === NAV_ITEM_ID || el.id === PANEL_ID || el.closest(`#${NAV_ITEM_ID}, #${PANEL_ID}`)) return false;
+    // The game can leave editor-related classes/containers on the navigation
+    // bar after edit mode closes. The bottom navigation is never editor UI:
+    // let its own edit-mode hide/restore logic control visibility instead.
+    if (el.id === 'bottom-nav' || el.closest('#bottom-nav')) return false;
+    if (isTradingElement(el) || isEditModeElement(el)) return true;
+    for (let node = el; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+      if (node.matches(SEASONAL_SELECTOR)) return true;
+    }
+
+    return Boolean(
+      el.closest(
+        '[id*="shop" i], [class*="shop" i], ' +
+        '[id*="community" i], [class*="community" i], ' +
+        '[id*="event" i], [class*="event" i], ' +
+        '#inventory-panel, #inventory-panel *, #clothes-panel, #clothes-panel *'
+      )
+    );
+  };
+
+  // The same person must give the same key in the pad chat log and in an
+  // overhead bubble, so labels like "Whisper from …", "(whisper)", "(you)" and
+  // a trailing colon are stripped.
+  const normalizeSpeakerName = (rawKey) =>
+    (rawKey || '').toString()
+      .replace(/\s+/g, ' ')
+      .trim()
+      .replace(/^whisper(?:ing)?\s+(?:from|to)\s+/i, '')
+      .replace(/\s*\((?:whisper(?:s|ing)?|you|me)\)\s*$/i, '')
+      .replace(/[:：]+\s*$/, '')
+      .trim()
+      .toLowerCase();
+
+  const detectCurrentUserNames = () => {
+    // Same answer for the whole pass (the cache resets with the exclusion
+    // cache, at most every 250 ms).
+    // Your own name almost never changes: look it up at most every 2 s.
+    if (currentUserNamesCache && performance.now() - currentUserNamesAt < 2000) return new Set(currentUserNamesCache);
+    const names = new Set();
+    document.querySelectorAll(
+      '#hud-player-name, #player-hud-card [class*="name" i], #player-hud-card [id*="name" i], [class*="self-name" i], [class*="my-name" i], [class*="local-player" i] [class*="name" i], [data-self="true"] [class*="name" i], [data-is-self="true"] [class*="name" i]'
+    ).forEach((el) => {
+      if (isExcluded(el)) return;
+      const t = normalizeSpeakerName(el.textContent || '');
+      if (t && t.length <= 40) names.add(t);
+    });
+    currentUserNamesCache = names;
+    currentUserNamesAt = performance.now();
+    return new Set(names);
+  };
+
+  const isSelfSpeaker = (rawKey, bubbleOrNameEl, selfNames) => {
+    const clean = normalizeSpeakerName(rawKey);
+    if (clean && selfNames.has(clean)) return true;
+    if (!bubbleOrNameEl || !bubbleOrNameEl.closest) return false;
+    if (performance.now() - excludeCacheTime > 250) resetExcludeCache();
+    const cached = selfAncestorCache.get(bubbleOrNameEl);
+    if (cached !== undefined) return cached;
+    const found = Boolean(bubbleOrNameEl.closest('[class*="self" i], [class*="own" i], [class*="local" i], [data-self="true"], [data-is-self="true"]'));
+    selfAncestorCache.set(bubbleOrNameEl, found);
+    return found;
+  };
+
+  // Name colors: your own name gets a random color each session. Everyone else
+  // gets whichever color is used least so far (ties picked at random), and
+  // your color is the last one to be handed out again. So the people in a room
+  // almost always have different colors from you and from each other. Within a
+  // session each person keeps one color, shared by the chat log and bubbles.
+  const pastelUseCount = new Array(pastelPalette.length).fill(0);
+  let selfPastelIndex = null;
+  // Each color's position on the color wheel (0-360).
+  const PALETTE_HUES = pastelPalette.map((hex) => rgbToHsl(hexToRgb(hex)).h);
+  const hueDistance = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+  // Next person's color: first the least-used colors (your own counts a bit
+  // extra, so it is reused last), then of those the one furthest around the
+  // color wheel from every color already in use. So after blue comes a red or
+  // orange, then a green, then a violet, and look-alike neighbors only appear
+  // once the far-apart colors are taken.
+  const pickLeastUsedPastel = () => {
+    let best = Infinity;
+    let candidates = [];
+    pastelUseCount.forEach((count, index) => {
+      const score = count + (index === selfPastelIndex ? 0.5 : 0);
+      if (score < best) { best = score; candidates = [index]; }
+      else if (score === best) candidates.push(index);
+    });
+    const inUse = pastelUseCount.map((count, index) => (count > 0 ? index : -1)).filter((index) => index >= 0);
+    if (!inUse.length) return candidates[Math.floor(Math.random() * candidates.length)];
+    let bestSpread = -1;
+    let choices = [];
+    candidates.forEach((index) => {
+      const spread = Math.min(...inUse.filter((other) => other !== index).map((other) => hueDistance(PALETTE_HUES[index], PALETTE_HUES[other])), 360);
+      if (spread > bestSpread + 0.5) { bestSpread = spread; choices = [index]; }
+      else if (Math.abs(spread - bestSpread) <= 0.5) choices.push(index);
+    });
+    return choices[Math.floor(Math.random() * choices.length)];
+  };
+  const getPastelIndexForSpeaker = (rawKey, isSelf = false) => {
+    const key = normalizeSpeakerName(rawKey);
+    if (!key) return null;
+    if (speakerPastelMap.has(key)) return speakerPastelMap.get(key);
+    let idx;
+    if (isSelf) {
+      idx = selfPastelIndex !== null ? selfPastelIndex : Math.floor(Math.random() * pastelPalette.length);
+      selfPastelIndex = idx;
+    } else {
+      idx = pickLeastUsedPastel();
+    }
+    pastelUseCount[idx] += 1;
+    speakerPastelMap.set(key, idx);
+    return idx;
+  };
+
+  const menuBackdrops = `#bottom-nav-backdrop, #nav-backdrop, #bottom-bar, [id*="bottom-nav" i][id*="wrap" i], [id*="bottom-nav" i][id*="bg" i], [class*="bottom-nav" i][id*="wrap" i], [class*="bottom-nav" i][id*="bg" i]`;
+
+  const emojiContainers = [
+    '.mp-emoji-picker', '.mp-emoji-panel', '.emoji-picker', '.emoji-panel',
+    '#phone-pad-chat .mp-emoji-picker', '#phone-pad-chat .mp-emoji-panel',
+    '#phone-chat .mp-emoji-picker', '#phone-chat .mp-emoji-panel'
+  ].map(sel => `${sel}${guard}`).join(',');
+
+  // Only buttons inside an emoji picker (previously any element anywhere with
+  // "emoji" in its name).
+  const EMOJI_PICKERS = ['#mp-emoji-picker', '.mp-emoji-picker', '.mp-emoji-panel', '.emoji-picker', '.emoji-panel'];
+  const emojiItems = EMOJI_PICKERS
+    .flatMap((picker) => [`${picker} button`, `${picker} [role="button"]`, `${picker} .mp-emoji`, `${picker} .emoji-item`])
+    .map(sel => `${sel}${guard}`).join(',');
+
+  // The game's own overhead chat bubbles only (previously anything whose class
+  // contained "bubble", "speech", "say" or "talk").
+  const WORLD_BUBBLES = ['.mp-bubble', '.mp-speech', '.mp-say'];
+  const WORLD_BUBBLE_QUERY = WORLD_BUBBLES.join(', ');
+  const screenChatBubbles = WORLD_BUBBLES.map((sel) => `${sel}${worldBubbleGuard}`).join(',');
+
+  // The game's own speaker line (.mp-bubble-speaker) is left exactly as the game
+  // lays it out (centered); only its color is set, elsewhere.
+  const screenBubbleNames = WORLD_BUBBLES.flatMap((bubble) => [
+    `${bubble} [class*="name" i]:not(.mp-bubble-speaker)${worldBubbleGuard}`,
+    `${bubble} [class*="sender" i]${worldBubbleGuard}`, `${bubble} [class*="author" i]${worldBubbleGuard}`,
+    `${bubble} > header${worldBubbleGuard}`
+  ]).join(',');
+
+  // The room rating buttons only (previously anything named "upvote" etc.).
+  const rateUpSelectors = [`.room-vote-up${guard}`, `[data-mp-rate="up"]${guard}`].join(',');
+  const rateDownSelectors = [`.room-vote-down${guard}`, `[data-mp-rate="down"]${guard}`].join(',');
+
+  const levelAndHudBoxes = [
+    '#top-hud .hud-card', '#player-hud-card .hud-card', '#top-hud button', '#player-hud-card button',
+    '#currency-hud button', '#top-hud [role="button"]', '#player-hud-card [role="button"]',
+    '#current-room-panel',
+    '#mailbox-button', '#random-room-button', '#corner-tools', '#places-panel', '#settings-button'
+  ].map(sel => `${sel}${guard}`).join(',');
+
+  const tagRateButtons = () => {
+    document.querySelectorAll('.room-vote-up').forEach((el) => {
+      if (!isExcluded(el) && el.getAttribute('data-mp-rate') !== 'up') {
+        el.setAttribute('data-mp-rate', 'up');
+      }
+    });
+    document.querySelectorAll('.room-vote-down').forEach((el) => {
+      if (!isExcluded(el) && el.getAttribute('data-mp-rate') !== 'down') {
+        el.setAttribute('data-mp-rate', 'down');
+      }
+    });
+  };
+
+  const applyLiveGameWhisperStyling = (bubbleOnly = null) => {
+    const whispers = bubbleOnly
+      ? bubbleOnly.querySelectorAll(':scope > .mp-stacked-message.mp-whisper-message')
+      : document.querySelectorAll('.mp-stacked-message.mp-whisper-message');
+    if (!whispers.length) return;
+
+    // Overhead whispers are never themed: charcoal bubble, deep red inside.
+    const outer = getWorldBubbleColors();
+    const wc = WORLD_WHISPER_COLORS;
+
+    whispers.forEach((whisper) => {
+      if (isExcluded(whisper) || whisper.closest('#phone-pad-chat, #phone-chat')) return;
+
+      const bubble = bubbleOnly || whisper.closest('.mp-bubble.mp-message-stack');
+      if (bubble && !isExcluded(bubble)) {
+        setStylePropIfChanged(bubble, 'background-color', outer.bg);
+        setStylePropIfChanged(bubble, 'background-image', 'none');
+        setStylePropIfChanged(bubble, 'border-color', '#000000');
+        setStylePropIfChanged(bubble, 'padding', '7px 11px');
+        setStylePropIfChanged(bubble, 'box-sizing', 'border-box');
+      }
+
+      setStylePropIfChanged(whisper, 'background-color', wc.bg);
+      setStylePropIfChanged(whisper, 'background-image', 'none');
+      setStylePropIfChanged(whisper, 'color', wc.text);
+      setStylePropIfChanged(whisper, 'text-shadow', wc.glow);
+      setStylePropIfChanged(whisper, 'border', `1px solid ${wc.border}`);
+      setStylePropIfChanged(whisper, 'border-radius', '8px');
+      setStylePropIfChanged(whisper, 'box-sizing', 'border-box');
+      setStylePropIfChanged(whisper, 'display', 'block');
+      setStylePropIfChanged(whisper, 'width', 'auto');
+      setStylePropIfChanged(whisper, 'max-width', '100%');
+      setStylePropIfChanged(whisper, 'margin', '0');
+      setStylePropIfChanged(whisper, 'padding', '7px 10px');
+
+      whisper.querySelectorAll('*').forEach((child) => {
+        if (
+          !isExcluded(child) &&
+          !child.closest('[data-mp-pastel-name], [data-mp-self-name]') &&
+          !child.hasAttribute('data-mp-pastel-name') &&
+          !child.hasAttribute('data-mp-self-name')
+        ) {
+          setStylePropIfChanged(child, 'color', wc.text);
+          setStylePropIfChanged(child, 'text-shadow', wc.glow);
+        }
+      });
+    });
+  };
+
+  const applyConsecutiveWhisperGrouping = (liveBubbleOnly = null, padChatLogOnly = null) => {
+    const radius = (joinsPrevious, joinsNext) => {
+      if (joinsPrevious && joinsNext) return '2px';
+      if (joinsPrevious) return '2px 2px 8px 8px';
+      if (joinsNext) return '8px 8px 2px 2px';
+      return '8px';
+    };
+
+    const applyGroupToSiblings = (children, isWhisper, getPlayer, styleTargets, getRadius = radius) => {
+      const entries = Array.from(children)
+        .filter((element) => !isExcluded(element))
+        .map((element) => ({
+          element,
+          player: isWhisper(element) ? getPlayer(element) : null,
+          whisper: isWhisper(element)
+        }));
+
+      entries.forEach((entry, index) => {
+        if (!entry.whisper) return;
+        const previous = entries[index - 1];
+        const next = entries[index + 1];
+        const joinsPrevious = Boolean(entry.player && previous?.whisper && previous.player === entry.player);
+        const joinsNext = Boolean(entry.player && next?.whisper && next.player === entry.player);
+
+        styleTargets(entry.element).forEach((target) => {
+          if (!target || isExcluded(target)) return;
+          setStylePropIfChanged(target, 'border-radius', getRadius(joinsPrevious, joinsNext));
+
+          if (joinsPrevious) {
+            setStylePropIfChanged(target, 'border-top-width', '0');
+            setStylePropIfChanged(target, 'margin-top', target.closest('#phone-pad-chat') ? '0' : '-1px');
+          } else {
+            removeStylePropIfPresent(target, 'border-top-width');
+            removeStylePropIfPresent(target, 'margin-top');
+          }
+
+          if (joinsNext) {
+            setStylePropIfChanged(target, 'border-bottom-width', '0');
+            setStylePropIfChanged(target, 'margin-bottom', '0');
+          } else {
+            removeStylePropIfPresent(target, 'border-bottom-width');
+            removeStylePropIfPresent(target, 'margin-bottom');
+          }
+        });
+      });
+    };
+
+    const applyPadChatLogGrouping = (log) => {
+      if (!log || isExcluded(log)) return;
+      applyGroupToSiblings(
+        log.children,
+        (el) => el.matches('.mp-whisper'),
+        (el) => `${(el.getAttribute('data-player') || '').trim().toLowerCase()}|${(el.getAttribute('data-recipient') || '').trim().toLowerCase()}`,
+        (el) => [el],
+        (joinsPrevious, joinsNext) => {
+          if (joinsPrevious && joinsNext) return '0';
+          if (joinsPrevious) return '0 0 8px 8px';
+          if (joinsNext) return '8px 8px 0 0';
+          return '8px';
+        }
+      );
+    };
+
+    if (padChatLogOnly) {
+      applyPadChatLogGrouping(padChatLogOnly);
+    } else if (!liveBubbleOnly) {
+      document.querySelectorAll('#phone-pad-chat .mp-chat-log').forEach(applyPadChatLogGrouping);
+    }
+
+    const liveBubbles = liveBubbleOnly
+      ? [liveBubbleOnly]
+      : padChatLogOnly
+        ? []
+        : document.querySelectorAll('.mp-bubble.mp-message-stack');
+
+    liveBubbles.forEach((bubble) => {
+      if (isExcluded(bubble)) return;
+      const hasLiveWhispers = bubble.querySelector(':scope > .mp-stacked-message.mp-whisper-message');
+      if (!hasLiveWhispers) return;
+
+      const speaker = bubble.querySelector(
+        ':scope > .mp-bubble-speaker, .mp-bubble-speaker, [class*="speaker" i], [class*="sender" i], [class*="author" i], [class*="name" i]'
+      );
+      const label = (speaker?.textContent || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      const player = (
+        label ||
+        bubble.getAttribute('data-sender') ||
+        bubble.getAttribute('data-author') ||
+        bubble.getAttribute('data-user') ||
+        bubble.getAttribute('data-player') ||
+        ''
+      ).trim().toLowerCase();
+
+      applyGroupToSiblings(
+        bubble.children,
+        (el) => el.matches('.mp-stacked-message.mp-whisper-message'),
+        () => player,
+        (el) => [el],
+        (joinsPrevious, joinsNext) => {
+          if (joinsPrevious && joinsNext) return '0';
+          if (joinsPrevious) return '0 0 8px 8px';
+          if (joinsNext) return '8px 8px 0 0';
+          return '8px';
+        }
+      );
+    });
+  };
+
+  const tagSpeakerNamesAndBubbles = () => {
+    const preset = getActivePreset();
+    const nameSelector = '[class*="name" i], [class*="sender" i], [class*="author" i], [class*="user" i], [class*="speaker" i], header';
+    const selfNames = detectCurrentUserNames();
+    selfNames.forEach((name) => getPastelIndexForSpeaker(name, true));
+
+    const selfPlayerIds = new Set();
+    document.querySelectorAll('#phone-pad-chat .mp-chat-log > div[data-player] > strong').forEach((nameEl) => {
+      const playerId = nameEl.parentElement?.getAttribute('data-player');
+      if (playerId && !nameEl.parentElement.matches('.mp-whisper') &&
+          selfNames.has(normalizeSpeakerName(nameEl.textContent || ''))) {
+        selfPlayerIds.add(playerId);
+      }
+    });
+    document.querySelectorAll('#phone-pad-chat .mp-chat-log > .mp-whisper[data-player]').forEach((whisper) => {
+      if (selfPlayerIds.has(whisper.getAttribute('data-player'))) {
+        whisper.setAttribute('data-mp-self-whisper', 'true');
+      } else {
+        whisper.removeAttribute('data-mp-self-whisper');
+      }
+    });
+    const themeSignature = `${themeState.mode}:${themeState.presetKey}:${themeState.customHex}:${themeState.backgroundMode}:${[...selfNames].join(',')}`;
+
+    const applyNameColoring = (nameEl, rawKey) => {
+      if (!nameEl || isExcluded(nameEl)) return;
+
+      const cleanKey = (rawKey || '').trim();
+      const isPadChatName = Boolean(nameEl.closest('#phone-pad-chat .mp-chat-log'));
+      // In the pad chat log, "you" is decided by the name alone. The looser
+      // check (any ancestor class containing "self", "own" or "local") could
+      // match a page-wide class and paint every log name in your color.
+      const isSelf = isPadChatName
+        ? selfNames.has(normalizeSpeakerName(cleanKey))
+        : isSelfSpeaker(cleanKey, nameEl, selfNames);
+      // Names on the light pad-chat surface get a deeper shade; names inside a
+      // dark-red (Charcoal) whisper row keep the original pastel. On White and
+      // Glass the whisper rows are a light red, so names use the deeper shade.
+      // (The whole overhead whisper bubble carries a "whisper" class too; only
+      // the red message part inside it counts as the whisper row.)
+      const onWhisperRow = Boolean(nameEl.closest('[class*="whisper" i]:not(.mp-message-stack):not(.mp-bubble)'));
+      // Overhead whisper bubbles on White and Glass use the same shades as the
+      // log; normal (charcoal) overhead bubbles keep the pastel.
+      const bubbleEl = isPadChatName ? null : nameEl.closest('.mp-bubble');
+      const inWhisperBubble = Boolean(bubbleEl && (bubbleEl.matches('.mp-whisper-stack') ||
+        bubbleEl.querySelector(':scope > .mp-stacked-message.mp-whisper-message')));
+      const tintName = (hex) => (isPadChatName
+        ? ((!onWhisperRow || isLightSurface() || isGlass()) ? padChatNameColor(hex) : hex)
+        : hex);
+      const sig = `${themeSignature}|${cleanKey.toLowerCase()}|${isSelf ? 'self' : 'pastel'}|${isPadChatName ? 'pad' : 'world'}|${onWhisperRow ? 'w' : 'n'}|${inWhisperBubble ? 'wb' : 'nb'}`;
+
+      if (nameEl.dataset.mpSpeakerSig === sig) return;
+      nameEl.dataset.mpSpeakerSig = sig;
+
+      nameEl.removeAttribute('data-mp-pastel-name');
+      nameEl.removeAttribute('data-mp-self-name');
+
+      const targets = [nameEl, ...Array.from(nameEl.querySelectorAll('*'))].filter((n) => !isExcluded(n));
+
+      // Overhead bubbles use exactly the same color as the pad chat log for
+      // everyone, yourself included, so only pad chat keeps this branch.
+      if (isSelf && isPadChatName) {
+        {
+          const idx = getPastelIndexForSpeaker(cleanKey);
+          if (idx !== null) {
+            const idxStr = String(idx);
+            const hex = tintName(pastelPalette[idx]);
+            const outline = nameOutlineFor(pastelPalette[idx], isPadChatName, onWhisperRow);
+            nameEl.setAttribute('data-mp-pastel-name', idxStr);
+            targets.forEach((node) => {
+              node.setAttribute('data-mp-pastel-name', idxStr);
+              setStylePropIfChanged(node, 'text-shadow', outline);
+              setStylePropIfChanged(node, 'color', hex);
+              setStylePropIfChanged(node, '-webkit-text-fill-color', hex);
+              setStylePropIfChanged(node, 'background-image', 'none');
+              setStylePropIfChanged(node, 'background-clip', 'border-box');
+              setStylePropIfChanged(node, '-webkit-background-clip', 'border-box');
+            });
+          }
+          return;
+        }
+
+        nameEl.setAttribute('data-mp-self-name', 'true');
+        targets.forEach((node) => {
+          node.setAttribute('data-mp-self-name', 'true');
+          if (isPadChatName) {
+            removeStylePropIfPresent(node, 'background-image');
+            removeStylePropIfPresent(node, 'background-clip');
+            removeStylePropIfPresent(node, '-webkit-background-clip');
+            setStylePropIfChanged(node, 'color', '#E6E6E6');
+            setStylePropIfChanged(node, '-webkit-text-fill-color', '#E6E6E6');
+          } else {
+            setStylePropIfChanged(node, 'color', '#E6E6E6');
+            setStylePropIfChanged(node, '-webkit-text-fill-color', '#E6E6E6');
+            removeStylePropIfPresent(node, 'background-image');
+            removeStylePropIfPresent(node, 'background-clip');
+            removeStylePropIfPresent(node, '-webkit-background-clip');
+          }
+        });
+        return;
+      }
+
+const idx = getPastelIndexForSpeaker(cleanKey);
+      if (idx === null) return;
+
+      const hex = tintName(pastelPalette[idx]);
+      const outline = nameOutlineFor(pastelPalette[idx], isPadChatName, onWhisperRow);
+      const idxStr = String(idx);
+      nameEl.setAttribute('data-mp-pastel-name', idxStr);
+
+      targets.forEach((node) => {
+        node.setAttribute('data-mp-pastel-name', idxStr);
+        setStylePropIfChanged(node, 'text-shadow', outline);
+        setStylePropIfChanged(node, 'color', hex);
+        setStylePropIfChanged(node, '-webkit-text-fill-color', hex);
+        setStylePropIfChanged(node, 'background-image', 'none');
+        setStylePropIfChanged(node, 'background-clip', 'border-box');
+        setStylePropIfChanged(node, '-webkit-background-clip', 'border-box');
+      });
+    };
+
+    const bubbles = document.querySelectorAll(WORLD_BUBBLE_QUERY);
+
+    bubbles.forEach((bubble) => {
+      if (isExcluded(bubble) || bubble.closest('#phone-pad-chat, #phone-chat')) return;
+
+      let nameEl =
+        bubble.querySelector(':scope > .mp-bubble-speaker') ||
+        bubble.querySelector('.mp-bubble-speaker') ||
+        bubble.querySelector(nameSelector);
+      if (nameEl && isExcluded(nameEl)) nameEl = null;
+
+      if (!nameEl) {
+        const firstBlock = Array.from(bubble.children).find((ch) => {
+          if (isExcluded(ch)) return false;
+          const txt = (ch.textContent || '').trim();
+          return txt.length > 0 && txt.length <= 36 && ch.children.length === 0;
+        });
+        if (firstBlock && bubble.children.length > 1) nameEl = firstBlock;
+      }
+
+      const speakerKey =
+        (nameEl && (nameEl.textContent || '').trim()) ||
+        bubble.getAttribute('data-sender') ||
+        bubble.getAttribute('data-author') ||
+        bubble.getAttribute('data-user') ||
+        bubble.getAttribute('data-player') ||
+        '';
+
+      if (nameEl) applyNameColoring(nameEl, speakerKey);
+    });
+
+    document.querySelectorAll('#phone-pad-chat, #phone-chat').forEach((root) => {
+      if (isExcluded(root)) return;
+      root.querySelectorAll(nameSelector).forEach((nameEl) => {
+        if (root.id === 'phone-pad-chat' && nameEl.closest('#phone-pad-chat > header')) return;
+        if (
+          isExcluded(nameEl) ||
+          nameEl.closest(`#${NAV_ITEM_ID}, #${PANEL_ID}, [class*="emoji" i], form, input, textarea`)
+        ) return;
+
+        const text = (nameEl.textContent || '').trim();
+        if (!text || text.length > 40) return;
+        applyNameColoring(nameEl, text);
+      });
+
+      if (root.id === 'phone-pad-chat') {
+        root.querySelectorAll('.mp-chat-log > div[data-player] > strong').forEach((nameEl) => {
+          if (isExcluded(nameEl)) return;
+          const text = (nameEl.textContent || '').trim();
+          if (!text || text.length > 40) return;
+          const row = nameEl.parentElement;
+          let colorKey = text;
+          // Whisper rows take the color of the person named on the row, the
+          // same color that person's name has overhead: "Whisper from X" and
+          // "Whisper to X" are both colored as X.
+          if (row?.matches('.mp-whisper')) {
+            colorKey = text.replace(/^whisper(?:ing)?\s+(?:from|to)\s+/i, '').trim() || text;
+          }
+          applyNameColoring(nameEl, colorKey);
+          // Pad chat log whisper labels: "Whisper to …" is white,
+          // "Whisper from …" is pinkish red.
+          if (row?.matches('.mp-whisper')) {
+            const whisperLabelColor = /^\s*whisper\s+to\b/i.test(text) ? (themeState.backgroundMode === 'light' ? '#3A3A3A' : '#FFFFFF')
+              : /^\s*whisper\s+from\b/i.test(text) ? (themeState.backgroundMode === 'light' ? '#E8404F' : '#F2627F') : null;
+            if (whisperLabelColor) {
+              [nameEl, ...Array.from(nameEl.querySelectorAll('*'))].forEach((node) => {
+                if (isExcluded(node)) return;
+                setStylePropIfChanged(node, 'color', whisperLabelColor);
+                setStylePropIfChanged(node, '-webkit-text-fill-color', whisperLabelColor);
+              });
+            }
+          }
+        });
+      }
+    });
+
+    lastSpeakerPassCount = bubbles.length;
+  };
+
+  const clearAccentInlineStyles = () => {
+    document.querySelectorAll(
+      `#bottom-nav button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle), #bottom-nav .nav-button, #bottom-nav [role="button"]:not(#${TOGGLE_ID}), #bottom-nav a, #corner-tools-toggle, #phone-pad-chat > header, #phone-pad-chat button:not([data-mp-rate]):not(.mp-swatch-btn):not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle), #phone-chat button:not([data-mp-rate]):not(.mp-swatch-btn):not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle)`
+    ).forEach((el) => {
+      if (!el || isExcluded(el)) return;
+      removeStylePropIfPresent(el, 'background');
+      removeStylePropIfPresent(el, 'background-color');
+      removeStylePropIfPresent(el, 'background-image');
+    });
+  };
+
+  const ensurePadChatHeading = (padChat) => {
+    if (!padChat || isExcluded(padChat)) return;
+    const header = padChat.querySelector(':scope > header');
+    if (!header || isExcluded(header)) return;
+
+    const walker = document.createTreeWalker(header, NodeFilter.SHOW_TEXT);
+    let textNode;
+    let found = false;
+    let titleHost = null;
+
+    while ((textNode = walker.nextNode())) {
+      if (/^\s*pad(?:\s+chat)?\s*$/i.test(textNode.textContent || '')) {
+        if (textNode.textContent !== 'Pad Chat') textNode.textContent = 'Pad Chat';
+        found = true;
+        titleHost = textNode.parentElement;
+        break;
+      }
+    }
+
+    if (!found) {
+      const labelElement = Array.from(header.querySelectorAll('*')).find((el) =>
+        !isExcluded(el) &&
+        el.children.length === 0 &&
+        /^\s*pad(?:\s+chat)?\s*$/i.test(el.textContent || '')
+      );
+      if (labelElement) {
+        if (labelElement.textContent !== 'Pad Chat') labelElement.textContent = 'Pad Chat';
+        found = true;
+        titleHost = labelElement;
+      }
+    }
+
+    if (!found && !header.querySelector('.mp-pad-chat-title')) {
+      const label = document.createElement('span');
+      label.className = 'mp-pad-chat-title';
+      label.textContent = 'Pad Chat';
+      header.insertBefore(label, header.firstChild);
+    }
+
+    const title = header.querySelector('.mp-pad-chat-title');
+    if (title && !isExcluded(title)) {
+      setStylePropIfChanged(title, 'color', getPadHeaderInk());
+      setStylePropIfChanged(title, 'font-weight', '700');
+    }
+    // Glass only: the "Pad Chat" words are white with a slight black glow.
+    const titleEl = title || titleHost;
+    const hostFlag = titleEl === header ? 'true' : 'false';
+    if (header.getAttribute('data-mp-title-host') !== hostFlag) header.setAttribute('data-mp-title-host', hostFlag);
+    if (titleEl && !isExcluded(titleEl)) {
+      if (isGlass()) {
+        setStylePropIfChanged(titleEl, 'color', '#FFFFFF');
+        setStylePropIfChanged(titleEl, '-webkit-text-fill-color', '#FFFFFF');
+        setStylePropIfChanged(titleEl, 'text-shadow', GLASS_TEXT_GLOW);
+      } else if (titleEl.style.getPropertyValue('text-shadow')) {
+        titleEl.style.removeProperty('text-shadow');
+        titleEl.style.removeProperty('-webkit-text-fill-color');
+        if (titleEl === header) setStylePropIfChanged(titleEl, 'color', getPadHeaderTextInk(header));
+        else titleEl.style.removeProperty('color');
+      }
+    }
+  };
+
+  const saveNavPosition = () => {
+    try { localStorage.setItem(NAV_POSITION_KEY, navPosition); } catch (_) {}
+  };
+
+  const getNavCardMeasurementKey = (item, index, targetType = 'card') => {
+    const inner = item.matches('button, .nav-button, [role="button"], a')
+      ? item
+      : item.querySelector('button, .nav-button, [role="button"], a');
+    const stableId = item.id || inner?.id || item.getAttribute('data-nav-id') ||
+      inner?.getAttribute('data-nav-id');
+    return `${targetType}:${stableId || `index-${index}`}`;
+  };
+
+  const measureLeftNavCardDimensions = (nav) => {
+    if (!nav || navPosition !== 'left' || nav.dataset.mpIsDragging) return false;
+
+    const cards = Array.from(nav.children).filter((item) =>
+      item instanceof HTMLElement &&
+      !isExcluded(item) &&
+      !item.matches('#navigation-toggle, #mp-theme-nav-item, #mp-theme-nav-btn, #mp-theme-nav-panel, #mp-theme-panel-close') &&
+      !item.closest('#mp-theme-nav-item, #mp-theme-nav-panel')
+    );
+    if (!cards.length) return false;
+
+    const measurements = [];
+    cards.forEach((item, index) => {
+      const cardRect = item.getBoundingClientRect();
+      if (cardRect.width >= 20 && cardRect.height >= 20) {
+        measurements.push({
+          key: getNavCardMeasurementKey(item, index, 'card'),
+          width: Math.round(cardRect.width),
+          height: Math.round(cardRect.height)
+        });
+      }
+
+      const innerBtn = item.matches('button, .nav-button, [role="button"], a')
+        ? item
+        : item.querySelector('button, .nav-button, [role="button"], a');
+      if (innerBtn && !isExcluded(innerBtn)) {
+        const buttonRect = innerBtn.getBoundingClientRect();
+        if (buttonRect.width >= 20 && buttonRect.height >= 20) {
+          measurements.push({
+            key: getNavCardMeasurementKey(item, index, 'button'),
+            width: Math.round(buttonRect.width),
+            height: Math.round(buttonRect.height)
+          });
+        }
+      }
+    });
+
+    if (!measurements.length) return false;
+    cachedNavCardMeasurements = new Map(measurements.map((entry) => [entry.key, entry]));
+    const firstButton = measurements.find((entry) => entry.key.startsWith('button:'));
+    const firstCard = measurements.find((entry) => entry.key.startsWith('card:'));
+    const canonical = firstButton || firstCard;
+    if (canonical) cachedCardDims = { width: canonical.width, height: canonical.height };
+
+    try {
+      localStorage.setItem(NAV_CARD_DIMS_KEY, JSON.stringify({
+        width: cachedCardDims.width,
+        height: cachedCardDims.height,
+        cards: measurements
+      }));
+    } catch (_) {}
+
+    return true;
+  };
+
+  const ensureNavPositionControls = () => {
+    if (document.documentElement.dataset.mpNavCycleHandler === 'top-bottom-v2') return;
+
+    // Keep the original shared guard so an older copy of this userscript
+    // cannot attach a second navigation-toggle handler on the same page.
+    document.documentElement.dataset.mpNavCycleHandler = 'top-bottom-v2';
+
+    const handleToggleActivate = (event) => {
+      const eventTarget = event.target instanceof Element ? event.target : null;
+      if (!eventTarget) return;
+
+      if (eventTarget.closest(`#${NAV_ITEM_ID}, #${PANEL_ID}`)) return;
+
+      const clickedToggle = eventTarget.closest('#navigation-toggle');
+      if (!clickedToggle || isExcluded(clickedToggle)) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+
+      const currentNav = document.getElementById('bottom-nav');
+      if (!currentNav || isExcluded(currentNav)) return;
+
+      if (navPosition === 'left') {
+        measureLeftNavCardDimensions(currentNav);
+      }
+
+      navPosition = navPosition === 'bottom' ? 'left' : 'bottom';
+      bottomHeightNeedsMeasure = true;
+      currentNav.classList.remove('right', 'dock-right', 'collapsed', 'closed', 'hidden');
+      saveNavPosition();
+      applyNavPosition(currentNav, { measureCards: true });
+
+      if (isPanelOpen) {
+        const themeToggle = document.getElementById(TOGGLE_ID);
+        const themePanel = document.getElementById(PANEL_ID);
+        if (themeToggle && themePanel) positionPanelBesideButton(themeToggle, themePanel);
+      }
+    };
+
+    window.addEventListener('click', handleToggleActivate, true);
+  };
+
+  const syncDanceButtonPosition = () => {
+    const danceButton = document.querySelector('.mp-dance-button');
+    if (!danceButton || isExcluded(danceButton)) return;
+
+    setStylePropIfChanged(danceButton, 'position', 'fixed');
+    setStylePropIfChanged(danceButton, 'margin', '0');
+    setStylePropIfChanged(danceButton, 'transform', 'none');
+    setStylePropIfChanged(danceButton, 'translate', 'none');
+    setStylePropIfChanged(danceButton, 'z-index', '10002');
+
+    if (isHudTabHidden) {
+      setStylePropIfChanged(danceButton, 'display', 'none');
+      return;
+    }
+
+    setStylePropIfChanged(danceButton, 'display', '');
+
+    const padChatPanel = document.getElementById('phone-pad-chat') || document.getElementById('phone-chat');
+    const gap = 8;
+
+    if (padChatPanel && !isExcluded(padChatPanel)) {
+      const panelRect = padChatPanel.getBoundingClientRect();
+      const btnWidth = danceButton.offsetWidth || 36;
+      const btnHeight = danceButton.offsetHeight || 36;
+
+      if (panelRect.width > 0 && panelRect.height > 0) {
+        const maxLeft = Math.max(8, window.innerWidth - btnWidth - 8);
+        const maxTop = Math.max(8, window.innerHeight - btnHeight - 8);
+        const targetLeft = Math.min(maxLeft, Math.round(panelRect.right + gap));
+        const targetTop = Math.max(8, Math.min(maxTop, Math.round(panelRect.bottom - btnHeight)));
+
+        setStylePropIfChanged(danceButton, 'left', `${targetLeft}px`);
+        setStylePropIfChanged(danceButton, 'right', 'auto');
+        setStylePropIfChanged(danceButton, 'top', `${targetTop}px`);
+        setStylePropIfChanged(danceButton, 'bottom', 'auto');
+        return;
+      }
+    }
+
+    setStylePropIfChanged(danceButton, 'left', '12px');
+    setStylePropIfChanged(danceButton, 'right', 'auto');
+    setStylePropIfChanged(danceButton, 'top', 'auto');
+    setStylePropIfChanged(danceButton, 'bottom', '12px');
+  };
+
+  // ---- Bottom-dock button height ------------------------------------------
+  // Every bottom-dock button (including Themes) uses this one height. It is
+  // measured from the game's own buttons with our size locks briefly lifted,
+  // so moving the dock, resizing, entering edit mode or changing rooms can no
+  // longer leave a squeezed value behind.
+  let bottomButtonHeight = (() => {
+    try {
+      const saved = Number(localStorage.getItem(BOTTOM_NAV_HEIGHT_KEY));
+      if (Number.isFinite(saved) && saved >= 20 && saved <= 200) return Math.round(saved);
+    } catch (_) {}
+    return 0;
+  })();
+  let bottomHeightNeedsMeasure = true;
+  let bottomHeightMeasuredNav = null;
+  let bottomHeightMeasuredCount = -1;
+  const SIZE_LOCK_PROPS = ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'flex', 'aspect-ratio'];
+
+  const getNavInnerButton = (item) => (
+    item.matches('button, .nav-button, [role="button"], a')
+      ? item
+      : item.querySelector('button, .nav-button, [role="button"], a')
+  );
+
+  const measureNaturalBottomButtonHeight = (cards) => {
+    let tallest = 0;
+    cards.forEach((item) => {
+      if (item.id === NAV_ITEM_ID) return;
+      const inner = getNavInnerButton(item);
+      const els = inner && inner !== item ? [item, inner] : [item];
+      const saved = els.map((el) => SIZE_LOCK_PROPS.map((prop) => [
+        prop, el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)
+      ]));
+      els.forEach((el) => SIZE_LOCK_PROPS.forEach((prop) => el.style.removeProperty(prop)));
+      const target = inner && !isExcluded(inner) ? inner : item;
+      const h = target.getBoundingClientRect().height;
+      if (h > tallest) tallest = h;
+      els.forEach((el, i) => saved[i].forEach(([prop, value, priority]) => {
+        if (value) el.style.setProperty(prop, value, priority);
+      }));
+    });
+    return Math.round(tallest);
+  };
+
+  const getBottomButtonHeight = (nav, cards) => {
+    const stale = bottomHeightNeedsMeasure ||
+      bottomHeightMeasuredNav !== nav ||
+      bottomHeightMeasuredCount !== cards.length;
+    if (stale) {
+      const navRect = nav.getBoundingClientRect();
+      if (navRect.width > 0 && navRect.height > 0) {
+        const measured = measureNaturalBottomButtonHeight(cards);
+        if (measured >= 20 && measured <= 200) {
+          bottomButtonHeight = measured;
+          try { localStorage.setItem(BOTTOM_NAV_HEIGHT_KEY, String(measured)); } catch (_) {}
+        }
+        bottomHeightNeedsMeasure = false;
+        bottomHeightMeasuredNav = nav;
+        bottomHeightMeasuredCount = cards.length;
+      }
+    }
+    return bottomButtonHeight || BOTTOM_NAV_DEFAULT_HEIGHT;
+  };
+
+  const getBottomDockArea = () => {
+    const padChat = document.getElementById('phone-pad-chat') || document.getElementById('phone-chat');
+    const padChatRight = (padChat && !isExcluded(padChat)) ? Math.max(0, padChat.getBoundingClientRect().right) : 0;
+    const usableLeft = Math.min(window.innerWidth - 24, Math.max(12, padChatRight + 12));
+    const usableRight = window.innerWidth - 12;
+    const usableWidth = Math.max(160, usableRight - usableLeft);
+    return { usableLeft, usableWidth };
+  };
+
+  // ---- Left dock: fit between the top-left HUD and Pad Chat (6.1) ----------
+  // The game's menu now has many more buttons, so at full size it no longer
+  // fits a normal window: it ran up over the level card and down behind Pad
+  // Chat, and the game's own 750px breakpoint snapped every button from 49px
+  // to 43px. The side menu now gets its free space from what is actually on
+  // screen, and every button gets one explicit size worked out from that
+  // space. Same window -> same numbers, so nothing moves when you click.
+  const LEFT_DOCK_LEFT = 12;
+  const LEFT_DOCK_EDGE = 12;
+  const LEFT_DOCK_SPACING = 8;
+  const LEFT_DOCK_MAX_BUTTON = 49;
+  const LEFT_DOCK_MIN_BUTTON = 40;
+  const LEFT_DOCK_TOP_SELECTORS = ['#player-hud-group', '#player-hud-card', '#current-room-panel', '#mailbox-button', '#random-room-button'];
+  const LEFT_DOCK_BOTTOM_SELECTORS = ['.mp-chat', '#phone-pad-chat', '#phone-chat'];
+
+  const getLeftDockArea = () => {
+    const vh = window.innerHeight;
+    // Horizontal strip the menu can occupy (up to two columns wide).
+    const stripLeft = LEFT_DOCK_LEFT;
+    const stripRight = LEFT_DOCK_LEFT + 2 * BOTTOM_NAV_BUTTON_WIDTH + 24;
+    const inStrip = (r) => r.width > 0 && r.height > 0 && r.left < stripRight && r.right > stripLeft;
+    let top = LEFT_DOCK_EDGE;
+    let bottom = vh - LEFT_DOCK_EDGE;
+    LEFT_DOCK_TOP_SELECTORS.forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (!el || isExcluded(el)) return;
+      const r = el.getBoundingClientRect();
+      if (inStrip(r) && r.top < vh / 2) top = Math.max(top, Math.round(r.bottom) + LEFT_DOCK_SPACING);
+    });
+    LEFT_DOCK_BOTTOM_SELECTORS.forEach((sel) => {
+      const el = document.querySelector(sel);
+      if (!el || isExcluded(el)) return;
+      const r = el.getBoundingClientRect();
+      if (inStrip(r) && r.top > vh / 2) bottom = Math.min(bottom, Math.round(r.top) - LEFT_DOCK_SPACING);
+    });
+    // Never squeeze it to nothing on a tiny window.
+    if (bottom - top < 120) bottom = Math.min(vh - LEFT_DOCK_EDGE, top + 120);
+    return { top, bottom, height: bottom - top };
+  };
+
+  // One column while buttons can stay at least LEFT_DOCK_MIN_BUTTON tall,
+  // otherwise two columns, so every button and its icon stays visible.
+  const computeLeftDockLayout = (nav, count) => {
+    const area = getLeftDockArea();
+    const cs = window.getComputedStyle(nav);
+    const chrome = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) +
+      (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+    const gap = parseFloat(cs.rowGap) || 0;
+    const fit = (rows) => Math.floor((area.height - chrome - Math.max(0, rows - 1) * gap) / Math.max(1, rows));
+    let columns = 1;
+    let rows = Math.max(1, count);
+    let h = fit(rows);
+    if (h < LEFT_DOCK_MIN_BUTTON) {
+      columns = 2;
+      rows = Math.max(1, Math.ceil(count / 2));
+      h = fit(rows);
+    }
+    h = Math.max(LEFT_DOCK_MIN_BUTTON, Math.min(LEFT_DOCK_MAX_BUTTON, h));
+    return { area, columns, buttonHeight: h };
+  };
+
+  // Icons follow the button height smoothly (32px at full size).
+  const sizeLeftDockIcons = (button, buttonHeight) => {
+    const icon = Math.max(20, Math.min(32, buttonHeight - 17));
+    button.querySelectorAll('.nav-icon').forEach((el) => {
+      if (isExcluded(el)) return;
+      if (el.querySelector('img')) {
+        // MiBay's logo is a wide image: only its height follows the button.
+        setStylePropIfChanged(el, 'height', `${icon}px`);
+        el.querySelectorAll('img').forEach((img) => setStylePropIfChanged(img, 'max-height', `${icon}px`));
+        return;
+      }
+      ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height'].forEach((prop) =>
+        setStylePropIfChanged(el, prop, `${icon}px`));
+      setStylePropIfChanged(el, 'flex', `0 0 ${icon}px`);
+    });
+  };
+
+  const clearLeftDockIcons = (button) => {
+    button.querySelectorAll('.nav-icon').forEach((el) => {
+      ['width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'flex'].forEach((prop) => removeStylePropIfPresent(el, prop));
+      el.querySelectorAll('img').forEach((img) => removeStylePropIfPresent(img, 'max-height'));
+    });
+  };
+
+  // Place the menu on whole pixels (no translate(-50%)), so its edges never
+  // land on half pixels and the arrow can sit exactly against them.
+  const centerNav = (nav) => {
+    if (!nav || roomEditModeActive || isExcluded(nav)) return;
+    const rect = nav.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    if (navPosition === 'bottom') {
+      const { usableLeft, usableWidth } = getBottomDockArea();
+      const width = Math.min(rect.width, usableWidth);
+      const centerX = usableLeft + usableWidth / 2 - 25;
+      setStylePropIfChanged(nav, 'left', `${Math.round(centerX - width / 2)}px`);
+    } else {
+      // Centered in the free space between the top-left HUD and Pad Chat.
+      const area = getLeftDockArea();
+      const height = Math.min(rect.height, area.height);
+      setStylePropIfChanged(nav, 'top', `${Math.max(area.top, Math.round(area.top + (area.height - height) / 2))}px`);
+    }
+  };
+
+  // Place the arrow against the menu's right edge. Called after every sizing
+  // step and whenever the menu changes size, so it never uses stale numbers.
+  const positionNavToggle = (nav) => {
+    if (!nav || roomEditModeActive) return;
+    const toggleCandidates = Array.from(document.querySelectorAll('#navigation-toggle')).filter((el) => !isExcluded(el));
+    const navigationToggle = toggleCandidates[0] || null;
+    if (!navigationToggle) return;
+
+    for (let i = 1; i < toggleCandidates.length; i++) {
+      const extra = toggleCandidates[i];
+      setStylePropIfChanged(extra, 'display', 'none');
+      setStylePropIfChanged(extra, 'visibility', 'hidden');
+      setStylePropIfChanged(extra, 'pointer-events', 'none');
+      if (extra.getAttribute('aria-hidden') !== 'true') extra.setAttribute('aria-hidden', 'true');
+    }
+
+    if (isHudTabHidden) {
+      setStylePropIfChanged(navigationToggle, 'display', 'none');
+      return;
+    }
+
+    const fullscreenRoot = document.fullscreenElement;
+    const savedLocation = navToggleOriginalLocations.get(navigationToggle);
+
+    if (fullscreenRoot && !isExcluded(fullscreenRoot) && !fullscreenRoot.contains(navigationToggle)) {
+      if (!savedLocation) {
+        navToggleOriginalLocations.set(navigationToggle, {
+          parent: navigationToggle.parentNode,
+          nextSibling: navigationToggle.nextSibling
+        });
+      }
+      fullscreenRoot.appendChild(navigationToggle);
+    } else if (!fullscreenRoot && savedLocation) {
+      const originalParent = savedLocation.parent;
+      if (originalParent && originalParent.isConnected) {
+        const reference = savedLocation.nextSibling && savedLocation.nextSibling.parentNode === originalParent
+          ? savedLocation.nextSibling
+          : null;
+        originalParent.insertBefore(navigationToggle, reference);
+      } else if (nav.parentNode) {
+        nav.parentNode.appendChild(navigationToggle);
+      }
+      navToggleOriginalLocations.delete(navigationToggle);
+    }
+
+    const { accent } = getActivePreset();
+    setStylePropIfChanged(navigationToggle, 'position', 'fixed');
+    setStylePropIfChanged(navigationToggle, 'display', 'inline-flex');
+    setStylePropIfChanged(navigationToggle, 'align-items', 'center');
+    setStylePropIfChanged(navigationToggle, 'justify-content', 'center');
+    setStylePropIfChanged(navigationToggle, 'opacity', '1');
+    setStylePropIfChanged(navigationToggle, 'pointer-events', 'auto');
+    setStylePropIfChanged(navigationToggle, 'z-index', '2147483647');
+    setStylePropIfChanged(navigationToggle, 'right', 'auto');
+    setStylePropIfChanged(navigationToggle, 'bottom', 'auto');
+    setStylePropIfChanged(navigationToggle, 'margin', '0');
+    setStylePropIfChanged(navigationToggle, 'box-sizing', 'border-box');
+    setStylePropIfChanged(navigationToggle, 'transform', 'none');
+    setStylePropIfChanged(navigationToggle, 'translate', 'none');
+    setStylePropIfChanged(navigationToggle, 'transition', 'none');
+    // Arrow buttons: accent-colored button, arrow drawn in the background
+    // color (charcoal or white).
+    setStylePropIfChanged(navigationToggle, 'background', accent);
+    setStylePropIfChanged(navigationToggle, 'background-color', accent);
+    setStylePropIfChanged(navigationToggle, 'background-image', 'none');
+    setStylePropIfChanged(navigationToggle, 'color', getArrowGlyphColor());
+    setStylePropIfChanged(navigationToggle, '-webkit-text-fill-color', getArrowGlyphColor());
+    setStylePropIfChanged(navigationToggle, 'border', '1px solid #000000');
+    setStylePropIfChanged(navigationToggle, 'box-shadow', 'none');
+    setStylePropIfChanged(navigationToggle, 'outline', 'none');
+    // Square on the side touching the menu, rounded on the outside, in both docks.
+    setStylePropIfChanged(navigationToggle, 'border-radius', '0 6px 6px 0');
+
+    const navRect = nav.getBoundingClientRect();
+    if (!navRect.width || !navRect.height) return;
+    const toggleWidth = navigationToggle.offsetWidth || 28;
+    const toggleHeight = navigationToggle.offsetHeight || 28;
+
+    let toggleLeft = Math.round(navRect.right) - NAV_TOGGLE_OVERLAP_PX;
+    toggleLeft = Math.min(toggleLeft, window.innerWidth - toggleWidth - 4);
+    let toggleTop = Math.round(navRect.top + (navRect.height - toggleHeight) / 2);
+    toggleTop = Math.max(4, Math.min(toggleTop, window.innerHeight - toggleHeight - 4));
+
+    // Set the position, then check where the arrow really landed. Anything on
+    // the page that shifts a fixed element (a parent with a transform, a native
+    // margin, a late style) shows up as a difference, which is cancelled out.
+    // This is what kept the arrow 1-2px off right after logging in.
+    let offset = navigationToggle.__mpPlacementOffset || { x: 0, y: 0 };
+    // Safety: a correction can only ever be small. If it isn't, measurements
+    // can't be trusted right now, so start from zero instead of building up.
+    if (Math.abs(offset.x) > 60 || Math.abs(offset.y) > 60) offset = { x: 0, y: 0 };
+    let previousLanded = null;
+    for (let pass = 0; pass < 2; pass++) {
+      setStylePropIfChanged(navigationToggle, 'left', `${toggleLeft - offset.x}px`);
+      setStylePropIfChanged(navigationToggle, 'top', `${toggleTop - offset.y}px`);
+      const landed = navigationToggle.getBoundingClientRect();
+      if (!landed.width && !landed.height) break;
+      // Moving it didn't move it: nothing to correct.
+      if (previousLanded && previousLanded.left === landed.left && previousLanded.top === landed.top) {
+        offset = { x: 0, y: 0 };
+        setStylePropIfChanged(navigationToggle, 'left', `${toggleLeft}px`);
+        setStylePropIfChanged(navigationToggle, 'top', `${toggleTop}px`);
+        break;
+      }
+      previousLanded = { left: landed.left, top: landed.top };
+      const dx = Math.round(landed.left) - toggleLeft;
+      const dy = Math.round(landed.top) - toggleTop;
+      if (!dx && !dy) break;
+      offset = { x: offset.x + dx, y: offset.y + dy };
+    }
+    navigationToggle.__mpPlacementOffset = offset;
+    if (navigationToggle.getAttribute('data-mp-position-ready') !== 'true') {
+      navigationToggle.setAttribute('data-mp-position-ready', 'true');
+    }
+    setStylePropIfChanged(navigationToggle, 'visibility', 'visible');
+  };
+
+  // The menu only becomes scrollable when it is too big for the screen.
+  // Otherwise it never clips, so badges that stick out past its edge show
+  // in full.
+  const setNavOverflow = (nav) => {
+    if (!nav || roomEditModeActive || isExcluded(nav)) return;
+    const rect = nav.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    let needsScroll;
+    if (navPosition === 'bottom') {
+      needsScroll = rect.width >= getBottomDockArea().usableWidth - 1;
+    } else {
+      // Only a last resort now (two columns of minimum-size buttons still too
+      // tall), decided from the content so it can't flip back and forth.
+      needsScroll = nav.scrollHeight > nav.clientHeight + 2;
+    }
+    if (!needsScroll) {
+      setStylePropIfChanged(nav, 'overflow-x', 'visible');
+      setStylePropIfChanged(nav, 'overflow-y', 'visible');
+    } else if (navPosition === 'bottom') {
+      setStylePropIfChanged(nav, 'overflow-x', 'auto');
+      setStylePropIfChanged(nav, 'overflow-y', 'hidden');
+    } else {
+      setStylePropIfChanged(nav, 'overflow-x', 'hidden');
+      setStylePropIfChanged(nav, 'overflow-y', 'auto');
+    }
+  };
+
+  const finalizeNavLayout = (nav) => {
+    setNavOverflow(nav);
+    centerNav(nav);
+    positionNavToggle(nav);
+  };
+
+  // Re-run the final placement whenever the menu's size changes (late icon or
+  // font loads, Themes button resizing, the game re-rendering buttons).
+  let navResizeObserver = null;
+  let navResizeObserved = null;
+  const watchNavSize = (nav) => {
+    if (!nav || navResizeObserved === nav || typeof ResizeObserver !== 'function') return;
+    if (navResizeObserver) navResizeObserver.disconnect();
+    navResizeObserved = nav;
+    navResizeObserver = new ResizeObserver(() => {
+      if (!nav.isConnected || roomEditModeActive) return;
+      finalizeNavLayout(nav);
+    });
+    // border-box also catches padding/border changes, not just content size.
+    navResizeObserver.observe(nav, { box: 'border-box' });
+    const arrow = document.getElementById('navigation-toggle');
+    if (arrow) navResizeObserver.observe(arrow, { box: 'border-box' });
+  };
+
+  // Right after login the game is still loading fonts, icons and late styles.
+  // Re-check the menu and arrow placement a few times while that settles.
+  const refinalizeNav = () => {
+    const nav = document.getElementById('bottom-nav');
+    if (nav && nav.isConnected && !roomEditModeActive && !isExcluded(nav)) finalizeNavLayout(nav);
+  };
+  [150, 400, 900, 1600, 3000, 5000].forEach((delay) => window.setTimeout(refinalizeNav, delay));
+
+  // 6.1: re-fit the menu as soon as the window (or Pad Chat / the top HUD)
+  // changes size. Before, only the next click did that, which is why the menu
+  // jumped when you clicked after making the window smaller.
+  let navRefitFrame = 0;
+  const refitNav = () => {
+    if (navRefitFrame) return;
+    navRefitFrame = window.requestAnimationFrame(() => {
+      navRefitFrame = 0;
+      const nav = document.getElementById('bottom-nav');
+      if (!nav || !nav.isConnected || roomEditModeActive || isExcluded(nav)) return;
+      applyNavPosition(nav);
+    });
+  };
+  window.addEventListener('resize', refitNav, { passive: true });
+  if (typeof ResizeObserver === 'function') {
+    const areaObserver = new ResizeObserver(refitNav);
+    const observed = new WeakSet();
+    const watchArea = () => {
+      [...LEFT_DOCK_TOP_SELECTORS, ...LEFT_DOCK_BOTTOM_SELECTORS].forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el && !observed.has(el)) { observed.add(el); areaObserver.observe(el); }
+      });
+    };
+    watchArea();
+    [1000, 3000, 6000, 12000].forEach((delay) => window.setTimeout(watchArea, delay));
+  }
+  window.addEventListener('load', () => {
+    refinalizeNav();
+    window.setTimeout(refinalizeNav, 300);
+  }, { once: true });
+  try {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refinalizeNav).catch(() => {});
+  } catch (_) {}
+
+  // ---- Themes button size --------------------------------------------------
+  // The Themes button is sized in the same pass as the other menu buttons, so
+  // the menu never shows an in-between size. Left dock: same box as the game's
+  // first menu button, measured live (never a value left over from the bottom
+  // dock). Bottom dock: the shared bottom-dock size.
+  let leftThemeDims = { width: 0, height: 0 };
+  const THEME_SIZE_PROPS = ['box-sizing', 'width', 'min-width', 'max-width', 'height', 'min-height', 'max-height', 'flex', 'aspect-ratio'];
+
+  const sizeThemeNavItem = (nav) => {
+    const item = document.getElementById(NAV_ITEM_ID);
+    const toggleBtn = item ? item.querySelector(`#${TOGGLE_ID}`) : null;
+    if (!nav || !item || !toggleBtn || item.parentElement !== nav) return;
+
+    let w;
+    let h;
+    if (navPosition === 'bottom') {
+      w = BOTTOM_NAV_BUTTON_WIDTH;
+      h = bottomButtonHeight || BOTTOM_NAV_DEFAULT_HEIGHT;
+    } else {
+      const reference = Array.from(nav.children).find((child) =>
+        child instanceof HTMLElement &&
+        child.id !== NAV_ITEM_ID &&
+        child.id !== 'navigation-toggle' &&
+        !isExcluded(child)
+      );
+      const refBtn = reference ? (getNavInnerButton(reference) || reference) : null;
+      if (refBtn) {
+        const r = refBtn.getBoundingClientRect();
+        if (r.width >= 32 && r.height >= 32) {
+          leftThemeDims = { width: Math.round(r.width), height: Math.round(r.height) };
+        }
+      }
+      w = leftThemeDims.width;
+      h = leftThemeDims.height;
+      if (!w || !h) {
+        // Nothing measurable yet: keep whatever size it already has rather
+        // than collapsing it.
+        return;
+      }
+    }
+
+    [toggleBtn, item].forEach((el) => {
+      setStylePropIfChanged(el, 'box-sizing', 'border-box');
+      setStylePropIfChanged(el, 'width', `${w}px`);
+      setStylePropIfChanged(el, 'min-width', `${w}px`);
+      setStylePropIfChanged(el, 'max-width', `${w}px`);
+      setStylePropIfChanged(el, 'height', `${h}px`);
+      setStylePropIfChanged(el, 'min-height', `${h}px`);
+      setStylePropIfChanged(el, 'max-height', `${h}px`);
+      setStylePropIfChanged(el, 'flex', `0 0 ${w}px`);
+      setStylePropIfChanged(el, 'aspect-ratio', 'auto');
+    });
+  };
+
+  // ---- Shorter menu labels ---------------------------------------------------
+  // The side menu is as wide as its longest label. "Leaderboards" was by far
+  // the longest, so it is shown as "Rankings". Only the visible text changes;
+  // the button and what it opens stay the game's own.
+  const NAV_LABEL_RENAMES = [[/^leaderboards?$/i, 'Rankings']];
+  const shortenNavLabels = (nav) => {
+    if (!nav) return;
+    const walker = document.createTreeWalker(nav, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest(`#${NAV_ITEM_ID}, #navigation-toggle`)) continue;
+      const raw = node.textContent || '';
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      for (const [pattern, replacement] of NAV_LABEL_RENAMES) {
+        if (pattern.test(trimmed)) {
+          const next = raw.replace(trimmed, replacement);
+          if (next !== raw) node.textContent = next;
+          break;
+        }
+      }
+    }
+  };
+
+  // ---- Wide button contents (MiBay logo etc.) -----------------------------
+  // Buttons are 69px wide in both positions. Anything inside a button that is
+  // wider than that (an image, an SVG or a background graphic) is scaled down
+  // evenly to fit, so it keeps its shape and never sets the menu width.
+  const fitNavButtonContents = (cards) => {
+    cards.forEach((item) => {
+      const box = getNavInnerButton(item) || item;
+      const boxRect = box.getBoundingClientRect();
+      if (!boxRect.width) return;
+      const cs = window.getComputedStyle(box);
+      const avail = boxRect.width -
+        (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) -
+        (parseFloat(cs.borderLeftWidth) || 0) - (parseFloat(cs.borderRightWidth) || 0);
+      if (!(avail > 0)) return;
+      box.querySelectorAll('*').forEach((el) => {
+        if (!el.dataset || el.dataset.mpFitWidth === 'true') return;
+        if (el.getBoundingClientRect().width <= avail + 0.5) return;
+        el.dataset.mpFitWidth = 'true';
+        setStylePropIfChanged(el, 'max-width', '100%');
+        setStylePropIfChanged(el, 'min-width', '0');
+        if (el.matches('img, picture, video, canvas')) {
+          setStylePropIfChanged(el, 'height', 'auto');
+          setStylePropIfChanged(el, 'object-fit', 'contain');
+        }
+        if (window.getComputedStyle(el).backgroundImage !== 'none') {
+          setStylePropIfChanged(el, 'background-size', 'contain');
+          setStylePropIfChanged(el, 'background-position', 'center');
+          setStylePropIfChanged(el, 'background-repeat', 'no-repeat');
+        }
+      });
+    });
+  };
+
+  const applyNavPosition = (nav, opts = {}) => {
+    if (!nav) return;
+    // Do this before isExcluded(): the editor UI can cause exclusion checks to
+    // return early, but the navigation bar must still be hidden while editing.
+    if (roomEditModeActive) {
+      setStylePropIfChanged(nav, 'display', 'none');
+      // Hide every navigation-position arrow while the room editor is open.
+      // The normal positioning code below restores the primary arrow after
+      // the editor closes.
+      document.querySelectorAll('#navigation-toggle').forEach((toggle) => {
+        setStylePropIfChanged(toggle, 'display', 'none');
+        setStylePropIfChanged(toggle, 'visibility', 'hidden');
+        setStylePropIfChanged(toggle, 'pointer-events', 'none');
+        toggle.removeAttribute('data-mp-position-ready');
+      });
+      return;
+    }
+    // Always release the navigation bar from our edit-mode hide before any
+    // exclusion check. The editor can leave temporary markers behind while
+    // its close animation finishes.
+    if (nav.style.getPropertyValue('display') === 'none') removeStylePropIfPresent(nav, 'display');
+    if (isExcluded(nav)) return;
+    shortenNavLabels(nav);
+    const { measureCards = false } = opts;
+
+    const bottom = navPosition === 'bottom';
+    const navCards = Array.from(nav.children).filter((item) =>
+      item instanceof HTMLElement && !isExcluded(item) &&
+      item.id !== 'navigation-toggle' && item.id !== NAV_ITEM_ID
+    );
+
+    if (measureCards && !bottom) {
+      measureLeftNavCardDimensions(nav);
+    }
+
+    setStylePropIfChanged(nav, 'position', 'fixed');
+    setStylePropIfChanged(nav, 'z-index', '10000');
+    setStylePropIfChanged(nav, 'box-sizing', 'border-box');
+    setStylePropIfChanged(nav, 'right', 'auto');
+    setStylePropIfChanged(nav, 'margin', '0');
+    // A game slide/resize animation would make the arrow measure the menu
+    // mid-animation and land in the wrong spot.
+    setStylePropIfChanged(nav, 'transition', 'none');
+    setStylePropIfChanged(nav, 'transform', 'none');
+    setStylePropIfChanged(nav, 'translate', 'none');
+    if (navClosed || isHudTabHidden) {
+      setStylePropIfChanged(nav, 'display', 'none');
+    } else {
+      // The game leaves these native collapsed/hidden classes on the menu
+      // after the room editor closes. Remove them before restoring the dock.
+      nav.classList.remove('collapsed', 'closed', 'hidden');
+      nav.removeAttribute('aria-hidden');
+      setStylePropIfChanged(nav, 'display', 'grid');
+      setStylePropIfChanged(nav, 'visibility', 'visible');
+      setStylePropIfChanged(nav, 'opacity', '1');
+      setStylePropIfChanged(nav, 'pointer-events', 'auto');
+    }
+
+    if (bottom) {
+      // Right end matches the left end exactly (the old fixed 9px left extra
+      // space after Themes). The arrow follows the new edge automatically.
+      const leftPad = parseFloat(window.getComputedStyle(nav).paddingLeft) || 0;
+      setStylePropIfChanged(nav, 'padding-right', `${Math.round(leftPad)}px`);
+      // Keep the far-right top and bottom corners square when docked at the bottom.
+      setStylePropIfChanged(nav, 'border-top-right-radius', '0');
+      setStylePropIfChanged(nav, 'border-bottom-right-radius', '0');
+
+      // Undo the left dock's sizing (6.1) so the bottom dock looks as before.
+      removeStylePropIfPresent(nav, 'grid-template-columns');
+      navCards.forEach((item) => clearLeftDockIcons(item));
+      setStylePropIfChanged(nav, 'grid-auto-flow', 'column');
+      setStylePropIfChanged(nav, 'grid-auto-columns', `${BOTTOM_NAV_BUTTON_WIDTH}px`);
+      setStylePropIfChanged(nav, 'grid-auto-rows', 'max-content');
+      setStylePropIfChanged(nav, 'justify-items', 'center');
+      setStylePropIfChanged(nav, 'align-items', 'center');
+      setStylePropIfChanged(nav, 'justify-content', 'start');
+      setStylePropIfChanged(nav, 'width', 'max-content');
+      setStylePropIfChanged(nav, 'height', 'max-content');
+
+      const cardH = getBottomButtonHeight(nav, navCards);
+      const lockCardSize = (el) => {
+        if (!el || isExcluded(el)) return;
+        setStylePropIfChanged(el, 'box-sizing', 'border-box');
+        setStylePropIfChanged(el, 'width', `${BOTTOM_NAV_BUTTON_WIDTH}px`);
+        setStylePropIfChanged(el, 'min-width', `${BOTTOM_NAV_BUTTON_WIDTH}px`);
+        setStylePropIfChanged(el, 'max-width', `${BOTTOM_NAV_BUTTON_WIDTH}px`);
+        // Visible, so the red notification badge on a button is never cut off.
+        setStylePropIfChanged(el, 'overflow', 'visible');
+        setStylePropIfChanged(el, 'height', `${cardH}px`);
+        setStylePropIfChanged(el, 'min-height', `${cardH}px`);
+        setStylePropIfChanged(el, 'max-height', `${cardH}px`);
+        setStylePropIfChanged(el, 'flex', `0 0 ${BOTTOM_NAV_BUTTON_WIDTH}px`);
+        setStylePropIfChanged(el, 'aspect-ratio', 'auto');
+      };
+
+      navCards.forEach((item) => {
+        lockCardSize(item);
+        const innerBtn = getNavInnerButton(item);
+        if (innerBtn && innerBtn !== item && !isExcluded(innerBtn)) {
+          lockCardSize(innerBtn);
+          setStylePropIfChanged(innerBtn, 'min-inline-size', '0');
+          setStylePropIfChanged(innerBtn, 'overflow', 'visible');
+        }
+      });
+
+      const { usableWidth } = getBottomDockArea();
+      setStylePropIfChanged(nav, 'top', 'auto');
+      setStylePropIfChanged(nav, 'bottom', '12px');
+      setStylePropIfChanged(nav, 'max-width', `${usableWidth}px`);
+      setStylePropIfChanged(nav, 'max-height', 'max-content');
+    } else {
+      removeStylePropIfPresent(nav, 'padding-right');
+      removeStylePropIfPresent(nav, 'border-top-right-radius');
+      removeStylePropIfPresent(nav, 'border-bottom-right-radius');
+      // Side menu buttons use the same 69px width as the bottom dock, so the
+      // longest label or the logo no longer decides how wide the menu is.
+      // 6.1: heights are one explicit size that fits the free space (see
+      // computeLeftDockLayout), instead of whatever the game's breakpoints say.
+      const themeItem = document.getElementById(NAV_ITEM_ID);
+      const itemCount = navCards.length + (themeItem && themeItem.parentElement === nav ? 1 : 0);
+      const layout = computeLeftDockLayout(nav, itemCount);
+      const cardH = layout.buttonHeight;
+      const clearCardSize = (el) => {
+        if (!el || isExcluded(el)) return;
+        removeStylePropIfPresent(el, 'aspect-ratio');
+        setStylePropIfChanged(el, 'height', `${cardH}px`);
+        setStylePropIfChanged(el, 'min-height', `${cardH}px`);
+        setStylePropIfChanged(el, 'max-height', `${cardH}px`);
+        setStylePropIfChanged(el, 'flex', `0 0 ${cardH}px`);
+        setStylePropIfChanged(el, 'box-sizing', 'border-box');
+        setStylePropIfChanged(el, 'width', `${BOTTOM_NAV_BUTTON_WIDTH}px`);
+        setStylePropIfChanged(el, 'min-width', `${BOTTOM_NAV_BUTTON_WIDTH}px`);
+        setStylePropIfChanged(el, 'max-width', `${BOTTOM_NAV_BUTTON_WIDTH}px`);
+        setStylePropIfChanged(el, 'min-inline-size', '0');
+        // A clip left over from older versions would cut the badge off.
+        setStylePropIfChanged(el, 'overflow', 'visible');
+      };
+
+      navCards.forEach((item) => {
+        clearCardSize(item);
+        const innerBtn = getNavInnerButton(item);
+        if (innerBtn && !isExcluded(innerBtn)) clearCardSize(innerBtn);
+        sizeLeftDockIcons(item, cardH);
+      });
+
+      setStylePropIfChanged(nav, 'grid-auto-flow', 'row');
+      setStylePropIfChanged(nav, 'grid-template-columns', `repeat(${layout.columns}, ${BOTTOM_NAV_BUTTON_WIDTH}px)`);
+      setStylePropIfChanged(nav, 'grid-auto-columns', 'max-content');
+      setStylePropIfChanged(nav, 'grid-auto-rows', 'max-content');
+      setStylePropIfChanged(nav, 'justify-items', 'center');
+      setStylePropIfChanged(nav, 'align-items', 'center');
+      setStylePropIfChanged(nav, 'width', 'max-content');
+      setStylePropIfChanged(nav, 'height', 'max-content');
+      setStylePropIfChanged(nav, 'justify-content', 'start');
+      setStylePropIfChanged(nav, 'left', `${LEFT_DOCK_LEFT}px`);
+      setStylePropIfChanged(nav, 'bottom', 'auto');
+      setStylePropIfChanged(nav, 'max-width', 'max-content');
+      setStylePropIfChanged(nav, 'max-height', `${layout.area.height}px`);
+    }
+
+    fitNavButtonContents(navCards);
+    sizeThemeNavItem(nav);
+    syncDanceButtonPosition();
+    finalizeNavLayout(nav);
+  };
+
+  // While the bottom-right menu is open, the arrow is moved (visually only, with
+  // `translate`) so it sits flush against the NEW button, on whichever side
+  // NEW is, centered on it. When the menu closes the arrow goes back.
+  const findCornerNewButton = () => {
+    const list = document.getElementById('corner-tools-list') || document.getElementById('corner-tools');
+    if (!list) return null;
+    return Array.from(list.querySelectorAll('button, [role="button"], a, .menu-item'))
+      .filter((el) => el.id !== 'corner-tools-toggle' && !el.closest('#corner-tools-toggle'))
+      .find((el) => {
+        const text = (el.textContent || el.getAttribute('aria-label') || '').trim();
+        return /^new\b/i.test(text) && text.length <= 16 && isElementActuallyShown(el);
+      }) || null;
+  };
+
+  const syncCornerArrowToNewButton = () => {
+    const toggle = document.getElementById('corner-tools-toggle');
+    if (!toggle || isHudTabHidden) return;
+    const list = document.getElementById('corner-tools-list');
+    const open = toggle.getAttribute('aria-expanded') === 'true' ||
+      Boolean(list && !list.hidden && window.getComputedStyle(list).display !== 'none');
+    const newBtn = open ? findCornerNewButton() : null;
+    const shift = toggle.__mpCornerShift || { x: 0, y: 0 };
+    if (!newBtn) {
+      if (shift.x || shift.y) {
+        removeStylePropIfPresent(toggle, 'translate');
+        toggle.__mpCornerShift = { x: 0, y: 0 };
+      }
+      return;
+    }
+    const t = toggle.getBoundingClientRect();
+    const n = newBtn.getBoundingClientRect();
+    if (!t.width || !n.width) return;
+    // Where the arrow would be without our shift.
+    const baseLeft = t.left - shift.x;
+    const baseTop = t.top - shift.y;
+    const dx = (n.left + n.width / 2) - (baseLeft + t.width / 2);
+    const dy = (n.top + n.height / 2) - (baseTop + t.height / 2);
+    let targetLeft;
+    let targetTop;
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      targetLeft = dx > 0 ? n.left - t.width + 1 : n.right - 1;
+      targetTop = n.top + (n.height - t.height) / 2;
+    } else {
+      targetTop = dy > 0 ? n.top - t.height + 1 : n.bottom - 1;
+      targetLeft = n.left + (n.width - t.width) / 2;
+    }
+    const next = { x: Math.round(targetLeft - baseLeft), y: Math.round(targetTop - baseTop) };
+    toggle.__mpCornerShift = next;
+    setStylePropIfChanged(toggle, 'translate', `${next.x}px ${next.y}px`);
+  };
+
+  window.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || !target.closest('#corner-tools-toggle')) return;
+    [0, 60, 180, 400].forEach((delay) => window.setTimeout(syncCornerArrowToNewButton, delay));
+  }, true);
+  window.addEventListener('resize', () => window.setTimeout(syncCornerArrowToNewButton, 120), { passive: true });
+
+  let cornerToolsUserOverride = false;
+  let cornerToolsLastClickAt = 0;
+  let cornerToolsPollId = null;
+
+  const isCornerToolsClosedState = () => {
+    const toggle = document.getElementById('corner-tools-toggle');
+    const list = document.getElementById('corner-tools-list');
+    if (!toggle) return false;
+    const expanded = toggle.getAttribute('aria-expanded');
+    const listHidden = list ? Boolean(list.hidden || getComputedStyle(list).display === 'none') : true;
+    return expanded === 'false' && listHidden;
+  };
+
+  const syncCornerToolsArrowDirection = (toggle) => {
+    if (!toggle) return;
+
+    if (!toggle.__mpCornerArrowObserver) {
+      const observer = new MutationObserver(() => {
+        if (toggle.isConnected) syncCornerToolsArrowDirection(toggle);
+      });
+
+      observer.observe(toggle, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['class', 'style', 'aria-expanded']
+      });
+
+      toggle.__mpCornerArrowObserver = observer;
+    }
+
+    const list = document.getElementById('corner-tools-list');
+    const hasSavedMenuSide =
+      toggle.dataset.mpCornerMenuSide === 'right' ||
+      toggle.dataset.mpCornerMenuSide === 'left';
+    const toggleRect = toggle.getBoundingClientRect();
+    let menuOnRight = hasSavedMenuSide
+      ? toggle.dataset.mpCornerMenuSide === 'right'
+      : toggleRect.left + toggleRect.width / 2 > window.innerWidth / 2;
+
+    if (!hasSavedMenuSide) {
+      toggle.dataset.mpCornerMenuSide = menuOnRight ? 'right' : 'left';
+    }
+
+
+    const arrowPointsLeft = true;
+
+    toggle.querySelectorAll('svg, i, [class*="icon" i]').forEach((icon) => {
+      setStylePropIfChanged(icon, 'transform', arrowPointsLeft ? 'scaleX(-1)' : 'none');
+      setStylePropIfChanged(icon, 'transform-origin', 'center');
+    });
+
+    const textNode = Array.from(toggle.childNodes).find((node) =>
+      node.nodeType === Node.TEXT_NODE &&
+      /^[←→‹›◀▶❮❯⟵⟶⮜⮞]$/.test((node.textContent || '').trim())
+    );
+
+    if (textNode) {
+      const glyphMap = {
+        '←':'→', '→':'←', '‹':'›', '›':'‹',
+        '◀':'▶', '▶':'◀', '❮':'❯', '❯':'❮',
+        '⟵':'⟶', '⟶':'⟵', '⮜':'⮞', '⮞':'⮜'
+      };
+      const currentGlyph = textNode.textContent.trim();
+      const originalGlyph = toggle.dataset.mpCornerArrowGlyph || currentGlyph;
+      toggle.dataset.mpCornerArrowGlyph = originalGlyph;
+      const correctedGlyph = arrowPointsLeft ? glyphMap[originalGlyph] : originalGlyph;
+      const correctedText = textNode.textContent.replace(
+        /[←→‹›◀▶❮❯⟵⟶⮜⮞]/,
+        correctedGlyph
+      );
+
+      if (textNode.textContent !== correctedText) {
+        textNode.textContent = correctedText;
+      }
+    }
+
+    setStylePropIfChanged(
+      toggle,
+      'border-radius',
+      arrowPointsLeft ? '6px 0 0 6px' : '0 6px 6px 0'
+    );
+  };
+
+  window.addEventListener('click', (event) => {
+    if (!event.isTrusted) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target && target.closest('#corner-tools-toggle')) {
+      cornerToolsUserOverride = true;
+      if (cornerToolsPollId) {
+        clearInterval(cornerToolsPollId);
+        cornerToolsPollId = null;
+      }
+    }
+  }, true);
+
+  const ensureCornerToolsStartsClosed = () => {
+    [
+      'mp-corner-tools-startup-guard',
+      'mp-corner-tools-preclose-style',
+      'mp-corner-tools-closed-default',
+      'mp-corner-tools-startup-hide',
+      'mp-corner-tools-list-boot-hide',
+      'mp-corner-tools-boot-mask'
+    ].forEach((id) => {
+      const old = document.getElementById(id);
+      if (old) old.remove();
+    });
+    document.documentElement.classList.remove('mp-corner-tools-startup-closed');
+
+    if (cornerToolsUserOverride) return;
+
+    const toggle = document.getElementById('corner-tools-toggle');
+    if (!toggle) return;
+
+    if (isCornerToolsClosedState()) {
+      if (cornerToolsPollId) {
+        clearInterval(cornerToolsPollId);
+        cornerToolsPollId = null;
+      }
+      return;
+    }
+
+    const now = Date.now();
+    if (toggle.getAttribute('aria-expanded') === 'true' && now - cornerToolsLastClickAt >= 200) {
+      cornerToolsLastClickAt = now;
+      toggle.click();
+    }
+
+    if (!cornerToolsPollId) {
+      cornerToolsPollId = setInterval(() => {
+        if (cornerToolsUserOverride || isCornerToolsClosedState()) {
+          clearInterval(cornerToolsPollId);
+          cornerToolsPollId = null;
+          return;
+        }
+        const t = document.getElementById('corner-tools-toggle');
+        if (t && t.getAttribute('aria-expanded') === 'true' && Date.now() - cornerToolsLastClickAt >= 200) {
+          cornerToolsLastClickAt = Date.now();
+          t.click();
+        }
+      }, 200);
+    }
+  };
+
+  // ---- Room editor tracking -------------------------------------------------
+  // Clicking Edit in a room you don't own does not open the editor, but the old
+  // code assumed it did and hid the menu until the next click. The flag now
+  // follows what is actually on screen: the editor's own bars and buttons.
+  const ROOM_EDITOR_SELECTOR = '#edit-bar, #edit-items, #edit-bar-header, #pad-remove-item, #pad-link-door, #pad-set-spawn';
+  const EDITOR_OPEN_GRACE_MS = 450;
+  const EDITOR_CLICK_WINDOW_MS = 3000;
+  let roomEditClickedAt = 0;
+
+  const isElementActuallyShown = (el) => {
+    if (!(el instanceof Element) || !el.isConnected) return false;
+    const cs = window.getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    if (cs.opacity !== '' && Number(cs.opacity) === 0) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return false;
+    return r.bottom > 0 && r.right > 0 && r.top < window.innerHeight && r.left < window.innerWidth;
+  };
+
+  const isRoomEditorOpen = () => {
+    const body = document.body;
+    if (body && (
+      body.classList.contains('edit-mode') ||
+      body.classList.contains('mp-edit-mode') ||
+      body.classList.contains('editing') ||
+      body.dataset.editMode === 'true' ||
+      body.dataset.editing === 'true'
+    )) return true;
+    return Array.from(document.querySelectorAll(ROOM_EDITOR_SELECTOR)).some(isElementActuallyShown);
+  };
+
+  // Is the game's own UI currently hidden (the game's Tab key)? Judged from the
+  // game's HUD pieces that this script never hides itself. null = can't tell.
+  const GAME_HUD_PROBES = '#top-hud, #currency-hud, #player-hud-card, #current-room-panel';
+  const isTrulyVisible = (el) => {
+    if (!(el instanceof Element) || !el.isConnected) return false;
+    const r = el.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return false;
+    if (!(r.bottom > 0 && r.right > 0 && r.top < window.innerHeight && r.left < window.innerWidth)) return false;
+    for (let node = el; node && node.nodeType === 1; node = node.parentElement) {
+      const cs = window.getComputedStyle(node);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      if (cs.opacity !== '' && Number(cs.opacity) === 0) return false;
+    }
+    return true;
+  };
+  const isGameUiHidden = () => {
+    const probes = Array.from(document.querySelectorAll(GAME_HUD_PROBES));
+    if (!probes.length) return null;
+    return !probes.some(isTrulyVisible);
+  };
+
+  // Returns true when the flag changed.
+  const reconcileRoomEditMode = () => {
+    const sinceClick = Date.now() - roomEditClickedAt;
+    const editorOpen = isRoomEditorOpen();
+    // While the game's UI is hidden with Tab, the editor's bar is hidden too.
+    // That does not mean editing ended, so the menu stays hidden.
+    if (roomEditModeActive && !editorOpen && (isHudTabHidden || isGameUiHidden() === true)) return false;
+    if (roomEditModeActive && !editorOpen && sinceClick > EDITOR_OPEN_GRACE_MS) {
+      // Edit was refused (not your room), the room changed, or the editor
+      // closed some other way: bring the menu back.
+      roomEditModeActive = false;
+      return true;
+    }
+    if (!roomEditModeActive && editorOpen && sinceClick <= EDITOR_CLICK_WINDOW_MS) {
+      // The editor opened a little later than our first check.
+      roomEditModeActive = true;
+      return true;
+    }
+    return false;
+  };
+
+  const syncNavForEditState = () => {
+    const nav = document.getElementById('bottom-nav');
+    if (!nav) return;
+    if (roomEditModeActive) {
+      applyNavPosition(nav);
+      return;
+    }
+    if (navClosed || isHudTabHidden) return;
+
+    // The game can re-apply its editor hide after our click handler has
+    // finished. Remove native collapsed/hidden markers and force the nav
+    // itself visible.
+    nav.removeAttribute('hidden');
+    nav.removeAttribute('aria-hidden');
+    for (const cls of Array.from(nav.classList)) {
+      if (/^(is-)?(hidden|collapsed|closed|editing|edit-mode|editmode)$/i.test(cls)) {
+        nav.classList.remove(cls);
+      }
+    }
+    removeStylePropIfPresent(nav, 'display');
+    removeStylePropIfPresent(nav, 'visibility');
+    removeStylePropIfPresent(nav, 'opacity');
+    removeStylePropIfPresent(nav, 'pointer-events');
+    applyNavPosition(nav);
+    nav.style.setProperty('display', 'grid', 'important');
+    nav.style.setProperty('visibility', 'visible', 'important');
+    nav.style.setProperty('opacity', '1', 'important');
+    nav.style.setProperty('pointer-events', 'auto', 'important');
+    finalizeNavLayout(nav);
+  };
+
+  const installNavVisibilityWatchdog = () => {
+    if (window.__mpNavEditVisibilityWatchdog22107) return;
+    window.__mpNavEditVisibilityWatchdog22107 = true;
+    const restoreIfUnexpectedlyHidden = () => {
+      if (roomEditModeActive || navClosed || isHudTabHidden) return;
+      const currentNav = document.getElementById('bottom-nav');
+      if (!currentNav) return;
+      const cs = window.getComputedStyle(currentNav);
+      const hidden = currentNav.hasAttribute('hidden') ||
+        currentNav.getAttribute('aria-hidden') === 'true' ||
+        cs.display === 'none' ||
+        cs.visibility === 'hidden';
+      if (hidden) syncNavForEditState();
+    };
+    const watchNav = (nav) => {
+      if (!nav || nav.__mpEditVisibilityObserved22107) return;
+      nav.__mpEditVisibilityObserved22107 = true;
+      new MutationObserver(restoreIfUnexpectedlyHidden).observe(nav, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'hidden', 'aria-hidden']
+      });
+    };
+    watchNav(document.getElementById('bottom-nav'));
+    new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node instanceof Element) {
+            if (node.matches('#bottom-nav')) watchNav(node);
+            const nestedNav = node.querySelector('#bottom-nav');
+            if (nestedNav) watchNav(nestedNav);
+          }
+        }
+      }
+      restoreIfUnexpectedlyHidden();
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  };
+
+  if (!window.__mpRoomEditToggleHandler22107) {
+    window.__mpRoomEditToggleHandler22107 = true;
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (!target) return;
+
+      const clickedEditToggle = target.closest('#edit-mode-button');
+      const clickedActionButton = target.closest('button, [role="button"], input[type="button"], input[type="submit"]');
+      const actionLabel = clickedActionButton
+        ? (clickedActionButton.innerText || clickedActionButton.value || clickedActionButton.getAttribute('aria-label') || clickedActionButton.getAttribute('title') || '')
+            .replace(/\s+/g, ' ').trim().toLowerCase()
+        : '';
+      const isEditorSaveOrCancel = Boolean(
+        roomEditModeActive && clickedActionButton &&
+        /^(save|save changes|save room|cancel|cancel edit|discard|done|finish)$/.test(actionLabel)
+      );
+
+      if (clickedEditToggle) {
+        // This runs before the game's handler: if the editor is open now, this
+        // click closes it; otherwise it tries to open it. The checks below
+        // correct this if the game refuses.
+        roomEditModeActive = !isRoomEditorOpen();
+      } else if (isEditorSaveOrCancel) {
+        roomEditModeActive = false;
+      } else {
+        return;
+      }
+      roomEditClickedAt = Date.now();
+      // Entering edit: hide the menu right now, not a moment later.
+      if (roomEditModeActive) syncNavForEditState();
+
+      [0, 80, 250, 600, 1000, 1600].forEach((delay) => {
+        window.setTimeout(syncNavForEditState, delay);
+      });
+      [500, 1000, 1800, 3100].forEach((delay) => {
+        window.setTimeout(() => {
+          if (reconcileRoomEditMode()) syncNavForEditState();
+        }, delay);
+      });
+
+      installNavVisibilityWatchdog();
+    }, true);
+  }
+
+  // ---- Locked-pad notice ------------------------------------------------------
+  // Following someone into a locked pad shows a game notice. The theme must not
+  // recolor it, so it is marked and skipped by every theme rule.
+  const LOCKED_NOTICE_TEXT = /\b(?:pad|room)\b[^.!?\n]{0,60}\blocked\b|\blocked\b[^.!?\n]{0,30}\b(?:pad|room)\b/i;
+  const LOCKED_NOTICE_CANDIDATES = [
+    '[role="dialog"]', '[role="alertdialog"]', '[role="alert"]', '[role="status"]',
+    '[class*="modal" i]', '[class*="dialog" i]', '[class*="toast" i]', '[class*="notice" i]',
+    '[class*="popup" i]', '[class*="overlay" i]', '[class*="alert" i]', '[class*="message" i]',
+    '[class*="locked" i]', '[class*="notif" i]',
+    '[id*="modal" i]', '[id*="dialog" i]', '[id*="toast" i]', '[id*="notice" i]',
+    '[id*="popup" i]', '[id*="overlay" i]', '[id*="alert" i]', '[id*="message" i]',
+    '[id*="locked" i]', '[id*="notif" i]'
+  ].join(', ');
+  // Same candidates, minus the chats and overhead bubbles (isLockedNotice
+  // rejects anything in those anyway): skips checking every chat line.
+  const LOCKED_NOTICE_CANDIDATES_FAST = LOCKED_NOTICE_CANDIDATES.split(', ')
+    .map((sel) => `${sel}:not(#phone-pad-chat *):not(#phone-chat *):not(.mp-bubble *)`).join(', ');
+  const LOCKED_NOTICE_NEVER_INSIDE = [
+    `#${NAV_ITEM_ID}`, `#${PANEL_ID}`, '#bottom-nav', '#navigation-toggle', '#corner-tools',
+    '#phone-pad-chat', '#phone-chat', '#edit-bar', '#edit-items', '#pad-lock-button',
+    '#mp-author-credit-banner', '[class*="bubble" i]', '[class*="chat" i]'
+  ].join(', ');
+  const THEME_INLINE_PROPS = [
+    'color', '-webkit-text-fill-color', 'background', 'background-color', 'background-image',
+    'background-clip', '-webkit-background-clip', 'border', 'border-color', 'border-width',
+    'border-radius', 'outline', 'outline-offset', 'box-shadow', 'text-shadow', 'animation', 'filter'
+  ];
+
+  const isLockedNotice = (el) => {
+    if (!(el instanceof HTMLElement) || el.closest(LOCKED_NOTICE_NEVER_INSIDE)) return false;
+    const text = (el.textContent || '').trim();
+    return Boolean(text) && text.length <= 300 && LOCKED_NOTICE_TEXT.test(text);
+  };
+
+  // Remove only the !important inline styles this script writes, leaving the
+  // game's own inline styles alone.
+  const stripThemeInlineStyles = (root) => {
+    [root, ...root.querySelectorAll('*')].forEach((el) => {
+      if (!el.style) return;
+      THEME_INLINE_PROPS.forEach((prop) => {
+        if (el.style.getPropertyPriority(prop) === 'important') el.style.removeProperty(prop);
+      });
+    });
+  };
+
+  const markLockedNoticeEl = (el) => {
+    if (el.hasAttribute('data-mp-locked-notice') || !isLockedNotice(el)) return;
+    el.setAttribute('data-mp-locked-notice', 'true');
+    setGuardState(el);
+    stripThemeInlineStyles(el);
+  };
+  // New or changed game UI is checked as it arrives (before paint).
+  const markLockedNoticesIn = (node, textChanged = false) => {
+    if (!(node instanceof Element) || node.closest('#phone-pad-chat, #phone-chat, .mp-bubble')) return;
+    if (textChanged) {
+      // New text inside an existing element: the notice may be any ancestor.
+      const host = node.closest(LOCKED_NOTICE_CANDIDATES_FAST);
+      if (host) markLockedNoticeEl(host);
+      return;
+    }
+    if (node.matches(LOCKED_NOTICE_CANDIDATES_FAST)) markLockedNoticeEl(node);
+    node.querySelectorAll(LOCKED_NOTICE_CANDIDATES_FAST).forEach(markLockedNoticeEl);
+  };
+  let lastLockedScan = 0;
+  const markLockedPadNotices = () => {
+    // The full page scan is a fallback (the observer handles new UI).
+    const now = performance.now();
+    if (lastLockedScan && now - lastLockedScan < 1000) return;
+    lastLockedScan = now;
+    document.querySelectorAll('[data-mp-locked-notice]').forEach((el) => {
+      if (!isLockedNotice(el)) { el.removeAttribute('data-mp-locked-notice'); setGuardState(el); }
+    });
+    document.querySelectorAll(LOCKED_NOTICE_CANDIDATES_FAST).forEach((el) => {
+      if (el.hasAttribute('data-mp-locked-notice') || !isLockedNotice(el)) return;
+      el.setAttribute('data-mp-locked-notice', 'true');
+      setGuardState(el);
+      stripThemeInlineStyles(el);
+    });
+  };
+
+  let lastClearedAccentSignature = null;
+  const applyPadChatAndMenuOverrides = () => {
+    ensureCornerToolsStartsClosed();
+    // Only when the theme changed: clearing and re-setting every pass caused
+    // the endless re-run.
+    const accentSignature = `${themeState.mode}|${themeState.presetKey}|${themeState.customHex}|${themeState.backgroundMode}`;
+    if (accentSignature !== lastClearedAccentSignature) {
+      lastClearedAccentSignature = accentSignature;
+      clearAccentInlineStyles();
+    }
+    const { accent } = getActivePreset();
+    const nav = document.getElementById('bottom-nav');
+
+    if (nav && !isExcluded(nav)) {
+      setStylePropIfChanged(nav, 'background', '#242424');
+      setStylePropIfChanged(nav, 'background-color', '#242424');
+      setStylePropIfChanged(nav, 'color', getSurfaceTextColor());
+      setStylePropIfChanged(nav, 'border-color', getOuterLineColor());
+
+      applyNavPosition(nav);
+
+      nav.querySelectorAll(`button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle), .nav-button, [role="button"]:not(#${TOGGLE_ID}), a`).forEach((item) => {
+        if (isExcluded(item)) return;
+        const isSelected =
+          item.classList.contains('active') ||
+          item.classList.contains('selected') ||
+          item.classList.contains('is-active') ||
+          item.getAttribute('aria-selected') === 'true' ||
+          item.getAttribute('aria-pressed') === 'true' ||
+          item.getAttribute('aria-current') === 'page' ||
+          item.dataset.active === 'true';
+
+        // Selected button: accent fill, white words (both text-color properties,
+        // on the button and everything inside it, so the white theme's
+        // charcoal text can't win). When it stops being selected, those are
+        // removed again so it goes back to a normal button.
+        const inkTargets = [item, ...item.querySelectorAll('*')];
+        if (isSelected) {
+          item.setAttribute('data-mp-nav-selected', 'true');
+          setStylePropIfChanged(item, 'background', accent);
+          setStylePropIfChanged(item, 'background-color', accent);
+          setStylePropIfChanged(item, 'background-image', 'none');
+          setStylePropIfChanged(item, 'border', '0');
+          setStylePropIfChanged(item, 'outline', 'none');
+          setStylePropIfChanged(item, 'box-shadow', 'none');
+          inkTargets.forEach((node) => {
+            setStylePropIfChanged(node, 'color', '#FFFFFF');
+            setStylePropIfChanged(node, '-webkit-text-fill-color', '#FFFFFF');
+          });
+        } else if (item.getAttribute('data-mp-nav-selected') === 'true') {
+          item.removeAttribute('data-mp-nav-selected');
+          ['background', 'background-color', 'background-image', 'border', 'outline', 'box-shadow']
+            .forEach((prop) => removeStylePropIfPresent(item, prop));
+          inkTargets.forEach((node) => {
+            removeStylePropIfPresent(node, 'color');
+            removeStylePropIfPresent(node, '-webkit-text-fill-color');
+          });
+        }
+      });
+    }
+
+    const cornerToolsPanel = document.getElementById('corner-tools');
+    if (cornerToolsPanel && !isExcluded(cornerToolsPanel)) {
+      setStylePropIfChanged(cornerToolsPanel, 'box-sizing', 'border-box');
+      setStylePropIfChanged(cornerToolsPanel, 'background', 'transparent');
+      setStylePropIfChanged(cornerToolsPanel, 'background-color', 'transparent');
+      setStylePropIfChanged(cornerToolsPanel, 'background-image', 'none');
+      setStylePropIfChanged(cornerToolsPanel, 'border', '0');
+      setStylePropIfChanged(cornerToolsPanel, 'box-shadow', 'none');
+      setStylePropIfChanged(cornerToolsPanel, 'padding', '0');
+    }
+
+    if (cornerToolsPanel) {
+      cornerToolsPanel.querySelectorAll('button, [role="button"], a, label, .menu-item, button *, [role="button"] *, a *, label *, .menu-item *').forEach((el) => {
+        // The arrow button has its own colors (set below).
+        if (el.closest('#corner-tools-toggle')) return;
+        if (!isExcluded(el)) {
+          setStylePropIfChanged(el, 'color', getSurfaceTextColor());
+          setStylePropIfChanged(el, '-webkit-text-fill-color', getSurfaceTextColor());
+        }
+      });
+    }
+
+    const cornerArrow = document.getElementById('corner-tools-toggle');
+    if (cornerArrow && !isExcluded(cornerArrow)) {
+      if (isHudTabHidden) {
+        setStylePropIfChanged(cornerArrow, 'display', 'none');
+      } else {
+        setStylePropIfChanged(cornerArrow, 'display', '');
+        setStylePropIfChanged(cornerArrow, 'background', accent);
+        setStylePropIfChanged(cornerArrow, 'background-color', accent);
+        setStylePropIfChanged(cornerArrow, 'background-image', 'none');
+        setStylePropIfChanged(cornerArrow, 'color', getArrowGlyphColor());
+        setStylePropIfChanged(cornerArrow, '-webkit-text-fill-color', getArrowGlyphColor());
+        setStylePropIfChanged(cornerArrow, 'border', '1px solid #000000');
+        syncCornerToolsArrowDirection(cornerArrow);
+        setStylePropIfChanged(cornerArrow, 'box-shadow', 'none');
+        setStylePropIfChanged(cornerArrow, 'outline', 'none');
+        setStylePropIfChanged(cornerArrow, 'outline-offset', '0');
+        // The arrow glyph is drawn plainly in the background color.
+        cornerArrow.querySelectorAll('svg, svg *, i, [class*="icon" i], span').forEach((glyph) => {
+          setStylePropIfChanged(glyph, 'color', getArrowGlyphColor());
+          setStylePropIfChanged(glyph, '-webkit-text-fill-color', getArrowGlyphColor());
+          setStylePropIfChanged(glyph, 'filter', 'none');
+          setStylePropIfChanged(glyph, 'text-shadow', 'none');
+          if (glyph.matches('svg, svg *')) {
+            setStylePropIfChanged(glyph, 'stroke', 'currentColor');
+            setStylePropIfChanged(glyph, 'stroke-width', '');
+          }
+        });
+        setStylePropIfChanged(cornerArrow, 'z-index', '2147483646');
+        setStylePropIfChanged(cornerArrow, 'pointer-events', 'auto');
+      }
+    }
+    syncCornerArrowToNewButton();
+
+    const myRoomsBtn = document.getElementById('my-rooms-button');
+    if (myRoomsBtn && !isExcluded(myRoomsBtn)) {
+      setStylePropIfChanged(myRoomsBtn, 'background', 'transparent');
+      setStylePropIfChanged(myRoomsBtn, 'background-color', 'transparent');
+      setStylePropIfChanged(myRoomsBtn, 'background-image', 'none');
+      setStylePropIfChanged(myRoomsBtn, 'border', 'none');
+      setStylePropIfChanged(myRoomsBtn, 'border-radius', '0');
+      setStylePropIfChanged(myRoomsBtn, 'box-shadow', 'none');
+      setStylePropIfChanged(myRoomsBtn, 'outline', 'none');
+    }
+
+    const padChat = document.getElementById('phone-pad-chat');
+    if (padChat && !isExcluded(padChat)) {
+      ensurePadChatHeading(padChat);
+      setStylePropIfChanged(padChat, 'background', '#242424');
+      setStylePropIfChanged(padChat, 'background-color', '#242424');
+      setStylePropIfChanged(padChat, 'color', getSurfaceTextColor());
+      setStylePropIfChanged(padChat, 'border-color', getOuterLineColor());
+
+      Array.from(padChat.children).forEach((child) => {
+        if (isExcluded(child)) return;
+        const bg = child.tagName === 'HEADER' ? accent : getInnerSurfaceColor();
+        setStylePropIfChanged(child, 'background', bg);
+        setStylePropIfChanged(child, 'background-color', bg);
+        setStylePropIfChanged(child, 'background-image', 'none');
+        setStylePropIfChanged(child, 'color', child.tagName === 'HEADER' ? getPadHeaderTextInk(child) : getSurfaceTextColor());
+        // The accent header keeps its black line; other interior lines go gray on white.
+        setStylePropIfChanged(child, 'border-color', child.tagName === 'HEADER' ? '#000000' : getPadLineColor());
+      });
+
+      padChat.querySelectorAll('.mp-whisper-target, .mp-chat-log, .mp-chat-form, .mp-chat-input-wrap').forEach((box) => {
+        if (isExcluded(box)) return;
+        setStylePropIfChanged(box, 'background', getInnerSurfaceColor());
+        setStylePropIfChanged(box, 'background-color', getInnerSurfaceColor());
+        setStylePropIfChanged(box, 'background-image', 'none');
+        setStylePropIfChanged(box, 'color', getSurfaceTextColor());
+        setStylePropIfChanged(box, 'border-color', getPadLineColor());
+      });
+
+      padChat.querySelectorAll(
+        '.mp-chat-log [class*="whisper" i], .mp-chat-log [id*="whisper" i], .mp-chat-log [data-type="whisper"], .mp-chat-log [data-message-type="whisper"]'
+      ).forEach((whisper) => {
+        if (isExcluded(whisper)) return;
+        const wc = getPadWhisperColors();
+        const isSelfWhisper = whisper.getAttribute('data-mp-self-whisper') === 'true';
+        const wText = isSelfWhisper ? wc.self : wc.text;
+        setStylePropIfChanged(whisper, 'background', wc.bg);
+        setStylePropIfChanged(whisper, 'background-color', wc.bg);
+        setStylePropIfChanged(whisper, 'background-image', 'none');
+        setStylePropIfChanged(whisper, 'color', wText);
+        setStylePropIfChanged(whisper, 'border-color', wc.border);
+        setStylePropIfChanged(whisper, 'box-shadow', 'none');
+        setStylePropIfChanged(whisper, 'text-shadow', wc.logGlow || wc.glow);
+
+        whisper.querySelectorAll('*').forEach((child) => {
+          // Names are colored (and glow) by the name coloring pass.
+          if (isExcluded(child) || child.hasAttribute('data-mp-pastel-name') || child.hasAttribute('data-mp-self-name')) return;
+          setStylePropIfChanged(child, 'color', wText);
+          setStylePropIfChanged(child, 'text-shadow', wc.logGlow || wc.glow);
+        });
+      });
+
+      padChat.querySelectorAll('input:not([type="color"]), textarea').forEach((field) => {
+        if (isExcluded(field)) return;
+        setStylePropIfChanged(field, 'background', getFieldSurfaceColor());
+        setStylePropIfChanged(field, 'background-color', getFieldSurfaceColor());
+        setStylePropIfChanged(field, 'color', getSurfaceTextColor());
+        setStylePropIfChanged(field, 'border-color', getPadLineColor());
+      });
+
+      const auxControls = findPadChatAuxControls(padChat);
+      padChat.querySelectorAll('[data-mp-pad-aux]').forEach((el) => {
+        if (!auxControls.has(el)) el.removeAttribute('data-mp-pad-aux');
+      });
+      auxControls.forEach((el) => {
+        if (el.getAttribute('data-mp-pad-aux') !== 'true') el.setAttribute('data-mp-pad-aux', 'true');
+        const inHeader = Boolean(el.closest('#phone-pad-chat > header'));
+        const ink = getPadHeaderInk();
+        [el, ...el.querySelectorAll('*')].forEach((node) => {
+          setStylePropIfChanged(node, 'color', ink);
+          setStylePropIfChanged(node, '-webkit-text-fill-color', ink);
+        });
+        setStylePropIfChanged(el, 'border-color', isLightSurface() ? (inHeader ? 'rgba(255, 255, 255, 0.45)' : '#000000') : '#242424');
+      });
+
+      // (The emoji menu lives inside the pad chat: its ~1,900 buttons are
+      // skipped by the cheap checks first.)
+      padChat.querySelectorAll(`button:not([data-mp-rate]):not(.mp-swatch-btn):not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle):not(#mp-ios-faces-close):not(.mp-ios-face-item)`).forEach((btn) => {
+        if (btn.closest(`#${NAV_ITEM_ID}, #${PANEL_ID}, [class*="emoji" i]`) || isExcluded(btn)) return;
+        if (isWhisperButton(btn)) {
+          // Same red as the whisper rows for this background.
+          const wb = getPadWhisperColors();
+          setStylePropIfChanged(btn, 'background', wb.bg);
+          setStylePropIfChanged(btn, 'background-color', wb.bg);
+          setStylePropIfChanged(btn, 'background-image', 'none');
+          setStylePropIfChanged(btn, 'color', wb.text);
+          setStylePropIfChanged(btn, '-webkit-text-fill-color', wb.text);
+          setStylePropIfChanged(btn, 'text-shadow', wb.glow);
+          setStylePropIfChanged(btn, 'border-color', wb.border);
+          setStylePropIfChanged(btn, 'border', `1px solid ${wb.border}`);
+          return;
+        }
+        setStylePropIfChanged(btn, 'background', accent);
+        setStylePropIfChanged(btn, 'background-color', accent);
+        setStylePropIfChanged(btn, 'background-image', 'none');
+        // Expand / Collapse / new-messages are styled above; Send and the
+        // rest: white text, black outline.
+        if (auxControls.has(btn)) return;
+        setStylePropIfChanged(btn, 'color', '#FFFFFF');
+        setStylePropIfChanged(btn, 'border-color', '#000000');
+      });
+    }
+
+    document.querySelectorAll('.mp-emoji-toggle').forEach((btn) => {
+      if (isExcluded(btn)) return;
+      setStylePropIfChanged(btn, 'background', 'none');
+      setStylePropIfChanged(btn, 'background-color', 'transparent');
+      setStylePropIfChanged(btn, 'background-image', 'none');
+      setStylePropIfChanged(btn, 'box-shadow', 'none');
+    });
+
+    syncDanceButtonPosition();
+  };
+
+  const pastelCssRules = pastelPalette
+    .map((hex, index) => `
+      [data-mp-pastel-name="${index}"]${guard},
+      [data-mp-pastel-name="${index}"]${guard} * {
+        color: ${hex} !important;
+        -webkit-text-fill-color: ${hex} !important;
+        background-image: none !important;
+        background-clip: border-box !important;
+        -webkit-background-clip: border-box !important;
+        text-shadow: none !important;
+      }
+    `)
+    .join('\n');
+
+  const buildPadChatPastelCssRules = () => pastelPalette
+    .map((hex, index) => `
+      #phone-pad-chat .mp-chat-log [data-mp-pastel-name="${index}"]${guard},
+      #phone-pad-chat .mp-chat-log [data-mp-pastel-name="${index}"]${guard} * {
+        color: ${padChatNameColor(hex)} !important;
+        -webkit-text-fill-color: ${padChatNameColor(hex)} !important;
+      }
+      #phone-pad-chat .mp-chat-log [data-mp-w] [data-mp-pastel-name="${index}"]${guard},
+      #phone-pad-chat .mp-chat-log [data-mp-w] [data-mp-pastel-name="${index}"]${guard} * {
+        color: ${hex} !important;
+        -webkit-text-fill-color: ${hex} !important;
+      }
+    `)
+    .join('\n');
+
+
+  const buildCss = () => {
+    const preset = getActivePreset();
+    const accent = preset.accent;
+    const selfName = preset.selfName;
+    const accentFill = preset.gradient || accent;
+    const accentBorder = preset.borderGradient || accent;
+    const hoverFill = preset.hoverTint;
+    const surfaceColor = getSurfaceColor();
+    const surfaceTextColor = getSurfaceTextColor();
+    // Pad chat text: white/soft-white on charcoal, charcoal on light backgrounds.
+    const padText = surfaceTextColor;
+    const padSoftText = isLightSurface() ? '#242424' : isGlass() ? '#FFFFFF' : '#E6E6E6';
+    // Lines inside pad chat: gray on white, black on charcoal. The outer
+    // outline of pad chat is never changed.
+    const padLine = getPadLineColor();
+    const scrollTrack = isGlass() ? 'rgba(255, 255, 255, 0.40)' : isLightSurface() ? '#DEDAD1' : '#181818';
+    const innerSurface = getInnerSurfaceColor();
+    const fieldSurface = getFieldSurfaceColor();
+    // Overhead chat bubbles keep their dark look on every background.
+    const worldBubble = getWorldBubbleColors();
+    const bubbleSurface = worldBubble.bg;
+    const sectionLabelColor = isLightSurface() ? '#242424' : isGlass() ? '#FFFFFF' : '#C8C8C8';
+    const headerInk = getPadHeaderInk();
+    const arrowGlyph = getArrowGlyphColor();
+    const auxLine = isLightSurface() ? '#000000' : '#242424';
+    const auxHeaderLine = isLightSurface() ? 'rgba(255, 255, 255, 0.45)' : '#242424';
+    const padWhisper = getPadWhisperColors();
+
+    return `
+      #navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; }
+      #top-hud${guard}, #player-hud-card${guard}, #currency-hud${guard} {
+        background: transparent !important; background-color: transparent !important;
+        border-color: transparent !important; box-shadow: none !important;
+      }
+      ${menuBackdrops}${guard} {
+        background: ${surfaceColor} !important; background-color: ${surfaceColor} !important; box-shadow: none !important;
+      }
+      #bottom-nav${guard}, #bottom-nav.mp-nav-scrollable${guard}, .mp-nav-scrollable${guard} {
+        width: max-content !important; max-width: max-content !important; flex: 0 0 auto !important;
+        height: max-content !important; min-height: 0 !important; max-height: max-content !important;
+        overflow-y: visible !important; overflow-x: visible !important;
+        padding-top: 3px !important; padding-bottom: 4px !important; margin-bottom: 0 !important;
+        align-items: center !important; box-sizing: border-box !important;
+        background: ${surfaceColor} !important; background-color: ${surfaceColor} !important; background-image: none !important;
+        color: #FFFFFF !important; border: 1px solid #000000 !important; border-color: #000000 !important;
+        box-shadow: none !important; outline: none !important; text-shadow: none !important;
+      }
+      #bottom-nav${guard} * { color: #FFFFFF !important; text-shadow: none !important; }
+      #bottom-nav${guard} button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle),
+      #bottom-nav${guard} .nav-button,
+      #bottom-nav${guard} [role="button"]:not(#${TOGGLE_ID}) {
+        background: ${innerSurface} !important; background-color: ${innerSurface} !important; background-image: none !important;
+        color: #FFFFFF !important; border: 0 !important; border-color: transparent !important;
+        box-shadow: none !important; outline: none !important; text-shadow: none !important;
+      }
+      #bottom-nav${guard} button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle):hover,
+      #bottom-nav${guard} .nav-button:hover,
+      #bottom-nav${guard} [role="button"]:not(#${TOGGLE_ID}):hover,
+      #bottom-nav${guard} button.active, #bottom-nav${guard} .active, #bottom-nav${guard} .is-active,
+      #bottom-nav${guard} button.selected, #bottom-nav${guard} .selected,
+      #bottom-nav${guard} [aria-selected="true"], #bottom-nav${guard} [aria-pressed="true"],
+      #bottom-nav${guard} [aria-current="page"], #bottom-nav${guard} [data-active="true"],
+      #bottom-nav${guard} .nav-button.active, #home-button.active${guard} {
+        background: ${accentFill} !important; background-color: ${accent} !important;
+        background-image: ${preset.gradient ? preset.gradient : 'none'} !important;
+        color: #FFFFFF !important; border: 0 !important; border-color: transparent !important; box-shadow: none !important; outline: none !important;
+      }
+      /* Navigation buttons from Home through Themes have no individual border lines. */
+      #bottom-nav${guard} > button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle),
+      #bottom-nav${guard} button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle),
+      #bottom-nav${guard} .nav-button, #bottom-nav${guard} [role="button"]:not(#${TOGGLE_ID}),
+      #bottom-nav${guard} a {
+        border: 0 !important; border-width: 0 !important; border-color: transparent !important;
+        outline: none !important; box-shadow: none !important;
+      }
+      #bottom-nav${guard} svg, #bottom-nav${guard} i {
+        color: #FFFFFF !important; fill: currentColor !important; filter: none !important;
+      }
+      #navigation-toggle${guard}, #navigation-toggle${guard}:hover, #navigation-toggle${guard}:active, #navigation-toggle${guard}:focus {
+        background: ${accentFill} !important; background-color: ${accent} !important;
+        background-image: ${preset.gradient ? preset.gradient : 'none'} !important;
+        color: ${arrowGlyph} !important; border: 1px solid #000000 !important;
+        box-shadow: none !important; outline: none !important; text-shadow: none !important;
+      }
+      #corner-tools-toggle${guard}, #corner-tools-toggle${guard}:hover, #corner-tools-toggle${guard}:active, #corner-tools-toggle${guard}:focus {
+        position: relative !important; z-index: 2147483646 !important; pointer-events: auto !important;
+        background: ${accentFill} !important; background-color: ${accent} !important;
+        background-image: ${preset.gradient ? preset.gradient : 'none'} !important;
+        color: ${arrowGlyph} !important; -webkit-text-fill-color: ${arrowGlyph} !important; border: 1px solid #000000 !important;
+        box-shadow: none !important; outline: none !important; text-shadow: none !important;
+      }
+      #corner-tools-toggle${guard} *, #corner-tools-toggle${guard} svg, #corner-tools-toggle${guard} i {
+        color: ${arrowGlyph} !important; -webkit-text-fill-color: ${arrowGlyph} !important;
+        fill: currentColor !important; stroke: currentColor !important; filter: none !important; text-shadow: none !important;
+      }
+      #navigation-toggle${guard} *, #navigation-toggle${guard} svg, #navigation-toggle${guard} i {
+        color: ${arrowGlyph} !important; -webkit-text-fill-color: ${arrowGlyph} !important;
+        fill: currentColor !important; stroke: currentColor !important;
+        filter: none !important; text-shadow: none !important;
+      }
+      #corner-tools-toggle${guard} svg,
+      #corner-tools-toggle${guard} i {
+        transform: scaleX(-1) !important;
+        transform-origin: center !important;
+      }
+      ${levelAndHudBoxes} {
+        --mp-ink: #FFFFFF !important; --mp-orange: ${accent} !important; --mp-gold: ${accent} !important;
+        --mp-panel: ${surfaceColor} !important; --mp-gloss-orange: ${accent} !important; --mp-gloss-white: ${surfaceColor} !important;
+        background: ${surfaceColor} !important; background-color: ${surfaceColor} !important;
+        color: #FFFFFF !important; border: 1px solid #000000 !important;
+        box-shadow: none !important; outline: none !important; text-shadow: none !important;
+      }
+      #corner-tools${guard} {
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      #corner-tools${guard}:has(#corner-tools-toggle[aria-expanded="false"]) {
+        background: transparent !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        border-color: transparent !important;
+        border-width: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+      /* Text is only recolored inside HUD cards whose background the theme also
+         sets (top bar and player card). Before, every card in the game got
+         white text, which turned the candy cane counter white-on-white. */
+      #top-hud .hud-card *${guard}, #player-hud-card .hud-card *${guard}, #current-room-panel *${guard}, #mailbox-button *${guard},
+      #random-room-button *${guard}, #corner-tools *${guard}, #places-panel *${guard} {
+        color: #FFFFFF !important; border-color: #000000 !important; outline-color: #000000 !important;
+        box-shadow: none !important; text-shadow: none !important;
+      }
+      #my-rooms-button${guard}, #my-rooms-button${guard}:hover, #my-rooms-button${guard}:active, #my-rooms-button${guard}:focus,
+      .room-info-name${guard}, .room-name-stem${guard}, .room-house-icon${guard} {
+        background: transparent !important; background-color: transparent !important; background-image: none !important;
+        border: none !important; border-radius: 0 !important; box-shadow: none !important; outline: none !important;
+      }
+      #hud-level, #hud-level * {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+      }
+      /* Level-up reward badge (game's .mp-nav-count) on the level card. The game
+         places it with --hud-corner-* variables that only exist inside
+         #currency-hud. Once the card sits elsewhere (next to Random) those are
+         undefined, top/right fall back to auto and the badge drops out of the
+         corner. Same values as the game, used only when its variables are missing. */
+      #player-hud-card > .mp-nav-count {
+        position: absolute !important;
+        top: var(--hud-corner-top, -7px) !important;
+        right: var(--hud-corner-right, -4px) !important;
+        left: auto !important; bottom: auto !important;
+        height: var(--hud-corner-size, 20px) !important;
+        min-width: var(--hud-corner-size, 20px) !important;
+        margin: 0 !important; transform: none !important;
+      }
+      @media (max-width: 760px) {
+        #player-hud-card > .mp-nav-count {
+          top: var(--hud-corner-top, -5px) !important;
+          right: var(--hud-corner-right, -2px) !important;
+          height: var(--hud-corner-size, 16px) !important;
+          min-width: var(--hud-corner-size, 16px) !important;
+        }
+      }
+      #hud-xp-track${guard} {
+        background: #3A3A3A !important; background-color: #3A3A3A !important; background-image: none !important;
+        border: 1px solid #000000 !important; box-shadow: none !important;
+      }
+      span#hud-xp-fill, #hud-xp-fill, #hud-xp-fill * {
+        background: #F07818 !important; background-color: #F07818 !important; background-image: none !important;
+        border-color: #000000 !important;
+      }
+      .mp-dance-button${guard} {
+        background: ${accentFill} !important; background-color: ${accent} !important;
+        background-image: ${preset.gradient ? preset.gradient : 'none'} !important;
+        color: #FFFFFF !important; border-color: ${preset.gradient ? 'transparent' : accent} !important;
+        border-image: ${accentBorder} 1 !important; box-shadow: none !important;
+      }
+      #current-room-panel .room-vote-button${guard}, .room-vote-button${guard} {
+        background: ${innerSurface} !important; color: #FFFFFF !important; border: 1px solid #000000 !important;
+        outline: none !important; box-shadow: none !important;
+      }
+      ${rateUpSelectors}, ${rateUpSelectors}:hover, ${rateUpSelectors}:active, ${rateUpSelectors}:focus,
+      #current-room-panel .room-vote-up${guard} {
+        background: #2EA043 !important; background-color: #2EA043 !important; background-image: none !important;
+        color: #FFFFFF !important; border: 1px solid #000000 !important; outline: none !important; box-shadow: none !important;
+      }
+      ${rateDownSelectors}, ${rateDownSelectors}:hover, ${rateDownSelectors}:active, ${rateDownSelectors}:focus,
+      #current-room-panel .room-vote-down${guard} {
+        background: #DA3633 !important; background-color: #DA3633 !important; background-image: none !important;
+        color: #FFFFFF !important; border: 1px solid #000000 !important; outline: none !important; box-shadow: none !important;
+      }
+      ${screenChatBubbles} {
+        background: #242424 !important; background-color: #242424 !important; background-image: none !important;
+        color: #FFFFFF !important; border: 1px solid #000000 !important; border-radius: 10px !important;
+        padding: 7px 11px !important; font-size: 0.96em !important; line-height: 1.32 !important;
+        box-shadow: none !important; text-shadow: none !important;
+      }
+      ${screenChatBubbles} *:not([data-mp-pastel-name]):not([data-mp-self-name="true"]) { color: #E6E6E6 !important; box-shadow: none !important; text-shadow: none !important; }
+      ${screenBubbleNames} {
+        display: block !important; align-self: flex-start !important; text-align: left !important;
+        font-size: 0.74em !important; line-height: 1.2 !important; padding: 0 4px 2px 0 !important;
+        margin: 0 0 4px 0 !important;
+        /* No accent line under (or beside) the name inside chat bubbles. */
+        border: 0 !important; border-image: none !important; outline: none !important; box-shadow: none !important;
+      }
+      /* Overhead whisper bubbles: always charcoal outside, deep red inside. */
+      .mp-bubble.mp-message-stack.mp-whisper-stack${guard},
+      .mp-bubble.mp-message-stack:has(> .mp-stacked-message.mp-whisper-message)${guard} {
+        background: ${bubbleSurface} !important; background-color: ${bubbleSurface} !important; background-image: none !important;
+        border-color: #000000 !important; padding: 7px 11px !important; box-sizing: border-box !important;
+        color: ${worldBubble.text} !important; text-shadow: none !important; box-shadow: none !important;
+      }
+      .mp-bubble.mp-message-stack.mp-whisper-stack${guard} *:not([data-mp-pastel-name]):not([data-mp-self-name="true"]),
+      .mp-bubble.mp-message-stack:has(> .mp-stacked-message.mp-whisper-message)${guard} *:not([data-mp-pastel-name]):not([data-mp-self-name="true"]) {
+        color: ${worldBubble.inner} !important; text-shadow: ${worldBubble.glow} !important;
+      }
+      .mp-bubble.mp-message-stack .mp-stacked-message.mp-whisper-message${guard} {
+        display: block !important; width: auto !important; max-width: 100% !important;
+        margin: 0 !important; padding: 7px 10px !important;
+        background: #4A1014 !important; background-color: #4A1014 !important; background-image: none !important;
+        color: #FFFFFF !important; border: 1px solid #E04848 !important; border-radius: 8px !important;
+        box-sizing: border-box !important; text-shadow: none !important;
+      }
+      .mp-bubble.mp-message-stack .mp-stacked-message.mp-whisper-message${guard} *:not([data-mp-pastel-name]) {
+        color: #FFFFFF !important; text-shadow: none !important;
+      }
+      /* Normal message followed by a whisper: same divider the game draws the other way round. */
+      .mp-bubble.mp-message-stack > .mp-stacked-message:not(.mp-whisper-message):has(+ .mp-stacked-message.mp-whisper-message)${guard} {
+        border-bottom: 1px solid #ffffff26 !important; padding-bottom: 6px !important; margin-bottom: 6px !important;
+      }
+      /* Whisper followed by whisper: a divider across the red block between them. */
+      .mp-bubble.mp-message-stack > .mp-stacked-message.mp-whisper-message + .mp-stacked-message.mp-whisper-message${guard} {
+        position: relative !important;
+      }
+      .mp-bubble.mp-message-stack > .mp-stacked-message.mp-whisper-message + .mp-stacked-message.mp-whisper-message${guard}::before {
+        content: "" !important; position: absolute !important; left: 0 !important; right: 0 !important; top: 0 !important;
+        height: 1px !important; background: #ffffff40 !important; pointer-events: none !important;
+      }
+      /* Right from a bubble's first frame (not one frame later, when the script
+         catches up): whisper text is white, and back-to-back whispers already
+         form one red block. The script then sets the same values inline. */
+      .mp-bubble.mp-message-stack > .mp-stacked-message.mp-whisper-message.mp-whisper-message.mp-whisper-message${guard},
+      .mp-bubble.mp-message-stack > .mp-stacked-message.mp-whisper-message.mp-whisper-message.mp-whisper-message${guard} *:not([data-mp-pastel-name]):not([data-mp-self-name="true"]) {
+        color: #FFFFFF !important;
+      }
+      .mp-bubble.mp-message-stack > .mp-stacked-message.mp-whisper-message + .mp-stacked-message.mp-whisper-message.mp-whisper-message${guard} {
+        border-top-width: 0 !important; margin-top: -1px !important;
+        border-top-left-radius: 0 !important; border-top-right-radius: 0 !important;
+      }
+      .mp-bubble.mp-message-stack > .mp-stacked-message.mp-whisper-message.mp-whisper-message:has(+ .mp-stacked-message.mp-whisper-message)${guard} {
+        border-bottom-width: 0 !important; margin-bottom: 0 !important;
+        border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important;
+      }
+      [data-mp-self-name="true"]${guard},
+      [data-mp-self-name="true"]${guard} * {
+        color: #E6E6E6 !important;
+        -webkit-text-fill-color: #E6E6E6 !important;
+        background-image: none !important;
+        background-clip: border-box !important;
+        -webkit-background-clip: border-box !important;
+        text-shadow: none !important;
+      }
+      ${pastelCssRules}
+      #phone-chat${guard}, #pad-lock-button${guard}, #pad-lock-button${guard} * {
+        color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+        background-image: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important;
+      }
+      /* Lock / Unlock pad button: always the same size, whatever its label
+         ("Lock" or "Unlock"), its icon or its state. Sizes are the game's own. */
+      html body #pad-lock-button, html body #corner-tools #corner-tools-list > #pad-lock-button {
+        width: 65px !important; min-width: 65px !important; max-width: 65px !important;
+        height: 64px !important; min-height: 64px !important; max-height: 64px !important;
+        flex: 0 0 65px !important; box-sizing: border-box !important; overflow: hidden !important;
+      }
+      html.mp-phone body #pad-lock-button {
+        width: 50px !important; min-width: 50px !important; max-width: 50px !important;
+        height: 44px !important; min-height: 44px !important; max-height: 44px !important; flex: 0 0 50px !important;
+      }
+      html.mp-phone body #corner-tools #corner-tools-list > #pad-lock-button {
+        width: 56px !important; min-width: 56px !important; max-width: 56px !important;
+        height: 48px !important; min-height: 48px !important; max-height: 48px !important; flex: 0 0 56px !important;
+      }
+      html body #pad-lock-button img {
+        width: 34px !important; height: 34px !important; min-width: 34px !important; min-height: 34px !important;
+        max-width: 34px !important; max-height: 34px !important; flex: 0 0 34px !important;
+      }
+      html.mp-phone body #pad-lock-button img {
+        width: 24px !important; height: 24px !important; min-width: 24px !important; min-height: 24px !important;
+        max-width: 24px !important; max-height: 24px !important; flex: 0 0 24px !important;
+      }
+      html body #pad-lock-button span { white-space: nowrap !important; flex: 0 0 auto !important; }
+      #phone-pad-chat${guard}, #phone-pad-chat.mp-chat${guard} {
+        color: ${padText} !important; -webkit-text-fill-color: ${padText} !important;
+        background-image: none !important; background-clip: border-box !important; -webkit-background-clip: border-box !important;
+      }
+      @keyframes mpPadLockPulse {
+        0%, 100% { box-shadow: inset 0 0 4px rgba(224, 72, 72, 0.65), inset 0 0 9px rgba(224, 72, 72, 0.3), 0 0 1px rgba(224, 72, 72, 0.12); }
+        50% { box-shadow: inset 0 0 8px rgba(255, 65, 65, 1), inset 0 0 16px rgba(224, 72, 72, 0.65), 0 0 3px rgba(224, 72, 72, 0.25); }
+      }
+      #pad-lock-button${guard} {
+        border: 1.5px solid #000000 !important; outline: none !important;
+        outline-offset: 0 !important; box-shadow: none !important;
+      }
+      #pad-lock-button.mp-room-locked${guard} {
+        border: 2px solid #E04848 !important; outline: 2px solid #E04848 !important;
+        outline-offset: 0 !important; box-shadow: 0 0 10px #E04848, 0 0 20px rgba(224, 72, 72, 0.85) !important;
+      }
+      #phone-pad-chat > header${guard}, #phone-pad-chat > div${guard}, #phone-pad-chat .mp-whisper-target${guard},
+      #phone-pad-chat .mp-chat-log${guard}, #phone-pad-chat .mp-chat-form${guard},
+      #phone-pad-chat .mp-chat-input-wrap${guard}, #phone-pad-chat [class*="chat" i]:not(.mp-chat-emoji)${guard} {
+        --mp-orange: ${accent} !important; --mp-gold: ${accent} !important; --mp-gloss-orange: ${accent} !important;
+        background: ${innerSurface} !important; background-color: ${innerSurface} !important; background-image: none !important;
+        color: ${padText} !important; border-color: ${padLine} !important;
+        box-shadow: none !important; outline: none !important; text-shadow: none !important;
+      }
+      #phone-pad-chat > header${guard} {
+        background: ${accentFill} !important; background-color: ${accent} !important;
+        background-image: ${preset.gradient ? preset.gradient : 'none'} !important;
+        color: ${headerInk} !important; border-color: #000000 !important;
+      }
+      /* The line between the accent header and the chat body stays black. */
+      #phone-pad-chat > header${guard} + *${guard} { border-top-color: #000000 !important; }
+      #phone-pad-chat.mp-chat${guard} { border: 1px solid #000000 !important; border-radius: 12px !important; overflow: hidden !important; }
+      #phone-pad-chat .mp-chat-log${guard} { border: 0 !important; border-radius: 0 !important; padding: 10px !important; }
+      #phone-pad-chat .mp-chat-form${guard} { display: flex !important; align-items: center !important; gap: 8px !important; padding: 8px !important; border-top: 1px solid ${padLine} !important; }
+      #phone-pad-chat .mp-chat-input-wrap${guard} { border: 1px solid ${padLine} !important; border-radius: 8px !important; overflow: hidden !important; }
+      #phone-pad-chat${guard} *:not([data-mp-pastel-name]):not([data-mp-self-name="true"]) { color: ${padSoftText} !important; box-shadow: none !important; text-shadow: none !important; }
+      #phone-chat${guard} *:not([data-mp-pastel-name]):not([data-mp-self-name="true"]) { color: #E6E6E6 !important; box-shadow: none !important; text-shadow: none !important; }
+      /* "Send" and the other pad chat buttons on the accent color: white text. */
+      #phone-pad-chat button:not([data-mp-rate]):not(.mp-swatch-btn):not(.mp-emoji-toggle)${guard},
+      #phone-pad-chat button:not([data-mp-rate]):not(.mp-swatch-btn):not(.mp-emoji-toggle)${guard} * {
+        color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+        fill: currentColor;
+      }
+      /* "Pad Chat" and the Expand / Collapse / new-messages buttons: charcoal
+         text and outlines on the charcoal theme, white on the white theme. */
+      #phone-pad-chat#phone-pad-chat > header${guard}, #phone-pad-chat#phone-pad-chat > header${guard} *:not([data-mp-pastel-name]),
+      #phone-pad-chat#phone-pad-chat [data-mp-pad-aux="true"]${guard}, #phone-pad-chat#phone-pad-chat [data-mp-pad-aux="true"]${guard} * {
+        color: ${headerInk} !important; -webkit-text-fill-color: ${headerInk} !important;
+        fill: currentColor;
+      }
+      /* "Say something..." */
+      #phone-pad-chat input::placeholder, #phone-pad-chat textarea::placeholder,
+      #phone-pad-chat input::-webkit-input-placeholder, #phone-pad-chat textarea::-webkit-input-placeholder {
+        color: ${surfaceTextColor} !important; -webkit-text-fill-color: ${surfaceTextColor} !important; opacity: 0.7 !important;
+      }
+      ${isGlass() ? `
+      /* Glass: "Say something..." is the same gray as on White (charcoal at
+         70%), with no glow. */
+      #phone-pad-chat input::placeholder, #phone-pad-chat textarea::placeholder {
+        color: #242424 !important; -webkit-text-fill-color: #242424 !important; opacity: 0.7 !important;
+        text-shadow: none !important;
+      }
+      #phone-pad-chat input::-webkit-input-placeholder, #phone-pad-chat textarea::-webkit-input-placeholder {
+        color: #242424 !important; -webkit-text-fill-color: #242424 !important; opacity: 0.7 !important;
+        text-shadow: none !important;
+      }` : ''}
+      ${buildPadChatPastelCssRules()}
+      #phone-pad-chat .mp-chat-log [data-mp-self-name="true"],
+      #phone-pad-chat .mp-chat-log [data-mp-self-name="true"] * {
+        color: ${padSoftText} !important;
+        -webkit-text-fill-color: ${padSoftText} !important;
+        background-image: none !important;
+      }
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard},
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard},
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard},
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard} {
+        background: ${padWhisper.bg} !important; background-color: ${padWhisper.bg} !important; background-image: none !important;
+        color: ${padWhisper.text} !important; -webkit-text-fill-color: ${padWhisper.text} !important;
+        border: 1px solid ${padWhisper.border} !important; border-radius: 8px !important;
+        box-shadow: none !important; text-shadow: ${padWhisper.logGlow || padWhisper.glow} !important;
+      }
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard} *,
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard} *,
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard} *,
+      #phone-pad-chat .mp-chat-log [data-mp-w]${guard} * {
+        color: ${padWhisper.text} !important; -webkit-text-fill-color: ${padWhisper.text} !important;
+        text-shadow: ${padWhisper.logGlow || padWhisper.glow} !important;
+      }
+      #phone-pad-chat .mp-chat-log .mp-whisper[data-mp-self-whisper="true"],
+      #phone-pad-chat .mp-chat-log .mp-whisper[data-mp-self-whisper="true"] * {
+        color: ${padWhisper.self} !important;
+        -webkit-text-fill-color: ${padWhisper.self} !important;
+      }
+      #phone-pad-chat input:not([type="color"])${guard}, #phone-pad-chat textarea${guard},
+      #phone-chat input:not([type="color"])${guard}, #phone-chat textarea${guard} {
+        background: ${fieldSurface} !important; background-color: ${fieldSurface} !important;
+        color: ${surfaceTextColor} !important; -webkit-text-fill-color: ${surfaceTextColor} !important; caret-color: ${surfaceTextColor} !important;
+        border: 1px solid #000000 !important; border-radius: 8px !important;
+        box-shadow: none !important; outline: none !important; text-shadow: none !important;
+      }
+      #phone-pad-chat input:not([type="color"])${guard}, #phone-pad-chat textarea${guard} { border-color: ${padLine} !important; }
+      #phone-pad-chat button:not([data-mp-rate]):not(.mp-swatch-btn):not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle)${NOT_WHISPER_BUTTON}${guard},
+      #phone-chat button:not([data-mp-rate]):not(.mp-swatch-btn):not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle)${NOT_WHISPER_BUTTON}${guard} {
+        background: ${accentFill} !important; background-color: ${accent} !important;
+        background-image: ${preset.gradient ? preset.gradient : 'none'} !important;
+        color: #FFFFFF !important; border: 1px solid #000000 !important; border-radius: 8px !important;
+      }
+      #phone-pad-chat button:not([data-mp-rate]):not(.mp-swatch-btn):not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle)${NOT_WHISPER_BUTTON}${guard} {
+        color: #FFFFFF !important; border-color: #000000 !important;
+      }
+      /* Expand / Collapse / new-messages outlines. */
+      #phone-pad-chat#phone-pad-chat [data-mp-pad-aux="true"]${guard} { border-color: ${auxLine} !important; }
+      #phone-pad-chat#phone-pad-chat > header [data-mp-pad-aux="true"]${guard} { border-color: ${auxHeaderLine} !important; }
+      /* Inside the emoji picker the lines stay gray on white. */
+      #phone-pad-chat .mp-emoji-cat-bar button.mp-emoji-cat-pill${guard},
+      #phone-pad-chat .mp-emoji-cat-bar button${guard}, #phone-pad-chat .mp-emoji-search-wrap button${guard} {
+        border-color: ${padLine} !important;
+      }
+      ${WHISPER_BUTTON_SELECTOR.flatMap((sel) => [`#phone-pad-chat ${sel}${guard}`, `#phone-chat ${sel}${guard}`]).join(',\n      ')} {
+        background: ${padWhisper.bg} !important;
+        background-color: ${padWhisper.bg} !important;
+        background-image: none !important;
+        color: ${padWhisper.text} !important;
+        -webkit-text-fill-color: ${padWhisper.text} !important;
+        text-shadow: ${padWhisper.glow} !important;
+        border: 1px solid ${padWhisper.border} !important;
+      }
+      ${WHISPER_BUTTON_SELECTOR.flatMap((sel) => [`#phone-pad-chat ${sel}${guard} *`, `#phone-chat ${sel}${guard} *`]).join(',\n      ')} {
+        color: ${padWhisper.text} !important; -webkit-text-fill-color: ${padWhisper.text} !important;
+        text-shadow: ${padWhisper.glow} !important;
+      }
+      ${isGlass() ? `
+      /* Glass: words in the whisper bar ("Whisper to …") get the black glow. */
+      #phone-pad-chat [data-mp-w]:not(.mp-chat-log *):not(.mp-chat-log)${guard},
+      #phone-pad-chat [data-mp-w]:not(.mp-chat-log *):not(.mp-chat-log)${guard} *:not([data-mp-pastel-name]) {
+        text-shadow: ${GLASS_TEXT_GLOW} !important;
+      }` : ''}
+      .mp-emoji-toggle,
+      .mp-emoji-toggle:hover,
+      .mp-emoji-toggle:focus,
+      .mp-emoji-toggle:focus-visible,
+      .mp-emoji-toggle:active,
+      #phone-pad-chat button.mp-emoji-toggle,
+      #phone-chat button.mp-emoji-toggle,
+      .mp-ui .mp-chat-form .mp-emoji-toggle,
+      .mp-ui .mp-chat-form .mp-emoji-toggle:hover {
+        background: none !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        box-shadow: none !important;
+      }
+      ${emojiContainers} { background: ${surfaceColor} !important; background-color: ${surfaceColor} !important; border: 1px solid ${padLine} !important; }
+      .mp-emoji-search-input::placeholder,
+      .mp-emoji-search-input::-webkit-input-placeholder {
+        color: ${surfaceTextColor} !important;
+        -webkit-text-fill-color: ${surfaceTextColor} !important;
+        opacity: 1 !important;
+      }
+      ${emojiItems} { background: transparent !important; background-color: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; }
+      #mp-ios-faces-close,
+      #mp-ios-faces-close:hover,
+      #mp-ios-faces-close:active,
+      #mp-ios-faces-close:focus,
+      #mp-ios-faces-close:focus-visible,
+      #phone-pad-chat #mp-ios-faces-close,
+      #phone-chat #mp-ios-faces-close {
+        background: #DA3633 !important;
+        background-color: #DA3633 !important;
+        background-image: none !important;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        border: 1px solid #000000 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        opacity: 1 !important;
+      }
+      .mp-emoji-search-clear,
+      #phone-pad-chat .mp-emoji-search-clear,
+      #phone-chat .mp-emoji-search-clear {
+        margin-right: 4px !important;
+      }
+
+      [data-mp-emoji-tab="default"] .mp-emoji-heading,
+      .mp-emoji-heading {
+        display: none !important;
+      }
+      [data-mp-emoji-tab="default"] > :not(.mp-ios-faces-tab-bar):not(.mp-emoji-search-wrap):not(.mp-emoji-cat-bar):not(.mp-ios-faces-grid) {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        justify-content: center !important;
+        align-content: center !important;
+        text-align: center !important;
+      }
+      #phone-pad-chat [data-mp-emo] button:hover${guard}, #phone-chat [data-mp-emo] button:hover${guard} {
+        background: ${hoverFill} !important; border-radius: 6px !important;
+      }
+      #${NAV_ITEM_ID} {
+        position: relative !important; display: inline-flex !important; align-items: stretch !important;
+        justify-content: center !important; width: auto !important; height: fit-content !important;
+        min-height: 0 !important; flex: 0 0 auto !important; pointer-events: auto !important;
+      }
+      #${TOGGLE_ID}, #${TOGGLE_ID}:hover, #${TOGGLE_ID}:active, #${TOGGLE_ID}:focus, #${TOGGLE_ID}[aria-expanded="true"] {
+        display: inline-flex !important; flex-direction: column !important; align-items: center !important;
+        justify-content: center !important; gap: 2px !important; padding: 4px 6px !important; border-radius: 6px !important;
+        background: ${innerSurface} !important; background-color: ${innerSurface} !important; background-image: none !important;
+        color: #FFFFFF !important; border: 0 !important; border-color: transparent !important; box-shadow: none !important; outline: none !important;
+        cursor: pointer !important; font-family: system-ui, -apple-system, sans-serif !important;
+      }
+      #${TOGGLE_ID}:hover, #${TOGGLE_ID}[aria-expanded="true"] {
+        background: ${accentFill} !important; background-color: ${accent} !important;
+      }
+      #${TOGGLE_ID} .mp-theme-emoji { font-size: 24px !important; line-height: 1 !important; }
+      #${TOGGLE_ID} .mp-theme-label { font-size: 10px !important; font-weight: 700 !important; line-height: 1.1 !important; color: #FFFFFF !important; }
+      #${PANEL_ID} {
+        position: fixed !important; z-index: 2147483647 !important; flex-direction: column !important;
+        align-items: center !important; gap: 5px !important; padding: 6px !important;
+        background: ${surfaceColor} !important; background-color: ${surfaceColor} !important;
+        border: 1px solid ${preset.gradient ? 'transparent' : accent} !important;
+        border-image: ${accentBorder} 1 !important; border-radius: 8px !important; pointer-events: auto !important;
+      }
+      #${CLOSE_BTN_ID}, #${CLOSE_BTN_ID}:hover {
+        display: inline-flex !important; align-items: center !important; justify-content: center !important;
+        width: 18px !important; height: 18px !important; padding: 0 !important; border-radius: 4px !important;
+        background: ${innerSurface} !important; color: #FFFFFF !important; border: 1px solid #000000 !important;
+        font-size: 11px !important; font-weight: 700 !important; cursor: pointer !important;
+      }
+      #${PANEL_ID} .mp-swatch-btn {
+        display: block !important; width: 18px !important; height: 18px !important; padding: 0 !important;
+        border-radius: 4px !important; border: 2px solid #000000 !important; cursor: pointer !important;
+      }
+      #${PANEL_ID} .mp-swatch-btn[data-active="true"] { border: 2px solid #FFFFFF !important; }
+      #${BACKGROUND_RAINBOW_BTN_ID}, #${ACCENT_RAINBOW_BTN_ID} {
+        display: block !important; width: 18px !important; height: 18px !important; min-width:18px !important; min-height:18px !important;
+        padding: 0 !important; border: 2px solid #000000 !important; border-radius: 4px !important; cursor: pointer !important;
+        background: linear-gradient(135deg, #FF3B30 0%, #FF9500 17%, #FFCC00 34%, #34C759 51%, #00C7BE 68%, #007AFF 84%, #AF52DE 100%) !important;
+      }
+      #${BACKGROUND_RAINBOW_BTN_ID}[data-active="true"], #${ACCENT_RAINBOW_BTN_ID}[data-active="true"] { border: 2px solid #FFFFFF !important; outline: 1px solid #6AA8E8 !important; outline-offset: 1px !important; }
+      #${BACKGROUND_WHEEL_ID}, #${COLOR_WHEEL_ID} {
+        /* Keep native color inputs rendered and connected so showPicker() works
+           reliably from the visible rainbow buttons, including Safari. */
+        position: fixed !important; left: -10000px !important; top: -10000px !important; width: 18px !important; height: 18px !important;
+        opacity: 0.01 !important; visibility: visible !important; pointer-events: auto !important;
+      }
+      /* Performance script's bolt button: its fill and border come only from the
+         Night Shift background choice (charcoal, white or custom), like the
+         other HUD buttons. Its own yellow hover border, brightness and open
+         ring are switched off. The bolt icon keeps its own colors. */
+      html body #mp-perf-launcher#mp-perf-launcher,
+      html body #mp-perf-launcher#mp-perf-launcher:hover,
+      html body #mp-perf-launcher#mp-perf-launcher:focus,
+      html body #mp-perf-launcher#mp-perf-launcher:active,
+      html body #mp-perf-launcher#mp-perf-launcher.mp-perf-open {
+        background: ${surfaceColor} !important; background-color: ${surfaceColor} !important;
+        background-image: none !important;
+        border: 1px solid #000000 !important; border-color: #000000 !important;
+        box-shadow: none !important; outline: none !important; filter: none !important;
+      }
+      ${isLightSurface() ? `
+        /* Light/custom surface text inversion. Chat message bubbles are deliberately excluded. */
+        #bottom-nav${guard}, #bottom-nav${guard} button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle),
+        #bottom-nav${guard} .nav-button, #bottom-nav${guard} [role="button"]:not(#${TOGGLE_ID}),
+        #${PANEL_ID}, #${CLOSE_BTN_ID},
+        #top-hud .hud-card, #top-hud .hud-card *, #player-hud-card .hud-card, #player-hud-card .hud-card *,
+        #top-hud button, #top-hud button *, #player-hud-card button, #player-hud-card button *,
+        #currency-hud button, #currency-hud button *, #top-hud [role="button"], #top-hud [role="button"] *,
+        #player-hud-card [role="button"], #player-hud-card [role="button"] *,
+        #current-room-panel, #current-room-panel *, #mailbox-button, #mailbox-button *,
+        #random-room-button, #random-room-button *, #places-panel, #places-panel *,
+        #phone-pad-chat > header, #phone-pad-chat input${guard}, #phone-chat input${guard},
+        #phone-pad-chat textarea${guard}, #phone-chat textarea${guard} {
+          color: ${surfaceTextColor} !important; -webkit-text-fill-color: ${surfaceTextColor} !important;
+          text-shadow: none !important;
+        }
+        #bottom-nav${guard}, #${PANEL_ID}, #top-hud .hud-card, #player-hud-card .hud-card,
+        #currency-hud button, #phone-pad-chat input${guard}, #phone-chat input${guard},
+        #phone-pad-chat textarea${guard}, #phone-chat textarea${guard} {
+          border-color: #C9C7C0 !important;
+        }
+        /* Bottom-right utility menu labels (Settings, Lock Pad, etc.) use ink
+           on light surfaces; leave their backgrounds and chat bubbles untouched. */
+        #corner-tools button, #corner-tools button *,
+        #corner-tools [role="button"], #corner-tools [role="button"] *,
+        #corner-tools a, #corner-tools a *, #corner-tools label, #corner-tools label *,
+        #corner-tools .menu-item, #corner-tools .menu-item * {
+          color: ${surfaceTextColor} !important;
+          -webkit-text-fill-color: ${surfaceTextColor} !important;
+        }
+        /* Remove the dark native button borders from the bottom-right menu items.
+           The separate menu toggle and its lightning glyph keep their own styling. */
+        #corner-tools button:not(#corner-tools-toggle),
+        #corner-tools [role="button"]:not(#corner-tools-toggle),
+        #corner-tools a, #corner-tools .menu-item {
+          border-color: transparent !important;
+          outline: none !important;
+          box-shadow: none !important;
+        }
+        /* Pad Lock text inherits ink in light/custom mode, including nested spans. */
+        #pad-lock-button, #pad-lock-button * {
+          color: ${surfaceTextColor} !important;
+          -webkit-text-fill-color: ${surfaceTextColor} !important;
+        }
+        #corner-tools-toggle { outline: none !important; outline-offset: 0 !important; }
+        /* Selected or hovered menu buttons sit on the accent color: white words. */
+        ${['button.active', '.active', '.selected', '.is-active', '[aria-selected="true"]', '[aria-pressed="true"]',
+           '[aria-current="page"]', '[data-active="true"]', '[data-mp-nav-selected="true"]',
+           `button:not(#${TOGGLE_ID}):not(#${CLOSE_BTN_ID}):not(.mp-emoji-toggle):hover`, '.nav-button:hover', `[role="button"]:not(#${TOGGLE_ID}):hover`]
+          .flatMap((sel) => [`#bottom-nav${guard} ${sel}`, `#bottom-nav${guard} ${sel} *`]).join(',\n        ')} {
+          color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+        }
+      ` : ''}
+
+      /* Scrollbars are hidden only on this script's own menu and theme panel.
+         (They used to be hidden on every element in the game.) */
+      #bottom-nav, #${PANEL_ID} { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+      #bottom-nav::-webkit-scrollbar, #${PANEL_ID}::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+      /* Pad chat and emoji picker: a real, always-visible scroll bar in the
+         accent color. Chrome and Safari use the custom bar below; Firefox,
+         which has no custom bar, uses its colored standard one. */
+      #phone-pad-chat .mp-chat-log, #phone-chat .mp-chat-log,
+      #phone-pad-chat [class*="chat-log" i], #phone-chat [class*="chat-log" i] {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+      }
+      @supports not selector(::-webkit-scrollbar) {
+        #phone-pad-chat .mp-chat-log, #phone-chat .mp-chat-log,
+        #phone-pad-chat [class*="chat-log" i], #phone-chat [class*="chat-log" i], .mp-ios-faces-grid {
+          scrollbar-width: thin !important;
+          scrollbar-color: ${accent} ${scrollTrack} !important;
+        }
+      }
+      #phone-pad-chat .mp-chat-log::-webkit-scrollbar, #phone-chat .mp-chat-log::-webkit-scrollbar,
+      #phone-pad-chat [class*="chat-log" i]::-webkit-scrollbar, #phone-chat [class*="chat-log" i]::-webkit-scrollbar,
+      .mp-ios-faces-grid::-webkit-scrollbar {
+        display: block !important; width: 9px !important; height: 9px !important;
+        background: ${scrollTrack} !important;
+      }
+      #phone-pad-chat .mp-chat-log::-webkit-scrollbar-track, #phone-chat .mp-chat-log::-webkit-scrollbar-track,
+      #phone-pad-chat [class*="chat-log" i]::-webkit-scrollbar-track, #phone-chat [class*="chat-log" i]::-webkit-scrollbar-track,
+      .mp-ios-faces-grid::-webkit-scrollbar-track {
+        background: ${scrollTrack} !important; border-radius: 8px !important; border: 1px solid ${padLine} !important;
+      }
+      #phone-pad-chat .mp-chat-log::-webkit-scrollbar-thumb, #phone-chat .mp-chat-log::-webkit-scrollbar-thumb,
+      #phone-pad-chat [class*="chat-log" i]::-webkit-scrollbar-thumb, #phone-chat [class*="chat-log" i]::-webkit-scrollbar-thumb,
+      .mp-ios-faces-grid::-webkit-scrollbar-thumb {
+        background: ${accent} !important; background-image: none !important;
+        border: 2px solid ${scrollTrack} !important; border-radius: 8px !important; min-height: 24px !important;
+      }
+      #phone-pad-chat .mp-chat-log::-webkit-scrollbar-thumb:hover, #phone-chat .mp-chat-log::-webkit-scrollbar-thumb:hover,
+      #phone-pad-chat [class*="chat-log" i]::-webkit-scrollbar-thumb:hover, #phone-chat [class*="chat-log" i]::-webkit-scrollbar-thumb:hover,
+      .mp-ios-faces-grid::-webkit-scrollbar-thumb:hover {
+        background: ${accent} !important;
+      }
+
+      ${isGlass() ? `
+        /* Glass background: frosted blur behind the outer panels, soft light
+           outline and a gentle shadow. Inner parts are clear (set above). */
+        #bottom-nav${guard}, #${PANEL_ID}, #phone-pad-chat${guard},
+        ${['#top-hud .hud-card', '#player-hud-card .hud-card', '#currency-hud button', '#current-room-panel',
+           '#mailbox-button', '#random-room-button', '#places-panel', '#settings-button'].map((sel) => `${sel}${guard}`).join(', ')},
+        ${EMOJI_PICKERS.join(', ')}, html body #mp-perf-launcher#mp-perf-launcher, ${menuBackdrops} {
+          /* Saturation kept low so the game behind isn't exaggerated. */
+          -webkit-backdrop-filter: blur(16px) saturate(115%) !important;
+          backdrop-filter: blur(16px) saturate(115%) !important;
+          border-color: #000000 !important;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+        }
+        #phone-pad-chat.mp-chat${guard} { border-color: #000000 !important; }
+        /* Glass: the bottom-right menu buttons (NEW, Lock pad, Socials,
+           Settings) get the same frosted glass as the other buttons. */
+        html body #corner-tools #corner-tools-list > button {
+          -webkit-backdrop-filter: blur(16px) saturate(115%) !important;
+          backdrop-filter: blur(16px) saturate(115%) !important;
+          border: 1px solid #000000 !important;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
+        }
+        /* All UI text on Glass: white with a slight black glow. */
+        ${['#bottom-nav', `#${PANEL_ID}`, '#top-hud .hud-card', '#player-hud-card .hud-card', '#currency-hud button',
+           '#current-room-panel', '#mailbox-button', '#random-room-button', '#places-panel', '#settings-button',
+           '#corner-tools', '#phone-pad-chat', ...EMOJI_PICKERS]
+          .flatMap((sel) => [`html body ${sel}${guard}`, `html body ${sel}${guard} *:not([data-mp-pastel-name]):not([data-mp-w]):not([data-mp-w] *)`])
+          .join(',\n        ')} {
+          text-shadow: 0 0 3px rgba(0, 0, 0, 0.75) !important;
+        }
+        /* Pad chat log words on Glass: a very slightly stronger black glow. */
+        html body #phone-pad-chat${guard} .mp-chat-log *:not([data-mp-pastel-name]):not([data-mp-w]):not([data-mp-w] *) {
+          text-shadow: ${GLASS_LOG_TEXT_GLOW} !important;
+        }
+      ` : ''}
+      /* Emoji section labels: charcoal on white, light gray on charcoal. */
+      #phone-pad-chat .mp-ios-faces-grid > div.mp-emoji-section-label.mp-emoji-section-label${guard},
+      .mp-ios-faces-grid > div.mp-emoji-section-label.mp-emoji-section-label {
+        color: ${sectionLabelColor} !important; -webkit-text-fill-color: ${sectionLabelColor} !important; opacity: 1 !important;
+      }
+    `;
+  };
+
+  const writeStyleTag = () => {
+    const nextCss = buildCss();
+    const target = document.head || document.documentElement;
+    if (!target) return;
+
+    let style = document.getElementById(STYLE_ID);
+    if (!style) {
+      style = document.createElement('style');
+      style.id = STYLE_ID;
+      style.textContent = nextCss;
+      target.appendChild(style);
+    } else if (style.textContent !== nextCss) {
+      style.textContent = nextCss;
+    }
+  };
+
+  // Open native color controls directly from the rainbow-button user gesture.
+  // showPicker() is preferred because synthetic click() on an off-screen,
+  // transparent input is ignored by some browser builds.
+  const positionColorInputAtButton = (input, anchorButton) => {
+    if (!input || !anchorButton) return;
+    const rect = anchorButton.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    // Use the live button rectangle on every pointer event. The hidden input
+    // must be laid out at the trigger before the first native picker request.
+    const anchoredStyles = {
+      position: 'fixed', left: `${Math.round(rect.left)}px`, top: `${Math.round(rect.top)}px`,
+      width: `${Math.max(18, Math.round(rect.width))}px`,
+      height: `${Math.max(18, Math.round(rect.height))}px`,
+      opacity: '0', visibility: 'visible', 'pointer-events': 'none',
+      'z-index': '2147483647'
+    };
+    Object.entries(anchoredStyles).forEach(([property, value]) => {
+      input.style.setProperty(property, value, 'important');
+    });
+  };
+
+  const openNativeColorPicker = (input, anchorButton) => {
+    if (!input) return;
+    positionColorInputAtButton(input, anchorButton);
+    // Force layout so Safari has the correct anchor on the very first click.
+    void input.getBoundingClientRect();
+    if (typeof input.showPicker === 'function') {
+      try {
+        input.showPicker();
+        return;
+      } catch (_) {
+        // Fall back for browsers that expose showPicker but reject this input.
+      }
+    }
+    input.click();
+  };
+
+  const selectBackgroundMode = (mode) => {
+    if (mode !== 'charcoal' && mode !== 'light' && mode !== 'glass') return;
+    themeState = { ...themeState, backgroundMode: mode };
+    saveThemeState();
+    applyStyle({ force: true });
+  };
+
+  const selectCustomBackgroundColor = (hex) => {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+    themeState = { ...themeState, backgroundMode: 'custom', backgroundHex: hex.toUpperCase() };
+    saveThemeState();
+    applyStyle({ force: true });
+  };
+
+  const selectPresetAccent = (key) => {
+    if (!ACCENT_PRESETS[key]) return;
+    themeState = { ...themeState, mode: 'preset', presetKey: key };
+    saveThemeState();
+    applyStyle({ force: true });
+  };
+
+  // Custom colors you pick are saved (newest first, up to 12) and offered as
+  // swatches inside the browser's own "choose a color" picker.
+  const SAVED_COLORS_KEY = 'miplanet_theme_saved_colors_v1';
+  const SAVED_COLORS_LIST_ID = 'mp-saved-custom-colors';
+  const loadSavedCustomColors = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(SAVED_COLORS_KEY) || '[]');
+      return Array.isArray(list) ? list.filter((hex) => /^#[0-9A-F]{6}$/.test(hex)).slice(0, 12) : [];
+    } catch { return []; }
+  };
+  const syncSavedColorsList = (datalist) => {
+    if (!datalist) return;
+    const colors = loadSavedCustomColors();
+    if (datalist.dataset.colors === colors.join(',')) return;
+    datalist.dataset.colors = colors.join(',');
+    datalist.replaceChildren(...colors.map((hex) => { const o = document.createElement('option'); o.value = hex.toLowerCase(); return o; }));
+  };
+  const saveCustomColor = (hex) => {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+    const up = hex.toUpperCase();
+    const colors = [up, ...loadSavedCustomColors().filter((c) => c !== up)].slice(0, 12);
+    try { localStorage.setItem(SAVED_COLORS_KEY, JSON.stringify(colors)); } catch {}
+    syncSavedColorsList(document.getElementById(SAVED_COLORS_LIST_ID));
+  };
+
+  const selectCustomWheelAccent = (hex) => {
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+    themeState = { ...themeState, mode: 'custom', customHex: hex.toUpperCase() };
+    saveThemeState();
+    applyStyle({ force: true });
+  };
+
+  window.setMiPlanetAccent = (keyOrHex) => {
+    if (typeof keyOrHex === 'string' && /^#[0-9a-fA-F]{6}$/.test(keyOrHex.trim())) {
+      selectCustomWheelAccent(keyOrHex.trim());
+    } else if (ACCENT_PRESETS[keyOrHex]) {
+      selectPresetAccent(keyOrHex);
+    }
+  };
+
+  if (typeof GM_registerMenuCommand === 'function') {
+    // Background can also be switched from the userscript manager's menu,
+    // in case the Themes panel can't be opened.
+    [['charcoal', 'Charcoal'], ['light', 'White'], ['glass', 'Glass']].forEach(([mode, label]) => {
+      GM_registerMenuCommand(`Background: ${label}`, () => selectBackgroundMode(mode));
+    });
+    Object.entries(ACCENT_PRESETS).forEach(([key, preset]) => {
+      GM_registerMenuCommand(`Theme Color: ${preset.label}`, () => selectPresetAccent(key));
+    });
+  }
+
+  // Themes sizing lives in sizeThemeNavItem(), which runs inside every menu
+  // layout pass. Kept as a wrapper so existing callers still work.
+  const syncToggleButtonSize = (nav) => {
+    if (!nav || isExcluded(nav)) return;
+    sizeThemeNavItem(nav);
+  };
+
+  const positionPanelBesideButton = (toggleBtn, panel) => {
+    if (!toggleBtn || !panel || !isPanelOpen || isHudTabHidden) return;
+    const rect = toggleBtn.getBoundingClientRect();
+    if (!rect || (rect.width === 0 && rect.height === 0)) return;
+
+    setStylePropIfChanged(panel, 'display', 'flex');
+    setStylePropIfChanged(panel, 'visibility', 'visible');
+    setStylePropIfChanged(panel, 'opacity', '1');
+
+    if (navPosition === 'bottom') {
+      setStylePropIfChanged(panel, 'flex-direction', 'row');
+      setStylePropIfChanged(panel, 'flex-wrap', 'nowrap');
+      setStylePropIfChanged(panel, 'align-items', 'center');
+      setStylePropIfChanged(panel, 'max-width', 'calc(100vw - 16px)');
+      setStylePropIfChanged(panel, 'overflow-x', 'auto');
+      setStylePropIfChanged(panel, 'overflow-y', 'hidden');
+      const panelRect = panel.getBoundingClientRect();
+      const panelW = Math.min(panelRect.width || 260, window.innerWidth - 16);
+      const panelH = panelRect.height || 34;
+      const left = Math.max(8, Math.min(window.innerWidth - panelW - 8, rect.left + rect.width / 2 - panelW / 2));
+      const panelTop = Math.max(8, rect.top - panelH - 8);
+      setStylePropIfChanged(panel, 'top', `${Math.round(panelTop)}px`);
+      setStylePropIfChanged(panel, 'left', `${Math.round(left)}px`);
+    } else {
+      setStylePropIfChanged(panel, 'flex-direction', 'column');
+      setStylePropIfChanged(panel, 'flex-wrap', 'nowrap');
+      removeStylePropIfPresent(panel, 'max-width');
+      setStylePropIfChanged(panel, 'overflow-x', 'visible');
+      setStylePropIfChanged(panel, 'overflow-y', 'auto');
+      setStylePropIfChanged(panel, 'max-height', 'calc(100vh - 16px)');
+      const panelRect = panel.getBoundingClientRect();
+      const panelW = panelRect.width || 34;
+      const panelH = Math.min(panelRect.height || 260, window.innerHeight - 16);
+      // When the main navigation is docked vertically on the left, align the
+      // theme panel's bottom edge with the main navigation's bottom edge.
+      // This keeps the two menus visually flush instead of centering the
+      // theme panel around the theme button.
+      const mainNav = document.getElementById('bottom-nav');
+      const mainNavRect = mainNav ? mainNav.getBoundingClientRect() : null;
+      const alignedTop = mainNavRect && mainNavRect.height > 0
+        ? mainNavRect.bottom - panelH
+        : rect.top + rect.height / 2 - panelH / 2;
+      const clampedTop = Math.max(8, Math.min(window.innerHeight - panelH - 8, alignedTop));
+      const rightCandidate = rect.right + 8;
+      const leftCandidate = rect.left - panelW - 8;
+      const finalLeft = rightCandidate + panelW <= window.innerWidth - 8
+        ? rightCandidate
+        : Math.max(8, leftCandidate);
+      setStylePropIfChanged(panel, 'top', `${Math.round(clampedTop)}px`);
+      setStylePropIfChanged(panel, 'left', `${Math.round(finalLeft)}px`);
+    }
+    setStylePropIfChanged(panel, 'bottom', 'auto');
+    setStylePropIfChanged(panel, 'right', 'auto');
+    setStylePropIfChanged(panel, 'transform', 'none');
+  };
+
+  const syncPanelState = (item) => {
+    const root = item || document.getElementById(NAV_ITEM_ID);
+    const panel = document.getElementById(PANEL_ID);
+    const toggleBtn = (root && root.querySelector(`#${TOGGLE_ID}`)) || document.getElementById(TOGGLE_ID);
+
+    if (root) setStylePropIfChanged(root, 'display', isHudTabHidden ? 'none' : 'inline-flex');
+    const shouldShow = Boolean(isPanelOpen && !isHudTabHidden);
+
+    if (panel) {
+      if (shouldShow) {
+        setStylePropIfChanged(panel, 'display', 'flex');
+        setStylePropIfChanged(panel, 'visibility', 'visible');
+        setStylePropIfChanged(panel, 'opacity', '1');
+        setStylePropIfChanged(panel, 'pointer-events', 'auto');
+        positionPanelBesideButton(toggleBtn, panel);
+      } else {
+        setStylePropIfChanged(panel, 'display', 'none');
+      }
+    }
+
+    if (toggleBtn && toggleBtn.getAttribute('aria-expanded') !== (shouldShow ? 'true' : 'false')) {
+      toggleBtn.setAttribute('aria-expanded', shouldShow ? 'true' : 'false');
+    }
+
+    const hostScope = panel || root;
+    if (hostScope) {
+      hostScope.querySelectorAll('.mp-surface-choice').forEach((btn) => {
+        const active = btn.dataset.surfaceMode === (themeState.backgroundMode || 'charcoal');
+        btn.style.outline = active ? '2px solid #6AA8E8' : 'none';
+        btn.style.outlineOffset = active ? '1px' : '0';
+        btn.style.border = active ? '2px solid #FFFFFF' : '2px solid #000000';
+      });
+      hostScope.querySelectorAll('.mp-swatch-btn').forEach((btn) => {
+        const key = btn.dataset.accentKey;
+        const preset = ACCENT_PRESETS[key];
+        if (preset) {
+          setStylePropIfChanged(btn, 'background', preset.swatch || preset.accent);
+          setStylePropIfChanged(btn, 'background-color', preset.accent);
+          setStylePropIfChanged(btn, 'background-image', preset.swatch ? preset.swatch : 'none');
+        }
+        const activeStr = themeState.mode === 'preset' && key === themeState.presetKey ? 'true' : 'false';
+        if (btn.dataset.active !== activeStr) btn.dataset.active = activeStr;
+      });
+
+      const backgroundWheel = hostScope.querySelector(`#${BACKGROUND_WHEEL_ID}`);
+      const backgroundRainbow = hostScope.querySelector(`#${BACKGROUND_RAINBOW_BTN_ID}`);
+      if (backgroundWheel && backgroundRainbow) {
+        const active = themeState.backgroundMode === 'custom';
+        backgroundRainbow.dataset.active = active ? 'true' : 'false';
+        if (backgroundWheel.value !== themeState.backgroundHex) backgroundWheel.value = themeState.backgroundHex || '#EFECE4';
+      }
+      const wheelInput = hostScope.querySelector(`#${COLOR_WHEEL_ID}`);
+      const accentRainbow = hostScope.querySelector(`#${ACCENT_RAINBOW_BTN_ID}`);
+      if (wheelInput && accentRainbow) {
+        const wheelActive = themeState.mode === 'custom' ? 'true' : 'false';
+        accentRainbow.dataset.active = wheelActive;
+        if (wheelInput.value !== themeState.customHex) wheelInput.value = themeState.customHex;
+      }
+    }
+  };
+
+  // ================= AUTHOR CREDIT BANNER =================
+
+  const MP_AUTHOR_BANNER_TEXT = '🇺🇸 Made by PrøxyLAB';
+
+  // shownFlag: each menu (theme panel, emoji menu) shows the banner once per login.
+  function showMPAuthorBanner(menuElement, shownFlag = '__MP_AUTHOR_BANNER_SHOWN__') {
+    if (!menuElement || document.getElementById('mp-author-credit-banner')) return;
+    if (window[shownFlag]) return;
+    window[shownFlag] = true;
+
+    const banner = document.createElement('div');
+    banner.id = 'mp-author-credit-banner';
+    banner.textContent = MP_AUTHOR_BANNER_TEXT;
+
+    // Completely independent floating banner: never add it to the theme panel
+    // or any nav/menu wrapper, so it cannot affect the color-picker dimensions.
+    Object.assign(banner.style, {
+      all: 'initial',
+      display: 'block',
+      position: 'fixed',
+      width: 'max-content',
+      maxWidth: 'calc(100vw - 12px)',
+      boxSizing: 'border-box',
+      whiteSpace: 'nowrap',
+      margin: '0',
+      padding: '4px 10px',
+      color: '#FFFFFF',
+      background: '#242424',
+      border: '1px solid #555555',
+      borderRadius: '6px',
+      fontFamily: 'Arial, sans-serif',
+      fontSize: '11px',
+      fontWeight: '700',
+      textAlign: 'center',
+      opacity: '0',
+      transform: 'translateY(-5px)',
+      transition: 'opacity 250ms ease, transform 250ms ease',
+      zIndex: '2147483647',
+      pointerEvents: 'none'
+    });
+
+    // Append to the document root as its own fixed overlay, not inside the menu.
+    (document.documentElement || document.body).appendChild(banner);
+    requestAnimationFrame(() => {
+      const rect = menuElement.getBoundingClientRect();
+      const bannerRect = banner.getBoundingClientRect();
+      const left = Math.max(6, Math.min(window.innerWidth - bannerRect.width - 6,
+        rect.left + (rect.width - bannerRect.width) / 2));
+      banner.style.left = `${left}px`;
+      const aboveTop = rect.top - bannerRect.height - 3;
+      banner.style.top = `${Math.max(6, aboveTop)}px`;
+      banner.style.opacity = '1';
+      banner.style.transform = 'translateY(0)';
+    });
+
+    setTimeout(() => {
+      banner.style.opacity = '0';
+      banner.style.transform = 'translateY(-5px)';
+      setTimeout(() => banner.remove(), 300);
+    }, 2000);
+  }
+
+  // =====================================================
+
+  const setThemePanelOpen = (nextOpen) => {
+    const wasOpen = isPanelOpen;
+    isPanelOpen = Boolean(nextOpen);
+    if (isPanelOpen && !wasOpen) {
+      showMPAuthorBanner(document.getElementById(PANEL_ID));
+    }
+    const nav = document.getElementById('bottom-nav');
+    const item = document.getElementById(NAV_ITEM_ID);
+    const toggleBtn = document.getElementById(TOGGLE_ID);
+
+    if (nav && toggleBtn && !isExcluded(nav) && !isExcluded(toggleBtn)) {
+      syncToggleButtonSize(nav);
+    }
+    syncPanelState(item);
+    writeStyleTag();
+  };
+
+  const buildNavThemeItem = () => {
+    const item = document.createElement('div');
+    item.id = NAV_ITEM_ID;
+
+    const toggleBtn = document.createElement('button');
+    toggleBtn.type = 'button';
+    toggleBtn.id = TOGGLE_ID;
+    toggleBtn.title = 'Themes';
+    toggleBtn.setAttribute('aria-label', 'Themes');
+    toggleBtn.setAttribute('aria-expanded', isPanelOpen ? 'true' : 'false');
+
+    const emojiSpan = document.createElement('span');
+    emojiSpan.className = 'mp-theme-emoji';
+    emojiSpan.setAttribute('aria-hidden', 'true');
+    emojiSpan.textContent = '🎨';
+    // No shadow on the Themes icon. Inline so neither the game's nav styles
+    // nor the Glass text glow can add one back.
+    ['text-shadow', 'filter', 'box-shadow', '-webkit-filter'].forEach((prop) => {
+      emojiSpan.style.setProperty(prop, 'none', 'important');
+    });
+
+    const labelSpan = document.createElement('span');
+    labelSpan.className = 'mp-theme-label';
+    labelSpan.textContent = 'Themes';
+
+    toggleBtn.appendChild(emojiSpan);
+    toggleBtn.appendChild(labelSpan);
+
+    const panel = document.getElementById(PANEL_ID) || document.createElement('div');
+    panel.id = PANEL_ID;
+    panel.replaceChildren();
+
+    toggleBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    }, true);
+    toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      setThemePanelOpen(!isPanelOpen);
+    }, true);
+
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.id = CLOSE_BTN_ID;
+    closeBtn.title = 'Close';
+    closeBtn.setAttribute('aria-label', 'Close theme picker');
+    closeBtn.textContent = '✕';
+    closeBtn.addEventListener('pointerdown', (e) => e.stopPropagation(), true);
+    closeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      setThemePanelOpen(false);
+    }, true);
+    panel.appendChild(closeBtn);
+
+    // Background choices use the same compact square-swatch treatment as
+    // the accent colors, stacked vertically at the top of the picker.
+    [
+      { key: 'charcoal', label: 'Charcoal', color: '#242424' },
+      { key: 'light', label: 'White', color: '#EFECE4' },
+      { key: 'glass', label: 'Glass', color: 'linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(205,225,245,0.75) 55%, rgba(150,180,215,0.8) 100%)' }
+    ].forEach((choice) => {
+      const surfaceBtn = document.createElement('button');
+      surfaceBtn.type = 'button';
+      surfaceBtn.className = 'mp-swatch-btn mp-surface-choice';
+      surfaceBtn.dataset.surfaceMode = choice.key;
+      surfaceBtn.title = choice.label;
+      surfaceBtn.setAttribute('aria-label', `Set background to ${choice.label}`);
+      surfaceBtn.style.setProperty('background', choice.color, 'important');
+      surfaceBtn.style.setProperty('background-color', choice.color, 'important');
+      surfaceBtn.addEventListener('pointerdown', (e) => e.stopPropagation(), true);
+      surfaceBtn.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        selectBackgroundMode(choice.key);
+      }, true);
+      panel.appendChild(surfaceBtn);
+    });
+    // (Custom background color removed: charcoal or white only.)
+
+    const surfaceDivider = document.createElement('div');
+    surfaceDivider.className = 'mp-surface-divider';
+    surfaceDivider.style.cssText = 'width:100%;height:1px;min-height:1px;margin:2px 0 3px;background:#777;opacity:.8;flex:0 0 1px;';
+    panel.appendChild(surfaceDivider);
+
+    Object.entries(ACCENT_PRESETS).forEach(([key, preset]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mp-swatch-btn';
+      btn.dataset.accentKey = key;
+      btn.title = preset.label;
+      btn.setAttribute('aria-label', `Set theme color to ${preset.label}`);
+      btn.style.setProperty('background', preset.swatch || preset.accent, 'important');
+      btn.style.setProperty('background-color', preset.accent, 'important');
+      btn.style.setProperty('background-image', preset.swatch ? preset.swatch : 'none', 'important');
+      btn.addEventListener('pointerdown', (e) => e.stopPropagation(), true);
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        selectPresetAccent(key);
+      }, true);
+      panel.appendChild(btn);
+    });
+
+    const wheelInput = document.createElement('input');
+    wheelInput.type = 'color';
+    wheelInput.id = COLOR_WHEEL_ID;
+    wheelInput.title = 'Custom color';
+    wheelInput.setAttribute('aria-label', 'Pick custom color from color wheel');
+    wheelInput.value = themeState.customHex;
+    wheelInput.className = 'mp-color-input-hidden';
+    const onWheel = (e) => {
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      selectCustomWheelAccent(e.target.value);
+      // Save the color once you finish choosing it.
+      if (e.type === 'change') saveCustomColor(e.target.value);
+    };
+    wheelInput.addEventListener('input', onWheel, true);
+    wheelInput.addEventListener('change', onWheel, true);
+    wheelInput.addEventListener('click', (e) => e.stopPropagation(), true);
+    // Saved colors show as swatches in the picker.
+    const savedColorsList = document.getElementById(SAVED_COLORS_LIST_ID) || document.createElement('datalist');
+    savedColorsList.id = SAVED_COLORS_LIST_ID;
+    syncSavedColorsList(savedColorsList);
+    wheelInput.setAttribute('list', SAVED_COLORS_LIST_ID);
+    const accentRainbowBtn = document.createElement('button');
+    accentRainbowBtn.type = 'button';
+    accentRainbowBtn.id = ACCENT_RAINBOW_BTN_ID;
+    accentRainbowBtn.title = 'Custom accent color';
+    accentRainbowBtn.setAttribute('aria-label', 'Choose a custom accent color');
+    accentRainbowBtn.addEventListener('pointerdown', (e) => { positionColorInputAtButton(wheelInput, accentRainbowBtn); e.stopPropagation(); }, true);
+    accentRainbowBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); openNativeColorPicker(wheelInput, accentRainbowBtn); }, true);
+    panel.appendChild(accentRainbowBtn);
+    panel.appendChild(wheelInput);
+    panel.appendChild(savedColorsList);
+
+    item.appendChild(toggleBtn);
+    if (document.body && panel.parentElement !== document.body) {
+      document.body.appendChild(panel);
+    } else if (!document.body && panel.parentElement !== item) {
+      item.appendChild(panel);
+    }
+
+    syncPanelState(item);
+    return item;
+  };
+
+  const ensureNavThemeItem = (opts = {}) => {
+    const nav = document.getElementById('bottom-nav');
+    const existing = document.getElementById(NAV_ITEM_ID);
+    const existingPanel = document.getElementById(PANEL_ID);
+
+    if (!nav || isExcluded(nav)) {
+      if (existing) existing.remove();
+      if (existingPanel && !isPanelOpen) existingPanel.remove();
+      return;
+    }
+
+    const item = existing || buildNavThemeItem();
+    if (item.parentElement !== nav) nav.appendChild(item);
+    ensureNavPositionControls();
+    applyNavPosition(nav, opts);
+
+    const panel = document.getElementById(PANEL_ID);
+    if (panel && document.body && panel.parentElement !== document.body) {
+      document.body.appendChild(panel);
+    }
+
+    const toggleBtn = item.querySelector(`#${TOGGLE_ID}`);
+    syncToggleButtonSize(nav);
+    // Themes button sizing can change the menu's size, so place the menu and
+    // arrow last.
+    finalizeNavLayout(nav);
+    watchNavSize(nav);
+    syncPanelState(item);
+  };
+
+  const syncPadLockButton = () => {
+    // Only the actual lock button glows. Other elements whose id merely contains
+    // "pad-lock" (such as the locked-pad notice) are left alone.
+    const lockTargets = Array.from(document.querySelectorAll('#pad-lock-button, button[id*="pad-lock" i], [role="button"][id*="pad-lock" i]'))
+      .filter((el) => el instanceof HTMLElement && !el.closest('[data-mp-locked-notice]') && !el.closest('[id*="follow" i], [class*="follow" i], [id*="player-preview" i], [class*="player-preview" i], [id*="profile-preview" i], [class*="profile-preview" i]'));
+    if (!lockTargets.length) return;
+
+    const fixSpelling = (text) => {
+      if (!text) return text;
+      return text
+        .replace(/\bunlcok\b/gi, (m) => (m[0] === m[0].toUpperCase() ? 'Unlock' : 'unlock'))
+        .replace(/\bunlokc\b/gi, (m) => (m[0] === m[0].toUpperCase() ? 'Unlock' : 'unlock'))
+        .replace(/\bunlocak\b/gi, (m) => (m[0] === m[0].toUpperCase() ? 'Unlock' : 'unlock'))
+        .replace(/\blocak\b/gi, (m) => (m[0] === m[0].toUpperCase() ? 'Lock' : 'lock'))
+        .replace(/\bloack\b/gi, (m) => (m[0] === m[0].toUpperCase() ? 'Lock' : 'lock'))
+        .replace(/\blokc\b/gi, (m) => (m[0] === m[0].toUpperCase() ? 'Lock' : 'lock'));
+    };
+
+    lockTargets.forEach((btn) => {
+      const walker = document.createTreeWalker(btn, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const fixed = fixSpelling(node.textContent || '');
+        if (fixed !== node.textContent) node.textContent = fixed;
+      }
+
+      ['aria-label', 'title'].forEach((attr) => {
+        const val = btn.getAttribute(attr);
+        if (val) {
+          const fixedAttr = fixSpelling(val);
+          if (fixedAttr !== val) btn.setAttribute(attr, fixedAttr);
+        }
+      });
+
+      const lockTextColor = getSurfaceTextColor();
+      setStylePropIfChanged(btn, 'color', lockTextColor);
+      setStylePropIfChanged(btn, '-webkit-text-fill-color', lockTextColor);
+      btn.querySelectorAll('*').forEach((child) => {
+        if (!(child instanceof HTMLElement)) return;
+        setStylePropIfChanged(child, 'color', lockTextColor);
+        setStylePropIfChanged(child, '-webkit-text-fill-color', lockTextColor);
+        setStylePropIfChanged(child, 'background-image', 'none');
+      });
+
+      const combined = `${btn.textContent || ''} ${btn.getAttribute('aria-label') || ''} ${btn.getAttribute('title') || ''} ${btn.className || ''}`.toLowerCase();
+      const lockIcon = Array.from(btn.querySelectorAll('img')).some((img) =>
+        /(?:^|\/)pad-lock\.svg(?:[?#]|$)/i.test(img.getAttribute('src') || '')
+      );
+      const unlockIcon = Array.from(btn.querySelectorAll('img')).some((img) =>
+        /(?:^|\/)pad-unlock\.svg(?:[?#]|$)/i.test(img.getAttribute('src') || '')
+      );
+      const hasKnownLockIcon = lockIcon || unlockIcon;
+      const isLocked = hasKnownLockIcon ? lockIcon : (
+        btn.dataset.locked === 'true' ||
+        btn.getAttribute('aria-pressed') === 'true' ||
+        btn.classList.contains('locked') ||
+        btn.classList.contains('is-locked') ||
+        Boolean(document.body && (document.body.dataset.roomLocked === 'true' || document.body.classList.contains('room-locked'))) ||
+        /\broom\s+is\s+locked\b|\blocked\b/.test(combined.replace(/\bunlocked\b/g, ''))
+      );
+
+      if (btn.classList.contains('mp-room-locked') !== Boolean(isLocked)) {
+        btn.classList.toggle('mp-room-locked', Boolean(isLocked));
+      }
+
+      setStylePropIfChanged(btn, 'border', isLocked ? '2px solid #E04848' : '1.5px solid #000000');
+      setStylePropIfChanged(btn, 'outline', isLocked ? '2px solid #E04848' : 'none');
+      setStylePropIfChanged(btn, 'outline-offset', '0');
+      setStylePropIfChanged(
+        btn,
+        'box-shadow',
+        isLocked
+          ? 'inset 0 0 5px rgba(224, 72, 72, 0.95), inset 0 0 12px rgba(224, 72, 72, 0.55), 0 0 2px rgba(224, 72, 72, 0.18)'
+          : 'none'
+      );
+      setStylePropIfChanged(
+        btn,
+        'animation',
+        isLocked ? 'mpPadLockPulse 3.2s ease-in-out infinite' : 'none'
+      );
+    });
+  };
+
+  const pinXpBarOrange = () => {
+    document.querySelectorAll('#hud-xp-fill').forEach((el) => {
+      if (!(el instanceof HTMLElement) || isExcluded(el)) return;
+      setStylePropIfChanged(el, 'background', '#F07818');
+      setStylePropIfChanged(el, 'background-color', '#F07818');
+      setStylePropIfChanged(el, 'background-image', 'none');
+    });
+  };
+
+
+
+  const EMOJI_KEYWORDS = {
+    '😀': 'grinning face smile happy',
+    '😃': 'grinning face big eyes smile happy',
+    '😄': 'grinning face smiling eyes happy laugh',
+    '😁': 'beaming face grinning eyes smile',
+    '😆': 'grinning squinting face laugh lol haha',
+    '😅': 'grinning face sweat nervous laugh',
+    '🤣': 'rolling on floor laughing rofl lol',
+    '😂': 'face with tears of joy laugh crying lol',
+    '🙂': 'slightly smiling face smile',
+    '🙃': 'upside down face silly',
+    '😉': 'winking face wink',
+    '😊': 'smiling face smiling eyes blush happy',
+    '😇': 'smiling face with halo angel innocent',
+    '🥰': 'smiling face with hearts love crush adore',
+    '😍': 'smiling face with heart eyes love crush',
+    '🤩': 'star struck excited eyes',
+    '😘': 'face blowing a kiss love kiss',
+    '😗': 'kissing face kiss',
+    '☺️': 'smiling face warm blush',
+    '😚': 'kissing face closed eyes',
+    '😙': 'kissing face smiling eyes',
+    '🥲': 'smiling face with tear bittersweet',
+    '😋': 'face savoring food yummy delicious tongue',
+    '😛': 'face with tongue playful',
+    '😜': 'winking face with tongue crazy playful',
+    '🤪': 'zany face goofy wild crazy',
+    '😝': 'squinting face with tongue playful',
+    '🤑': 'money mouth face rich dollar cash',
+    '🤗': 'smiling face with open hands hug',
+    '🤭': 'face with hand over mouth oops giggle',
+    '🫢': 'face with open eyes and hand over mouth gasp',
+    '🫣': 'face with peeking eye peek shy',
+    '🤫': 'shushing face quiet secret shh',
+    '🤔': 'thinking face hmm think',
+    '🫡': 'saluting face salute respect',
+    '🤐': 'zipper mouth face quiet secret',
+    '🤨': 'face with raised eyebrow suspicious skeptical',
+    '😐': 'neutral face meh straight',
+    '😑': 'expressionless face blank',
+    '😶': 'face without mouth silent mute',
+    '🫥': 'dotted line face invisible hidden',
+    '😏': 'smirking face smirk smug',
+    '😒': 'unamused face annoyed side eye',
+    '🙄': 'face with rolling eyes eye roll whatever',
+    '😬': 'grimacing face awkward yikes cringe',
+    '😮‍💨': 'face exhaling sigh relief',
+    '🤥': 'lying face lie pinocchio',
+    '😌': 'relieved face calm peaceful',
+    '😔': 'pensive face sad down',
+    '😪': 'sleepy face tired',
+    '🤤': 'drooling face hungry drool',
+    '😴': 'sleeping face zzz tired',
+    '😷': 'face with medical mask sick',
+    '🤒': 'face with thermometer sick fever',
+    '🤕': 'face with head bandage hurt injured',
+    '🤢': 'nauseated face sick green',
+    '🤮': 'face vomiting puke throw up',
+    '🤧': 'sneezing face sick ache',
+    '🥵': 'hot face sweating heat',
+    '🥶': 'cold face freezing ice',
+    '🥴': 'woozy face dizzy drunk',
+    '😵': 'face with crossed out eyes dizzy knocked out',
+    '😵‍💫': 'face with spiral eyes dizzy confused',
+    '🤯': 'exploding head mind blown shocked',
+    '🤠': 'cowboy hat face western',
+    '🥳': 'partying face party birthday celebration',
+    '🥸': 'disguised face glasses nose',
+    '😎': 'smiling face with sunglasses cool',
+    '🤓': 'nerd face glasses geek',
+    '🧐': 'face with monocle inspect classy',
+    '😕': 'confused face puzzled',
+    '🫤': 'face with diagonal mouth unsure meh',
+    '😟': 'worried face concerned',
+    '🙁': 'slightly frowning face sad',
+    '☹️': 'frowning face sad',
+    '😮': 'face with open mouth surprised gasp',
+    '😯': 'hushed face surprised',
+    '😲': 'astonished face shocked amazed',
+    '😳': 'flushed face embarrassed shy',
+    '🥺': 'pleading face puppy eyes please beg',
+    '🥹': 'face holding back tears emotional touched',
+    '😦': 'frowning face with open mouth',
+    '😧': 'anguished face distressed',
+    '😨': 'fearful face scared fear',
+    '😰': 'anxious face with sweat nervous',
+    '😥': 'sad but relieved face sweat',
+    '😢': 'crying face tear sad',
+    '😭': 'loudly crying face sobbing bawling sad',
+    '😱': 'face screaming in fear scream scared horror',
+    '😖': 'confounded face frustrated',
+    '😣': 'persevering face struggling',
+    '😞': 'disappointed face sad',
+    '😓': 'downcast face with sweat tired',
+    '😩': 'weary face exhausted tired',
+    '😫': 'tired face exhausted',
+    '🥱': 'yawning face sleepy bored',
+    '😤': 'face with steam from nose mad hmph',
+    '😡': 'enraged face angry mad red',
+    '😠': 'angry face mad',
+    '🤬': 'face with symbols on mouth swearing angry curse',
+    '😈': 'smiling face with horns devil evil purple',
+    '👿': 'angry face with horns devil evil demon',
+    '💀': 'skull dead skeleton death',
+    '☠️': 'skull and crossbones danger poison death',
+    '💩': 'pile of poo poop',
+    '🤡': 'clown face circus',
+    '👹': 'ogre monster mask red',
+    '👺': 'goblin monster mask tengu',
+    '👻': 'ghost spooky halloween boo',
+    '👽': 'alien ufo extraterrestrial space',
+    '👾': 'alien monster space invader arcade game',
+    '🤖': 'robot face bot machine',
+    '❤️': 'red heart love',
+    '🧡': 'orange heart love',
+    '💛': 'yellow heart love',
+    '💚': 'green heart love',
+    '💙': 'blue heart love',
+    '💜': 'purple heart love',
+    '🖤': 'black heart dark love',
+    '🤍': 'white heart love',
+    '🤎': 'brown heart love',
+    '💔': 'broken heart heartbreak sad',
+    '❤️‍🔥': 'heart on fire passion love',
+    '💕': 'two hearts love',
+    '💖': 'sparkling heart love',
+    '💗': 'growing heart love',
+    '💘': 'heart with arrow cupid love',
+    '👍': 'thumbs up yes good like ok',
+    '👎': 'thumbs down no bad dislike',
+    '👏': 'clapping hands clap bravo',
+    '🙌': 'raising hands celebration hooray',
+    '🙏': 'folded hands please thanks pray',
+    '🤝': 'handshake deal agreement',
+    '✌️': 'victory hand peace sign',
+    '🤞': 'crossed fingers luck wish',
+    '🤟': 'love you gesture rock',
+    '🤘': 'sign of the horns metal rock',
+    '👌': 'ok hand okay nice',
+    '🤌': 'pinched fingers italian chef kiss',
+    '👈': 'backhand index pointing left',
+    '👉': 'backhand index pointing right',
+    '👆': 'backhand index pointing up',
+    '👇': 'backhand index pointing down',
+    '☝️': 'index pointing up',
+    '✋': 'raised hand stop high five',
+    '🖐️': 'hand with fingers splayed',
+    '👋': 'waving hand hello bye wave',
+    '🤙': 'call me hand shaka hang loose',
+    '💪': 'flexed biceps strong muscle workout',
+    '🔥': 'fire flame lit hot',
+    '⭐': 'star',
+    '🌟': 'glowing star sparkle',
+    '✨': 'sparkles shine glitter magic',
+    '⚡': 'high voltage zap lightning bolt electric',
+    '💥': 'collision boom explosion bang',
+    '💦': 'sweat droplets splash water',
+    '💧': 'droplet tear water',
+    '🌈': 'rainbow pride color',
+    '☀️': 'sun sunny bright',
+    '🌙': 'crescent moon night',
+    '🐶': 'dog face puppy',
+    '🐱': 'cat face kitten',
+    '🐭': 'mouse face',
+    '🐹': 'hamster face',
+    '🐰': 'rabbit face bunny',
+    '🦊': 'fox face',
+    '🐻': 'bear face',
+    '🐼': 'panda bear',
+    '🐨': 'koala',
+    '🐯': 'tiger face',
+    '🦁': 'lion face',
+    '🐮': 'cow face',
+    '🐷': 'pig face',
+    '🐸': 'frog face',
+    '🐵': 'monkey face',
+    '🐔': 'chicken',
+    '🐧': 'penguin',
+    '🐦': 'bird',
+    '🦅': 'eagle',
+    '🦉': 'owl',
+    '🦇': 'bat',
+    '🐺': 'wolf',
+    '🐴': 'horse face',
+    '🦄': 'unicorn face',
+    '🐝': 'honeybee bee',
+    '🦋': 'butterfly',
+    '🐍': 'snake',
+    '🦖': 't rex dinosaur',
+    '🐙': 'octopus',
+    '🦈': 'shark',
+    '🍕': 'pizza slice food',
+    '🍔': 'hamburger burger food',
+    '🍟': 'french fries food',
+    '🌭': 'hot dog food',
+    '🌮': 'taco food',
+    '🌯': 'burrito food',
+    '🍗': 'poultry leg chicken',
+    '🍖': 'meat on bone',
+    '🍣': 'sushi food',
+    '🍜': 'steaming bowl ramen noodles',
+    '🍩': 'doughnut donut sweet',
+    '🍪': 'cookie sweet',
+    '🎂': 'birthday cake dessert',
+    '🍦': 'soft ice cream dessert',
+    '☕': 'hot beverage coffee tea',
+    '🍺': 'beer mug drink',
+    '🍻': 'clinking beer mugs cheers',
+    '🥤': 'cup with straw drink',
+    '🎉': 'party popper celebration tada',
+    '🎊': 'confetti ball party',
+    '🎈': 'balloon party',
+    '🎁': 'wrapped present gift birthday',
+    '🏆': 'trophy winner award',
+    '🥇': 'first place medal gold',
+    '🎮': 'video game controller gaming',
+    '🎲': 'game die dice',
+    '🎵': 'musical note music',
+    '🎶': 'musical notes music',
+    '🎤': 'microphone singing',
+    '🎧': 'headphone music',
+    '📱': 'mobile phone smartphone',
+    '💻': 'laptop computer',
+    '📷': 'camera photo',
+    '🔑': 'key lock',
+    '🔒': 'locked lock security',
+    '🔓': 'unlocked lock open',
+    '💣': 'bomb',
+    '🔫': 'water pistol gun',
+    '⚔️': 'crossed swords battle',
+    '🛡️': 'shield guard',
+    '🚀': 'rocket space launch',
+    '🚗': 'automobile car',
+    '✈️': 'airplane flight travel',
+    '⚓': 'anchor boat ship marine'
+  };
+
+  // ---- Emoji catalog -----------------------------------------------------------
+  // The official Unicode emoji list (emojibase 16, emoji up to version 15.1),
+  // with each emoji's name and search keywords. It replaces the old code-point
+  // ranges, which produced empty boxes, non-emoji symbols and 676 letter pairs
+  // like 🇦🇵 that are not real flags.
+  // Line format: group <TAB> emoji <TAB> name <TAB> extra keywords
+  const EMOJI_DATA = "p\t😀\tgrinning face\tcheerful cheery grin happy laugh nice smile smiling teeth\np\t😃\tgrinning face with big eyes\tawesome grin happy mouth open smile smiling teeth yay smiley\np\t😄\tgrinning face with smiling eyes\teye grin happy laugh lol mouth open smile\np\t😁\tbeaming face with smiling eyes\teye grin grinning happy nice smile teeth\np\t😆\tgrinning squinting face\tclosed eyes haha hahaha happy laugh lol mouth open rofl smile smiling laughing satisfied\np\t😅\tgrinning face with sweat\tcold dejected excited mouth nervous open smile smiling stress stressed\np\t🤣\trolling on the floor laughing\tcrying face funny haha happy hehe hilarious joy laugh lmao lol rofl roflmao tear\np\t😂\tface with tears of joy\tcrying feels funny haha happy hehe hilarious laugh lmao lol rofl roflmao tear\np\t🙂\tslightly smiling face\thappy smile\np\t🙃\tupside down face\thehe smile\np\t🫠\tmelting face\tdisappear dissolve embarrassed haha heat hot liquid lol melt sarcasm sarcastic\np\t😉\twinking face\tflirt heartbreaker sexy slide tease wink winks\np\t😊\tsmiling face with smiling eyes\tblush eye glad satisfied smile\np\t😇\tsmiling face with halo\tangel angelic angels blessed fairy fairytale fantasy happy innocent peaceful smile spirit tale\np\t🥰\tsmiling face with hearts\t3 adore crush heart ily love romance smile you three\np\t😍\tsmiling face with heart eyes\t143 bae eye feels hearts ily kisses love romance romantic smile xoxo\np\t🤩\tstar struck\texcited eyes face grinning smile starry eyed wow\np\t😘\tface blowing a kiss\tadorbs bae flirt heart ily love lover miss muah romantic smooch xoxo you kissing\np\t😗\tkissing face\t143 date dating flirt ily kiss love smooch smooches xoxo you\np\t☺️\tsmiling face\thappy outlined relaxed smile\np\t😚\tkissing face with closed eyes\t143 bae blush date dating eye flirt ily kisses smooches xoxo\np\t😙\tkissing face with smiling eyes\t143 closed date dating eye flirt ily kiss kisses love night smile\np\t🥲\tsmiling face with tear\tglad grateful happy joy pain proud relieved smile smiley touched\np\t😋\tface savoring food\tdelicious eat full hungry savor smile smiling tasty um yum yummy\np\t😛\tface with tongue\tawesome cool nice party stuck out sweet\np\t😜\twinking face with tongue\tcrazy epic eye funny joke loopy nutty party stuck out wacky weirdo wink yolo\np\t🤪\tzany face\tcrazy eye eyes goofy large small\np\t😝\tsquinting face with tongue\tclosed eye eyes gross horrible omg stuck out taste whatever yolo\np\t🤑\tmoney mouth face\tpaid\np\t🤗\tsmiling face with open hands\thug hugging hugs\np\t🤭\tface with hand over mouth\tgiggle giggling oops realization secret shock sudden surprise whoops\np\t🫢\tface with open eyes and hand over mouth\tamazement awe disbelief embarrass gasp omg quiet scared shock surprise\np\t🫣\tface with peeking eye\tcaptivated embarrass hide hiding peek peep scared shy stare\np\t🤫\tshushing face\tquiet shh shush\np\t🤔\tthinking face\tchin consider hmm ponder pondering wondering\np\t🫡\tsaluting face\tgood luck ma am ok respect salute sir troops yes\np\t🤐\tzipper mouth face\tkeep quiet secret shut zip\np\t🤨\tface with raised eyebrow\tdisapproval disbelief distrust emoji hmm mild skeptic skeptical skepticism surprise what\np\t😐️\tneutral face\tawkward blank deadpan expressionless fine jealous meh oh shade straight unamused unhappy unimpressed whatever\np\t😑\texpressionless face\tawkward dead fine inexpressive jealous meh not oh omg straight uh unhappy unimpressed whatever\np\t😶\tface without mouth\tawkward blank expressionless mouthless mute quiet secret silence silent speechless no\np\t🫥\tdotted line face\tdepressed disappear hidden hide introvert invisible meh whatever wtv\np\t😶‍🌫️\tface in clouds\tabsentminded fog head\np\t😏\tsmirking face\tboss dapper flirt homie kidding leer shade slick sly smirk smug snicker suave suspicious swag\np\t😒\tunamused face\tbored fine jealous jel jelly pissed smh ugh uhh unhappy weird whatever\np\t🙄\tface with rolling eyes\teyeroll shade ugh whatever roll\np\t😬\tgrimacing face\tawk awkward dentist grimace grinning smile smiling\np\t😮‍💨\tface exhaling\tblow blowing exhale exhausted gasp groan relief sigh smiley smoke whisper whistle\np\t🤥\tlying face\tliar lie pinocchio\np\t🫨\tshaking face\tcrazy daze earthquake omg panic shock surprise vibrate whoa wow\np\t🙂‍↔️\thead shaking horizontally\tno shake\np\t🙂‍↕️\thead shaking vertically\tnod yes\np\t😌\trelieved face\tcalm peace relief zen\np\t😔\tpensive face\tawful bored dejected died disappointed losing lost sad sucks\np\t😪\tsleepy face\tcrying good night sad sleep sleeping tired\np\t🤤\tdrooling face\t\np\t😴\tsleeping face\tbed bedtime good goodnight nap night sleep tired whatever yawn zzz\np\t😷\tface with medical mask\tcold dentist dermatologist doctor dr germs medicine sick\np\t🤒\tface with thermometer\till sick\np\t🤕\tface with head bandage\thurt injury ouch\np\t🤢\tnauseated face\tgross nasty sick vomit\np\t🤮\tface vomiting\tbarf ew gross puke sick spew throw up vomit\np\t🤧\tsneezing face\tfever flu gesundheit sick sneeze\np\t🥵\thot face\tdying feverish heat panting red faced stroke sweating tongue\np\t🥶\tcold face\tblue faced freezing frostbite icicles subzero teeth\np\t🥴\twoozy face\tdizzy drunk eyes intoxicated mouth tipsy uneven wavy\np\t😵\tface with crossed out eyes\tdead dizzy feels knocked sick tired\np\t😵‍💫\tface with spiral eyes\tconfused dizzy hypnotized omg smiley trouble whoa woah woozy\np\t🤯\texploding head\tblown explode mind mindblown no shocked way\np\t🤠\tcowboy hat face\tcowgirl\np\t🥳\tpartying face\tbday birthday celebrate celebration excited happy hat hooray horn party\np\t🥸\tdisguised face\tdisguise eyebrow glasses incognito moustache mustache nose person spy tache tash\np\t😎\tsmiling face with sunglasses\tawesome beach bright bro chilling cool rad relaxed shades slay smile style swag win\np\t🤓\tnerd face\tbrainy clever expert geek gifted glasses intelligent smart\np\t🧐\tface with monocle\tclassy fancy rich stuffy wealthy\np\t😕\tconfused face\tbefuddled confusing dunno frown hm meh not sad sorry sure\np\t🫤\tface with diagonal mouth\tconfused confusion disappointed doubt doubtful frustrated frustration meh skeptical unsure whatever wtv\np\t😟\tworried face\tanxious butterflies nerves nervous sad stress stressed surprised worry\np\t🙁\tslightly frowning face\tfrown sad\np\t☹️\tfrowning face\tfrown sad\np\t😮\tface with open mouth\tbelieve forgot omg shocked surprised sympathy unbelievable unreal whoa wow you\np\t😯\thushed face\tepic omg stunned surprised whoa woah\np\t😲\tastonished face\tcost no omg shocked totally way\np\t😳\tflushed face\tamazed awkward crazy dazed dead disbelief embarrassed geez heat hot impressed jeez what wow\np\t🥺\tpleading face\tbegging big eyes mercy not please pretty puppy sad why\np\t🥹\tface holding back tears\tadmiration aww cry embarrassed feelings grateful gratitude joy please proud resist sad\np\t😦\tfrowning face with open mouth\tcaught frown guard scared scary surprise what wow\np\t😧\tanguished face\tforgot scared scary stressed surprise unhappy what wow\np\t😨\tfearful face\tafraid anxious blame fear scared worried\np\t😰\tanxious face with sweat\tblue cold eek mouth nervous open rushed scared yikes\np\t😥\tsad but relieved face\tanxious call close complicated disappointed not sweat time whew\np\t😢\tcrying face\tawful cry feels miss sad tear triste unhappy\np\t😭\tloudly crying face\tbawling cry sad sob tear tears unhappy\np\t😱\tface screaming in fear\tepic fearful munch scared scream screamer shocked surprised woah\np\t😖\tconfounded face\tannoyed confused cringe distraught feels frustrated mad sad\np\t😣\tpersevering face\tconcentrate concentration focus headache persevere\np\t😞\tdisappointed face\tawful blame dejected fail losing sad unhappy\np\t😓\tdowncast face with sweat\tclose cold feels headache nervous sad scared yikes\np\t😩\tweary face\tcrying fail feels hungry mad nooo sad sleepy tired unhappy\np\t😫\ttired face\tcost feels nap sad sneeze\np\t🥱\tyawning face\tbedtime bored goodnight nap night sleep sleepy tired whatever yawn zzz\np\t😤\tface with steam from nose\tanger angry feels fume fuming furious fury mad triumph unhappy won\np\t😡\tenraged face\tanger angry feels mad maddening pouting rage red shade unhappy upset pout\np\t😠\tangry face\tanger blame feels frustrated mad maddening rage shade unhappy upset\np\t🤬\tface with symbols on mouth\tcensor cursing cussing mad pissed swearing\np\t😈\tsmiling face with horns\tdemon devil evil fairy fairytale fantasy purple shade smile tale imp\np\t👿\tangry face with horns\tdemon devil evil fairy fairytale fantasy imp mischievous purple shade tale\np\t💀\tskull\tbody dead death face fairy fairytale i m lmao monster tale yolo\np\t☠️\tskull and crossbones\tbone dead death face monster\np\t💩\tpile of poo\tbs comic doo dung face fml monster poop smelly smh stink stinks stinky turd hankey shit\np\t🤡\tclown face\t\np\t👹\togre\tcreature devil face fairy fairytale fantasy mask monster scary tale japanese\np\t👺\tgoblin\tangry creature face fairy fairytale fantasy mask mean monster tale japanese\np\t👻\tghost\tboo creature excited face fairy fairytale fantasy halloween haunting monster scary silly tale\np\t👽️\talien\tcreature extraterrestrial face fairy fairytale fantasy monster space tale ufo\np\t👾\talien monster\tcreature extraterrestrial face fairy fairytale fantasy game gamer games pixelated space tale ufo invader\np\t🤖\trobot\tface monster\np\t😺\tgrinning cat\tanimal face mouth open smile smiling smiley\np\t😸\tgrinning cat with smiling eyes\tanimal eye face grin smile\np\t😹\tcat with tears of joy\tanimal face laugh laughing lol tear\np\t😻\tsmiling cat with heart eyes\tanimal eye face love smile\np\t😼\tcat with wry smile\tanimal face ironic smirk\np\t😽\tkissing cat\tanimal closed eye eyes face kiss\np\t🙀\tweary cat\tanimal face oh surprised scream\np\t😿\tcrying cat\tanimal cry face sad tear\np\t😾\tpouting cat\tanimal face\np\t🙈\tsee no evil monkey\tembarrassed face forbidden forgot gesture hide omg prohibited scared secret smh watch\np\t🙉\thear no evil monkey\tanimal ears face forbidden gesture listen not prohibited secret shh tmi\np\t🙊\tspeak no evil monkey\tanimal face forbidden gesture not oops prohibited quiet secret stealth\np\t💌\tlove letter\theart mail romance valentine\np\t💘\theart with arrow\t143 adorbs cupid date emotion ily love romance valentine\np\t💝\theart with ribbon\t143 anniversary emotion ily kisses valentine xoxo gift\np\t💖\tsparkling heart\t143 emotion excited good ily kisses morning night sparkle xoxo\np\t💗\tgrowing heart\t143 emotion excited heartpulse ily kisses muah nervous pulse xoxo\np\t💓\tbeating heart\t143 cardio emotion heartbeat ily love pulsating pulse\np\t💞\trevolving hearts\t143 adorbs anniversary emotion heart\np\t💕\ttwo hearts\t143 anniversary date dating emotion heart ily kisses love loving xoxo\np\t💟\theart decoration\t143 emotion hearth purple white\np\t❣️\theart exclamation\theavy mark punctuation\np\t💔\tbroken heart\tbreak crushed emotion heartbroken lonely sad\np\t❤️‍🔥\theart on fire\tburn love lust sacred\np\t❤️‍🩹\tmending heart\thealthier improving recovering recuperating well\np\t❤️\tred heart\temotion love\np\t🩷\tpink heart\t143 adorable cute emotion ily like love special sweet\np\t🧡\torange heart\t143\np\t💛\tyellow heart\t143 cardiac emotion ily love\np\t💚\tgreen heart\t143 emotion ily love romantic\np\t💙\tblue heart\t143 emotion ily love romance\np\t🩵\tlight blue heart\t143 cute cyan emotion ily like love sky special teal\np\t💜\tpurple heart\t143 bestest emotion ily love\np\t🤎\tbrown heart\t143\np\t🖤\tblack heart\tevil wicked\np\t🩶\tgrey heart\t143 emotion gray ily love silver slate special\np\t🤍\twhite heart\t143\np\t💋\tkiss mark\tdating emotion heart kissing lips romance sexy\np\t💯\thundred points\t100 a agree clearly definitely faithful fleek full keep perfect point score true truth yup\np\t💢\tanger symbol\tangry comic mad upset\np\t💥\tcollision\tbomb boom collide comic explode\np\t💫\tdizzy\tcomic shining shooting star stars\np\t💦\tsweat droplets\tcomic drip droplet drops splashing squirt water wet work workout\np\t💨\tdashing away\tcloud comic dash fart fast go gone gotta running smoke\np\t🕳️\thole\t\np\t💬\tspeech balloon\tbubble comic dialog message sms talk text typing\np\t👁️‍🗨️\teye in speech bubble\tballoon witness\np\t🗨️\tleft speech bubble\tballoon dialog\np\t🗯️\tright anger bubble\tangry balloon mad\np\t💭\tthought balloon\tbubble cartoon cloud comic daydream decisions dream idea invent invention realize think thoughts wonder\np\t💤\tzzz\tcomic good goodnight night sleep sleeping sleepy tired\np\t👋\twaving hand\tbye cya g2g greetings gtg hello hey hi later outtie ttfn ttyl wave yo you\np\t🤚\traised back of hand\tbackhand\np\t🖐️\thand with fingers splayed\tfinger raised stop\np\t✋️\traised hand\t5 five high stop\np\t🖖\tvulcan salute\tfinger hand hands\np\t🫱\trightwards hand\thandshake hold reach right rightward shake\np\t🫲\tleftwards hand\thandshake hold left leftward reach shake\np\t🫳\tpalm down hand\tdismiss drop dropped pick shoo up\np\t🫴\tpalm up hand\tbeckon catch come hold know lift me offer tell\np\t🫷\tleftwards pushing hand\tblock five halt high hold leftward pause push refuse slap stop wait\np\t🫸\trightwards pushing hand\tblock five halt high hold pause push refuse rightward slap stop wait\np\t👌\tok hand\tawesome bet dope fleek fosho got gotcha legit okay pinch rad sure sweet three\np\t🤌\tpinched fingers\tgesture hand hold huh interrogation patience relax sarcastic ugh what zip\np\t🤏\tpinching hand\tamount bit fingers little small sort\np\t✌️\tvictory hand\tpeace v\np\t🤞\tcrossed fingers\tcross finger hand luck\np\t🫰\thand with index finger and thumb crossed\t3 expensive heart love money snap\np\t🤟\tlove you gesture\tfingers hand ily three\np\t🤘\tsign of the horns\tfinger hand rock on metal\np\t🤙\tcall me hand\thang loose shaka\np\t👈️\tbackhand index pointing left\tfinger hand point\np\t👉️\tbackhand index pointing right\tfinger hand point\np\t👆️\tbackhand index pointing up\tfinger hand point 2\np\t🖕\tmiddle finger\thand fu\np\t👇️\tbackhand index pointing down\tfinger hand point\np\t☝️\tindex pointing up\tfinger hand point this\np\t🫵\tindex pointing at the viewer\tfinger hand poke you\np\t👍️\tthumbs up\t1 good hand like thumb yes thumbsup\np\t👎️\tthumbs down\t1 bad dislike good hand no nope thumb thumbsdown\np\t✊️\traised fist\tclenched hand punch solidarity\np\t👊\toncoming fist\tabsolutely agree boom bro bruh bump clenched correct hand knuckle pound punch rock ttyl facepunch\np\t🤛\tleft facing fist\tleftwards\np\t🤜\tright facing fist\trightwards\np\t👏\tclapping hands\tapplause approval awesome clap congrats congratulations excited good great hand homie job nice prayed well yay\np\t🙌\traising hands\tcelebration gesture hand hooray praise raised\np\t🫶\theart hands\t3 love you\np\t👐\topen hands\thand hug jazz swerve\np\t🤲\tpalms up together\tcupped dua hands pray prayer wish\np\t🤝\thandshake\tagreement deal hand meeting shake\np\t🙏\tfolded hands\tappreciate ask beg blessed bow cmon five gesture hand high please pray thanks thx\np\t✍️\twriting hand\twrite\np\t💅\tnail polish\tbored care cosmetics done makeup manicure whatever\np\t🤳\tselfie\tcamera phone\np\t💪\tflexed biceps\tarm beast bench bodybuilder bro curls flex gains gym jacked muscle press ripped strong weightlift\np\t🦾\tmechanical arm\taccessibility prosthetic\np\t🦿\tmechanical leg\taccessibility prosthetic\np\t🦵\tleg\tbent foot kick knee limb\np\t🦶\tfoot\tankle feet kick stomp\np\t👂️\tear\tbody ears hear hearing listen listening sound\np\t🦻\tear with hearing aid\taccessibility hard\np\t👃\tnose\tbody noses nosey odor smell smells\np\t🧠\tbrain\tintelligent smart\np\t🫀\tanatomical heart\tbeat cardiology heartbeat organ pulse real red\np\t🫁\tlungs\tbreath breathe exhalation inhalation lung organ respiration\np\t🦷\ttooth\tdentist pearly teeth white\np\t🦴\tbone\tbones dog skeleton wishbone\np\t👀\teyes\tbody eye face googly look looking omg peep see seeing\np\t👁️\teye\t1 body one\np\t👅\ttongue\tbody lick slurp\np\t👄\tmouth\tbeauty body kiss kissing lips lipstick\np\t🫦\tbiting lip\tanxious bite fear flirt flirting kiss lipstick nervous sexy uncomfortable worried worry\np\t👶\tbaby\tbabies children goo infant newborn pregnant young\np\t🧒\tchild\tbright eyed grandchild kid young younger\np\t👦\tboy\tbright eyed child grandson kid son young younger\np\t👧\tgirl\tbright eyed child daughter granddaughter kid virgo young younger zodiac\np\t🧑\tperson\tadult\np\t👱\tperson blond hair\thaired human\np\t👨\tman\tadult bro\np\t🧔\tperson beard\tbearded whiskers\np\t🧔‍♂️\tman beard\tbearded whiskers\np\t🧔‍♀️\twoman beard\tbearded whiskers\np\t👨‍🦰\tman red hair\tadult bro haired\np\t👨‍🦱\tman curly hair\tadult bro haired\np\t👨‍🦳\tman white hair\tadult bro haired\np\t👨‍🦲\tman bald\tadult bro\np\t👩\twoman\tadult lady\np\t👩‍🦰\twoman red hair\tadult lady haired\np\t🧑‍🦰\tperson red hair\tadult\np\t👩‍🦱\twoman curly hair\tadult lady haired\np\t🧑‍🦱\tperson curly hair\tadult\np\t👩‍🦳\twoman white hair\tadult lady haired\np\t🧑‍🦳\tperson white hair\tadult\np\t👩‍🦲\twoman bald\tadult lady\np\t🧑‍🦲\tperson bald\tadult\np\t👱‍♀️\twoman blond hair\thaired blonde\np\t👱‍♂️\tman blond hair\thaired\np\t🧓\tolder person\tadult elderly grandparent old wise\np\t👴\told man\tadult bald elderly gramps grandfather grandpa wise older\np\t👵\told woman\tadult elderly grandma grandmother granny lady wise older\np\t🙍\tperson frowning\tannoyed disappointed disgruntled disturbed frown frustrated gesture irritated upset\np\t🙍‍♂️\tman frowning\tannoyed disappointed disgruntled disturbed frown frustrated gesture irritated upset\np\t🙍‍♀️\twoman frowning\tannoyed disappointed disgruntled disturbed frown frustrated gesture irritated upset\np\t🙎\tperson pouting\tdisappointed downtrodden frown grimace scowl sulk upset whine face\np\t🙎‍♂️\tman pouting\tdisappointed downtrodden frown grimace scowl sulk upset whine\np\t🙎‍♀️\twoman pouting\tdisappointed downtrodden frown grimace scowl sulk upset whine\np\t🙅\tperson gesturing no\tforbidden gesture hand not prohibit good\np\t🙅‍♂️\tman gesturing no\tforbidden gesture hand not prohibit ng good\np\t🙅‍♀️\twoman gesturing no\tforbidden gesture hand not prohibit ng good\np\t🙆\tperson gesturing ok\texercise gesture hand omg\np\t🙆‍♂️\tman gesturing ok\texercise gesture hand omg\np\t🙆‍♀️\twoman gesturing ok\texercise gesture hand omg\np\t💁\tperson tipping hand\tfetch flick flip gossip sarcasm sarcastic sassy seriously whatever information desk\np\t💁‍♂️\tman tipping hand\tfetch flick flip gossip sarcasm sarcastic sassy seriously whatever\np\t💁‍♀️\twoman tipping hand\tfetch flick flip gossip sarcasm sarcastic sassy seriously whatever\np\t🙋\tperson raising hand\tgesture here know me pick question raise\np\t🙋‍♂️\tman raising hand\tgesture here know me pick question raise\np\t🙋‍♀️\twoman raising hand\tgesture here know me pick question raise\np\t🧏\tdeaf person\taccessibility ear gesture hear\np\t🧏‍♂️\tdeaf man\taccessibility ear gesture hear\np\t🧏‍♀️\tdeaf woman\taccessibility ear gesture hear\np\t🙇\tperson bowing\tapology ask beg bow favor forgive gesture meditate meditation pity regret sorry\np\t🙇‍♂️\tman bowing\tapology ask beg bow favor forgive gesture meditate meditation pity regret sorry\np\t🙇‍♀️\twoman bowing\tapology ask beg bow favor forgive gesture meditate meditation pity regret sorry\np\t🤦\tperson facepalming\tagain bewilder disbelief exasperation facepalm no not oh omg shock smh\np\t🤦‍♂️\tman facepalming\tagain bewilder disbelief exasperation facepalm no not oh omg shock smh\np\t🤦‍♀️\twoman facepalming\tagain bewilder disbelief exasperation facepalm no not oh omg shock smh\np\t🤷\tperson shrugging\tdoubt dunno guess idk ignorance indifference knows maybe shrug whatever who\np\t🤷‍♂️\tman shrugging\tdoubt dunno guess idk ignorance indifference knows maybe shrug whatever who\np\t🤷‍♀️\twoman shrugging\tdoubt dunno guess idk ignorance indifference knows maybe shrug whatever who\np\t🧑‍⚕️\thealth worker\tdoctor healthcare nurse therapist\np\t👨‍⚕️\tman health worker\tdoctor healthcare nurse therapist\np\t👩‍⚕️\twoman health worker\tdoctor healthcare nurse therapist\np\t🧑‍🎓\tstudent\tgraduate\np\t👨‍🎓\tman student\tgraduate\np\t👩‍🎓\twoman student\tgraduate\np\t🧑‍🏫\tteacher\tinstructor lecturer professor\np\t👨‍🏫\tman teacher\tinstructor lecturer professor\np\t👩‍🏫\twoman teacher\tinstructor lecturer professor\np\t🧑‍⚖️\tjudge\tjustice law scales\np\t👨‍⚖️\tman judge\tjustice law scales\np\t👩‍⚖️\twoman judge\tjustice law scales\np\t🧑‍🌾\tfarmer\tgardener rancher\np\t👨‍🌾\tman farmer\tgardener rancher\np\t👩‍🌾\twoman farmer\tgardener rancher\np\t🧑‍🍳\tcook\tchef\np\t👨‍🍳\tman cook\tchef\np\t👩‍🍳\twoman cook\tchef\np\t🧑‍🔧\tmechanic\telectrician plumber tradesperson\np\t👨‍🔧\tman mechanic\telectrician plumber tradesperson\np\t👩‍🔧\twoman mechanic\telectrician plumber tradesperson\np\t🧑‍🏭\tfactory worker\tassembly industrial\np\t👨‍🏭\tman factory worker\tassembly industrial\np\t👩‍🏭\twoman factory worker\tassembly industrial\np\t🧑‍💼\toffice worker\tarchitect business manager white collar\np\t👨‍💼\tman office worker\tarchitect business manager white collar\np\t👩‍💼\twoman office worker\tarchitect business manager white collar\np\t🧑‍🔬\tscientist\tbiologist chemist engineer mathematician physicist\np\t👨‍🔬\tman scientist\tbiologist chemist engineer mathematician physicist\np\t👩‍🔬\twoman scientist\tbiologist chemist engineer mathematician physicist\np\t🧑‍💻\ttechnologist\tcoder computer developer inventor software\np\t👨‍💻\tman technologist\tcoder computer developer inventor software\np\t👩‍💻\twoman technologist\tcoder computer developer inventor software\np\t🧑‍🎤\tsinger\tactor entertainer rock rockstar star\np\t👨‍🎤\tman singer\tactor entertainer rock rockstar star\np\t👩‍🎤\twoman singer\tactor entertainer rock rockstar star\np\t🧑‍🎨\tartist\tpalette\np\t👨‍🎨\tman artist\tpalette\np\t👩‍🎨\twoman artist\tpalette\np\t🧑‍✈️\tpilot\tplane\np\t👨‍✈️\tman pilot\tplane\np\t👩‍✈️\twoman pilot\tplane\np\t🧑‍🚀\tastronaut\trocket space\np\t👨‍🚀\tman astronaut\trocket space\np\t👩‍🚀\twoman astronaut\trocket space\np\t🧑‍🚒\tfirefighter\tfire firetruck\np\t👨‍🚒\tman firefighter\tfire firetruck\np\t👩‍🚒\twoman firefighter\tfire firetruck\np\t👮\tpolice officer\tapprehend arrest citation cop law over pulled undercover\np\t👮‍♂️\tman police officer\tapprehend arrest citation cop law over pulled undercover policeman\np\t👮‍♀️\twoman police officer\tapprehend arrest citation cop law over pulled undercover policewoman\np\t🕵️\tdetective\tsleuth spy\np\t🕵️‍♂️\tman detective\tsleuth spy male\np\t🕵️‍♀️\twoman detective\tsleuth spy female\np\t💂\tguard\tbuckingham helmet london palace\np\t💂‍♂️\tman guard\tbuckingham helmet london palace guardsman\np\t💂‍♀️\twoman guard\tbuckingham helmet london palace guardswoman\np\t🥷\tninja\tassassin fight fighter hidden person secret skills sly soldier stealth war\np\t👷\tconstruction worker\tbuild fix hardhat hat man person rebuild remodel repair work\np\t👷‍♂️\tman construction worker\tbuild fix hardhat hat rebuild remodel repair work\np\t👷‍♀️\twoman construction worker\tbuild fix hardhat hat man rebuild remodel repair work\np\t🫅\tperson with crown\tmonarch noble regal royal royalty\np\t🤴\tprince\tcrown fairy fairytale fantasy king royal royalty tale\np\t👸\tprincess\tcrown fairy fairytale fantasy queen royal royalty tale\np\t👳\tperson wearing turban\twith\np\t👳‍♂️\tman wearing turban\twith\np\t👳‍♀️\twoman wearing turban\twith\np\t👲\tperson with skullcap\tcap chinese gua guapi hat mao pi man\np\t🧕\twoman with headscarf\tbandana head hijab kerchief mantilla tichel\np\t🤵\tperson in tuxedo\tformal wedding\np\t🤵‍♂️\tman in tuxedo\tformal groom wedding\np\t🤵‍♀️\twoman in tuxedo\tformal wedding\np\t👰\tperson with veil\twedding\np\t👰‍♂️\tman with veil\twedding\np\t👰‍♀️\twoman with veil\tbride wedding\np\t🤰\tpregnant woman\t\np\t🫃\tpregnant man\tbelly bloated full overeat\np\t🫄\tpregnant person\tbelly bloated full overeat stuffed\np\t🤱\tbreast feeding\tbaby mom mother nursing woman\np\t👩‍🍼\twoman feeding baby\tfeed mom mother nanny newborn nursing\np\t👨‍🍼\tman feeding baby\tdad father feed nanny newborn nursing\np\t🧑‍🍼\tperson feeding baby\tfeed nanny newborn nursing parent\np\t👼\tbaby angel\tchurch face fairy fairytale fantasy tale\np\t🎅\tsanta claus\tcelebration christmas fairy fantasy father holiday merry tale xmas\np\t🤶\tmrs claus\tcelebration christmas fairy fantasy holiday merry mother santa tale xmas\np\t🧑‍🎄\tmx claus\tcelebration christmas fairy fantasy holiday merry santa tale xmas\np\t🦸\tsuperhero\tgood hero superpower\np\t🦸‍♂️\tman superhero\tgood hero superpower\np\t🦸‍♀️\twoman superhero\tgood hero heroine superpower\np\t🦹\tsupervillain\tbad criminal evil superpower villain\np\t🦹‍♂️\tman supervillain\tbad criminal evil superpower villain\np\t🦹‍♀️\twoman supervillain\tbad criminal evil superpower villain\np\t🧙\tmage\tfantasy magic play sorcerer sorceress sorcery spell summon witch wizard\np\t🧙‍♂️\tman mage\tfantasy magic play sorcerer sorceress sorcery spell summon witch wizard\np\t🧙‍♀️\twoman mage\tfantasy magic play sorcerer sorceress sorcery spell summon witch wizard\np\t🧚\tfairy\tfairytale fantasy myth person pixie tale wings\np\t🧚‍♂️\tman fairy\tfairytale fantasy myth oberon person pixie puck tale wings\np\t🧚‍♀️\twoman fairy\tfairytale fantasy myth person pixie tale titania wings\np\t🧛\tvampire\tblood dracula fangs halloween scary supernatural teeth undead\np\t🧛‍♂️\tman vampire\tblood fangs halloween scary supernatural teeth undead\np\t🧛‍♀️\twoman vampire\tblood fangs halloween scary supernatural teeth undead\np\t🧜\tmerperson\tcreature fairytale folklore ocean sea siren trident\np\t🧜‍♂️\tmerman\tcreature fairytale folklore neptune ocean poseidon sea siren trident triton\np\t🧜‍♀️\tmermaid\tcreature fairytale folklore merwoman ocean sea siren trident\np\t🧝\telf\telves enchantment fantasy folklore magic magical myth\np\t🧝‍♂️\tman elf\telves enchantment fantasy folklore magic magical myth\np\t🧝‍♀️\twoman elf\telves enchantment fantasy folklore magic magical myth\np\t🧞\tgenie\tdjinn fantasy jinn lamp myth rub wishes\np\t🧞‍♂️\tman genie\tdjinn fantasy jinn lamp myth rub wishes\np\t🧞‍♀️\twoman genie\tdjinn fantasy jinn lamp myth rub wishes\np\t🧟\tzombie\tapocalypse dead halloween horror scary undead walking\np\t🧟‍♂️\tman zombie\tapocalypse dead halloween horror scary undead walking\np\t🧟‍♀️\twoman zombie\tapocalypse dead halloween horror scary undead walking\np\t🧌\ttroll\tfairy fantasy monster tale trolling\np\t💆\tperson getting massage\tface headache relax relaxing salon soothe spa tension therapy treatment\np\t💆‍♂️\tman getting massage\tface headache relax relaxing salon soothe spa tension therapy treatment\np\t💆‍♀️\twoman getting massage\tface headache relax relaxing salon soothe spa tension therapy treatment\np\t💇\tperson getting haircut\tbarber beauty chop cosmetology cut groom hair parlor shears style\np\t💇‍♂️\tman getting haircut\tbarber beauty chop cosmetology cut groom hair parlor person shears style\np\t💇‍♀️\twoman getting haircut\tbarber beauty chop cosmetology cut groom hair parlor person shears style\np\t🚶\tperson walking\tamble gait hike man pace pedestrian stride stroll walk\np\t🚶‍♂️\tman walking\tamble gait hike pace pedestrian stride stroll walk\np\t🚶‍♀️\twoman walking\tamble gait hike man pace pedestrian stride stroll walk\np\t🚶‍➡️\tperson walking facing right\tamble gait hike man pace pedestrian stride stroll walk\np\t🚶‍♀️‍➡️\twoman walking facing right\tamble gait hike man pace pedestrian stride stroll walk\np\t🚶‍♂️‍➡️\tman walking facing right\tamble gait hike pace pedestrian stride stroll walk\np\t🧍\tperson standing\tstand\np\t🧍‍♂️\tman standing\tstand\np\t🧍‍♀️\twoman standing\tstand\np\t🧎\tperson kneeling\tkneel knees\np\t🧎‍♂️\tman kneeling\tkneel knees\np\t🧎‍♀️\twoman kneeling\tkneel knees\np\t🧎‍➡️\tperson kneeling facing right\tkneel knees\np\t🧎‍♀️‍➡️\twoman kneeling facing right\tkneel knees\np\t🧎‍♂️‍➡️\tman kneeling facing right\tkneel knees\np\t🧑‍🦯\tperson with white cane\taccessibility blind probing\np\t🧑‍🦯‍➡️\tperson with white cane facing right\taccessibility blind probing\np\t👨‍🦯\tman with white cane\taccessibility blind probing\np\t👨‍🦯‍➡️\tman with white cane facing right\taccessibility blind probing\np\t👩‍🦯\twoman with white cane\taccessibility blind probing\np\t👩‍🦯‍➡️\twoman with white cane facing right\taccessibility blind probing\np\t🧑‍🦼\tperson in motorized wheelchair\taccessibility\np\t🧑‍🦼‍➡️\tperson in motorized wheelchair facing right\taccessibility\np\t👨‍🦼\tman in motorized wheelchair\taccessibility\np\t👨‍🦼‍➡️\tman in motorized wheelchair facing right\taccessibility\np\t👩‍🦼\twoman in motorized wheelchair\taccessibility\np\t👩‍🦼‍➡️\twoman in motorized wheelchair facing right\taccessibility\np\t🧑‍🦽\tperson in manual wheelchair\taccessibility\np\t🧑‍🦽‍➡️\tperson in manual wheelchair facing right\taccessibility\np\t👨‍🦽\tman in manual wheelchair\taccessibility\np\t👨‍🦽‍➡️\tman in manual wheelchair facing right\taccessibility\np\t👩‍🦽\twoman in manual wheelchair\taccessibility\np\t👩‍🦽‍➡️\twoman in manual wheelchair facing right\taccessibility\np\t🏃\tperson running\tfast hurry marathon move quick race racing run rush speed runner\np\t🏃‍♂️\tman running\tfast hurry marathon move quick race racing run rush speed\np\t🏃‍♀️\twoman running\tfast hurry marathon move quick race racing run rush speed\np\t🏃‍➡️\tperson running facing right\tfast hurry marathon move quick race racing run rush speed\np\t🏃‍♀️‍➡️\twoman running facing right\tfast hurry marathon move quick race racing run rush speed\np\t🏃‍♂️‍➡️\tman running facing right\tfast hurry marathon move quick race racing run rush speed\np\t💃\twoman dancing\tdance dancer elegant festive flair flamenco groove let s salsa tango\np\t🕺\tman dancing\tdance dancer elegant festive flair flamenco groove let s salsa tango\np\t🕴️\tperson in suit levitating\tbusiness\np\t👯\tpeople with bunny ears\tbestie bff counterpart dancer double ear identical pair party partying soulmate twin twinsies dancers\np\t👯‍♂️\tmen with bunny ears\tbestie bff counterpart dancer double ear identical pair party partying people soulmate twin twinsies dancing\np\t👯‍♀️\twomen with bunny ears\tbestie bff counterpart dancer double ear identical pair party partying people soulmate twin twinsies dancing\np\t🧖\tperson in steamy room\tday luxurious pamper relax sauna spa steam steambath unwind\np\t🧖‍♂️\tman in steamy room\tday luxurious pamper relax sauna spa steam steambath unwind\np\t🧖‍♀️\twoman in steamy room\tday luxurious pamper relax sauna spa steam steambath unwind\np\t🧗\tperson climbing\tclimb climber mountain rock scale up\np\t🧗‍♂️\tman climbing\tclimb climber mountain rock scale up\np\t🧗‍♀️\twoman climbing\tclimb climber mountain rock scale up\np\t🤺\tperson fencing\tfencer sword\np\t🏇\thorse racing\tjockey racehorse riding sport\np\t⛷️\tskier\tski snow\np\t🏂️\tsnowboarder\tski snow snowboard sport\np\t🏌️\tperson golfing\tball birdie caddy driving golf green pga putt range tee\np\t🏌️‍♂️\tman golfing\tball birdie caddy driving golf green pga putt range tee\np\t🏌️‍♀️\twoman golfing\tball birdie caddy driving golf green pga putt range tee\np\t🏄️\tperson surfing\tbeach ocean sport surf surfer swell waves\np\t🏄‍♂️\tman surfing\tbeach ocean sport surf surfer swell waves\np\t🏄‍♀️\twoman surfing\tbeach ocean person sport surf surfer swell waves\np\t🚣\tperson rowing boat\tcanoe cruise fishing lake oar paddle raft river row rowboat\np\t🚣‍♂️\tman rowing boat\tcanoe cruise fishing lake oar paddle raft river row rowboat\np\t🚣‍♀️\twoman rowing boat\tcanoe cruise fishing lake oar paddle raft river row rowboat\np\t🏊️\tperson swimming\tfreestyle sport swim swimmer triathlon\np\t🏊‍♂️\tman swimming\tfreestyle sport swim swimmer triathlon\np\t🏊‍♀️\twoman swimming\tfreestyle man sport swim swimmer triathlon\np\t⛹️\tperson bouncing ball\tathletic basketball championship dribble net player throw\np\t⛹️‍♂️\tman bouncing ball\tathletic basketball championship dribble net player throw\np\t⛹️‍♀️\twoman bouncing ball\tathletic basketball championship dribble net player throw\np\t🏋️\tperson lifting weights\tbarbell bodybuilder deadlift lifter powerlifting weight weightlifter workout\np\t🏋️‍♂️\tman lifting weights\tbarbell bodybuilder deadlift lifter powerlifting weight weightlifter workout\np\t🏋️‍♀️\twoman lifting weights\tbarbell bodybuilder deadlift lifter powerlifting weight weightlifter workout\np\t🚴\tperson biking\tbicycle bicyclist bike cycle cyclist riding sport\np\t🚴‍♂️\tman biking\tbicycle bicyclist bike cycle cyclist riding sport\np\t🚴‍♀️\twoman biking\tbicycle bicyclist bike cycle cyclist riding sport\np\t🚵\tperson mountain biking\tbicycle bicyclist bike cycle cyclist riding sport\np\t🚵‍♂️\tman mountain biking\tbicycle bicyclist bike cycle cyclist riding sport\np\t🚵‍♀️\twoman mountain biking\tbicycle bicyclist bike cycle cyclist riding sport\np\t🤸\tperson cartwheeling\tactive cartwheel excited flip gymnastics happy somersault\np\t🤸‍♂️\tman cartwheeling\tactive cartwheel excited flip gymnastics happy somersault\np\t🤸‍♀️\twoman cartwheeling\tactive cartwheel excited flip gymnastics happy somersault\np\t🤼\tpeople wrestling\tcombat duel grapple ring tournament wrestle\np\t🤼‍♂️\tmen wrestling\tcombat duel grapple ring tournament wrestle\np\t🤼‍♀️\twomen wrestling\tcombat duel grapple ring tournament wrestle\np\t🤽\tperson playing water polo\tsport swimming waterpolo\np\t🤽‍♂️\tman playing water polo\tsport swimming waterpolo\np\t🤽‍♀️\twoman playing water polo\tsport swimming waterpolo\np\t🤾\tperson playing handball\tathletics ball catch chuck hurl lob pitch sport throw toss\np\t🤾‍♂️\tman playing handball\tathletics ball catch chuck hurl lob pitch sport throw toss\np\t🤾‍♀️\twoman playing handball\tathletics ball catch chuck hurl lob pitch sport throw toss\np\t🤹\tperson juggling\tact balance balancing handle juggle manage multitask skill\np\t🤹‍♂️\tman juggling\tact balance balancing handle juggle manage multitask skill\np\t🤹‍♀️\twoman juggling\tact balance balancing handle juggle manage multitask skill\np\t🧘\tperson in lotus position\tcross legged legs meditation peace relax serenity yoga yogi zen\np\t🧘‍♂️\tman in lotus position\tcross legged legs meditation peace relax serenity yoga yogi zen\np\t🧘‍♀️\twoman in lotus position\tcross legged legs meditation peace relax serenity yoga yogi zen\np\t🛀\tperson taking bath\tbathtub tub\np\t🛌\tperson in bed\tbedtime good goodnight hotel nap night sleep tired zzz sleeping\np\t🧑‍🤝‍🧑\tpeople holding hands\tbae bestie bff couple dating flirt friends hand hold twins\np\t👭\twomen holding hands\tbae bestie bff couple dating flirt friends girls hand hold sisters twins two\np\t👫\twoman and man holding hands\tbae bestie bff couple dating flirt friends hand hold twins\np\t👬\tmen holding hands\tbae bestie bff boys brothers couple dating flirt friends hand hold twins two\np\t💏\tkiss\tanniversary babe bae couple date dating heart love mwah person romance together xoxo couplekiss\np\t👩‍❤️‍💋‍👨\tkiss woman man\tanniversary babe bae couple date dating heart love mwah person romance together xoxo couplekiss\np\t👨‍❤️‍💋‍👨\tkiss man man\tanniversary babe bae couple date dating heart love mwah person romance together xoxo couplekiss\np\t👩‍❤️‍💋‍👩\tkiss woman woman\tanniversary babe bae couple date dating heart love mwah person romance together xoxo couplekiss\np\t💑\tcouple with heart\tanniversary babe bae dating kiss love person relationship romance together you\np\t👩‍❤️‍👨\tcouple with heart woman man\tanniversary babe bae dating kiss love person relationship romance together you\np\t👨‍❤️‍👨\tcouple with heart man man\tanniversary babe bae dating kiss love person relationship romance together you\np\t👩‍❤️‍👩\tcouple with heart woman woman\tanniversary babe bae dating kiss love person relationship romance together you\np\t👨‍👩‍👦\tfamily man woman boy\tchild\np\t👨‍👩‍👧\tfamily man woman girl\tchild\np\t👨‍👩‍👧‍👦\tfamily man woman girl boy\tchild\np\t👨‍👩‍👦‍👦\tfamily man woman boy boy\tchild\np\t👨‍👩‍👧‍👧\tfamily man woman girl girl\tchild\np\t👨‍👨‍👦\tfamily man man boy\tchild\np\t👨‍👨‍👧\tfamily man man girl\tchild\np\t👨‍👨‍👧‍👦\tfamily man man girl boy\tchild\np\t👨‍👨‍👦‍👦\tfamily man man boy boy\tchild\np\t👨‍👨‍👧‍👧\tfamily man man girl girl\tchild\np\t👩‍👩‍👦\tfamily woman woman boy\tchild\np\t👩‍👩‍👧\tfamily woman woman girl\tchild\np\t👩‍👩‍👧‍👦\tfamily woman woman girl boy\tchild\np\t👩‍👩‍👦‍👦\tfamily woman woman boy boy\tchild\np\t👩‍👩‍👧‍👧\tfamily woman woman girl girl\tchild\np\t👨‍👦\tfamily man boy\tchild\np\t👨‍👦‍👦\tfamily man boy boy\tchild\np\t👨‍👧\tfamily man girl\tchild\np\t👨‍👧‍👦\tfamily man girl boy\tchild\np\t👨‍👧‍👧\tfamily man girl girl\tchild\np\t👩‍👦\tfamily woman boy\tchild\np\t👩‍👦‍👦\tfamily woman boy boy\tchild\np\t👩‍👧\tfamily woman girl\tchild\np\t👩‍👧‍👦\tfamily woman girl boy\tchild\np\t👩‍👧‍👧\tfamily woman girl girl\tchild\np\t🗣️\tspeaking head\tface silhouette speak\np\t👤\tbust in silhouette\tmysterious shadow\np\t👥\tbusts in silhouette\tbff bust everyone friend friends people\np\t🫂\tpeople hugging\tcomfort embrace farewell friendship goodbye hello hug love thanks\np\t👪️\tfamily\tchild\np\t🧑‍🧑‍🧒\tfamily adult adult child\t\np\t🧑‍🧑‍🧒‍🧒\tfamily adult adult child child\t\np\t🧑‍🧒\tfamily adult child\t\np\t🧑‍🧒‍🧒\tfamily adult child child\t\np\t👣\tfootprints\tbarefoot clothing footprint omw print walk\nn\t🐵\tmonkey face\tanimal banana\nn\t🐒\tmonkey\tanimal banana\nn\t🦍\tgorilla\tanimal\nn\t🦧\torangutan\tanimal ape monkey\nn\t🐶\tdog face\tadorbs animal pet puppies puppy\nn\t🐕️\tdog\tanimal animals dogs pet dog2\nn\t🦮\tguide dog\taccessibility animal blind\nn\t🐕‍🦺\tservice dog\taccessibility animal assistance\nn\t🐩\tpoodle\tanimal dog fluffy\nn\t🐺\twolf\tanimal face\nn\t🦊\tfox\tanimal face\nn\t🦝\traccoon\tanimal curious sly\nn\t🐱\tcat face\tanimal kitten kitty pet\nn\t🐈️\tcat\tanimal animals cats kitten pet cat2\nn\t🐈‍⬛\tblack cat\tanimal feline halloween meow unlucky\nn\t🦁\tlion\talpha animal face leo mane order rawr roar safari strong zodiac\nn\t🐯\ttiger face\tanimal big cat predator\nn\t🐅\ttiger\tanimal big cat predator zoo tiger2\nn\t🐆\tleopard\tanimal big cat predator zoo\nn\t🐴\thorse face\tanimal dressage equine farm horses\nn\t🫎\tmoose\talces animal antlers elk mammal\nn\t🫏\tdonkey\tanimal ass burro hinny mammal mule stubborn\nn\t🐎\thorse\tanimal equestrian farm racehorse racing\nn\t🦄\tunicorn\tface\nn\t🦓\tzebra\tanimal stripe\nn\t🦌\tdeer\tanimal\nn\t🦬\tbison\tanimal buffalo herd wisent\nn\t🐮\tcow face\tanimal farm milk moo\nn\t🐂\tox\tanimal animals bull farm taurus zodiac\nn\t🐃\twater buffalo\tanimal zoo\nn\t🐄\tcow\tanimal animals farm milk moo cow2\nn\t🐷\tpig face\tanimal bacon farm pork\nn\t🐖\tpig\tanimal bacon farm pork sow pig2\nn\t🐗\tboar\tanimal pig\nn\t🐽\tpig nose\tanimal face farm smell snout\nn\t🐏\tram\tanimal aries horns male sheep zodiac zoo\nn\t🐑\tewe\tanimal baa farm female fluffy lamb sheep wool\nn\t🐐\tgoat\tanimal capricorn farm milk zodiac\nn\t🐪\tcamel\tanimal desert dromedary hump one\nn\t🐫\ttwo hump camel\tanimal bactrian desert\nn\t🦙\tllama\talpaca animal guanaco vicu a wool\nn\t🦒\tgiraffe\tanimal spots\nn\t🐘\telephant\tanimal\nn\t🦣\tmammoth\tanimal extinction large tusk wooly\nn\t🦏\trhinoceros\tanimal\nn\t🦛\thippopotamus\tanimal hippo\nn\t🐭\tmouse face\tanimal\nn\t🐁\tmouse\tanimal animals mouse2\nn\t🐀\trat\tanimal\nn\t🐹\thamster\tanimal face pet\nn\t🐰\trabbit face\tanimal bunny pet\nn\t🐇\trabbit\tanimal bunny pet rabbit2\nn\t🐿️\tchipmunk\tanimal squirrel\nn\t🦫\tbeaver\tanimal dam teeth\nn\t🦔\thedgehog\tanimal spiny\nn\t🦇\tbat\tanimal vampire\nn\t🐻\tbear\tanimal face grizzly growl honey\nn\t🐻‍❄️\tpolar bear\tanimal arctic white\nn\t🐨\tkoala\tanimal australia bear down face marsupial under\nn\t🐼\tpanda\tanimal bamboo face\nn\t🦥\tsloth\tlazy slow\nn\t🦦\totter\tanimal fishing playful\nn\t🦨\tskunk\tanimal stink\nn\t🦘\tkangaroo\tanimal joey jump marsupial\nn\t🦡\tbadger\tanimal honey pester\nn\t🐾\tpaw prints\tfeet paws print\nn\t🦃\tturkey\tbird gobble thanksgiving\nn\t🐔\tchicken\tanimal bird ornithology\nn\t🐓\trooster\tanimal bird ornithology\nn\t🐣\thatching chick\tanimal baby bird egg\nn\t🐤\tbaby chick\tanimal bird ornithology\nn\t🐥\tfront facing baby chick\tanimal bird newborn ornithology hatched\nn\t🐦️\tbird\tanimal ornithology\nn\t🐧\tpenguin\tanimal antarctica bird ornithology\nn\t🕊️\tdove\tbird fly ornithology peace\nn\t🦅\teagle\tanimal bird ornithology\nn\t🦆\tduck\tanimal bird ornithology\nn\t🦢\tswan\tanimal bird cygnet duckling ornithology ugly\nn\t🦉\towl\tanimal bird ornithology wise\nn\t🦤\tdodo\tanimal bird extinction large ornithology\nn\t🪶\tfeather\tbird flight light plumage\nn\t🦩\tflamingo\tanimal bird flamboyant ornithology tropical\nn\t🦚\tpeacock\tanimal bird colorful ornithology ostentatious peahen pretty proud\nn\t🦜\tparrot\tanimal bird ornithology pirate talk\nn\t🪽\twing\tangelic ascend aviation bird fly flying heavenly mythology soar\nn\t🐦‍⬛\tblack bird\tanimal beak caw corvid crow ornithology raven rook\nn\t🪿\tgoose\tanimal bird duck flock fowl gaggle gander geese honk ornithology silly\nn\t🐦‍🔥\tphoenix\tascend ascension emerge fantasy firebird glory immortal rebirth reincarnation reinvent renewal revival revive rise transform\nn\t🐸\tfrog\tanimal face\nn\t🐊\tcrocodile\tanimal zoo\nn\t🐢\tturtle\tanimal terrapin tortoise\nn\t🦎\tlizard\tanimal reptile\nn\t🐍\tsnake\tanimal bearer ophiuchus serpent zodiac\nn\t🐲\tdragon face\tanimal fairy fairytale tale\nn\t🐉\tdragon\tanimal fairy fairytale knights tale\nn\t🦕\tsauropod\tbrachiosaurus brontosaurus dinosaur diplodocus\nn\t🦖\tt rex\tdinosaur tyrannosaurus\nn\t🐳\tspouting whale\tanimal beach face ocean\nn\t🐋\twhale\tanimal beach ocean whale2\nn\t🐬\tdolphin\tanimal beach flipper ocean\nn\t🦭\tseal\tanimal lion ocean sea\nn\t🐟️\tfish\tanimal dinner fishes fishing pisces zodiac\nn\t🐠\ttropical fish\tanimal fishes\nn\t🐡\tblowfish\tanimal fish\nn\t🦈\tshark\tanimal fish\nn\t🐙\toctopus\tanimal creature ocean\nn\t🐚\tspiral shell\tanimal beach conch sea\nn\t🪸\tcoral\tchange climate ocean reef sea\nn\t🪼\tjellyfish\tanimal aquarium burn invertebrate jelly life marine ocean ouch plankton sea sting stinger tentacles\nn\t🦀\tcrab\tcancer zodiac\nn\t🦞\tlobster\tanimal bisque claws seafood\nn\t🦐\tshrimp\tfood shellfish small\nn\t🦑\tsquid\tanimal food mollusk\nn\t🦪\toyster\tdiving pearl\nn\t🐌\tsnail\tanimal escargot garden nature slug\nn\t🦋\tbutterfly\tinsect pretty\nn\t🐛\tbug\tanimal garden insect\nn\t🐜\tant\tanimal garden insect\nn\t🐝\thoneybee\tanimal bee bumblebee honey insect nature spring\nn\t🪲\tbeetle\tanimal bug insect\nn\t🐞\tlady beetle\tanimal garden insect ladybird ladybug nature\nn\t🦗\tcricket\tanimal bug grasshopper insect orthoptera\nn\t🪳\tcockroach\tanimal insect pest roach\nn\t🕷️\tspider\tanimal insect\nn\t🕸️\tspider web\t\nn\t🦂\tscorpion\tscorpio scorpius zodiac\nn\t🦟\tmosquito\tbite disease fever insect malaria pest virus\nn\t🪰\tfly\tanimal disease insect maggot pest rotting\nn\t🪱\tworm\tanimal annelid earthworm parasite\nn\t🦠\tmicrobe\tamoeba bacteria science virus\nn\t💐\tbouquet\tanniversary birthday date flower love plant romance\nn\t🌸\tcherry blossom\tflower plant spring springtime\nn\t💮\twhite flower\t\nn\t🪷\tlotus\tbeauty buddhism calm flower hinduism peace purity serenity\nn\t🏵️\trosette\tplant\nn\t🌹\trose\tbeauty elegant flower love plant red valentine\nn\t🥀\twilted flower\tdying\nn\t🌺\thibiscus\tflower plant\nn\t🌻\tsunflower\tflower outdoors plant sun\nn\t🌼\tblossom\tbuttercup dandelion flower plant\nn\t🌷\ttulip\tblossom flower growth plant\nn\t🪻\thyacinth\tbloom bluebonnet flower indigo lavender lilac lupine plant purple shrub snapdragon spring violet\nn\t🌱\tseedling\tplant sapling sprout young\nn\t🪴\tpotted plant\tdecor grow house nurturing pot\nn\t🌲\tevergreen tree\tchristmas forest pine\nn\t🌳\tdeciduous tree\tforest green habitat shedding\nn\t🌴\tpalm tree\tbeach plant tropical\nn\t🌵\tcactus\tdesert drought nature plant\nn\t🌾\tsheaf of rice\tear grain grains plant\nn\t🌿\therb\tleaf plant\nn\t☘️\tshamrock\tirish plant\nn\t🍀\tfour leaf clover\t4 irish lucky plant\nn\t🍁\tmaple leaf\tfalling\nn\t🍂\tfallen leaf\tautumn fall falling\nn\t🍃\tleaf fluttering in wind\tblow flutter leaves\nn\t🪹\tempty nest\tbranch home nesting\nn\t🪺\tnest with eggs\tbird branch egg nesting\nn\t🍄\tmushroom\tfungus toadstool\nd\t🍇\tgrapes\tdionysus fruit grape\nd\t🍈\tmelon\tcantaloupe fruit\nd\t🍉\twatermelon\tfruit\nd\t🍊\ttangerine\tc citrus fruit nectarine orange vitamin mandarin\nd\t🍋\tlemon\tcitrus fruit sour\nd\t🍋‍🟩\tlime\tacidity citrus cocktail fruit garnish key margarita mojito refreshing salsa sour tangy tequila tropical zest\nd\t🍌\tbanana\tfruit potassium\nd\t🍍\tpineapple\tcolada fruit pina tropical\nd\t🥭\tmango\tfood fruit tropical\nd\t🍎\tred apple\tdiet food fruit health ripe\nd\t🍏\tgreen apple\tfruit\nd\t🍐\tpear\tfruit\nd\t🍑\tpeach\tfruit\nd\t🍒\tcherries\tberries cherry fruit red\nd\t🍓\tstrawberry\tberry fruit\nd\t🫐\tblueberries\tberries berry bilberry blue blueberry food fruit\nd\t🥝\tkiwi fruit\tfood\nd\t🍅\ttomato\tfood fruit vegetable\nd\t🫒\tolive\tfood\nd\t🥥\tcoconut\tcolada palm pi a\nd\t🥑\tavocado\tfood fruit\nd\t🍆\teggplant\taubergine vegetable\nd\t🥔\tpotato\tfood vegetable\nd\t🥕\tcarrot\tfood vegetable\nd\t🌽\tear of corn\tcrops farm maize maze\nd\t🌶️\thot pepper\t\nd\t🫑\tbell pepper\tcapsicum food vegetable\nd\t🥒\tcucumber\tfood pickle vegetable\nd\t🥬\tleafy green\tbok burgers cabbage choy kale lettuce salad\nd\t🥦\tbroccoli\tcabbage wild\nd\t🧄\tgarlic\tflavoring\nd\t🧅\tonion\tflavoring\nd\t🥜\tpeanuts\tfood nut peanut vegetable\nd\t🫘\tbeans\tfood kidney legume small\nd\t🌰\tchestnut\talmond plant\nd\t🫚\tginger root\tbeer health herb natural spice\nd\t🫛\tpea pod\tbeans beanstalk edamame legume soybean vegetable veggie\nd\t🍄‍🟫\tbrown mushroom\tfood fungi fungus nature pizza portobello shiitake shroom spore sprout toppings truffle vegetable vegetarian veggie\nd\t🍞\tbread\tcarbs food grain loaf restaurant toast wheat\nd\t🥐\tcroissant\tbread breakfast crescent food french roll\nd\t🥖\tbaguette bread\tfood french\nd\t🫓\tflatbread\tarepa bread food gordita lavash naan pita\nd\t🥨\tpretzel\tconvoluted twisted\nd\t🥯\tbagel\tbakery bread breakfast schmear\nd\t🥞\tpancakes\tbreakfast cr pe food hotcake pancake\nd\t🧇\twaffle\tbreakfast indecisive iron\nd\t🧀\tcheese wedge\t\nd\t🍖\tmeat on bone\t\nd\t🍗\tpoultry leg\tbone chicken drumstick hungry turkey\nd\t🥩\tcut of meat\tchop lambchop porkchop red steak\nd\t🥓\tbacon\tbreakfast food meat\nd\t🍔\thamburger\tburger eat fast food hungry\nd\t🍟\tfrench fries\tfast food\nd\t🍕\tpizza\tcheese food hungry pepperoni slice\nd\t🌭\thot dog\tfrankfurter hotdog sausage\nd\t🥪\tsandwich\tbread\nd\t🌮\ttaco\tmexican\nd\t🌯\tburrito\tmexican wrap\nd\t🫔\ttamale\tfood mexican pamonha wrapped\nd\t🥙\tstuffed flatbread\tfalafel food gyro kebab\nd\t🧆\tfalafel\tchickpea meatball\nd\t🥚\tegg\tbreakfast food\nd\t🍳\tcooking\tbreakfast easy egg fry frying over pan restaurant side sunny up fried\nd\t🥘\tshallow pan of food\tcasserole paella\nd\t🍲\tpot of food\tsoup stew\nd\t🫕\tfondue\tcheese chocolate food melted pot ski\nd\t🥣\tbowl with spoon\tbreakfast cereal congee oatmeal porridge\nd\t🥗\tgreen salad\tfood\nd\t🍿\tpopcorn\tcorn movie pop\nd\t🧈\tbutter\tdairy\nd\t🧂\tsalt\tcondiment flavor mad salty shaker taste upset\nd\t🥫\tcanned food\tcan\nd\t🍱\tbento box\tfood\nd\t🍘\trice cracker\tfood\nd\t🍙\trice ball\tfood japanese\nd\t🍚\tcooked rice\tfood\nd\t🍛\tcurry rice\tfood\nd\t🍜\tsteaming bowl\tchopsticks food noodle pho ramen soup\nd\t🍝\tspaghetti\tfood meatballs pasta restaurant\nd\t🍠\troasted sweet potato\tfood\nd\t🍢\toden\tfood kebab restaurant seafood skewer stick\nd\t🍣\tsushi\tfood\nd\t🍤\tfried shrimp\tprawn tempura\nd\t🍥\tfish cake with swirl\tfood pastry restaurant\nd\t🥮\tmoon cake\tautumn festival yu b ng\nd\t🍡\tdango\tdessert japanese skewer stick sweet\nd\t🥟\tdumpling\tempanada gy za jiaozi pierogi potsticker\nd\t🥠\tfortune cookie\tprophecy\nd\t🥡\ttakeout box\tchopsticks delivery food oyster pail\nd\t🍦\tsoft ice cream\tdessert food icecream restaurant serve sweet\nd\t🍧\tshaved ice\tdessert restaurant sweet\nd\t🍨\tice cream\tdessert food restaurant sweet\nd\t🍩\tdoughnut\tbreakfast dessert donut food sweet\nd\t🍪\tcookie\tchip chocolate dessert sweet\nd\t🎂\tbirthday cake\tbday celebration dessert happy pastry sweet\nd\t🍰\tshortcake\tcake dessert pastry slice sweet\nd\t🧁\tcupcake\tbakery dessert sprinkles sugar sweet treat\nd\t🥧\tpie\tapple filling fruit meat pastry pumpkin slice\nd\t🍫\tchocolate bar\tcandy dessert halloween sweet tooth\nd\t🍬\tcandy\tcavities dessert halloween restaurant sweet tooth wrapper\nd\t🍭\tlollipop\tcandy dessert food restaurant sweet\nd\t🍮\tcustard\tdessert pudding sweet\nd\t🍯\thoney pot\tbarrel bear food honeypot jar sweet\nd\t🍼\tbaby bottle\tbabies birth born drink infant milk newborn\nd\t🥛\tglass of milk\tdrink\nd\t☕️\thot beverage\tcafe caffeine chai coffee drink morning steaming tea\nd\t🫖\tteapot\tbrew drink food pot tea\nd\t🍵\tteacup without handle\tbeverage cup drink oolong tea\nd\t🍶\tsake\tbar beverage bottle cup drink restaurant\nd\t🍾\tbottle with popping cork\tbar drink champagne\nd\t🍷\twine glass\talcohol bar beverage booze club drink drinking drinks restaurant\nd\t🍸️\tcocktail glass\talcohol bar booze club drink drinking drinks mad martini men\nd\t🍹\ttropical drink\talcohol bar booze club cocktail drinking drinks drunk mai party tai tropics\nd\t🍺\tbeer mug\talcohol ale bar booze drink drinking drinks octoberfest oktoberfest pint stein summer\nd\t🍻\tclinking beer mugs\talcohol bar booze bottoms cheers clink drinking drinks beers\nd\t🥂\tclinking glasses\tcelebrate clink drink glass\nd\t🥃\ttumbler glass\tliquor scotch shot whiskey whisky\nd\t🫗\tpouring liquid\taccident drink empty glass oops pour spill water\nd\t🥤\tcup with straw\tdrink juice malt soda soft water\nd\t🧋\tbubble tea\tboba food milk pearl\nd\t🧃\tbeverage box\tjuice straw sweet\nd\t🧉\tmate\tdrink\nd\t🧊\tice\tcold cube iceberg\nd\t🥢\tchopsticks\thashi jeotgarak kuaizi\nd\t🍽️\tfork and knife with plate\tcooking dinner eat cutlery\nd\t🍴\tfork and knife\tbreakfast breaky cooking cutlery delicious dinner eat feed food hungry lunch restaurant yum yummy\nd\t🥄\tspoon\teat tableware\nd\t🔪\tkitchen knife\tchef cooking hocho tool weapon\nd\t🫙\tjar\tcondiment container empty nothing sauce store\nd\t🏺\tamphora\taquarius cooking drink jug tool weapon zodiac\no\t🌍️\tglobe showing europe africa\tearth world\no\t🌎️\tglobe showing americas\tearth world\no\t🌏️\tglobe showing asia australia\tearth world\no\t🌐\tglobe with meridians\tearth internet web world worldwide\no\t🗺️\tworld map\t\no\t🗾\tmap of japan\t\no\t🧭\tcompass\tdirection magnetic navigation orienteering\no\t🏔️\tsnow capped mountain\tcold\no\t⛰️\tmountain\t\no\t🌋\tvolcano\teruption mountain nature\no\t🗻\tmount fuji\tmountain nature\no\t🏕️\tcamping\t\no\t🏖️\tbeach with umbrella\t\no\t🏜️\tdesert\t\no\t🏝️\tdesert island\t\no\t🏞️\tnational park\t\no\t🏟️\tstadium\t\no\t🏛️\tclassical building\t\no\t🏗️\tbuilding construction\tcrane\no\t🧱\tbrick\tbricks clay mortar wall\no\t🪨\trock\tboulder heavy solid stone tough\no\t🪵\twood\tlog lumber timber\no\t🛖\thut\thome house roundhouse shelter yurt\no\t🏘️\thouses\thouse\no\t🏚️\tderelict house\thome\no\t🏠️\thouse\tbuilding country heart home ranch settle simple suburban suburbia where\no\t🏡\thouse with garden\tbuilding country heart home ranch settle simple suburban suburbia where\no\t🏢\toffice building\tcity cubical job\no\t🏣\tjapanese post office\tbuilding\no\t🏤\tpost office\tbuilding european\no\t🏥\thospital\tbuilding doctor medicine\no\t🏦\tbank\tbuilding\no\t🏨\thotel\tbuilding\no\t🏩\tlove hotel\tbuilding\no\t🏪\tconvenience store\t24 building hours\no\t🏫\tschool\tbuilding\no\t🏬\tdepartment store\tbuilding\no\t🏭️\tfactory\tbuilding\no\t🏯\tjapanese castle\tbuilding\no\t🏰\tcastle\tbuilding european\no\t💒\twedding\tchapel hitched nuptials romance\no\t🗼\ttokyo tower\t\no\t🗽\tstatue of liberty\tnew ny nyc york\no\t⛪️\tchurch\tbless chapel christian cross religion\no\t🕌\tmosque\tislam masjid muslim religion\no\t🛕\thindu temple\t\no\t🕍\tsynagogue\tjew jewish judaism religion temple\no\t⛩️\tshinto shrine\treligion\no\t🕋\tkaaba\thajj islam muslim religion umrah\no\t⛲️\tfountain\t\no\t⛺️\ttent\tcamping\no\t🌁\tfoggy\tfog\no\t🌃\tnight with stars\tstar\no\t🏙️\tcityscape\tcity\no\t🌄\tsunrise over mountains\tmorning sun\no\t🌅\tsunrise\tmorning nature sun\no\t🌆\tcityscape at dusk\tbuilding city evening landscape sun sunset\no\t🌇\tsunset\tbuilding dusk sun city sunrise\no\t🌉\tbridge at night\t\no\t♨️\thot springs\thotsprings steaming\no\t🎠\tcarousel horse\tentertainment\no\t🛝\tplayground slide\tamusement park play playing sliding theme\no\t🎡\tferris wheel\tamusement park theme\no\t🎢\troller coaster\tamusement park theme\no\t💈\tbarber pole\tcut fresh haircut shave\no\t🎪\tcircus tent\t\no\t🚂\tlocomotive\tcaboose engine railway steam train trains travel\no\t🚃\trailway car\telectric train tram travel trolleybus\no\t🚄\thigh speed train\trailway shinkansen bullettrain side\no\t🚅\tbullet train\thigh speed nose railway shinkansen travel bullettrain front\no\t🚆\ttrain\tarrived choo railway train2\no\t🚇️\tmetro\tsubway travel\no\t🚈\tlight rail\tarrived monorail railway\no\t🚉\tstation\trailway train\no\t🚊\ttram\ttrolleybus\no\t🚝\tmonorail\tvehicle\no\t🚞\tmountain railway\tcar trip\no\t🚋\ttram car\tbus trolley trolleybus train\no\t🚌\tbus\tschool vehicle\no\t🚍️\toncoming bus\tcars\no\t🚎\ttrolleybus\tbus tram trolley\no\t🚐\tminibus\tbus drive van vehicle\no\t🚑️\tambulance\temergency vehicle\no\t🚒\tfire engine\ttruck\no\t🚓\tpolice car\t5 0 cops patrol\no\t🚔️\toncoming police car\t\no\t🚕\ttaxi\tcab cabbie car drive vehicle yellow\no\t🚖\toncoming taxi\tcab cabbie cars drove hail yellow\no\t🚗\tautomobile\tcar driving vehicle red\no\t🚘️\toncoming automobile\tcar cars drove vehicle\no\t🚙\tsport utility vehicle\tcar drive recreational sportutility blue\no\t🛻\tpickup truck\tautomobile car flatbed pick up transportation\no\t🚚\tdelivery truck\tcar drive vehicle\no\t🚛\tarticulated lorry\tcar drive move semi truck vehicle\no\t🚜\ttractor\tvehicle\no\t🏎️\tracing car\tzoom\no\t🏍️\tmotorcycle\tracing\no\t🛵\tmotor scooter\t\no\t🦽\tmanual wheelchair\taccessibility\no\t🦼\tmotorized wheelchair\taccessibility\no\t🛺\tauto rickshaw\ttuk\no\t🚲️\tbicycle\tbike class cycle cycling cyclist gang ride spin spinning\no\t🛴\tkick scooter\t\no\t🛹\tskateboard\tboard skate skater wheels\no\t🛼\troller skate\tblades skates sport\no\t🚏\tbus stop\tbusstop\no\t🛣️\tmotorway\thighway road\no\t🛤️\trailway track\ttrain\no\t🛢️\toil drum\t\no\t⛽️\tfuel pump\tdiesel fuelpump gas gasoline station\no\t🛞\twheel\tcar circle tire turn vehicle\no\t🚨\tpolice car light\talarm alert beacon emergency revolving siren rotating\no\t🚥\thorizontal traffic light\tintersection signal stop stoplight\no\t🚦\tvertical traffic light\tdrove intersection signal stop stoplight\no\t🛑\tstop sign\toctagonal\no\t🚧\tconstruction\tbarrier\no\t⚓️\tanchor\tship tool\no\t🛟\tring buoy\tfloat life lifesaver preserver rescue safety save saver swim\no\t⛵️\tsailboat\tboat resort sailing sea yacht\no\t🛶\tcanoe\tboat\no\t🚤\tspeedboat\tbillionaire boat lake luxury millionaire summer travel\no\t🛳️\tpassenger ship\t\no\t⛴️\tferry\tboat passenger\no\t🛥️\tmotor boat\tmotorboat\no\t🚢\tship\tboat passenger travel\no\t✈️\tairplane\taeroplane fly flying jet plane travel\no\t🛩️\tsmall airplane\taeroplane plane\no\t🛫\tairplane departure\taeroplane check in departures plane flight\no\t🛬\tairplane arrival\taeroplane arrivals arriving landing plane flight\no\t🪂\tparachute\thang glide parasail skydive\no\t💺\tseat\tchair\no\t🚁\thelicopter\tcopter roflcopter travel vehicle\no\t🚟\tsuspension railway\t\no\t🚠\tmountain cableway\tcable gondola lift ski\no\t🚡\taerial tramway\tcable car gondola ropeway\no\t🛰️\tsatellite\tspace artificial\no\t🚀\trocket\tlaunch rockets space travel\no\t🛸\tflying saucer\taliens extra terrestrial ufo\no\t🛎️\tbellhop bell\thotel\no\t🧳\tluggage\tbag packing roller suitcase travel\no\t⌛️\thourglass done\tsand time timer\no\t⏳️\thourglass not done\tflowing hours sand timer waiting yolo\no\t⌚️\twatch\tclock time\no\t⏰️\talarm clock\thours hrs late time waiting\no\t⏱️\tstopwatch\tclock time\no\t⏲️\ttimer clock\t\no\t🕰️\tmantelpiece clock\ttime\no\t🕛️\ttwelve o clock\t12 00 time clock12\no\t🕧️\ttwelve thirty\t12 30 clock time clock1230\no\t🕐️\tone o clock\t1 00 time clock1\no\t🕜️\tone thirty\t1 30 clock time clock130\no\t🕑️\ttwo o clock\t2 00 time clock2\no\t🕝️\ttwo thirty\t2 30 clock time clock230\no\t🕒️\tthree o clock\t3 00 time clock3\no\t🕞️\tthree thirty\t3 30 clock time clock330\no\t🕓️\tfour o clock\t4 00 time clock4\no\t🕟️\tfour thirty\t30 4 clock time clock430\no\t🕔️\tfive o clock\t5 00 time clock5\no\t🕠️\tfive thirty\t30 5 clock time clock530\no\t🕕️\tsix o clock\t6 00 time clock6\no\t🕡️\tsix thirty\t30 6 clock clock630\no\t🕖️\tseven o clock\t0 7 00 clock7\no\t🕢️\tseven thirty\t30 7 clock clock730\no\t🕗️\teight o clock\t8 00 time clock8\no\t🕣️\teight thirty\t30 8 clock time clock830\no\t🕘️\tnine o clock\t9 00 time clock9\no\t🕤️\tnine thirty\t30 9 clock time clock930\no\t🕙️\tten o clock\t0 10 00 clock10\no\t🕥️\tten thirty\t10 30 clock time clock1030\no\t🕚️\televen o clock\t11 00 time clock11\no\t🕦️\televen thirty\t11 30 clock time clock1130\no\t🌑\tnew moon\tdark space\no\t🌒\twaxing crescent moon\tdreams space\no\t🌓\tfirst quarter moon\tspace\no\t🌔\twaxing gibbous moon\tspace\no\t🌕️\tfull moon\tspace\no\t🌖\twaning gibbous moon\tspace\no\t🌗\tlast quarter moon\tspace\no\t🌘\twaning crescent moon\tspace\no\t🌙\tcrescent moon\tramadan space\no\t🌚\tnew moon face\tspace with\no\t🌛\tfirst quarter moon face\tspace with\no\t🌜️\tlast quarter moon face\tdreams with\no\t🌡️\tthermometer\tweather\no\t☀️\tsun\tbright rays space sunny weather\no\t🌝\tfull moon face\tbright with\no\t🌞\tsun with face\tbeach bright day heat shine sunny sunshine weather\no\t🪐\tringed planet\tsaturn saturnine\no\t⭐️\tstar\tastronomy medium stars white\no\t🌟\tglowing star\tglittery glow night shining sparkle win star2\no\t🌠\tshooting star\tfalling night space stars\no\t🌌\tmilky way\tspace\no\t☁️\tcloud\tweather\no\t⛅️\tsun behind cloud\tcloudy weather partly sunny\no\t⛈️\tcloud with lightning and rain\tthunder thunderstorm\no\t🌤️\tsun behind small cloud\tweather\no\t🌥️\tsun behind large cloud\tweather\no\t🌦️\tsun behind rain cloud\tweather\no\t🌧️\tcloud with rain\tweather\no\t🌨️\tcloud with snow\tcold weather\no\t🌩️\tcloud with lightning\tweather\no\t🌪️\ttornado\tcloud weather whirlwind\no\t🌫️\tfog\tcloud weather\no\t🌬️\twind face\tblow cloud\no\t🌀\tcyclone\tdizzy hurricane twister typhoon weather\no\t🌈\trainbow\tgay genderqueer glbt glbtq lesbian lgbt lgbtq lgbtqia nature pride queer rain trans transgender weather\no\t🌂\tclosed umbrella\tclothing rain\no\t☂️\tumbrella\tclothing rain open\no\t☔️\tumbrella with rain drops\tclothing drop weather\no\t⛱️\tumbrella on ground\train sun parasol\no\t⚡️\thigh voltage\tdanger electric electricity lightning nature thunder thunderbolt zap\no\t❄️\tsnowflake\tcold snow weather\no\t☃️\tsnowman\tcold man snow with\no\t⛄️\tsnowman without snow\tcold man\no\t☄️\tcomet\tspace\no\t🔥\tfire\taf burn flame hot lit litaf tool\no\t💧\tdroplet\tcold comic drop nature sad sweat tear water weather\no\t🌊\twater wave\tnature ocean surf surfer surfing\no\t🎃\tjack o lantern\tcelebration halloween pumpkin\no\t🎄\tchristmas tree\tcelebration\no\t🎆\tfireworks\tboom celebration entertainment yolo\no\t🎇\tsparkler\tboom celebration fireworks sparkle\no\t🧨\tfirecracker\tdynamite explosive fire fireworks light pop popping spark\no\t✨️\tsparkles\tmagic sparkle star\no\t🎈\tballoon\tbirthday celebrate celebration\no\t🎉\tparty popper\tawesome birthday celebrate celebration excited hooray tada woohoo\no\t🎊\tconfetti ball\tcelebrate celebration party woohoo\no\t🎋\ttanabata tree\tbanner celebration japanese\no\t🎍\tpine decoration\tbamboo celebration japanese plant\no\t🎎\tjapanese dolls\tcelebration doll festival\no\t🎏\tcarp streamer\tcelebration flags\no\t🎐\twind chime\tbell celebration\no\t🎑\tmoon viewing ceremony\tcelebration rice scene\no\t🧧\tred envelope\tgift good h ngb o lai luck money see\no\t🎀\tribbon\tcelebration\no\t🎁\twrapped gift\tbirthday bow box celebration christmas present surprise\no\t🎗️\treminder ribbon\tcelebration\no\t🎟️\tadmission tickets\tticket\no\t🎫\tticket\tadmission stub\no\t🎖️\tmilitary medal\taward celebration\no\t🏆️\ttrophy\tchampion champs prize slay sport victory win winning\no\t🏅\tsports medal\taward gold winner\no\t🥇\t1st place medal\tfirst gold\no\t🥈\t2nd place medal\tsecond silver\no\t🥉\t3rd place medal\tbronze third\no\t⚽️\tsoccer ball\tfootball futbol sport\no\t⚾️\tbaseball\tball sport\no\t🥎\tsoftball\tball glove sports underarm\no\t🏀\tbasketball\tball hoop sport\no\t🏐\tvolleyball\tball game\no\t🏈\tamerican football\tball bowl sport super\no\t🏉\trugby football\tball sport\no\t🎾\ttennis\tball racquet sport\no\t🥏\tflying disc\tultimate\no\t🎳\tbowling\tball game sport strike\no\t🏏\tcricket game\tball bat\no\t🏑\tfield hockey\tball game stick\no\t🏒\tice hockey\tgame puck stick\no\t🥍\tlacrosse\tball goal sports stick\no\t🏓\tping pong\tball bat game paddle pingpong table tennis\no\t🏸\tbadminton\tbirdie game racquet shuttlecock\no\t🥊\tboxing glove\t\no\t🥋\tmartial arts uniform\tjudo karate taekwondo\no\t🥅\tgoal net\t\no\t⛳️\tflag in hole\tgolf sport\no\t⛸️\tice skate\tskating\no\t🎣\tfishing pole\tentertainment fish sport and\no\t🤿\tdiving mask\tscuba snorkeling\no\t🎽\trunning shirt\tathletics sash with\no\t🎿\tskis\tski snow sport\no\t🛷\tsled\tluge sledge sleigh snow toboggan\no\t🥌\tcurling stone\tgame rock\no\t🎯\tbullseye\tbull dart direct entertainment game hit target\no\t🪀\tyo yo\tfluctuate toy\no\t🪁\tkite\tfly soar\no\t🔫\twater pistol\tgun handgun revolver tool weapon\no\t🎱\tpool 8 ball\t8ball billiard eight game\no\t🔮\tcrystal ball\tfairy fairytale fantasy fortune future magic tale tool\no\t🪄\tmagic wand\tmagician witch wizard\no\t🎮️\tvideo game\tcontroller entertainment\no\t🕹️\tjoystick\tgame video videogame\no\t🎰\tslot machine\tcasino gamble gambling game slots\no\t🎲\tgame die\tdice entertainment\no\t🧩\tpuzzle piece\tclue interlocking jigsaw\no\t🧸\tteddy bear\tplaything plush stuffed toy\no\t🪅\tpi ata\tcandy celebrate celebration cinco de festive mayo party pinada pinata\no\t🪩\tmirror ball\tdance disco glitter party\no\t🪆\tnesting dolls\tbabooshka baboushka babushka doll matryoshka russia\no\t♠️\tspade suit\tcard game spades\no\t♥️\theart suit\tcard emotion game hearts\no\t♦️\tdiamond suit\tcard game diamonds\no\t♣️\tclub suit\tcard clubs game\no\t♟️\tchess pawn\tdupe expendable\no\t🃏\tjoker\tcard game wildcard black\no\t🀄️\tmahjong red dragon\tgame\no\t🎴\tflower playing cards\tcard game japanese\no\t🎭️\tperforming arts\tactor actress art entertainment mask theater theatre thespian\no\t🖼️\tframed picture\tart frame museum painting\no\t🎨\tartist palette\tart artsy arty colorful creative entertainment museum painter painting\no\t🧵\tthread\tneedle sewing spool string\no\t🪡\tsewing needle\tembroidery sew stitches sutures tailoring thread\no\t🧶\tyarn\tball crochet knit\no\t🪢\tknot\tcord rope tangled tie twine twist\no\t👓️\tglasses\tclothing eye eyeglasses eyewear\no\t🕶️\tsunglasses\tdark eye eyewear glasses\no\t🥽\tgoggles\tdive eye protection scuba swimming welding\no\t🥼\tlab coat\tclothes doctor dr experiment jacket scientist white\no\t🦺\tsafety vest\temergency\no\t👔\tnecktie\tclothing employed serious shirt tie\no\t👕\tt shirt\tblue casual clothes clothing collar dressed shopping tshirt weekend\no\t👖\tjeans\tblue casual clothes clothing denim dressed pants shopping trousers weekend\no\t🧣\tscarf\tbundle cold neck up\no\t🧤\tgloves\thand\no\t🧥\tcoat\tbrr bundle cold jacket up\no\t🧦\tsocks\tstocking\no\t👗\tdress\tclothes clothing dressed fancy shopping\no\t👘\tkimono\tclothing comfortable\no\t🥻\tsari\tclothing dress\no\t🩱\tone piece swimsuit\tbathing suit\no\t🩲\tbriefs\tbathing one piece suit swimsuit underwear swim brief\no\t🩳\tshorts\tbathing pants suit swimsuit underwear\no\t👙\tbikini\tbathing beach clothing pool suit swim\no\t👚\twoman s clothes\tblouse clothing collar dress dressed lady shirt shopping womans\no\t🪭\tfolding hand fan\tclack clap cool cooling dance flirt flutter hot shy\no\t👛\tpurse\tclothes clothing coin dress fancy handbag shopping\no\t👜\thandbag\tbag clothes clothing dress lady purse shopping\no\t👝\tclutch bag\tclothes clothing dress handbag pouch purse\no\t🛍️\tshopping bags\tbag hotel\no\t🎒\tbackpack\tbackpacking bag bookbag education rucksack satchel school\no\t🩴\tthong sandal\tbeach flip flop sandals shoe thongs z ri\no\t👞\tman s shoe\tbrown clothes clothing feet foot kick shoes shopping mans\no\t👟\trunning shoe\tathletic clothes clothing fast kick shoes shopping sneaker tennis\no\t🥾\thiking boot\tbackpacking brown camping outdoors shoe\no\t🥿\tflat shoe\tballet comfy flats slip on slipper\no\t👠\thigh heeled shoe\tclothes clothing dress fashion heel heels shoes shopping stiletto woman\no\t👡\twoman s sandal\tclothing shoe\no\t🩰\tballet shoes\tdance\no\t👢\twoman s boot\tclothes clothing dress shoe shoes shopping\no\t🪮\thair pick\tafro comb groom\no\t👑\tcrown\tclothing family king medieval queen royal royalty win\no\t👒\twoman s hat\tclothes clothing garden hats party womans\no\t🎩\ttop hat\tclothes clothing fancy formal magic tophat\no\t🎓️\tgraduation cap\tcelebration clothing education hat scholar mortar board\no\t🧢\tbilled cap\tbaseball bent dad hat\no\t🪖\tmilitary helmet\tarmy soldier war warrior\no\t⛑️\trescue worker s helmet\taid cross face hat\no\t📿\tprayer beads\tclothing necklace religion\no\t💄\tlipstick\tcosmetics date makeup\no\t💍\tring\tdiamond engaged engagement married romance shiny sparkling wedding\no\t💎\tgem stone\tdiamond engagement jewel money romance wedding\no\t🔇\tmuted speaker\tmute quiet silent sound\no\t🔈️\tspeaker low volume\tsoft sound\no\t🔉\tspeaker medium volume\tsound\no\t🔊\tspeaker high volume\tloud music sound\no\t📢\tloudspeaker\taddress communication loud public sound\no\t📣\tmegaphone\tcheering sound mega\no\t📯\tpostal horn\tpost\no\t🔔\tbell\tbreak church sound\no\t🔕\tbell with slash\tforbidden mute no not prohibited quiet silent sound\no\t🎼\tmusical score\tmusic note\no\t🎵\tmusical note\tmusic sound\no\t🎶\tmusical notes\tmusic note sound\no\t🎙️\tstudio microphone\tmic music\no\t🎚️\tlevel slider\tmusic\no\t🎛️\tcontrol knobs\tmusic\no\t🎤\tmicrophone\tkaraoke mic music sing sound\no\t🎧️\theadphone\tearbud sound headphones\no\t📻️\tradio\tentertainment tbt video\no\t🎷\tsaxophone\tinstrument music sax\no\t🪗\taccordion\tbox concertina instrument music squeeze squeezebox\no\t🎸\tguitar\tinstrument music strat\no\t🎹\tmusical keyboard\tinstrument music piano\no\t🎺\ttrumpet\tinstrument music\no\t🎻\tviolin\tinstrument music\no\t🪕\tbanjo\tmusic stringed\no\t🥁\tdrum\tdrumsticks music\no\t🪘\tlong drum\tbeat conga instrument rhythm\no\t🪇\tmaracas\tcha dance instrument music party percussion rattle shake shaker\no\t🪈\tflute\tband fife flautist instrument marching music orchestra piccolo pipe recorder woodwind\no\t📱\tmobile phone\tcell communication telephone iphone\no\t📲\tmobile phone with arrow\tbuild call cell communication receive telephone calling\no\t☎️\ttelephone\tphone\no\t📞\ttelephone receiver\tcommunication phone voip\no\t📟️\tpager\tcommunication\no\t📠\tfax machine\tcommunication\no\t🔋\tbattery\t\no\t🪫\tlow battery\tdrained electronic energy power\no\t🔌\telectric plug\telectricity\no\t💻️\tlaptop\tcomputer office pc personal\no\t🖥️\tdesktop computer\tmonitor\no\t🖨️\tprinter\tcomputer\no\t⌨️\tkeyboard\tcomputer\no\t🖱️\tcomputer mouse\t\no\t🖲️\ttrackball\tcomputer\no\t💽\tcomputer disk\tminidisk optical minidisc\no\t💾\tfloppy disk\tcomputer\no\t💿️\toptical disk\tblu ray cd computer dvd\no\t📀\tdvd\tblu ray cd computer disk optical\no\t🧮\tabacus\tcalculation calculator\no\t🎥\tmovie camera\tbollywood cinema film hollywood record\no\t🎞️\tfilm frames\tcinema movie strip\no\t📽️\tfilm projector\tcinema movie video\no\t🎬️\tclapper board\taction movie\no\t📺️\ttelevision\ttv video\no\t📷️\tcamera\tphoto selfie snap tbt trip video\no\t📸\tcamera with flash\tvideo\no\t📹️\tvideo camera\tcamcorder tbt\no\t📼\tvideocassette\told school tape vcr vhs video\no\t🔍️\tmagnifying glass tilted left\tlab pointing science search tool mag\no\t🔎\tmagnifying glass tilted right\tcontact lab pointing science search tool mag\no\t🕯️\tcandle\tlight\no\t💡\tlight bulb\tcomic electric idea\no\t🔦\tflashlight\telectric light tool torch\no\t🏮\tred paper lantern\tbar light restaurant izakaya\no\t🪔\tdiya lamp\tlight oil\no\t📔\tnotebook with decorative cover\tbook decorated education school writing\no\t📕\tclosed book\teducation\no\t📖\topen book\teducation fantasy knowledge library novels reading\no\t📗\tgreen book\teducation fantasy library reading\no\t📘\tblue book\teducation fantasy library reading\no\t📙\torange book\teducation fantasy library reading\no\t📚️\tbooks\tbook education fantasy knowledge library novels reading school study\no\t📓\tnotebook\t\no\t📒\tledger\tnotebook\no\t📃\tpage with curl\tdocument paper\no\t📜\tscroll\tpaper\no\t📄\tpage facing up\tdocument paper\no\t📰\tnewspaper\tcommunication news paper\no\t🗞️\trolled up newspaper\tnews paper roll\no\t📑\tbookmark tabs\tmark marker\no\t🔖\tbookmark\tmark\no\t🏷️\tlabel\ttag\no\t💰️\tmoney bag\tbank bet billion cash cost dollar gold million moneybag paid paying pot rich win\no\t🪙\tcoin\tdollar euro gold metal money rich silver treasure\no\t💴\tyen banknote\tbank bill currency money note\no\t💵\tdollar banknote\tbank bill currency money note\no\t💶\teuro banknote\t100 bank bill currency money note rich\no\t💷\tpound banknote\tbank bill billion cash currency money note pounds\no\t💸\tmoney with wings\tbank banknote bill billion cash dollar fly million note pay\no\t💳️\tcredit card\tbank cash charge money pay\no\t🧾\treceipt\taccounting bookkeeping evidence invoice proof\no\t💹\tchart increasing with yen\tbank currency graph growth market money rise trend upward\no\t✉️\tenvelope\te mail email letter\no\t📧\te mail\temail letter\no\t📨\tincoming envelope\tdelivering e mail email letter receive sent\no\t📩\tenvelope with arrow\tcommunication down e mail email letter outgoing send sent\no\t📤️\toutbox tray\tbox email letter mail sent\no\t📥️\tinbox tray\tbox email letter mail receive zero\no\t📦️\tpackage\tbox communication delivery parcel shipping\no\t📫️\tclosed mailbox with raised flag\tcommunication mail postbox\no\t📪️\tclosed mailbox with lowered flag\tmail postbox\no\t📬️\topen mailbox with raised flag\tmail postbox\no\t📭️\topen mailbox with lowered flag\tmail postbox no\no\t📮\tpostbox\tmail mailbox\no\t🗳️\tballot box with ballot\t\no\t✏️\tpencil\tpencil2\no\t✒️\tblack nib\tpen\no\t🖋️\tfountain pen\t\no\t🖊️\tpen\tballpoint\no\t🖌️\tpaintbrush\tpainting\no\t🖍️\tcrayon\t\no\t📝\tmemo\tcommunication media notes pencil\no\t💼\tbriefcase\toffice\no\t📁\tfile folder\t\no\t📂\topen file folder\t\no\t🗂️\tcard index dividers\t\no\t📅\tcalendar\tdate\no\t📆\ttear off calendar\t\no\t🗒️\tspiral notepad\tnote pad\no\t🗓️\tspiral calendar\tpad\no\t📇\tcard index\told rolodex school\no\t📈\tchart increasing\tdata graph growth right trend up upward with upwards\no\t📉\tchart decreasing\tdata down downward graph negative trend with downwards\no\t📊\tbar chart\tdata graph\no\t📋️\tclipboard\tdo list notes\no\t📌\tpushpin\tcollage pin\no\t📍\tround pushpin\tlocation map pin\no\t📎\tpaperclip\t\no\t🖇️\tlinked paperclips\tlink paperclip\no\t📏\tstraight ruler\tangle edge math straightedge\no\t📐\ttriangular ruler\tangle math rule set slide triangle\no\t✂️\tscissors\tcut cutting paper tool\no\t🗃️\tcard file box\t\no\t🗄️\tfile cabinet\tfiling paper\no\t🗑️\twastebasket\tcan garbage trash waste\no\t🔒️\tlocked\tclosed lock private\no\t🔓️\tunlocked\tcracked lock open unlock\no\t🔏\tlocked with pen\tink lock nib privacy\no\t🔐\tlocked with key\tbike closed lock secure\no\t🔑\tkey\tkeys lock major password unlock\no\t🗝️\told key\tclue lock\no\t🔨\thammer\thome improvement repairs tool\no\t🪓\taxe\tax chop hatchet split wood\no\t⛏️\tpick\thammer mining tool\no\t⚒️\thammer and pick\ttool\no\t🛠️\thammer and wrench\tspanner tool\no\t🗡️\tdagger\tknife weapon\no\t⚔️\tcrossed swords\tweapon\no\t💣️\tbomb\tboom comic dangerous explosion hot\no\t🪃\tboomerang\trebound repercussion weapon\no\t🏹\tbow and arrow\tarcher archery sagittarius tool weapon zodiac\no\t🛡️\tshield\tweapon\no\t🪚\tcarpentry saw\tcarpenter cut lumber tool trim\no\t🔧\twrench\thome improvement spanner tool\no\t🪛\tscrewdriver\tflathead handy screw tool\no\t🔩\tnut and bolt\thome improvement tool\no\t⚙️\tgear\tcog cogwheel tool\no\t🗜️\tclamp\tcompress tool vice\no\t⚖️\tbalance scale\tjustice libra scales tool weight zodiac\no\t🦯\twhite cane\taccessibility blind probing\no\t🔗\tlink\tlinks\no\t⛓️‍💥\tbroken chain\tbreak breaking cuffs freedom\no\t⛓️\tchains\tchain\no\t🪝\thook\tcatch crook curve ensnare point selling\no\t🧰\ttoolbox\tbox chest mechanic red tool\no\t🧲\tmagnet\tattraction horseshoe magnetic negative positive shape u\no\t🪜\tladder\tclimb rung step\no\t⚗️\talembic\tchemistry tool\no\t🧪\ttest tube\tchemist chemistry experiment lab science\no\t🧫\tpetri dish\tbacteria biologist biology culture lab\no\t🧬\tdna\tbiologist evolution gene genetics life\no\t🔬\tmicroscope\texperiment lab science tool\no\t🔭\ttelescope\tcontact extraterrestrial science tool\no\t📡\tsatellite antenna\taliens contact dish science\no\t💉\tsyringe\tdoctor flu medicine needle shot sick tool vaccination\no\t🩸\tdrop of blood\tbleed donation injury medicine menstruation\no\t💊\tpill\tdoctor drugs medicated medicine pills sick vitamin\no\t🩹\tadhesive bandage\t\no\t🩼\tcrutch\taid cane disability help hurt injured mobility stick\no\t🩺\tstethoscope\tdoctor heart medicine\no\t🩻\tx ray\tbones doctor medical skeleton skull xray\no\t🚪\tdoor\tback closet front\no\t🛗\televator\taccessibility hoist lift\no\t🪞\tmirror\tmakeup reflection reflector speculum\no\t🪟\twindow\tair frame fresh opening transparent view\no\t🛏️\tbed\thotel sleep\no\t🛋️\tcouch and lamp\thotel\no\t🪑\tchair\tseat sit\no\t🚽\ttoilet\tbathroom\no\t🪠\tplunger\tcup force plumber poop suction toilet\no\t🚿\tshower\twater\no\t🛁\tbathtub\tbath\no\t🪤\tmouse trap\tbait cheese lure mousetrap snare\no\t🪒\trazor\tsharp shave\no\t🧴\tlotion bottle\tmoisturizer shampoo sunscreen\no\t🧷\tsafety pin\tdiaper punk rock\no\t🧹\tbroom\tcleaning sweeping witch\no\t🧺\tbasket\tfarming laundry picnic\no\t🧻\troll of paper\ttoilet towels\no\t🪣\tbucket\tcask pail vat\no\t🧼\tsoap\tbar bathing clean cleaning lather soapdish\no\t🫧\tbubbles\tbubble burp clean floating pearl soap underwater\no\t🪥\ttoothbrush\tbathroom brush clean dental hygiene teeth toiletry\no\t🧽\tsponge\tabsorbing cleaning porous soak\no\t🧯\tfire extinguisher\textinguish quench\no\t🛒\tshopping cart\ttrolley\no\t🚬\tcigarette\tsmoking\no\t⚰️\tcoffin\tdead death vampire\no\t🪦\theadstone\tcemetery dead grave graveyard memorial rip tomb tombstone\no\t⚱️\tfuneral urn\tashes death\no\t🧿\tnazar amulet\tbead blue charm evil eye talisman\no\t🪬\thamsa\tamulet fatima fortune guide hand mary miriam palm protect protection\no\t🗿\tmoai\tface moyai statue stoneface travel\no\t🪧\tplacard\tcard demonstration notice picket plaque protest sign\no\t🪪\tidentification card\tcredentials document id license security\no\t🏧\tatm sign\tautomated bank cash money teller\no\t🚮\tlitter in bin sign\tlitterbin put its place\no\t🚰\tpotable water\tdrinking\no\t♿️\twheelchair symbol\taccess handicap\no\t🚹️\tmen s room\tbathroom lavatory man restroom toilet wc mens\no\t🚺️\twomen s room\tbathroom lavatory restroom toilet wc woman womens\no\t🚻\trestroom\tbathroom lavatory toilet wc\no\t🚼️\tbaby symbol\tchanging\no\t🚾\twater closet\tbathroom lavatory restroom toilet wc\no\t🛂\tpassport control\t\no\t🛃\tcustoms\tpacking\no\t🛄\tbaggage claim\tarrived bags case checked journey packing plane ready travel trip\no\t🛅\tleft luggage\tbaggage case locker\no\t⚠️\twarning\tcaution\no\t🚸\tchildren crossing\tchild pedestrian traffic\no\t⛔️\tno entry\tdo fail forbidden not pass prohibited traffic\no\t🚫\tprohibited\tentry forbidden no not smoke sign\no\t🚳\tno bicycles\tbicycle bike forbidden not prohibited\no\t🚭️\tno smoking\tforbidden not prohibited smoke\no\t🚯\tno littering\tforbidden litter not prohibited do\no\t🚱\tnon potable water\tdry drinking prohibited\no\t🚷\tno pedestrians\tforbidden not pedestrian prohibited\no\t📵\tno mobile phones\tcell forbidden not phone prohibited telephone\no\t🔞\tno one under eighteen\t18 age forbidden not prohibited restriction underage\no\t☢️\tradioactive\tsign\no\t☣️\tbiohazard\tsign\no\t⬆️\tup arrow\tcardinal direction north\no\t↗️\tup right arrow\tdirection intercardinal northeast upper\no\t➡️\tright arrow\tcardinal direction east\no\t↘️\tdown right arrow\tdirection intercardinal southeast lower\no\t⬇️\tdown arrow\tcardinal direction south\no\t↙️\tdown left arrow\tdirection intercardinal southwest lower\no\t⬅️\tleft arrow\tcardinal direction west\no\t↖️\tup left arrow\tdirection intercardinal northwest upper\no\t↕️\tup down arrow\t\no\t↔️\tleft right arrow\t\no\t↩️\tright arrow curving left\tleftwards with hook\no\t↪️\tleft arrow curving right\thook\no\t⤴️\tright arrow curving up\theading\no\t⤵️\tright arrow curving down\theading\no\t🔃\tclockwise vertical arrows\tarrow refresh reload\no\t🔄\tcounterclockwise arrows button\tagain anticlockwise arrow deja refresh rewindershins vu\no\t🔙\tback arrow\t\no\t🔚\tend arrow\t\no\t🔛\ton arrow\tmark\no\t🔜\tsoon arrow\tbrb omw\no\t🔝\ttop arrow\thomie up\no\t🛐\tplace of worship\tpray religion\no\t⚛️\tatom symbol\tatheist\no\t🕉️\tom\thindu religion\no\t✡️\tstar of david\tjew jewish judaism religion\no\t☸️\twheel of dharma\tbuddhist religion\no\t☯️\tyin yang\tdifficult lives religion tao taoist total yinyang\no\t✝️\tlatin cross\tchrist christian religion\no\t☦️\torthodox cross\tchristian religion\no\t☪️\tstar and crescent\tislam muslim ramadan religion\no\t☮️\tpeace symbol\thealing peaceful\no\t🕎\tmenorah\tcandelabrum candlestick hanukkah jewish judaism religion\no\t🔯\tdotted six pointed star\tfortune jewish judaism\no\t🪯\tkhanda\tdeg fateh khalsa religion sikh sikhism tegh\no\t♈️\taries\thoroscope ram zodiac\no\t♉️\ttaurus\tbull horoscope ox zodiac\no\t♊️\tgemini\thoroscope twins zodiac\no\t♋️\tcancer\tcrab horoscope zodiac\no\t♌️\tleo\thoroscope lion zodiac\no\t♍️\tvirgo\thoroscope zodiac\no\t♎️\tlibra\tbalance horoscope justice scales zodiac\no\t♏️\tscorpio\thoroscope scorpion scorpius zodiac\no\t♐️\tsagittarius\tarcher horoscope zodiac\no\t♑️\tcapricorn\tgoat horoscope zodiac\no\t♒️\taquarius\tbearer horoscope water zodiac\no\t♓️\tpisces\tfish horoscope zodiac\no\t⛎️\tophiuchus\tbearer serpent snake zodiac\no\t🔀\tshuffle tracks button\tarrow crossed twisted rightwards arrows\no\t🔁\trepeat button\tarrow clockwise\no\t🔂\trepeat single button\tarrow clockwise once one\no\t▶️\tplay button\tarrow right triangle forward\no\t⏩️\tfast forward button\tarrow double\no\t⏭️\tnext track button\tarrow scene triangle\no\t⏯️\tplay or pause button\tarrow right triangle\no\t◀️\treverse button\tarrow left triangle backward\no\t⏪️\tfast reverse button\tarrow double rewind\no\t⏮️\tlast track button\tarrow previous scene triangle\no\t🔼\tupwards button\tarrow red up small\no\t⏫️\tfast up button\tarrow double\no\t🔽\tdownwards button\tarrow down red small\no\t⏬️\tfast down button\tarrow double\no\t⏸️\tpause button\tbar double vertical\no\t⏹️\tstop button\tsquare\no\t⏺️\trecord button\tcircle\no\t⏏️\teject button\t\no\t🎦\tcinema\tcamera film movie\no\t🔅\tdim button\tbrightness low\no\t🔆\tbright button\tbrightness light high\no\t📶\tantenna bars\tbar cell communication mobile phone signal telephone strength\no\t🛜\twireless\tbroadband computer connectivity hotspot internet network router smartphone wi fi wifi wlan\no\t📳\tvibration mode\tcell communication mobile phone telephone\no\t📴\tmobile phone off\tcell telephone\no\t♀️\tfemale sign\twoman\no\t♂️\tmale sign\tman\no\t⚧️\ttransgender symbol\t\no\t✖️\tmultiply\tcancel multiplication sign x heavy\no\t➕️\tplus\theavy sign\no\t➖️\tminus\theavy math sign\no\t➗️\tdivide\tdivision heavy math sign\no\t🟰\theavy equals sign\tanswer equal equality math\no\t♾️\tinfinity\tforever unbounded universal\no\t‼️\tdouble exclamation mark\tbangbang punctuation\no\t⁉️\texclamation question mark\tinterrobang punctuation\no\t❓️\tred question mark\tpunctuation\no\t❔️\twhite question mark\toutlined punctuation grey\no\t❕️\twhite exclamation mark\toutlined punctuation grey\no\t❗️\tred exclamation mark\tpunctuation heavy\no\t〰️\twavy dash\tpunctuation\no\t💱\tcurrency exchange\tbank money\no\t💲\theavy dollar sign\tbillion cash charge currency million money pay\no\t⚕️\tmedical symbol\taesculapius medicine staff\no\t♻️\trecycling symbol\trecycle\no\t⚜️\tfleur de lis\tknights\no\t🔱\ttrident emblem\tanchor poseidon ship tool\no\t📛\tname badge\t\no\t🔰\tjapanese symbol for beginner\tchevron green leaf tool yellow\no\t⭕️\thollow red circle\theavy large o\no\t✅️\tcheck mark button\tchecked checkmark complete completed done fixed tick white\no\t☑️\tcheck box with check\tballot checked done off tick\no\t✔️\tcheck mark\tchecked checkmark done heavy tick\no\t❌️\tcross mark\tcancel multiplication multiply x\no\t❎️\tcross mark button\tmultiplication multiply square x negative squared\no\t➰️\tcurly loop\tcurl\no\t➿️\tdouble curly loop\tcurl\no\t〽️\tpart alternation mark\t\no\t✳️\teight spoked asterisk\t\no\t✴️\teight pointed star\tblack\no\t❇️\tsparkle\t\no\t©️\tcopyright\tc\no\t®️\tregistered\tr\no\t™️\ttrade mark\ttm trademark\no\t#️⃣\tkeycap\thash\no\t*️⃣\tkeycap\tasterisk\no\t0️⃣\tkeycap 0\tzero\no\t1️⃣\tkeycap 1\tone\no\t2️⃣\tkeycap 2\ttwo\no\t3️⃣\tkeycap 3\tthree\no\t4️⃣\tkeycap 4\tfour\no\t5️⃣\tkeycap 5\tfive\no\t6️⃣\tkeycap 6\tsix\no\t7️⃣\tkeycap 7\tseven\no\t8️⃣\tkeycap 8\teight\no\t9️⃣\tkeycap 9\tnine\no\t🔟\tkeycap 10\tten\no\t🔠\tinput latin uppercase\tabcd letters capital\no\t🔡\tinput latin lowercase\tabcd letters\no\t🔢\tinput numbers\t1234\no\t🔣\tinput symbols\t\no\t🔤\tinput latin letters\tabc alphabet\no\t🅰️\ta button blood type\t\no\t🆎\tab button blood type\t\no\t🅱️\tb button blood type\t\no\t🆑\tcl button\t\no\t🆒\tcool button\t\no\t🆓\tfree button\t\no\tℹ️\tinformation\ti source\no\t🆔\tid button\tidentity\no\tⓂ️\tcircled m\tcircle\no\t🆕\tnew button\t\no\t🆖\tng button\t\no\t🅾️\to button blood type\to2\no\t🆗\tok button\tokay\no\t🅿️\tp button\tparking\no\t🆘\tsos button\thelp\no\t🆙\tup button\tmark\no\t🆚\tvs button\tversus\no\t🈁\tjapanese here button\tkatakana koko\no\t🈂️\tjapanese service charge button\tkatakana sa\no\t🈷️\tjapanese monthly amount button\tideograph u6708\no\t🈶\tjapanese not free of charge button\tideograph u6709\no\t🈯️\tjapanese reserved button\tideograph u6307\no\t🉐\tjapanese bargain button\tideograph advantage\no\t🈹\tjapanese discount button\tideograph u5272\no\t🈚️\tjapanese free of charge button\tideograph u7121\no\t🈲\tjapanese prohibited button\tideograph u7981\no\t🉑\tjapanese acceptable button\tideograph accept\no\t🈸\tjapanese application button\tideograph u7533\no\t🈴\tjapanese passing grade button\tideograph u5408\no\t🈳\tjapanese vacancy button\tideograph u7a7a\no\t㊗️\tjapanese congratulations button\tideograph\no\t㊙️\tjapanese secret button\tideograph\no\t🈺\tjapanese open for business button\tideograph u55b6\no\t🈵\tjapanese no vacancy button\tideograph u6e80\no\t🔴\tred circle\tgeometric\no\t🟠\torange circle\t\no\t🟡\tyellow circle\t\no\t🟢\tgreen circle\t\no\t🔵\tblue circle\tgeometric large\no\t🟣\tpurple circle\t\no\t🟤\tbrown circle\t\no\t⚫️\tblack circle\tgeometric\no\t⚪️\twhite circle\tgeometric\no\t🟥\tred square\tcard penalty\no\t🟧\torange square\t\no\t🟨\tyellow square\tcard penalty\no\t🟩\tgreen square\t\no\t🟦\tblue square\t\no\t🟪\tpurple square\t\no\t🟫\tbrown square\t\no\t⬛️\tblack large square\tgeometric\no\t⬜️\twhite large square\tgeometric\no\t◼️\tblack medium square\tgeometric\no\t◻️\twhite medium square\tgeometric\no\t◾️\tblack medium small square\tgeometric\no\t◽️\twhite medium small square\tgeometric\no\t▪️\tblack small square\tgeometric\no\t▫️\twhite small square\tgeometric\no\t🔶\tlarge orange diamond\tgeometric\no\t🔷\tlarge blue diamond\tgeometric\no\t🔸\tsmall orange diamond\tgeometric\no\t🔹\tsmall blue diamond\tgeometric\no\t🔺\tred triangle pointed up\tgeometric small\no\t🔻\tred triangle pointed down\tgeometric small\no\t💠\tdiamond with a dot\tcomic geometric shape inside\no\t🔘\tradio button\tgeometric\no\t🔳\twhite square button\tgeometric outlined\no\t🔲\tblack square button\tgeometric\ng\t🏁\tchequered flag\tcheckered finish flags game race racing sport win\ng\t🚩\ttriangular flag\tconstruction golf post on\ng\t🎌\tcrossed flags\tcelebration cross japanese\ng\t🏴\tblack flag\twaving\ng\t🏳️\twhite flag\twaving\ng\t🏳️‍🌈\trainbow flag\tbisexual gay genderqueer glbt glbtq lesbian lgbt lgbtq lgbtqia pride queer trans transgender\ng\t🏳️‍⚧️\ttransgender flag\tblue light pink white\ng\t🏴‍☠️\tpirate flag\tjolly plunder roger treasure\ng\t🇦🇨\tflag ascension island\tac\ng\t🇦🇩\tflag andorra\tad\ng\t🇦🇪\tflag united arab emirates\tae\ng\t🇦🇫\tflag afghanistan\taf\ng\t🇦🇬\tflag antigua barbuda\tag\ng\t🇦🇮\tflag anguilla\tai\ng\t🇦🇱\tflag albania\tal\ng\t🇦🇲\tflag armenia\tam\ng\t🇦🇴\tflag angola\tao\ng\t🇦🇶\tflag antarctica\taq\ng\t🇦🇷\tflag argentina\tar\ng\t🇦🇸\tflag american samoa\tas\ng\t🇦🇹\tflag austria\tat\ng\t🇦🇺\tflag australia\tau\ng\t🇦🇼\tflag aruba\taw\ng\t🇦🇽\tflag land islands\tax aland\ng\t🇦🇿\tflag azerbaijan\taz\ng\t🇧🇦\tflag bosnia herzegovina\tba\ng\t🇧🇧\tflag barbados\tbb\ng\t🇧🇩\tflag bangladesh\tbd\ng\t🇧🇪\tflag belgium\tbe\ng\t🇧🇫\tflag burkina faso\tbf\ng\t🇧🇬\tflag bulgaria\tbg\ng\t🇧🇭\tflag bahrain\tbh\ng\t🇧🇮\tflag burundi\tbi\ng\t🇧🇯\tflag benin\tbj\ng\t🇧🇱\tflag st barth lemy\tbl barthelemy\ng\t🇧🇲\tflag bermuda\tbm\ng\t🇧🇳\tflag brunei\tbn\ng\t🇧🇴\tflag bolivia\tbo\ng\t🇧🇶\tflag caribbean netherlands\tbq\ng\t🇧🇷\tflag brazil\tbr\ng\t🇧🇸\tflag bahamas\tbs\ng\t🇧🇹\tflag bhutan\tbt\ng\t🇧🇻\tflag bouvet island\tbv\ng\t🇧🇼\tflag botswana\tbw\ng\t🇧🇾\tflag belarus\tby\ng\t🇧🇿\tflag belize\tbz\ng\t🇨🇦\tflag canada\tca\ng\t🇨🇨\tflag cocos keeling islands\tcc\ng\t🇨🇩\tflag congo kinshasa\tcd\ng\t🇨🇫\tflag central african republic\tcf\ng\t🇨🇬\tflag congo brazzaville\tcg\ng\t🇨🇭\tflag switzerland\tch\ng\t🇨🇮\tflag c te d ivoire\tci cote divoire\ng\t🇨🇰\tflag cook islands\tck\ng\t🇨🇱\tflag chile\tcl\ng\t🇨🇲\tflag cameroon\tcm\ng\t🇨🇳\tflag china\tcn\ng\t🇨🇴\tflag colombia\tco\ng\t🇨🇵\tflag clipperton island\tcp\ng\t🇨🇷\tflag costa rica\tcr\ng\t🇨🇺\tflag cuba\tcu\ng\t🇨🇻\tflag cape verde\tcv\ng\t🇨🇼\tflag cura ao\tcw curacao\ng\t🇨🇽\tflag christmas island\tcx\ng\t🇨🇾\tflag cyprus\tcy\ng\t🇨🇿\tflag czechia\tcz czech republic\ng\t🇩🇪\tflag germany\tde\ng\t🇩🇬\tflag diego garcia\tdg\ng\t🇩🇯\tflag djibouti\tdj\ng\t🇩🇰\tflag denmark\tdk\ng\t🇩🇲\tflag dominica\tdm\ng\t🇩🇴\tflag dominican republic\tdo\ng\t🇩🇿\tflag algeria\tdz\ng\t🇪🇦\tflag ceuta melilla\tea\ng\t🇪🇨\tflag ecuador\tec\ng\t🇪🇪\tflag estonia\tee\ng\t🇪🇬\tflag egypt\teg\ng\t🇪🇭\tflag western sahara\teh\ng\t🇪🇷\tflag eritrea\ter\ng\t🇪🇸\tflag spain\tes\ng\t🇪🇹\tflag ethiopia\tet\ng\t🇪🇺\tflag european union\teu\ng\t🇫🇮\tflag finland\tfi\ng\t🇫🇯\tflag fiji\tfj\ng\t🇫🇰\tflag falkland islands\tfk\ng\t🇫🇲\tflag micronesia\tfm\ng\t🇫🇴\tflag faroe islands\tfo\ng\t🇫🇷\tflag france\tfr\ng\t🇬🇦\tflag gabon\tga\ng\t🇬🇧\tflag united kingdom\tgb uk\ng\t🇬🇩\tflag grenada\tgd\ng\t🇬🇪\tflag georgia\tge\ng\t🇬🇫\tflag french guiana\tgf\ng\t🇬🇬\tflag guernsey\tgg\ng\t🇬🇭\tflag ghana\tgh\ng\t🇬🇮\tflag gibraltar\tgi\ng\t🇬🇱\tflag greenland\tgl\ng\t🇬🇲\tflag gambia\tgm\ng\t🇬🇳\tflag guinea\tgn\ng\t🇬🇵\tflag guadeloupe\tgp\ng\t🇬🇶\tflag equatorial guinea\tgq\ng\t🇬🇷\tflag greece\tgr\ng\t🇬🇸\tflag south georgia south sandwich islands\tgs\ng\t🇬🇹\tflag guatemala\tgt\ng\t🇬🇺\tflag guam\tgu\ng\t🇬🇼\tflag guinea bissau\tgw\ng\t🇬🇾\tflag guyana\tgy\ng\t🇭🇰\tflag hong kong sar china\thk\ng\t🇭🇲\tflag heard mcdonald islands\thm\ng\t🇭🇳\tflag honduras\thn\ng\t🇭🇷\tflag croatia\thr\ng\t🇭🇹\tflag haiti\tht\ng\t🇭🇺\tflag hungary\thu\ng\t🇮🇨\tflag canary islands\tic\ng\t🇮🇩\tflag indonesia\tid\ng\t🇮🇪\tflag ireland\tie\ng\t🇮🇱\tflag israel\til\ng\t🇮🇲\tflag isle of man\tim\ng\t🇮🇳\tflag india\tin\ng\t🇮🇴\tflag british indian ocean territory\tio\ng\t🇮🇶\tflag iraq\tiq\ng\t🇮🇷\tflag iran\tir\ng\t🇮🇸\tflag iceland\tis\ng\t🇮🇹\tflag italy\tit\ng\t🇯🇪\tflag jersey\tje\ng\t🇯🇲\tflag jamaica\tjm\ng\t🇯🇴\tflag jordan\tjo\ng\t🇯🇵\tflag japan\tjp\ng\t🇰🇪\tflag kenya\tke\ng\t🇰🇬\tflag kyrgyzstan\tkg\ng\t🇰🇭\tflag cambodia\tkh\ng\t🇰🇮\tflag kiribati\tki\ng\t🇰🇲\tflag comoros\tkm\ng\t🇰🇳\tflag st kitts nevis\tkn\ng\t🇰🇵\tflag north korea\tkp\ng\t🇰🇷\tflag south korea\tkr\ng\t🇰🇼\tflag kuwait\tkw\ng\t🇰🇾\tflag cayman islands\tky\ng\t🇰🇿\tflag kazakhstan\tkz\ng\t🇱🇦\tflag laos\tla\ng\t🇱🇧\tflag lebanon\tlb\ng\t🇱🇨\tflag st lucia\tlc\ng\t🇱🇮\tflag liechtenstein\tli\ng\t🇱🇰\tflag sri lanka\tlk\ng\t🇱🇷\tflag liberia\tlr\ng\t🇱🇸\tflag lesotho\tls\ng\t🇱🇹\tflag lithuania\tlt\ng\t🇱🇺\tflag luxembourg\tlu\ng\t🇱🇻\tflag latvia\tlv\ng\t🇱🇾\tflag libya\tly\ng\t🇲🇦\tflag morocco\tma\ng\t🇲🇨\tflag monaco\tmc\ng\t🇲🇩\tflag moldova\tmd\ng\t🇲🇪\tflag montenegro\tme\ng\t🇲🇫\tflag st martin\tmf\ng\t🇲🇬\tflag madagascar\tmg\ng\t🇲🇭\tflag marshall islands\tmh\ng\t🇲🇰\tflag north macedonia\tmk\ng\t🇲🇱\tflag mali\tml\ng\t🇲🇲\tflag myanmar burma\tmm\ng\t🇲🇳\tflag mongolia\tmn\ng\t🇲🇴\tflag macao sar china\tmo macau\ng\t🇲🇵\tflag northern mariana islands\tmp\ng\t🇲🇶\tflag martinique\tmq\ng\t🇲🇷\tflag mauritania\tmr\ng\t🇲🇸\tflag montserrat\tms\ng\t🇲🇹\tflag malta\tmt\ng\t🇲🇺\tflag mauritius\tmu\ng\t🇲🇻\tflag maldives\tmv\ng\t🇲🇼\tflag malawi\tmw\ng\t🇲🇽\tflag mexico\tmx\ng\t🇲🇾\tflag malaysia\tmy\ng\t🇲🇿\tflag mozambique\tmz\ng\t🇳🇦\tflag namibia\tna\ng\t🇳🇨\tflag new caledonia\tnc\ng\t🇳🇪\tflag niger\tne\ng\t🇳🇫\tflag norfolk island\tnf\ng\t🇳🇬\tflag nigeria\tng\ng\t🇳🇮\tflag nicaragua\tni\ng\t🇳🇱\tflag netherlands\tnl\ng\t🇳🇴\tflag norway\tno\ng\t🇳🇵\tflag nepal\tnp\ng\t🇳🇷\tflag nauru\tnr\ng\t🇳🇺\tflag niue\tnu\ng\t🇳🇿\tflag new zealand\tnz\ng\t🇴🇲\tflag oman\tom\ng\t🇵🇦\tflag panama\tpa\ng\t🇵🇪\tflag peru\tpe\ng\t🇵🇫\tflag french polynesia\tpf\ng\t🇵🇬\tflag papua new guinea\tpg\ng\t🇵🇭\tflag philippines\tph\ng\t🇵🇰\tflag pakistan\tpk\ng\t🇵🇱\tflag poland\tpl\ng\t🇵🇲\tflag st pierre miquelon\tpm\ng\t🇵🇳\tflag pitcairn islands\tpn\ng\t🇵🇷\tflag puerto rico\tpr\ng\t🇵🇸\tflag palestinian territories\tps\ng\t🇵🇹\tflag portugal\tpt\ng\t🇵🇼\tflag palau\tpw\ng\t🇵🇾\tflag paraguay\tpy\ng\t🇶🇦\tflag qatar\tqa\ng\t🇷🇪\tflag r union\tre reunion\ng\t🇷🇴\tflag romania\tro\ng\t🇷🇸\tflag serbia\trs\ng\t🇷🇺\tflag russia\tru\ng\t🇷🇼\tflag rwanda\trw\ng\t🇸🇦\tflag saudi arabia\tsa\ng\t🇸🇧\tflag solomon islands\tsb\ng\t🇸🇨\tflag seychelles\tsc\ng\t🇸🇩\tflag sudan\tsd\ng\t🇸🇪\tflag sweden\tse\ng\t🇸🇬\tflag singapore\tsg\ng\t🇸🇭\tflag st helena\tsh\ng\t🇸🇮\tflag slovenia\tsi\ng\t🇸🇯\tflag svalbard jan mayen\tsj\ng\t🇸🇰\tflag slovakia\tsk\ng\t🇸🇱\tflag sierra leone\tsl\ng\t🇸🇲\tflag san marino\tsm\ng\t🇸🇳\tflag senegal\tsn\ng\t🇸🇴\tflag somalia\tso\ng\t🇸🇷\tflag suriname\tsr\ng\t🇸🇸\tflag south sudan\tss\ng\t🇸🇹\tflag s o tom pr ncipe\tst sao tome principe\ng\t🇸🇻\tflag el salvador\tsv\ng\t🇸🇽\tflag sint maarten\tsx\ng\t🇸🇾\tflag syria\tsy\ng\t🇸🇿\tflag eswatini\tsz swaziland\ng\t🇹🇦\tflag tristan da cunha\tta\ng\t🇹🇨\tflag turks caicos islands\ttc\ng\t🇹🇩\tflag chad\ttd\ng\t🇹🇫\tflag french southern territories\ttf\ng\t🇹🇬\tflag togo\ttg\ng\t🇹🇭\tflag thailand\tth\ng\t🇹🇯\tflag tajikistan\ttj\ng\t🇹🇰\tflag tokelau\ttk\ng\t🇹🇱\tflag timor leste\ttl\ng\t🇹🇲\tflag turkmenistan\ttm\ng\t🇹🇳\tflag tunisia\ttn\ng\t🇹🇴\tflag tonga\tto\ng\t🇹🇷\tflag t rkiye\ttr\ng\t🇹🇹\tflag trinidad tobago\ttt\ng\t🇹🇻\tflag tuvalu\ttv\ng\t🇹🇼\tflag taiwan\ttw\ng\t🇹🇿\tflag tanzania\ttz\ng\t🇺🇦\tflag ukraine\tua\ng\t🇺🇬\tflag uganda\tug\ng\t🇺🇲\tflag u s outlying islands\tum us\ng\t🇺🇳\tflag united nations\tun\ng\t🇺🇸\tflag united states\tus\ng\t🇺🇾\tflag uruguay\tuy\ng\t🇺🇿\tflag uzbekistan\tuz\ng\t🇻🇦\tflag vatican city\tva\ng\t🇻🇨\tflag st vincent grenadines\tvc\ng\t🇻🇪\tflag venezuela\tve\ng\t🇻🇬\tflag british virgin islands\tvg\ng\t🇻🇮\tflag u s virgin islands\tvi us\ng\t🇻🇳\tflag vietnam\tvn\ng\t🇻🇺\tflag vanuatu\tvu\ng\t🇼🇫\tflag wallis futuna\twf\ng\t🇼🇸\tflag samoa\tws\ng\t🇽🇰\tflag kosovo\txk\ng\t🇾🇪\tflag yemen\tye\ng\t🇾🇹\tflag mayotte\tyt\ng\t🇿🇦\tflag south africa\tza\ng\t🇿🇲\tflag zambia\tzm\ng\t🇿🇼\tflag zimbabwe\tzw\ng\t🏴󠁧󠁢󠁥󠁮󠁧󠁿\tflag england\tgbeng\ng\t🏴󠁧󠁢󠁳󠁣󠁴󠁿\tflag scotland\tgbsct\ng\t🏴󠁧󠁢󠁷󠁬󠁳󠁿\tflag wales\tgbwls";
+  const EMOJI_GROUP_KEYS = { p: 'faces', n: 'nature', d: 'food', o: 'objects', g: 'flags' };
+  const EMOJI_RECENTS_KEY = 'miplanet_emoji_recents_v1';
+  // Four rows of six. Using an emoji moves it to the front; the one unused for
+  // the longest drops off the end.
+  const EMOJI_RECENTS_MAX = 24;
+  const EMOJI_SUPPORT_KEY = 'miplanet_emoji_support_v1';
+
+  // Some devices can't draw the newest emojis or certain flags and would show
+  // an empty box or loose letters instead. Each emoji is drawn once on a hidden
+  // canvas and hidden from the picker if it can't be shown properly. The
+  // result is saved per browser so this only runs once.
+  const detectUnsupportedEmojis = (entries) => {
+    const cacheKey = `${navigator.userAgent}|${entries.length}`;
+    try {
+      const saved = JSON.parse(localStorage.getItem(EMOJI_SUPPORT_KEY) || 'null');
+      if (saved && saved.key === cacheKey && Array.isArray(saved.bad)) return new Set(saved.bad);
+    } catch (_) {}
+
+    const bad = new Set();
+    try {
+      const size = 32;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) return bad;
+      const fontFamily = (document.body && window.getComputedStyle(document.body).fontFamily) || 'sans-serif';
+      ctx.font = `24px ${fontFamily}, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+      ctx.textBaseline = 'top';
+      const drawSignature = (text) => {
+        ctx.clearRect(0, 0, size, size);
+        ctx.fillText(text, 2, 2);
+        const px = ctx.getImageData(0, 0, size, size).data;
+        let hash = 0;
+        for (let i = 0; i < px.length; i += 4) hash = (hash * 31 + px[i] + px[i + 1] * 3 + px[i + 2] * 7 + px[i + 3] * 11) | 0;
+        return hash;
+      };
+      const refWidth = ctx.measureText('😀').width;
+      if (!refWidth) return bad;
+
+      // Two code points nobody has a glyph for give the "missing" box. If the
+      // browser adds privacy noise to canvas reads, the two won't match and the
+      // box comparison is skipped.
+      const missingA = drawSignature('\u{10FFFD}');
+      const missingB = drawSignature('\u{10FFFC}');
+      const boxCheckUsable = missingA === missingB && missingA === drawSignature('\u{10FFFD}');
+
+      entries.forEach((entry) => {
+        const width = ctx.measureText(entry.e).width;
+        // A sequence the device can't combine (flags, couples, newer emojis)
+        // falls apart into several pieces and comes out much wider.
+        if (!width || width > refWidth * 1.6) { bad.add(entry.e); return; }
+        if (boxCheckUsable && Array.from(entry.e.replace(/\uFE0F/g, '')).length === 1 &&
+            drawSignature(entry.e) === missingA) {
+          bad.add(entry.e);
+        }
+      });
+      // If most emojis look unsupported, the check itself isn't working here.
+      if (bad.size > entries.length * 0.5) bad.clear();
+    } catch (_) {
+      bad.clear();
+    }
+    try { localStorage.setItem(EMOJI_SUPPORT_KEY, JSON.stringify({ key: cacheKey, bad: [...bad] })); } catch (_) {}
+    return bad;
+  };
+
+  // Common nicknames the official names don't include.
+  const EMOJI_NICKNAMES = {
+    '🇺🇸': 'usa us america american', '🇬🇧': 'uk britain british england',
+    '🇦🇪': 'uae emirates', '🇰🇷': 'korea korean', '🇨🇳': 'chinese', '🇳🇱': 'holland dutch',
+    '🇨🇭': 'swiss', '🇩🇪': 'german', '🇫🇷': 'french', '🇲🇽': 'mexican', '🇨🇦': 'canadian',
+    '🇯🇵': 'japanese', '🇮🇹': 'italian', '🇪🇸': 'spanish',
+    '😂': 'lmao', '🤣': 'lmao rofl', '💀': 'dead lmao', '🙏': 'thanks please pray',
+    '👍': 'like yes ok approve', '👎': 'dislike no', '🔥': 'lit hot', '💯': 'hundred perfect', '😭': 'crying sob'
+  };
+
+  const buildUnicodeEmojiCatalog = () => {
+    const entries = EMOJI_DATA.split('\n').map((line) => {
+      const [groupCode, e, label, tags] = line.split('\t');
+      const bare = e.replace(/\uFE0F/g, '');
+      const extra = `${EMOJI_KEYWORDS[e] || EMOJI_KEYWORDS[bare] || ''} ${EMOJI_NICKNAMES[e] || EMOJI_NICKNAMES[bare] || ''}`;
+      const labelWords = label.split(' ').filter(Boolean);
+      const otherWords = `${tags || ''} ${extra}`.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+      return { e, g: EMOJI_GROUP_KEYS[groupCode], label, labelWords, otherWords };
+    });
+    const unsupported = detectUnsupportedEmojis(entries);
+    const usable = entries.filter((entry) => !unsupported.has(entry.e));
+    const catalog = { all: usable, faces: [], nature: [], food: [], objects: [], flags: [], byEmoji: new Map() };
+    usable.forEach((entry) => {
+      catalog[entry.g].push(entry);
+      catalog.byEmoji.set(entry.e, entry);
+    });
+    return catalog;
+  };
+
+  let cachedEmojiCatalog = null;
+  const getEmojiCatalog = () => {
+    if (!cachedEmojiCatalog) cachedEmojiCatalog = buildUnicodeEmojiCatalog();
+    return cachedEmojiCatalog;
+  };
+
+  // Search: every word you type must match. Whole words in the emoji's name
+  // rank highest, then the start of a word, then keywords, then partial
+  // matches (so "berry" finds 🍓).
+  const scoreEmojiEntry = (entry, terms) => {
+    let total = 0;
+    for (const term of terms) {
+      if (entry.e === term) { total += 100; continue; }
+      let best = 0;
+      for (const w of entry.labelWords) {
+        if (w === term) best = Math.max(best, 40);
+        else if (w.startsWith(term)) best = Math.max(best, 25);
+        else if (term.length >= 3 && w.includes(term)) best = Math.max(best, 8);
+      }
+      for (const w of entry.otherWords) {
+        if (w === term) best = Math.max(best, 30);
+        else if (w.startsWith(term)) best = Math.max(best, 12);
+        else if (term.length >= 3 && w.includes(term)) best = Math.max(best, 5);
+      }
+      if (!best) return 0;
+      total += best;
+    }
+    // Shorter names first among equal matches ("cat" before "cat with wry smile").
+    return total - entry.labelWords.length * 0.1;
+  };
+
+  // Clicks on our emoji buttons are caught at the very top of the page and
+  // handled in one place (btn.__mpChoose), which then sends the emoji through
+  // the game itself. This guarantees exactly one send per click, never zero
+  // and never two.
+  if (!window.__mpEmojiChoiceGuard22113) {
+    window.__mpEmojiChoiceGuard22113 = true;
+    ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click'].forEach((type) => {
+      window.addEventListener(type, (event) => {
+        const target = event.target instanceof Element ? event.target.closest('.mp-ios-face-item') : null;
+        if (!target) return;
+        event.stopImmediatePropagation();
+        // Keeps the caret in the chat box instead of moving focus to the button.
+        if (type === 'mousedown') event.preventDefault();
+        if (type === 'click') {
+          event.preventDefault();
+          if (typeof target.__mpChoose === 'function') target.__mpChoose();
+        }
+      }, true);
+    });
+  }
+
+  // Recently used emojis, remembered between visits.
+  const loadEmojiRecents = () => {
+    try {
+      const list = JSON.parse(localStorage.getItem(EMOJI_RECENTS_KEY) || '[]');
+      return Array.isArray(list)
+        ? list.filter((r) => r && typeof r.key === 'string').slice(0, EMOJI_RECENTS_MAX)
+        : [];
+    } catch (_) {
+      return [];
+    }
+  };
+  const rememberEmoji = (item) => {
+    if (!item || !item.key) return;
+    const record = { key: item.key, kind: item.kind, text: item.text || '', src: item.src || '', label: item.label || '' };
+    const list = loadEmojiRecents().filter((r) => r.key !== record.key);
+    list.unshift(record);
+    try { localStorage.setItem(EMOJI_RECENTS_KEY, JSON.stringify(list.slice(0, EMOJI_RECENTS_MAX))); } catch (_) {}
+  };
+
+  // Sends an emoji the way the game sends a typed message: put it in the chat
+  // box, press the game's own Send, then put back whatever you were typing.
+  // It shows overhead and in the chat log like any message, and never stays in
+  // the typing bar.
+  const sendEmojiThroughGame = (pickerRoot, emojiChar) => {
+    const isOutsidePicker = (el) => Boolean(el) && !el.closest('.mp-emoji-search-wrap, .mp-emoji-picker, #mp-emoji-picker, .emoji-picker, .mp-emoji-panel, .emoji-panel');
+    const scope = (pickerRoot && (pickerRoot.closest('#phone-pad-chat, #phone-chat, form, .mp-chat-form') || pickerRoot.parentElement)) || document;
+    const findIn = (root, selector) => Array.from(root.querySelectorAll(selector)).find(isOutsidePicker) || null;
+    const input =
+      findIn(scope, 'input[type="text"], input:not([type="hidden"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="search"]), textarea') ||
+      findIn(document, '#phone-pad-chat input:not([type="search"]), #phone-pad-chat textarea, #phone-chat input:not([type="search"]), #phone-chat textarea');
+    if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return false;
+
+    // Use the native value setter so frameworks that watch the field notice.
+    const setValue = (value) => {
+      const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set;
+      if (setter) setter.call(input, value); else input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+
+    const draft = input.value;
+    setValue(emojiChar);
+
+    const form = input.closest('form');
+    const btnScope = form || input.closest('#phone-pad-chat, #phone-chat, .mp-chat-form') || input.parentElement || document;
+    const sendBtn = Array.from(btnScope.querySelectorAll('button, input[type="submit"]')).find((b) => {
+      if (!isOutsidePicker(b) || b.matches('.mp-emoji-toggle')) return false;
+      const label = `${b.textContent || ''} ${b.getAttribute('aria-label') || ''} ${b.title || ''} ${b.value || ''}`.trim();
+      return b.type === 'submit' || /\bsend\b/i.test(label);
+    });
+
+    if (sendBtn) {
+      sendBtn.click();
+    } else if (form && typeof form.requestSubmit === 'function') {
+      form.requestSubmit();
+    } else {
+      ['keydown', 'keypress', 'keyup'].forEach((type) => {
+        input.dispatchEvent(new KeyboardEvent(type, { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+      });
+    }
+
+    // Once the game has cleared the box after sending, restore your draft.
+    if (draft) {
+      const restore = () => {
+        if (input.value === '') { setValue(draft); return true; }
+        return false;
+      };
+      window.setTimeout(() => { if (!restore()) window.setTimeout(restore, 250); }, 0);
+    }
+    return true;
+  };
+
+  const insertEmojiIntoChatInput = (pickerRoot, emojiChar) => {
+    const scope = (pickerRoot && (pickerRoot.closest('#phone-pad-chat, #phone-chat, form, .mp-chat-form') || pickerRoot.parentElement)) || document;
+    // The chat box, never the picker's own search field.
+    const isChatField = (el) => Boolean(el) && !el.closest('.mp-emoji-search-wrap, .mp-emoji-picker, #mp-emoji-picker, .emoji-picker, .mp-emoji-panel, .emoji-panel');
+    const pickField = (root, selector) => Array.from(root.querySelectorAll(selector)).find(isChatField) || null;
+    const input =
+      pickField(scope, 'input[type="text"], input:not([type="hidden"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="search"]), textarea') ||
+      pickField(document, '#phone-pad-chat input:not([type="search"]), #phone-pad-chat textarea, #phone-chat input:not([type="search"]), #phone-chat textarea, input[type="text"], textarea');
+
+    if (input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement) {
+      input.focus();
+      const start = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+      const end = typeof input.selectionEnd === 'number' ? input.selectionEnd : input.value.length;
+      input.value = input.value.slice(0, start) + emojiChar + input.value.slice(end);
+      const nextPos = start + emojiChar.length;
+      if (typeof input.setSelectionRange === 'function') {
+        input.setSelectionRange(nextPos, nextPos);
+      }
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      return;
+    }
+
+    const editable = scope.querySelector('[contenteditable="true"]') || document.querySelector('[contenteditable="true"]');
+    if (editable instanceof HTMLElement) {
+      editable.focus();
+      document.execCommand('insertText', false, emojiChar);
+    }
+  };
+
+  const syncDefaultEmojiTabView = (picker, isAllActive) => {
+    if (!(picker instanceof HTMLElement)) return;
+
+    const customNodes = new Set([
+      picker.querySelector('.mp-ios-faces-tab-bar'),
+      picker.querySelector('.mp-emoji-search-wrap'),
+      picker.querySelector('.mp-emoji-cat-bar'),
+      picker.querySelector('.mp-ios-faces-grid')
+    ].filter(Boolean));
+
+    Array.from(picker.children).forEach((child) => {
+      if (!(child instanceof HTMLElement) || customNodes.has(child)) return;
+
+      if (isAllActive) {
+        child.style.removeProperty('margin-left');
+        child.style.removeProperty('margin-right');
+        child.style.removeProperty('justify-content');
+        child.style.removeProperty('align-content');
+        child.style.removeProperty('text-align');
+        return;
+      }
+
+      const directText = (child.textContent || '').trim();
+      const hasEmojiButtons = child.querySelector('button, [role="button"], .emoji-item, .emoji-btn, .mp-emoji');
+      if (!hasEmojiButtons && /^emojis?$/i.test(directText)) {
+        child.style.setProperty('display', 'none', 'important');
+        return;
+      }
+
+      child.querySelectorAll('h1, h2, h3, h4, h5, h6, label, p, span, div').forEach((el) => {
+        if (!(el instanceof HTMLElement) || customNodes.has(el)) return;
+        if (el.querySelector('button, [role="button"], .emoji-item, .emoji-btn, .mp-emoji')) return;
+        const txt = (el.textContent || '').trim();
+        if (/^emojis?$/i.test(txt)) {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+
+      child.style.setProperty('margin-left', 'auto', 'important');
+      child.style.setProperty('margin-right', 'auto', 'important');
+      child.style.setProperty('justify-content', 'center', 'important');
+      child.style.setProperty('align-content', 'center', 'important');
+      child.style.setProperty('text-align', 'center', 'important');
+    });
+  };
+
+  // ---- Emoji menu placement -------------------------------------------------
+  // The emoji menu is always centered over pad chat, on screen, in the game's
+  // own vertical spot. It is placed every time it opens and on every resize
+  // (nothing cached), and the script checks where it actually landed and
+  // corrects any difference. The game may position the menu relative to pad
+  // chat rather than the screen; that difference is what used to throw it off.
+  const EMOJI_PICKER_SELECTOR = '#mp-emoji-picker, .mp-emoji-picker, .mp-emoji-panel, .emoji-picker, .emoji-panel';
+  // The menu counts as open only after you press the emoji button (and until it
+  // closes). Before that it is left exactly where and how the game keeps it,
+  // so it can't appear by itself on refresh.
+  // The game may build a brand-new menu when you open it, so the press itself
+  // is remembered briefly: a menu that appears right after your press counts
+  // as opened by you. (The mark on existing menus is set a moment later, so
+  // the close-on-outside-click check still sees how things were before the
+  // press.)
+  const EMOJI_OPEN_INTENT_MS = 1500;
+  let emojiOpenIntentAt = 0;
+  const markEmojiOpenIntent = () => {
+    emojiOpenIntentAt = Date.now();
+    recheckEmojiPlacementSoon();
+    window.setTimeout(() => {
+      document.querySelectorAll(EMOJI_PICKER_SELECTOR).forEach((picker) => {
+        if (picker.dataset.mpForceClosed !== 'true') picker.dataset.mpUserOpened = 'true';
+      });
+    }, 0);
+  };
+  const isEmojiPickerUserOpen = (picker) => {
+    if (picker.dataset.mpForceClosed === 'true') return false;
+    if (picker.dataset.mpUserOpened === 'true') return true;
+    if (Date.now() - emojiOpenIntentAt < EMOJI_OPEN_INTENT_MS) {
+      picker.dataset.mpUserOpened = 'true';
+      return true;
+    }
+    return false;
+  };
+  // Pressing the emoji button while the menu is open means "close": the menu is
+  // hidden straight away and the script won't place or show it again, so it
+  // can't flash open while the game closes it. (Every press used to count as
+  // "open".)
+  let emojiPressIsClose = false;
+  document.addEventListener('pointerdown', (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target || !event.isTrusted) return;
+    const toggle = target.closest('.mp-emoji-toggle, [id*="emoji" i][id*="toggle" i], [class*="emoji" i][class*="toggle" i], [aria-label*="emoji" i]');
+    if (!toggle || toggle.closest(EMOJI_PICKER_SELECTOR)) return;
+    const pickers = Array.from(document.querySelectorAll(EMOJI_PICKER_SELECTOR));
+    const openNow = pickers.filter((picker) =>
+      picker.dataset.mpUserOpened === 'true' && picker.dataset.mpForceClosed !== 'true' && isElementActuallyShown(picker));
+    if (openNow.length) {
+      emojiPressIsClose = true;
+      emojiOpenIntentAt = 0;
+      openNow.forEach((picker) => {
+        picker.dataset.mpForceClosed = 'true';
+        picker.dataset.mpUserOpened = 'false';
+        picker.style.setProperty('visibility', 'hidden', 'important');
+        picker.style.setProperty('pointer-events', 'none', 'important');
+      });
+      window.setTimeout(() => { emojiPressIsClose = false; }, 400);
+      return;
+    }
+    emojiPressIsClose = false;
+    markEmojiOpenIntent();
+  }, true);
+
+  const placeEmojiPicker = (picker) => {
+    if (!(picker instanceof HTMLElement) || !isEmojiPickerUserOpen(picker)) return false;
+    if (window.getComputedStyle(picker).display === 'none') return false;
+    const first = picker.getBoundingClientRect();
+    if (!first.width || !first.height) return false;
+    const width = first.width;
+    const height = first.height;
+    const padChatBox = picker.closest('#phone-pad-chat, #phone-chat') ||
+      document.getElementById('phone-pad-chat') || document.getElementById('phone-chat');
+
+    // Horizontal: centered over pad chat.
+    const anchor = padChatBox ? (padChatBox.querySelector(':scope > header') || padChatBox) : null;
+    let targetLeft = (window.innerWidth - width) / 2;
+    if (anchor) {
+      const ar = anchor.getBoundingClientRect();
+      if (ar.width > 0) targetLeft = ar.left + (ar.width - width) / 2 - 2;
+    }
+    targetLeft = Math.round(Math.max(8, Math.min(window.innerWidth - width - 8, targetLeft)));
+
+    // Vertical: the menu's bottom edge sits just above pad chat's typing bar,
+    // worked out from the menu's FINAL size. (The game used to set the height
+    // position itself, from the menu's size at the moment it opened, before
+    // this script had made it full size, so the menu grew downward off the
+    // screen.)
+    const scope = picker.closest('form, .mp-chat-form') || (padChatBox && padChatBox.querySelector('.mp-chat-form, form'));
+    const bar = scope || (padChatBox && padChatBox.querySelector('.mp-chat-input-wrap'));
+    let targetTop;
+    if (bar) {
+      const br = bar.getBoundingClientRect();
+      targetTop = (br.height ? br.top : first.top + height) - height - 6;
+    } else {
+      targetTop = first.top;
+    }
+    targetTop = Math.round(Math.max(8, Math.min(window.innerHeight - height - 8, targetTop)));
+
+    // Set, then check where it actually landed and correct the difference (the
+    // game may position the menu relative to pad chat rather than the screen).
+    let offset = picker.__mpPlaceOffset || { x: 0, y: 0 };
+    if (Math.abs(offset.x) > 4000 || Math.abs(offset.y) > 4000) offset = { x: 0, y: 0 };
+    for (let pass = 0; pass < 3; pass++) {
+      const wantLeft = `${targetLeft - offset.x}px`;
+      const wantTop = `${targetTop - offset.y}px`;
+      if (picker.style.getPropertyValue('left') !== wantLeft || picker.style.getPropertyPriority('left') !== 'important') {
+        picker.style.setProperty('left', wantLeft, 'important');
+      }
+      if (picker.style.getPropertyValue('top') !== wantTop || picker.style.getPropertyPriority('top') !== 'important') {
+        picker.style.setProperty('top', wantTop, 'important');
+      }
+      if (picker.style.getPropertyValue('bottom') !== 'auto') picker.style.setProperty('bottom', 'auto', 'important');
+      const landed = picker.getBoundingClientRect();
+      const dx = Math.round(landed.left) - targetLeft;
+      const dy = Math.round(landed.top) - targetTop;
+      if (!dx && !dy) break;
+      offset = { x: offset.x + dx, y: offset.y + dy };
+    }
+    picker.__mpPlaceOffset = offset;
+    picker.dataset.mpPlacedLeft = picker.style.getPropertyValue('left');
+    picker.dataset.mpPlacedTop = picker.style.getPropertyValue('top');
+    return true;
+  };
+
+  // Right after an open, check the placement a few more times: the game may
+  // still move the menu or finish building it a moment later.
+  const recheckEmojiPlacementSoon = () => {
+    [0, 40, 120, 250, 500, 900].forEach((delay) => {
+      window.setTimeout(() => {
+        document.querySelectorAll(EMOJI_PICKER_SELECTOR).forEach((picker) => {
+          if (isEmojiPickerUserOpen(picker)) placeEmojiPicker(picker);
+        });
+      }, delay);
+    });
+  };
+
+  const ensureIosFacesTabInPickers = () => {
+    const pickers = Array.from(document.querySelectorAll('#mp-emoji-picker, .mp-emoji-picker, .mp-emoji-panel, .emoji-picker, .emoji-panel'))
+      .filter((el) => el instanceof HTMLElement && !isExcluded(el));
+
+    // Build the emoji list only once a picker actually exists.
+    const catalog = pickers.length ? getEmojiCatalog() : null;
+    const { accent, hoverTint } = getActivePreset();
+    const emojiSurface = getSurfaceColor();
+    const emojiText = getSurfaceTextColor();
+    const emojiInner = getInnerSurfaceColor();
+    const emojiField = getFieldSurfaceColor();
+
+    pickers.forEach((picker) => {
+      if (!picker.dataset.mpKeepOpenEventsBound) {
+        const keepPickerOpenForInsideInteraction = (event) => {
+          event.stopPropagation();
+        };
+        ['pointerdown', 'mousedown', 'click', 'touchstart', 'touchend'].forEach((eventName) => {
+          picker.addEventListener(eventName, keepPickerOpenForInsideInteraction, false);
+        });
+        picker.dataset.mpKeepOpenEventsBound = 'true';
+      }
+      let tabBar = null;
+      let searchWrap = picker.querySelector('.mp-emoji-search-wrap');
+      let searchInput = searchWrap ? searchWrap.querySelector('input') : null;
+      let clearBtn = searchWrap ? searchWrap.querySelector('button') : null;
+      let catBar = picker.querySelector('.mp-emoji-cat-bar');
+      let facesGrid = picker.querySelector('.mp-ios-faces-grid');
+
+      if (picker.dataset.mpIosEmojiBuilt !== 'true') {
+        let currentCategory = 'all';
+        let currentQuery = '';
+
+        searchWrap = document.createElement('div');
+        searchWrap.className = 'mp-emoji-search-wrap';
+
+        searchInput = document.createElement('input');
+        searchInput.type = 'search';
+        searchInput.className = 'mp-emoji-search-input';
+        searchInput.placeholder = 'Search...';
+        searchInput.setAttribute('aria-label', 'Search...');
+
+        clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'mp-emoji-search-clear';
+        clearBtn.textContent = '✕';
+        clearBtn.title = 'Clear';
+
+        searchWrap.appendChild(searchInput);
+        searchWrap.appendChild(clearBtn);
+
+        catBar = document.createElement('div');
+        catBar.className = 'mp-emoji-cat-bar';
+
+        facesGrid = document.createElement('div');
+        facesGrid.className = 'mp-ios-faces-grid';
+
+        const collectLiveGameEmojis = () => {
+          const nativeChoices = Array.from(
+            picker.querySelectorAll('.mp-emoji-grid .mp-emoji-choice, .mp-emoji-grid button, .mp-emoji-choice')
+          ).filter((el) => {
+            if (!(el instanceof HTMLElement) || isExcluded(el)) return false;
+            if (el.closest('.mp-emoji-search-wrap, .mp-emoji-cat-bar, .mp-ios-faces-grid')) return false;
+            return true;
+          });
+
+          const seen = new Set();
+          const items = [];
+          nativeChoices.forEach((choiceEl, idx) => {
+            const imgEl = choiceEl.tagName === 'IMG' ? choiceEl : choiceEl.querySelector('img');
+            const src = (imgEl instanceof HTMLImageElement ? (imgEl.currentSrc || imgEl.getAttribute('src') || '') : '').trim();
+            const label = (
+              choiceEl.getAttribute('aria-label') ||
+              choiceEl.getAttribute('title') ||
+              choiceEl.getAttribute('data-emoji') ||
+              choiceEl.getAttribute('data-code') ||
+              choiceEl.getAttribute('data-name') ||
+              (imgEl instanceof HTMLImageElement ? (imgEl.getAttribute('alt') || imgEl.getAttribute('title') || '') : '') ||
+              (choiceEl.textContent || '').trim()
+            ).trim();
+            const key = src || label || `choice-${idx}`;
+            if (seen.has(key)) return;
+            seen.add(key);
+
+            const searchBlob = `${label} ${src} ${choiceEl.className || ''} game custom miplanet`.toLowerCase();
+            items.push({
+              kind: 'game',
+              key,
+              label: label || `Game Emoji ${idx + 1}`,
+              src,
+              text: src ? '' : (choiceEl.textContent || '').trim(),
+              sourceEl: choiceEl,
+              searchText: searchBlob
+            });
+          });
+          return items;
+        };
+
+        const toUnicodeItem = (entry) => ({
+          kind: 'unicode',
+          key: `u:${entry.e}`,
+          label: entry.label,
+          text: entry.e,
+          src: '',
+          sourceEl: null,
+          entry
+        });
+
+        const makeSectionLabel = (text) => {
+          const label = document.createElement('div');
+          label.className = 'mp-emoji-section-label';
+          label.textContent = text;
+          label.style.cssText = 'grid-column:1/-1;padding:4px 2px 2px;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;';
+          return label;
+        };
+
+        const renderFilteredEmojis = () => {
+          const q = currentQuery.trim().toLowerCase();
+          const terms = q.split(/\s+/).filter(Boolean);
+          const gameItems = collectLiveGameEmojis();
+          picker.dataset.mpGameEmojiCount = String(gameItems.length);
+
+          const sections = [];
+          if (terms.length) {
+            const scored = [];
+            catalog.all.forEach((entry, index) => {
+              const score = scoreEmojiEntry(entry, terms);
+              if (score > 0) scored.push({ item: toUnicodeItem(entry), score, index });
+            });
+            gameItems.forEach((item, index) => {
+              if (terms.every((t) => item.searchText.includes(t))) scored.push({ item, score: 30, index: -1000 + index });
+            });
+            scored.sort((a, b) => (b.score - a.score) || (a.index - b.index));
+            sections.push({ title: null, items: scored.map((s) => s.item) });
+          } else if (currentCategory === 'game') {
+            sections.push({ title: null, items: gameItems });
+          } else if (currentCategory === 'all') {
+            const recentItems = loadEmojiRecents().map((r) => {
+              if (r.kind === 'game') return gameItems.find((g) => g.key === r.key) || null;
+              const entry = catalog.byEmoji.get(r.text);
+              return entry ? toUnicodeItem(entry) : null;
+            }).filter(Boolean);
+            if (recentItems.length) sections.push({ title: 'Recently used', items: recentItems });
+            sections.push({
+              title: recentItems.length ? 'All emojis' : null,
+              items: [...gameItems, ...catalog.all.map(toUnicodeItem)]
+            });
+          } else {
+            sections.push({ title: null, items: (catalog[currentCategory] || catalog.all).map(toUnicodeItem) });
+          }
+
+          const frag = document.createDocumentFragment();
+          const total = sections.reduce((n, s) => n + s.items.length, 0);
+          if (!total) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.textContent = 'No matches';
+            emptyMsg.style.cssText = `grid-column:1/-1;text-align:center;padding:12px 6px;font-size:11px;color:${emojiText};`;
+            frag.appendChild(emptyMsg);
+          }
+          sections.forEach((section) => {
+            if (section.title && section.items.length) frag.appendChild(makeSectionLabel(section.title));
+            section.items.forEach((entry) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'mp-ios-face-item';
+              btn.title = entry.label;
+              btn.style.cssText = `display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;font-size:18px;line-height:1.25;padding:3px;cursor:pointer;border-radius:6px;color:${emojiText};min-height:28px;`;
+
+              if (entry.src) {
+                const wrap = document.createElement('span');
+                wrap.className = 'mp-chat-emoji';
+                wrap.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;pointer-events:none;';
+                const img = document.createElement('img');
+                img.src = entry.src;
+                img.alt = entry.label;
+                img.loading = 'lazy';
+                img.style.cssText = 'width:20px;height:20px;object-fit:contain;display:block;pointer-events:none;';
+                wrap.appendChild(img);
+                btn.appendChild(wrap);
+              } else {
+                btn.textContent = entry.text;
+              }
+
+              btn.addEventListener('pointerenter', () => {
+                btn.style.backgroundColor = hoverTint;
+              });
+              btn.addEventListener('pointerleave', () => {
+                btn.style.backgroundColor = 'transparent';
+              });
+              // Runs from the page-level guard above.
+              btn.__mpChoose = () => {
+                rememberEmoji(entry);
+                if (entry.kind === 'game') {
+                  // Game emoji: press the game's own emoji button; the game sends it.
+                  const src = entry.sourceEl;
+                  if (src && src.isConnected) {
+                    const innerClickable = src.matches('button, [role="button"]')
+                      ? src
+                      : (src.querySelector('button, [role="button"]') || src);
+                    innerClickable.click();
+                  }
+                } else {
+                  // Regular emoji: delivered through the game's own Send.
+                  sendEmojiThroughGame(picker, entry.text);
+                }
+                // Close the picker as before, and refresh Recently used for next time.
+                window.setTimeout(() => {
+                  picker.dataset.mpForceClosed = 'true';
+                  delete picker.dataset.mpLockedLeft;
+                  picker.style.setProperty('display', 'none', 'important');
+                  picker.style.setProperty('visibility', 'hidden', 'important');
+                  picker.style.setProperty('pointer-events', 'none', 'important');
+                  const toggle = findEmojiToggleBtn();
+                  if (toggle) {
+                    if (toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+                    toggle.setAttribute('aria-expanded', 'false');
+                  }
+                  renderFilteredEmojis();
+                }, 0);
+              };
+              frag.appendChild(btn);
+            });
+          });
+          facesGrid.replaceChildren(frag);
+          facesGrid.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
+          facesGrid.style.gridTemplateRows = 'none';
+          facesGrid.style.gridAutoRows = 'min-content';
+          facesGrid.style.gridAutoFlow = 'row';
+          facesGrid.scrollTop = 0;
+        };
+
+        const categories = [
+          ['all', 'All'],
+          ['faces', 'Faces'],
+          ['nature', 'Nature'],
+          ['food', 'Food'],
+          ['objects', 'Objects'],
+          ['flags', 'Flags']
+        ];
+
+        const catButtons = [];
+        categories.forEach(([key, label], idx) => {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          pill.textContent = label;
+          pill.dataset.catKey = key;
+          pill.dataset.active = idx === 0 ? 'true' : 'false';
+          pill.style.cssText = `padding:2px 7px;font-size:10px;border-radius:6px;border:1px solid #000000;color:${emojiText};cursor:pointer;box-shadow:none;`;
+          pill.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            currentCategory = key;
+            catButtons.forEach((b) => {
+              b.dataset.active = b === pill ? 'true' : 'false';
+              b.style.backgroundColor = b === pill ? accent : emojiField;
+            });
+            renderFilteredEmojis();
+          });
+          catButtons.push(pill);
+          catBar.appendChild(pill);
+        });
+
+        searchInput.addEventListener('keydown', (ev) => {
+          ev.stopPropagation();
+        });
+        searchInput.addEventListener('input', (ev) => {
+          ev.stopPropagation();
+          currentQuery = searchInput.value || '';
+          renderFilteredEmojis();
+        });
+        clearBtn.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          currentQuery = '';
+          searchInput.value = '';
+          renderFilteredEmojis();
+          searchInput.focus();
+        });
+
+        const setActiveTab = () => {
+          // The picker has one permanent view; no tab bar or close control.
+          picker.dataset.mpEmojiTab = 'all';
+          const pickerLayoutProperties = ['display', 'flex-direction', 'max-height', 'overflow', 'min-height'];
+          if (!picker.dataset.mpOriginalLayout) {
+            picker.dataset.mpOriginalLayout = JSON.stringify(pickerLayoutProperties.map((property) => [
+              property,
+              picker.style.getPropertyValue(property),
+              picker.style.getPropertyPriority(property)
+            ]));
+          }
+          picker.style.setProperty('display', 'flex', 'important');
+          picker.style.setProperty('flex-direction', 'column', 'important');
+          picker.style.setProperty('max-height', 'min(420px, calc(100vh - 16px))', 'important');
+          picker.style.setProperty('max-height', 'min(420px, calc(100dvh - 16px))', 'important');
+          picker.style.setProperty('overflow', 'hidden', 'important');
+          picker.style.setProperty('min-height', '0', 'important');
+          searchWrap.style.display = 'flex';
+          catBar.style.display = 'flex';
+          facesGrid.style.display = 'grid';
+          if (facesGrid.childElementCount === 0) renderFilteredEmojis();
+          Array.from(picker.children).forEach((child) => {
+            if (child === searchWrap || child === catBar || child === facesGrid) return;
+            if (child instanceof HTMLElement) child.style.setProperty('display', 'none', 'important');
+          });
+        };
+
+        const clearPickerLayoutOverrides = () => {
+          picker.style.removeProperty('display');
+          picker.style.removeProperty('visibility');
+          picker.style.removeProperty('flex-direction');
+          picker.style.removeProperty('max-height');
+          picker.style.removeProperty('overflow');
+          picker.style.removeProperty('min-height');
+          delete picker.dataset.mpOriginalLayout;
+        };
+
+        const findEmojiToggleBtn = () => {
+          const scope = picker.closest('#phone-pad-chat, #phone-chat, .mp-chat-form, form') || document;
+          const candidates = Array.from(scope.querySelectorAll('.mp-emoji-toggle, button, [role="button"]')).filter((el) => {
+            if (!(el instanceof HTMLElement) || picker.contains(el)) return false;
+            const id = (el.id || '').toLowerCase();
+            const cls = (el.className || '').toString().toLowerCase();
+            const label = `${el.getAttribute('aria-label') || ''} ${el.title || ''}`.toLowerCase();
+            return el.classList.contains('mp-emoji-toggle') || id.includes('emoji') || cls.includes('emoji') || label.includes('emoji');
+          });
+          return candidates.find((el) => el.getAttribute('aria-expanded') === 'true') || candidates[0] || null;
+        };
+
+
+        const forceClosePickerNow = () => {
+          delete picker.dataset.mpLockedLeft;
+          picker.dataset.mpForceClosed = 'true';
+          setActiveTab();
+          clearPickerLayoutOverrides();
+          Array.from(picker.children).forEach((child) => {
+            if (child instanceof HTMLElement && child !== tabBar) {
+              child.style.removeProperty('display');
+            }
+          });
+          const toggleBtn = findEmojiToggleBtn();
+          if (toggleBtn && toggleBtn.getAttribute('aria-expanded') === 'true') {
+            toggleBtn.click();
+          }
+          picker.style.setProperty('display', 'none', 'important');
+          picker.style.setProperty('visibility', 'hidden', 'important');
+          picker.style.setProperty('pointer-events', 'none', 'important');
+        };
+
+        const unblockPickerForReopen = () => {
+          delete picker.dataset.mpLockedLeft;
+          delete picker.dataset.mpForceClosed;
+          picker.style.removeProperty('display');
+          picker.style.removeProperty('visibility');
+          picker.style.removeProperty('pointer-events');
+          clearPickerLayoutOverrides();
+        };
+
+
+        const bindCleanReopen = () => {
+          const toggleBtn = findEmojiToggleBtn();
+          if (!(toggleBtn instanceof HTMLElement) || toggleBtn.dataset.mpEmojiCleanReopenBound) return;
+          toggleBtn.dataset.mpEmojiCleanReopenBound = 'true';
+          toggleBtn.addEventListener('pointerdown', (event) => {
+            if (!event.isTrusted) return;
+            if (emojiPressIsClose) return;
+
+            markEmojiOpenIntent();
+            unblockPickerForReopen();
+
+            // Hidden until placed, so it never flashes in a wrong spot.
+            picker.style.setProperty('visibility', 'hidden', 'important');
+            picker.style.setProperty('transform', 'none', 'important');
+            picker.style.setProperty('transition', 'none', 'important');
+            picker.style.setProperty('animation', 'none', 'important');
+          }, true);
+          // Once the game has handled the click (opened or closed it), place it.
+          toggleBtn.addEventListener('click', () => {
+            window.setTimeout(ensureIosFacesTabInPickers, 0);
+            requestAnimationFrame(() => requestAnimationFrame(ensureIosFacesTabInPickers));
+          });
+        };
+        bindCleanReopen();
+
+        picker.insertBefore(searchWrap, picker.firstChild);
+        picker.insertBefore(catBar, searchWrap.nextSibling);
+        picker.appendChild(facesGrid);
+        picker.dataset.mpIosEmojiBuilt = 'true';
+
+        setActiveTab();
+      }
+
+      if (picker.dataset.mpDismissAnywhereBound !== 'true') {
+        picker.dataset.mpDismissAnywhereBound = 'true';
+        // Only a menu you opened, and that is really on screen, counts as open.
+        // (A menu the game keeps parked off-screen used to count as "open",
+        // so pressing the emoji button closed it again right after it opened.)
+        const pickerWasOpenAtPointerDown = () => {
+          const cs = getComputedStyle(picker);
+          return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.pointerEvents !== 'none' &&
+            picker.dataset.mpForceClosed !== 'true' &&
+            picker.dataset.mpUserOpened === 'true' &&
+            isElementActuallyShown(picker);
+        };
+        document.addEventListener('pointerdown', () => {
+          picker.dataset.mpWasOpenAtPointerDown = pickerWasOpenAtPointerDown() ? 'true' : 'false';
+        }, true);
+        document.addEventListener('click', (event) => {
+          if (picker.dataset.mpWasOpenAtPointerDown !== 'true') return;
+          picker.dataset.mpWasOpenAtPointerDown = 'false';
+          const target = event.target instanceof Element ? event.target : null;
+          const clickedEmoji = Boolean(target && target.closest('.mp-ios-face-item, .mp-emoji-choice'));
+          if (target && picker.contains(target) && !clickedEmoji) return;
+          window.setTimeout(() => {
+            if (picker.dataset.mpForceClosed === 'true') return;
+            picker.dataset.mpForceClosed = 'true';
+            delete picker.dataset.mpLockedLeft;
+            picker.style.setProperty('display', 'none', 'important');
+            picker.style.setProperty('visibility', 'hidden', 'important');
+            picker.style.setProperty('pointer-events', 'none', 'important');
+            const scope = picker.closest('#phone-pad-chat, #phone-chat, .mp-chat-form, form') || document;
+            const toggle = Array.from(scope.querySelectorAll('.mp-emoji-toggle, button, [role="button"]')).find((el) => {
+              if (!(el instanceof HTMLElement) || picker.contains(el)) return false;
+              const id = (el.id || '').toLowerCase();
+              const cls = (el.className || '').toString().toLowerCase();
+              const label = `${el.getAttribute('aria-label') || ''} ${el.title || ''}`.toLowerCase();
+              return el.classList.contains('mp-emoji-toggle') || id.includes('emoji') || cls.includes('emoji') || label.includes('emoji');
+            });
+            if (toggle) {
+              // Clicked somewhere other than the emoji button while the game
+              // still has the menu open: close it through the game's own button
+              // too, so the next press of the emoji button opens it again.
+              const clickedToggle = Boolean(target && toggle.contains(target));
+              if (!clickedToggle && toggle.getAttribute('aria-expanded') === 'true') toggle.click();
+              toggle.setAttribute('aria-expanded', 'false');
+            }
+          }, 0);
+        }, true);
+      }
+
+      picker.dataset.mpIosEmojiBuilt = 'true';
+      const liveGameChoicesCount = picker.querySelectorAll('.mp-emoji-grid .mp-emoji-choice, .mp-emoji-grid button, .mp-emoji-choice').length;
+      const existingGrid = picker.querySelector('.mp-ios-faces-grid');
+      if (
+        existingGrid &&
+        picker.dataset.mpEmojiTab === 'all' &&
+        String(liveGameChoicesCount) !== (picker.dataset.mpGameEmojiCount || '')
+      ) {
+        const activeTabBtn = picker.querySelector('.mp-emoji-cat-bar button[data-active="true"]');
+        if (activeTabBtn) activeTabBtn.click();
+      }
+
+      picker.querySelectorAll('.mp-emoji-heading').forEach((heading) => {
+        if (heading instanceof HTMLElement) {
+          heading.style.setProperty('display', 'none', 'important');
+        }
+      });
+      // (No longer hidden and re-shown on every pass; placement happens before
+      // the browser draws, so it still never shows in a wrong spot.)
+      const inPadChat = Boolean(picker.closest('#phone-pad-chat, #phone-chat'));
+      const maxW = inPadChat ? Math.min(290, window.innerWidth - 24) : Math.min(320, window.innerWidth - 24);
+      const maxH = inPadChat ? Math.min(260, window.innerHeight - 48) : Math.min(300, window.innerHeight - 32);
+      setStylePropIfChanged(picker, 'box-sizing', 'border-box');
+      setStylePropIfChanged(picker, 'width', `${Math.max(200, maxW)}px`);
+      setStylePropIfChanged(picker, 'max-width', `${Math.max(200, maxW)}px`);
+      setStylePropIfChanged(picker, 'height', `${Math.max(180, maxH)}px`);
+      setStylePropIfChanged(picker, 'max-height', `${Math.max(180, maxH)}px`);
+      setStylePropIfChanged(picker, 'display', 'flex');
+      setStylePropIfChanged(picker, 'flex-direction', 'column');
+      setStylePropIfChanged(picker, 'overflow', 'hidden');
+      setStylePropIfChanged(picker, 'min-height', '0');
+
+      setStylePropIfChanged(picker, 'transition', 'none');
+      setStylePropIfChanged(picker, 'animation', 'none');
+      setStylePropIfChanged(picker, 'margin-left', '0');
+      setStylePropIfChanged(picker, 'margin-right', '0');
+      setStylePropIfChanged(picker, 'transform', 'none');
+      setStylePropIfChanged(picker, 'right', 'auto');
+
+      // Placed fresh every pass; stays hidden (above) until it is in place.
+      placeEmojiPicker(picker);
+      if (picker.dataset.mpForceClosed !== 'true') {
+        setStylePropIfChanged(picker, 'visibility', 'visible');
+        // First time the emoji menu opens after login: ProxyLAB banner centered
+        // just above it.
+        if (!window.__MP_EMOJI_BANNER_SHOWN__ && isEmojiPickerUserOpen(picker)) {
+          requestAnimationFrame(() => {
+            if (isEmojiPickerUserOpen(picker) && isElementActuallyShown(picker)) {
+              showMPAuthorBanner(picker, '__MP_EMOJI_BANNER_SHOWN__');
+            }
+          });
+        }
+      }
+      const isAllActive = true;
+      picker.dataset.mpEmojiTab = 'all';
+      picker.querySelectorAll('.mp-emoji-tab-btn, #mp-ios-faces-tab, #mp-ios-faces-close, .mp-ios-faces-tab-bar').forEach((el) => el.remove());
+      syncDefaultEmojiTabView(picker, true);
+      Array.from(picker.children).forEach((child) => {
+        if (!(child instanceof HTMLElement)) return;
+        if (child === searchWrap || child === catBar || child === facesGrid) return;
+        setStylePropIfChanged(child, 'display', 'none');
+      });
+      setStylePropIfChanged(picker, 'background', emojiSurface);
+      setStylePropIfChanged(picker, 'background-color', emojiSurface);
+      setStylePropIfChanged(picker, 'color', emojiText);
+
+      if (searchWrap) {
+        searchWrap.style.color = emojiText;
+        searchWrap.style.display = isAllActive ? 'flex' : 'none';
+        searchWrap.style.alignItems = 'center';
+        searchWrap.style.gap = '6px';
+        searchWrap.style.padding = '6px 8px 6px 8px';
+        searchWrap.style.background = emojiInner;
+        searchWrap.style.borderBottom = `1px solid ${getPadLineColor()}`;
+      }
+
+      if (searchInput) {
+        if (searchInput.placeholder !== 'Search...') searchInput.placeholder = 'Search...';
+        if (searchInput.getAttribute('aria-label') !== 'Search...') searchInput.setAttribute('aria-label', 'Search...');
+        setStylePropIfChanged(searchInput, 'flex', '1');
+        setStylePropIfChanged(searchInput, 'min-width', '0');
+        setStylePropIfChanged(searchInput, 'padding', '5px 8px');
+        setStylePropIfChanged(searchInput, 'font-size', '12px');
+        setStylePropIfChanged(searchInput, 'border-radius', '6px');
+        setStylePropIfChanged(searchInput, 'border', `1px solid ${getPadLineColor()}`);
+        setStylePropIfChanged(searchInput, 'background', emojiField);
+        setStylePropIfChanged(searchInput, 'background-color', emojiField);
+        setStylePropIfChanged(searchInput, 'color', emojiText);
+        setStylePropIfChanged(searchInput, '-webkit-text-fill-color', emojiText);
+        setStylePropIfChanged(searchInput, 'caret-color', emojiText);
+        setStylePropIfChanged(searchInput, 'outline', 'none');
+        setStylePropIfChanged(searchInput, 'box-shadow', 'none');
+      }
+
+      if (clearBtn) {
+        // Only rewrite when the result would differ (a rewrite of the same
+        // text still counts as a change and wakes the observers).
+        const clearCss = `margin-left:auto;margin-right:4px;padding:3px 8px;font-size:11px;font-weight:700;line-height:1.1;border-radius:6px;border:1px solid ${getPadLineColor()};background:${emojiField};color:${emojiText};cursor:pointer;box-shadow:none;`;
+        const clearProbe = document.createElement('span').style;
+        clearProbe.cssText = clearCss;
+        if (clearBtn.style.cssText !== clearProbe.cssText) clearBtn.style.cssText = clearCss;
+      }
+
+      Array.from(picker.children).forEach((child) => {
+        if (!(child instanceof HTMLElement)) return;
+        if (child === searchWrap || child === catBar || child === facesGrid) return;
+        if (!isAllActive) {
+          child.style.removeProperty('margin-left');
+          child.style.removeProperty('margin-right');
+          child.style.removeProperty('left');
+          child.style.removeProperty('transform');
+          setStylePropIfChanged(child, 'max-width', '100%');
+          setStylePropIfChanged(child, 'box-sizing', 'border-box');
+        }
+      });
+
+      setStylePropIfChanged(picker, 'margin-left', '0');
+      setStylePropIfChanged(picker, 'margin-right', '0');
+      setStylePropIfChanged(picker, 'transform', 'none');
+
+      // Emoji buttons only need these fixed values once; there are ~1,900 of
+      // them, so re-checking every one on every pass was a big cost.
+      picker.querySelectorAll('button:not([data-mp-emoji-plain]), [role="button"]:not([data-mp-emoji-plain]), span:not([data-mp-emoji-plain]), a:not([data-mp-emoji-plain])').forEach((el) => {
+        if (!(el instanceof HTMLElement)) return;
+        if (el.classList.contains('mp-emoji-search-clear')) return;
+        if (el.closest('.mp-emoji-search-wrap, .mp-emoji-cat-bar')) return;
+        const txt = (el.textContent || '').trim();
+        if (!txt) return;
+        const isEmojiBtn = el.classList.contains('mp-ios-face-item') || Boolean(el.closest('.mp-ios-faces-grid')) || /\p{Emoji}/u.test(txt);
+        if (isEmojiBtn) {
+          setStylePropIfChanged(el, 'background', 'transparent');
+          setStylePropIfChanged(el, 'background-color', 'transparent');
+          setStylePropIfChanged(el, 'background-image', 'none');
+          setStylePropIfChanged(el, 'border', 'none');
+          setStylePropIfChanged(el, 'outline', 'none');
+          setStylePropIfChanged(el, 'box-shadow', 'none');
+          el.setAttribute('data-mp-emoji-plain', '');
+        }
+      });
+
+      if (catBar) {
+        catBar.style.color = emojiText;
+        catBar.style.display = isAllActive ? 'flex' : 'none';
+        catBar.style.flexWrap = 'wrap';
+        catBar.style.gap = '4px';
+        catBar.style.padding = '6px 8px';
+        catBar.style.background = emojiInner;
+        catBar.style.borderBottom = `1px solid ${getPadLineColor()}`;
+        catBar.querySelectorAll('button').forEach((pill) => {
+          const active = pill.dataset.active === 'true';
+          pill.style.backgroundColor = active ? accent : emojiField;
+          pill.style.color = emojiText;
+          pill.style.border = `1px solid ${getPadLineColor()}`;
+          pill.style.borderRadius = '6px';
+        });
+      }
+
+      if (facesGrid) {
+        facesGrid.style.setProperty('display', 'grid', 'important');
+        facesGrid.style.gridTemplateColumns = 'repeat(6,minmax(0,1fr))';
+        facesGrid.style.gridTemplateRows = 'none';
+        facesGrid.style.gridAutoRows = 'min-content';
+        facesGrid.style.gridAutoFlow = 'row';
+        facesGrid.style.flex = '1 1 auto';
+        facesGrid.style.minHeight = '0';
+        facesGrid.style.gap = '3px';
+        facesGrid.style.padding = '8px';
+        facesGrid.style.maxHeight = '100%';
+        facesGrid.style.height = '100%';
+        facesGrid.style.overflowY = 'auto';
+        facesGrid.style.overscrollBehavior = 'contain';
+        facesGrid.style.background = emojiInner;
+      }
+    });
+  };
+
+  // Level-up reward badge on the level card: its ring follows the theme's
+  // card color (charcoal or white), so it reads as cut out
+  // of the card. Glass cards are see-through, so the ring is white there. The
+  // number stays white on the red badge. Inline so the HUD text/border rules
+  // (black borders, charcoal text on light themes) can't override it.
+  const syncLevelBadgeRing = () => {
+    const badge = document.querySelector('#player-hud-card > .mp-nav-count');
+    if (!(badge instanceof HTMLElement)) return;
+    const ring = isGlass() ? '#FFFFFF' : getSurfaceColor();
+    setStylePropIfChanged(badge, 'border-style', 'solid');
+    setStylePropIfChanged(badge, 'border-width', '2px');
+    setStylePropIfChanged(badge, 'border-color', ring);
+    setStylePropIfChanged(badge, 'color', '#FFFFFF');
+    setStylePropIfChanged(badge, '-webkit-text-fill-color', '#FFFFFF');
+    setStylePropIfChanged(badge, 'text-shadow', 'none');
+  };
+
+  const syncLevelCardPosition = () => {
+    const randomButton = document.getElementById('random-room-button');
+    const levelCard = document.getElementById('player-hud-card');
+    if (!randomButton || !levelCard) return;
+
+    const rect = randomButton.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    // Keep the player/level card immediately to the right of Random Room.
+    const gap = 8;
+    setStylePropIfChanged(levelCard, 'position', 'fixed');
+    setStylePropIfChanged(levelCard, 'left', `${Math.round(rect.right + gap)}px`);
+    setStylePropIfChanged(levelCard, 'top', `${Math.round(rect.top)}px`);
+    setStylePropIfChanged(levelCard, 'right', 'auto');
+    setStylePropIfChanged(levelCard, 'bottom', 'auto');
+    setStylePropIfChanged(levelCard, 'margin', '0');
+    setStylePropIfChanged(levelCard, 'transform', 'none');
+    setStylePropIfChanged(levelCard, 'z-index', '1000');
+  };
+
+  // ---- Game world vs. game UI ---------------------------------------------
+  // While you walk, the game moves avatars, nameplates and bubbles every frame.
+  // Those style/class changes are not UI changes: they are recognised with a
+  // cached lookup and only trigger a pass once things have been quiet for
+  // 400 ms (so never mid-walk). Everything the script themes or watches is
+  // "UI": these elements, anything inside them, and their ancestors.
+  const UI_ROOT_SELECTOR = [
+    '#bottom-nav', '#navigation-toggle', `#${NAV_ITEM_ID}`, `#${PANEL_ID}`, `#${NAV_CONTROLS_ID}`, `#${NAV_REOPEN_BTN_ID}`,
+    '#phone-pad-chat', '#phone-chat', '#top-hud', '#currency-hud', '#player-hud-card', '#current-room-panel',
+    '#corner-tools', '#corner-tools-toggle', '#corner-tools-list', '#places-panel', '#mailbox-button',
+    '#random-room-button', '#settings-button', '#my-rooms-button', '#edit-mode-button',
+    '#edit-bar', '#edit-items', '#edit-bar-header', '#edit-bar-title', '#pad-lock-button', '#pad-remove-item',
+    '#pad-link-door', '#pad-set-spawn', '#pad-spawn-hint', '#hud-level', '#hud-player-name', '#hud-xp-fill',
+    '#inventory-panel', '#clothes-panel', '#mp-perf-launcher', '#mp-author-credit-banner', '.mp-dance-button',
+    '#mp-emoji-picker', '.mp-emoji-picker', '.mp-emoji-panel', '.emoji-picker', '.emoji-panel', '[data-mp-locked-notice]'
+  ].join(', ');
+  const HUD_TEXT_SELECTOR = '#currency-hud, #hud-level, #hud-xp-fill, #top-hud .hud-card, #player-hud-card .hud-card';
+  let uiCache = new WeakMap();
+  let uiRootAncestors = new Set();
+  let uiCacheAt = 0;
+  // Inline-style changes are watched only on UI elements (with everything
+  // inside them) and on their ancestors (the game can hide the HUD by styling
+  // a wrapper). Re-attached as the UI appears; observing a node again just
+  // updates it.
+  let uiStyleObserver = null;
+  const attachedStyleRoots = new WeakSet();
+  const attachedStyleAncestors = new WeakSet();
+  const attachUiStyleObserver = () => {
+    if (!uiStyleObserver) {
+      if (typeof handleMutations !== 'function') return;
+      uiStyleObserver = new MutationObserver(handleMutations);
+    }
+    const roots = Array.from(document.querySelectorAll(UI_ROOT_SELECTOR));
+    roots.forEach((root) => {
+      for (let n = root.parentElement; n; n = n.parentElement) {
+        if (attachedStyleAncestors.has(n) || attachedStyleRoots.has(n)) continue;
+        attachedStyleAncestors.add(n);
+        uiStyleObserver.observe(n, { attributes: true, attributeFilter: ['style'] });
+      }
+    });
+    roots.forEach((root) => {
+      if (attachedStyleRoots.has(root)) return;
+      attachedStyleRoots.add(root);
+      // (A root inside another root is covered by the outer one already.)
+      uiStyleObserver.observe(root, { attributes: true, subtree: true, attributeFilter: ['style'] });
+    });
+  };
+  const refreshUiCache = () => {
+    uiCache = new WeakMap();
+    insideUiCache = new WeakMap();
+    uiRootAncestors = new Set();
+    document.querySelectorAll(UI_ROOT_SELECTOR).forEach((root) => {
+      for (let n = root.parentElement; n && !uiRootAncestors.has(n); n = n.parentElement) uiRootAncestors.add(n);
+    });
+    uiCacheAt = performance.now();
+    if (uiStyleObserver) attachUiStyleObserver();
+  };
+  const isUiElement = (el) => {
+    let v = uiCache.get(el);
+    if (v === undefined) {
+      v = uiRootAncestors.has(el) || Boolean(el.closest(UI_ROOT_SELECTOR));
+      uiCache.set(el, v);
+    }
+    return v;
+  };
+  // Inside a UI element (not merely one of its ancestors, like <body>).
+  let insideUiCache = new WeakMap();
+  const isInsideUi = (el) => {
+    let v = insideUiCache.get(el);
+    if (v === undefined) { v = Boolean(el.closest(UI_ROOT_SELECTOR)); insideUiCache.set(el, v); }
+    return v;
+  };
+  // Game dialogs (e.g. "this pad is locked") can be shown by a style change.
+  let noticeCandidateCache = new WeakMap();
+  const isNoticeCandidate = (el) => {
+    let v = noticeCandidateCache.get(el);
+    if (v === undefined) {
+      v = el.matches(LOCKED_NOTICE_CANDIDATES_FAST);
+      noticeCandidateCache.set(el, v);
+    }
+    return v;
+  };
+
+  const applyStyle = (opts = {}) => {
+    if (isApplying) return;
+    isApplying = true;
+    lastApplyAt = performance.now();
+    try {
+      resetExcludeCache();
+      if (performance.now() - uiCacheAt > 500) { refreshUiCache(); noticeCandidateCache = new WeakMap(); }
+      markLockedPadNotices();
+      markGuardAllThrottled();
+      const firstPass = !firstPassDone;
+      resetExcludeCache();
+      if (reconcileRoomEditMode()) installNavVisibilityWatchdog();
+      pinXpBarOrange();
+      syncPadLockButton();
+      tagRateButtons();
+      tagSpeakerNamesAndBubbles();
+      applyLiveGameWhisperStyling();
+      writeStyleTag();
+      applyPadChatAndMenuOverrides();
+      applyConsecutiveWhisperGrouping();
+      ensureNavThemeItem(opts);
+      ensureIosFacesTabInPickers();
+      syncDanceButtonPosition();
+      syncLevelCardPosition();
+      syncLevelBadgeRing();
+      // The first pass builds UI before the observer is watching: tag it now.
+      if (firstPass) { firstPassDone = true; markGuardAll(); }
+    } finally {
+      isApplying = false;
+    }
+  };
+
+  if (navPosition !== 'left' && navPosition !== 'bottom') navPosition = 'left';
+  saveNavPosition();
+  applyStyle({ measureCards: true });
+
+  let rafId = null;
+  let debounceTimer = null;
+  let pendingOpts = {};
+
+  // Passes caused by page changes (fromPage) run at most every 250 ms, and
+  // never more than 1 s late while the page keeps changing. Clicks and other
+  // direct triggers keep the short delay.
+  const scheduleApply = (opts = {}, delayMs = 80, fromPage = false) => {
+    if (isApplying) return;
+    pendingOpts = {
+      measureCards: Boolean(pendingOpts.measureCards || opts.measureCards)
+    };
+
+    const now = performance.now();
+    if (!debounceTimer) { firstPendingAt = now; pendingIsQuiet = fromPage === 'quiet'; }
+    // World movement waits for 400 ms of quiet; it never delays (or hurries)
+    // a pass that a UI change or click already scheduled.
+    if (fromPage === 'quiet' && debounceTimer && !pendingIsQuiet) return;
+    if (fromPage !== 'quiet') pendingIsQuiet = false;
+    let due = now + delayMs;
+    if (fromPage === true) {
+      due = Math.max(due, lastApplyAt + 250);
+      due = Math.min(due, firstPendingAt + 1000);
+    }
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      debounceTimer = null;
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        const runOpts = pendingOpts;
+        pendingOpts = {};
+        applyStyle(runOpts);
+      });
+    }, Math.max(0, due - now));
+  };
+
+  let emojiResizeFrame = null;
+  window.addEventListener('resize', () => {
+    if (emojiResizeFrame === null) {
+      emojiResizeFrame = requestAnimationFrame(() => {
+        emojiResizeFrame = null;
+        ensureIosFacesTabInPickers();
+      });
+    }
+    cachedCardDims = { width: 69, height: 43 };
+    cachedToggleDims = { width: 0, height: 0 };
+    bottomHeightNeedsMeasure = true;
+    scheduleApply({ measureCards: true }, 100);
+  });
+
+  window.addEventListener('scroll', () => {
+    const toggleBtn = document.getElementById(TOGGLE_ID);
+    const panel = document.getElementById(PANEL_ID);
+    if (isPanelOpen && !isHudTabHidden && toggleBtn && panel) {
+      positionPanelBesideButton(toggleBtn, panel);
+    }
+    syncDanceButtonPosition();
+  }, { capture: true, passive: true });
+
+  document.addEventListener('fullscreenchange', () => {
+    bottomHeightNeedsMeasure = true;
+    scheduleApply({ measureCards: true }, 50);
+  });
+
+  const setHudTabHidden = (hidden) => {
+    if (hidden === isHudTabHidden) return;
+    isHudTabHidden = hidden;
+    if (isHudTabHidden) {
+      panelWasOpenBeforeTab = isPanelOpen;
+      isPanelOpen = false;
+    } else if (panelWasOpenBeforeTab) {
+      isPanelOpen = true;
+      panelWasOpenBeforeTab = false;
+    }
+    applyStyle({ force: true });
+  };
+
+  // Tab: the script follows what the game actually did with its own UI,
+  // instead of flipping its own copy on every press (which could end up
+  // inverted, e.g. during edit, showing the menu while the UI was hidden).
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const activeTag = document.activeElement && document.activeElement.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA' || activeTag === 'SELECT') return;
+
+    if (isGameUiHidden() === null) {
+      // The game's HUD can't be found: fall back to toggling.
+      setHudTabHidden(!isHudTabHidden);
+      return;
+    }
+    const follow = () => {
+      const hidden = isGameUiHidden();
+      if (hidden !== null) setHudTabHidden(hidden);
+    };
+    [0, 60, 180, 400, 800].forEach((delay) => window.setTimeout(follow, delay));
+  }, true);
+
+  let whisperFrameId = null;
+  const pendingWhisperBubbles = new Set();
+  const pendingPadChatLogs = new Set();
+
+  const findLiveWhisperBubble = (node) => {
+    if (!(node instanceof Element)) return null;
+    const bubble = node.matches('.mp-bubble.mp-message-stack')
+      ? node
+      : node.closest('.mp-bubble.mp-message-stack');
+    if (!bubble || isExcluded(bubble)) return null;
+
+    return Array.from(bubble.children).some((child) =>
+      child.matches('.mp-stacked-message.mp-whisper-message')
+    ) ? bubble : null;
+  };
+
+  const findPadChatLog = (node) => {
+    if (!(node instanceof Element)) return null;
+    const log = node.matches('#phone-pad-chat .mp-chat-log')
+      ? node
+      : node.closest('#phone-pad-chat .mp-chat-log');
+    return log && !isExcluded(log) ? log : null;
+  };
+
+  const scheduleWhisperFrame = () => {
+    if (whisperFrameId !== null) return;
+    whisperFrameId = requestAnimationFrame(() => {
+      whisperFrameId = null;
+
+      if (isApplying) {
+        scheduleWhisperFrame();
+        return;
+      }
+
+      const bubbles = Array.from(pendingWhisperBubbles);
+      const logs = Array.from(pendingPadChatLogs);
+      pendingWhisperBubbles.clear();
+      pendingPadChatLogs.clear();
+
+      isApplying = true;
+      try {
+        bubbles.forEach((bubble) => {
+          if (!bubble.isConnected) return;
+          applyLiveGameWhisperStyling(bubble);
+          applyConsecutiveWhisperGrouping(bubble);
+        });
+
+        logs.forEach((log) => {
+          if (log.isConnected) applyConsecutiveWhisperGrouping(null, log);
+        });
+        // New chat log rows (whispers from another pad have no overhead
+        // bubble to trigger this) get their name colors straight away.
+        if (logs.some((log) => log.isConnected)) tagSpeakerNamesAndBubbles();
+      } finally {
+        isApplying = false;
+      }
+
+      if (pendingWhisperBubbles.size || pendingPadChatLogs.size) scheduleWhisperFrame();
+    });
+  };
+
+  const queueWhisperBubble = (bubble) => {
+    if (!bubble || !bubble.isConnected) return;
+    pendingWhisperBubbles.add(bubble);
+    scheduleWhisperFrame();
+  };
+
+  const queuePadChatLog = (log) => {
+    if (!log || !log.isConnected) return;
+    pendingPadChatLogs.add(log);
+    scheduleWhisperFrame();
+  };
+
+  const handleMutations = (mutations) => {
+    if (performance.now() - uiCacheAt > 2000) refreshUiCache();
+    // Keep the exclusion marks in step with the page right away (this runs
+    // before the next paint, so excluded game UI never flashes themed).
+    for (const mutation of mutations) {
+      if (mutation.type === 'childList') {
+        let addedText = false;
+        for (const node of mutation.addedNodes) {
+          if (node instanceof Element) { markGuardIn(node); markLockedNoticesIn(node); }
+          else if (node.nodeType === 3) addedText = true;
+        }
+        if (addedText && mutation.target instanceof Element) markLockedNoticesIn(mutation.target, true);
+      } else if (mutation.type === 'attributes' && mutation.attributeName !== 'style' &&
+                 mutation.attributeName !== 'hidden' && mutation.attributeName !== 'aria-hidden') {
+        setGuardState(mutation.target);
+      }
+    }
+    if (isApplying) return;
+
+    let hasUnrelatedMutation = false;
+    let hasWorldChange = false;
+    let hasNewEmojiPicker = false;
+    let hasPickerStyleChange = false;
+		let hasNewSpeakerBubble = false;
+
+    for (const mutation of mutations) {
+      const target = mutation.target instanceof Element
+        ? mutation.target
+        : mutation.target.parentElement;
+
+      if (!target) continue;
+
+      if (mutation.type === 'childList') {
+        const changed = [...mutation.addedNodes, ...mutation.removedNodes];
+        // HUD numbers (coins, level, XP text) changing: nothing to restyle.
+        if (!changed.some((n) => n.nodeType === 1) && target.closest(HUD_TEXT_SELECTOR)) continue;
+        if (!target.closest('.mp-bubble') && !isInsideUi(target)) {
+          const elements = changed.filter((n) => n.nodeType === 1);
+          const touchesUi = elements.some((n) => n.matches(UI_ROOT_SELECTOR) || n.querySelector(UI_ROOT_SELECTOR));
+          if (!touchesUi) {
+            // Game-world DOM: overhead bubbles get their own small update;
+            // anything else (players joining, effects) waits for quiet.
+            let bubbleOnly = elements.length > 0;
+            mutation.addedNodes.forEach((n) => {
+              if (n.nodeType !== 1) return;
+              const bubbles = n.matches('.mp-bubble.mp-message-stack') ? [n] : Array.from(n.querySelectorAll('.mp-bubble.mp-message-stack'));
+              if (bubbles.length) {
+                hasNewSpeakerBubble = true;
+                bubbles.forEach((b) => { const wb = findLiveWhisperBubble(b); if (wb) queueWhisperBubble(wb); });
+              } else bubbleOnly = false;
+            });
+            mutation.removedNodes.forEach((n) => {
+              if (n.nodeType === 1 && !(n.matches('.mp-bubble') || n.querySelector('.mp-bubble'))) bubbleOnly = false;
+            });
+            if (!bubbleOnly) hasWorldChange = true;
+            continue;
+          }
+        }
+      }
+
+      // Game-world class changes (outside the UI and outside overhead
+      // bubbles): cheap path, pass only after 400 ms of quiet.
+      if (mutation.type === 'attributes' && mutation.attributeName === 'class' &&
+          !isUiElement(target) && !target.closest('.mp-bubble')) {
+        if (isNoticeCandidate(target)) markLockedNoticeEl(target);
+        hasWorldChange = true;
+        continue;
+      }
+
+      if (
+        mutation.type === 'attributes' &&
+        (mutation.attributeName === 'style' || mutation.attributeName === 'class') &&
+        target.matches('#mp-emoji-picker, .mp-emoji-picker, .mp-emoji-panel, .emoji-picker, .emoji-panel') &&
+        (
+          target.dataset.mpFirstCenterPass !== 'true' ||
+          (mutation.attributeName === 'class' && target.dataset.mpUserOpened === 'true') ||
+          (
+            // Only a menu you have open is kept in place; a closed one the game
+            // moves away is left alone (comparing it caused an endless re-run).
+            target.dataset.mpUserOpened === 'true' && target.dataset.mpForceClosed !== 'true' &&
+            target.dataset.mpPlacedLeft !== undefined &&
+            (target.style.getPropertyValue('left') !== target.dataset.mpPlacedLeft ||
+             target.style.getPropertyValue('top') !== target.dataset.mpPlacedTop)
+          )
+        )
+      ) {
+        target.dataset.mpFirstCenterPass = 'true';
+        hasPickerStyleChange = true;
+      }
+
+      // Style changes inside the emoji menu are this script's own (the menu
+      // itself is handled just above), not page changes to react to.
+      if (mutation.type === 'attributes' && mutation.attributeName === 'style' && target.closest(EMOJI_PICKER_SELECTOR)) continue;
+
+      const targetPadLog = findPadChatLog(target);
+      const inThemeUi =
+        target.id === NAV_ITEM_ID ||
+        target.id === PANEL_ID ||
+        target.id === NAV_CONTROLS_ID ||
+        target.id === NAV_REOPEN_BTN_ID ||
+        target.id === 'navigation-toggle' ||
+        target.closest(`#${NAV_CONTROLS_ID}, #${NAV_REOPEN_BTN_ID}, #navigation-toggle, #${NAV_ITEM_ID}, #${PANEL_ID}`) ||
+        (target.id === 'bottom-nav' && target.dataset?.mpIsDragging === 'true');
+
+      if (inThemeUi) continue;
+
+      if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+        const styledBubble = findLiveWhisperBubble(target);
+        if (styledBubble || targetPadLog) continue;
+      }
+
+      let handledAsWhisper = false;
+
+      if (targetPadLog) {
+        queuePadChatLog(targetPadLog);
+        handledAsWhisper = true;
+        // New chat lines get their name colors right away (not at the next
+        // full pass, which may be a while if the game keeps changing).
+        if (mutation.type === 'childList' && mutation.addedNodes.length) hasNewSpeakerBubble = true;
+      }
+
+      const targetBubble = findLiveWhisperBubble(target);
+      if (targetBubble) {
+        queueWhisperBubble(targetBubble);
+        handledAsWhisper = true;
+      }
+
+      if (mutation.type === 'childList') {
+        if (target.closest('.mp-bubble.mp-message-stack')) {
+          hasNewSpeakerBubble = true;
+        }
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return;
+			if (node.matches('.mp-bubble.mp-message-stack') || node.querySelector('.mp-bubble.mp-message-stack')) {
+				hasNewSpeakerBubble = true;
+			}
+
+          if (
+            node.matches('#mp-emoji-picker, .mp-emoji-picker, .mp-emoji-panel, .emoji-picker, .emoji-panel') ||
+            node.querySelector('#mp-emoji-picker, .mp-emoji-picker, .mp-emoji-panel, .emoji-picker, .emoji-panel')
+          ) {
+            hasNewEmojiPicker = true;
+          }
+
+          const addedPadLog = findPadChatLog(node);
+          if (addedPadLog) {
+            queuePadChatLog(addedPadLog);
+            handledAsWhisper = true;
+          } else if (targetPadLog) {
+            queuePadChatLog(targetPadLog);
+            handledAsWhisper = true;
+          }
+
+          const addedBubble = findLiveWhisperBubble(node);
+          if (addedBubble) {
+            queueWhisperBubble(addedBubble);
+            handledAsWhisper = true;
+          } else if (node.matches('.mp-stacked-message.mp-whisper-message')) {
+            const parentBubble = findLiveWhisperBubble(node.parentElement);
+            if (parentBubble) {
+              queueWhisperBubble(parentBubble);
+              handledAsWhisper = true;
+            }
+          }
+        });
+      }
+
+      if (!handledAsWhisper) hasUnrelatedMutation = true;
+    }
+
+    if (hasNewSpeakerBubble) tagSpeakerNamesAndBubbles();
+
+
+    if (hasNewEmojiPicker || hasPickerStyleChange) ensureIosFacesTabInPickers();
+    if (hasUnrelatedMutation) scheduleApply({}, 90, true);
+    else if (hasWorldChange) scheduleApply({}, 400, 'quiet');
+  };
+
+  // The page-wide observer does NOT watch inline styles: the game rewrites
+  // those on every avatar, nameplate and bubble every frame while anyone
+  // walks, and just receiving those records was a real cost. Inline styles
+  // are watched only on the UI (see attachUiStyleObserver).
+  const observer = new MutationObserver(handleMutations);
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class', 'hidden', 'aria-hidden', 'id', 'data-edit-mode', 'data-editing', 'data-type', 'data-message-type']
+  });
+  attachUiStyleObserver();
+
+  let cornerToolsStartupPoll = setInterval(() => {
+    const panel = document.getElementById('corner-tools');
+    const toggle = document.getElementById('corner-tools-toggle');
+
+    if (!panel || !toggle) return;
+
+    clearInterval(cornerToolsStartupPoll);
+    cornerToolsStartupPoll = null;
+    scheduleApply({}, 0);
+  }, 250);
+
+  window.addEventListener('resize', syncLevelCardPosition, { passive: true });
+
+  document.addEventListener('click', (e) => {
+    if (isApplying) return;
+    if (e.target && e.target.closest && e.target.closest(`#${NAV_ITEM_ID}, #${PANEL_ID}`)) return;
+    scheduleApply({}, 90);
+  }, false);
+})();
+  }
 
   /* ======================================================================
    * 2. PERFORMANCE
@@ -2952,7 +8894,59 @@
   /* ======================================================================
    * + TYPING DOTS
    * ==================================================================== */
-(function(_0x1da218,_0x4c704d){const _0x3c0840=_hxb_0x4993,_0x167d87=_0x1da218();while(!![]){try{const _0x3c4df5=parseInt(_0x3c0840(0x83))/0x1+-parseInt(_0x3c0840(0x71))/0x2+-parseInt(_0x3c0840(0x7a))/0x3+parseInt(_0x3c0840(0x7c))/0x4*(parseInt(_0x3c0840(0x74))/0x5)+-parseInt(_0x3c0840(0x86))/0x6*(parseInt(_0x3c0840(0x72))/0x7)+-parseInt(_0x3c0840(0x81))/0x8+parseInt(_0x3c0840(0x7b))/0x9;if(_0x3c4df5===_0x4c704d)break;else _0x167d87['push'](_0x167d87['shift']());}catch(_0x1bd940){_0x167d87['push'](_0x167d87['shift']());}}}(_hxb_0x43ff,0x22f12));function _hxb_0x43ff(){const _0x2802ae=['330575Pojucu','apply','31100MpQAQo','toString','constructor','search','style','OuhXf','261591OuxkEE','2677365YSCDot','120fAQlIk','removeAttribute','textContent','=\x223\x22]\x20body\x20','\x20{\x0a\x20\x20\x20\x20\x20\x20position:\x20relative\x20!important;\x0a\x20\x20\x20\x20\x20\x20display:\x20inline-flex\x20!important;\x20align-items:\x20center\x20!important;\x20justify-content:\x20flex-start\x20!important;\x0a\x20\x20\x20\x20\x20\x20box-sizing:\x20border-box\x20!important;\x20min-width:\x200\x20!important;\x20min-height:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20padding:\x207px\x2011px\x20!important;\x20margin:\x200\x20!important;\x0a\x20\x20\x20\x20\x20\x20background:\x20#242424\x20!important;\x20background-color:\x20#242424\x20!important;\x20background-image:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20border:\x201px\x20solid\x20#000000\x20!important;\x20border-radius:\x2010px\x20!important;\x0a\x20\x20\x20\x20\x20\x20box-shadow:\x20none\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20\x20\x20font:\x20400\x200.96em/1.32\x20Arial,\x20sans-serif\x20!important;\x0a\x20\x20\x20\x20\x20\x20/*\x20The\x20game\x27s\x20own\x20\x22…\x22\x20stays\x20in\x20place\x20but\x20invisible:\x20it\x20holds\x20the\x20size,\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20so\x20the\x20bubble\x20never\x20changes\x20size\x20as\x20the\x20dots\x20count\x20up.\x20*/\x0a\x20\x20\x20\x20\x20\x20color:\x20transparent\x20!important;\x20-webkit-text-fill-color:\x20transparent\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20html\x20body\x20','2186184IGhoAJ','createElement','195191SbTZUw','=\x222\x22]\x20body\x20','hasAttribute','6SLQuur','256918hvKhSa'];_hxb_0x43ff=function(){return _0x2802ae;};return _hxb_0x43ff();}const _hxb_0x2fd61c=(function(){let _0x281a76=!![];return function(_0x1e190a,_0x46e094){const _0x3b0cb4=_0x281a76?function(){const _0x263135=_hxb_0x4993;if(_0x46e094){const _0x51c6b6=_0x46e094[_0x263135(0x73)](_0x1e190a,arguments);return _0x46e094=null,_0x51c6b6;}}:function(){};return _0x281a76=![],_0x3b0cb4;};}()),_hxb_0x281ee7=_hxb_0x2fd61c(this,function(){const _0xc1d081=_hxb_0x4993,_0x5dac6a={'OuhXf':'(((.+)+)+)+$'};return _hxb_0x281ee7[_0xc1d081(0x75)]()[_0xc1d081(0x77)](_0x5dac6a[_0xc1d081(0x79)])['toString']()[_0xc1d081(0x76)](_hxb_0x281ee7)[_0xc1d081(0x77)]('(((.+)+)+)+$');});_hxb_0x281ee7();function _hxb_0x4993(_0x42fa3d,_0x4d843e){_0x42fa3d=_0x42fa3d-0x71;const _0x228612=_hxb_0x43ff();let _0x281ee7=_0x228612[_0x42fa3d];return _0x281ee7;}function partTypingDots(){const _0x26bf98=_hxb_0x4993,_0x406672={'EUvhJ':function(_0x1a1ac8,_0x4e85d4){return _0x1a1ac8%_0x4e85d4;}};if(window['__hexedTypingDots'])return;window['__hexedTypingDots']=!![];const _0x3830d5=0x190,_0x3c410='data-hx-dots',_0x568e48='.mp-overhead\x20.mp-activity-badge:is([aria-label=\x22Typing\x22],\x20[title=\x22Typing\x22])',_0x32335c=document[_0x26bf98(0x82)](_0x26bf98(0x78));_0x32335c['id']='hexed-typing-dots',_0x32335c[_0x26bf98(0x7e)]='\x0a\x20\x20\x20\x20/*\x20Same\x20as\x20the\x20overhead\x20message\x20bubbles:\x20charcoal,\x20black\x20border,\x2010px\x20corners,\x0a\x20\x20\x20\x20\x20\x20\x20and\x20the\x20same\x20text\x20size,\x20font\x20and\x20color\x20as\x20a\x20message\x20(0.96em,\x201.32\x20line).\x20*/\x0a\x20\x20\x20\x20html\x20body\x20'+_0x568e48+_0x26bf98(0x80)+_0x568e48+'::after\x20{\x0a\x20\x20\x20\x20\x20\x20content:\x20\x22.\x22\x20!important;\x20position:\x20absolute\x20!important;\x20left:\x2011px\x20!important;\x20top:\x207px\x20!important;\x0a\x20\x20\x20\x20\x20\x20font:\x20inherit\x20!important;\x20white-space:\x20pre\x20!important;\x0a\x20\x20\x20\x20\x20\x20color:\x20#E6E6E6\x20!important;\x20-webkit-text-fill-color:\x20#E6E6E6\x20!important;\x20text-shadow:\x20none\x20!important;\x0a\x20\x20\x20\x20}\x0a\x20\x20\x20\x20html['+_0x3c410+_0x26bf98(0x84)+_0x568e48+'::after\x20{\x20content:\x20\x22..\x22\x20!important;\x20}\x0a\x20\x20\x20\x20html['+_0x3c410+_0x26bf98(0x7f)+_0x568e48+'::after\x20{\x20content:\x20\x22...\x22\x20!important;\x20}\x0a\x20\x20',(document['head']||document['documentElement'])['appendChild'](_0x32335c);let _0x21a804=0x1;setInterval(()=>{const _0x411841=_0x26bf98,_0x14a891=document['documentElement'];if(!document['querySelector'](_0x568e48)){_0x21a804=0x1;if(_0x14a891[_0x411841(0x85)](_0x3c410))_0x14a891[_0x411841(0x7d)](_0x3c410);return;}_0x21a804=_0x406672['EUvhJ'](_0x21a804,0x3)+0x1,_0x14a891['setAttribute'](_0x3c410,String(_0x21a804));},_0x3830d5);}
+function partTypingDots() {
+  // Typing bubble over a player's head: same look as the chat bubbles, and the
+  // dots count up . .. ... then start again. The game labels the bubble
+  // "Typing" (title/aria-label), so the stylesheet finds it on its first frame.
+  if (window.__hexedTypingDots) return;
+  window.__hexedTypingDots = true;
+
+  const STEP_MS = 400;              // one dot every 0.4 s; a full cycle is 1.2 s
+  const ATTR = 'data-hx-dots';      // 1, 2 or 3 dots, set on <html>
+  const BADGE = '.mp-overhead .mp-activity-badge:is([aria-label="Typing"], [title="Typing"])';
+
+  const style = document.createElement('style');
+  style.id = 'hexed-typing-dots';
+  style.textContent = `
+    /* Same as the overhead message bubbles: charcoal, black border, 10px corners,
+       and the same text size, font and color as a message (0.96em, 1.32 line). */
+    html body ${BADGE} {
+      position: relative !important;
+      display: inline-flex !important; align-items: center !important; justify-content: flex-start !important;
+      box-sizing: border-box !important; min-width: 0 !important; min-height: 0 !important;
+      padding: 7px 11px !important; margin: 0 !important;
+      background: #242424 !important; background-color: #242424 !important; background-image: none !important;
+      border: 1px solid #000000 !important; border-radius: 10px !important;
+      box-shadow: none !important; text-shadow: none !important;
+      font: 400 0.96em/1.32 Arial, sans-serif !important;
+      /* The game's own "…" stays in place but invisible: it holds the size,
+         so the bubble never changes size as the dots count up. */
+      color: transparent !important; -webkit-text-fill-color: transparent !important;
+    }
+    html body ${BADGE}::after {
+      content: "." !important; position: absolute !important; left: 11px !important; top: 7px !important;
+      font: inherit !important; white-space: pre !important;
+      color: #E6E6E6 !important; -webkit-text-fill-color: #E6E6E6 !important; text-shadow: none !important;
+    }
+    html[${ATTR}="2"] body ${BADGE}::after { content: ".." !important; }
+    html[${ATTR}="3"] body ${BADGE}::after { content: "..." !important; }
+  `;
+  (document.head || document.documentElement).appendChild(style);
+
+  // One shared timer: every typing bubble on screen shows the same count.
+  // With nobody typing, the attribute is removed, so a new bubble starts at one dot.
+  let dots = 1;
+  setInterval(() => {
+    const root = document.documentElement;
+    if (!document.querySelector(BADGE)) {
+      dots = 1;
+      if (root.hasAttribute(ATTR)) root.removeAttribute(ATTR);
+      return;
+    }
+    dots = dots % 3 + 1;
+    root.setAttribute(ATTR, String(dots));
+  }, STEP_MS);
+}
 
   /* ======================================================================
    * 4. ROOM COPIER
@@ -3330,55 +9324,277 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
    * WELCOME SCREEN – shown once per version (4.0, 5.0, 6.0, 6.1 …), after the
    * game has finished loading. Can be opened any time from the script menu.
    * ==================================================================== */
-  (function(_0x4f0235,_0x512e37){const _0x4c3d66=_hxc_0x5814,_0x192204=_0x4f0235();while(!![]){try{const _0x1769b2=parseInt(_0x4c3d66(0x1fe))/0x1*(-parseInt(_0x4c3d66(0x1bc))/0x2)+parseInt(_0x4c3d66(0x1ea))/0x3*(-parseInt(_0x4c3d66(0x1fc))/0x4)+parseInt(_0x4c3d66(0x1de))/0x5+-parseInt(_0x4c3d66(0x20e))/0x6*(-parseInt(_0x4c3d66(0x1dc))/0x7)+parseInt(_0x4c3d66(0x1f4))/0x8*(parseInt(_0x4c3d66(0x1bf))/0x9)+parseInt(_0x4c3d66(0x1dd))/0xa+parseInt(_0x4c3d66(0x221))/0xb*(-parseInt(_0x4c3d66(0x1b8))/0xc);if(_0x1769b2===_0x512e37)break;else _0x192204['push'](_0x192204['shift']());}catch(_0x4856e8){_0x192204['push'](_0x192204['shift']());}}}(_hxc_0x1154,0x37457));const _hxc_0x18ebb7=(function(){let _0x1e0b70=!![];return function(_0x579b18,_0x1c2fa3){const _0x101fba=_0x1e0b70?function(){const _0x51c52e=_hxc_0x5814;if(_0x1c2fa3){const _0x27f9ed=_0x1c2fa3[_0x51c52e(0x1b9)](_0x579b18,arguments);return _0x1c2fa3=null,_0x27f9ed;}}:function(){};return _0x1e0b70=![],_0x101fba;};}()),_hxc_0x24cd33=_hxc_0x18ebb7(this,function(){const _0x479840=_hxc_0x5814,_0x5a4250={'APGVJ':_0x479840(0x20b)};return _hxc_0x24cd33['toString']()['search'](_0x5a4250[_0x479840(0x1e8)])[_0x479840(0x1da)]()['constructor'](_hxc_0x24cd33)[_0x479840(0x1ce)](_0x479840(0x20b));});_hxc_0x24cd33();function partWelcome(){const _0x5bb45a=_hxc_0x5814,_0x334c44={'Mgyah':function(_0x2782f8,_0xf25ac9){return _0x2782f8(_0xf25ac9);},'rEOTm':'.mp-loading','KQmIs':function(_0xfd91f9,_0x4d0cbd,_0xc1ac24){return _0xfd91f9(_0x4d0cbd,_0xc1ac24);},'NAggi':function(_0x2fd069,_0x1cfe68){return _0x2fd069!==_0x1cfe68;},'SqpfF':'You\x20can\x20close\x20this\x20in\x20<b>','NZOLs':_0x5bb45a(0x1c6),'gduXi':_0x5bb45a(0x1ed),'IzurV':_0x5bb45a(0x202),'RfUqm':_0x5bb45a(0x200),'mBrpi':'Paste\x20the\x20whole\x20room\x20into\x20another\x20room','GrIvr':_0x5bb45a(0x1ad),'qtrtj':_0x5bb45a(0x1c1),'QywiV':function(_0x532e14,_0x3d3453){return _0x532e14+_0x3d3453;},'TYRVq':function(_0x5eb100,_0x48a22a){return _0x5eb100+_0x48a22a;},'RSjvT':function(_0x3afd8e,_0x299be3){return _0x3afd8e+_0x299be3;},'QkeAR':'<svg\x20class=\x22lock\x22\x20viewBox=\x220\x200\x2064\x2080\x22\x20aria-hidden=\x22true\x22>','zjMrQ':_0x5bb45a(0x1ba),'zpakt':function(_0x11abc0,_0x3b45fc){return _0x11abc0+_0x3b45fc;},'Xgpni':'left:','IepDC':function(_0x49d129,_0x4a7b48){return _0x49d129+_0x4a7b48;},'AHivG':function(_0x51f007,_0x4663e2){return _0x51f007*_0x4663e2;},'dqHHs':'px;height:','ReIeK':function(_0x723da0,_0x131d2e){return _0x723da0%_0x131d2e;},'UIreH':function(_0x245e3a,_0x504d96){return _0x245e3a-_0x504d96;},'hFqLG':'ms;'},_0x42a20a=document[_0x5bb45a(0x206)]['dataset'][_0x5bb45a(0x1d9)]||_0x5bb45a(0x223),_0x23d032=_0x5bb45a(0x1f2)+_0x42a20a,_0x373d7f=0x1e;try{GM_registerMenuCommand(_0x5bb45a(0x20d),()=>_0x4c34b0());}catch(_0x33cbf1){}let _0x2223ab=!![];try{_0x2223ab=!!localStorage[_0x5bb45a(0x1e6)](_0x23d032);}catch(_0x51b33c){}if(!_0x2223ab)_0xc30438(()=>_0x4c34b0());function _0xc30438(_0x3f8da){const _0x153b56=_0x148d52=>{const _0x208494=_hxc_0x5814,_0x7966ba=document[_0x208494(0x1d1)](_0x148d52);return!!_0x7966ba&&!_0x7966ba[_0x208494(0x1d0)]&&_0x334c44['Mgyah'](getComputedStyle,_0x7966ba)['display']!==_0x208494(0x201)&&_0x7966ba['getClientRects']()[_0x208494(0x21f)]>0x0;};let _0x45ee70=0x0;const _0x336519=setInterval(()=>{const _0xb21dd2=_hxc_0x5814,_0x3a9d04=document['querySelector'](_0xb21dd2(0x1e4))&&!_0x153b56(_0x334c44[_0xb21dd2(0x1f9)])&&!_0x153b56(_0xb21dd2(0x1f1))&&!_0x153b56(_0xb21dd2(0x1b3));_0x45ee70=_0x3a9d04?_0x45ee70+0x1:0x0,_0x45ee70>=0x3&&(clearInterval(_0x336519),_0x334c44['KQmIs'](setTimeout,_0x3f8da,0x258));},0x1f4);}function _0x4c34b0(){const _0x54ef6f=_0x5bb45a,_0x2853ab={'CzCqQ':_0x54ef6f(0x218),'aMJlj':_0x54ef6f(0x1d7),'GUbVU':function(_0x5b73a3,_0x2c13a5){return _0x5b73a3(_0x2c13a5);},'uomwN':_0x334c44[_0x54ef6f(0x1ee)],'yiDcH':function(_0x274b7e){return _0x274b7e();}};if(document['getElementById'](_0x54ef6f(0x1ca)))return;const _0x2e4bbf=[[_0x54ef6f(0x1d2),[_0x54ef6f(0x216),'Theme\x20colors:\x20Orange,\x20Red,\x20Blue,\x20Green,\x20Purple,\x20Pink,\x20Amber,\x20Charcoal',_0x54ef6f(0x1c9),_0x334c44[_0x54ef6f(0x226)],_0x54ef6f(0x1bd)]],['Performance',[_0x334c44[_0x54ef6f(0x1be)],'Turn\x20off\x20Shadows','Turn\x20off\x20Shines\x20/\x20Sparkles','Pause\x20Object\x20Animations',_0x54ef6f(0x1f7),'Live\x20FPS,\x20frame\x20time\x20and\x20stutter\x20counter']],[_0x334c44[_0x54ef6f(0x1c4)],[_0x334c44[_0x54ef6f(0x1cb)],_0x54ef6f(0x1ec),_0x54ef6f(0x1d4),_0x54ef6f(0x20f)]],[_0x54ef6f(0x1d5),[_0x54ef6f(0x1b5),_0x334c44[_0x54ef6f(0x1f6)]]],['Emojis',['Emoji\x20picker\x20in\x20chat\x20with\x20search','The\x20full\x20official\x20emoji\x20list',_0x54ef6f(0x1ff),_0x54ef6f(0x209),_0x334c44['GrIvr']]]],_0x2514d1=document[_0x54ef6f(0x1b7)]('div');_0x2514d1['id']='hexed-welcome-host',_0x2514d1[_0x54ef6f(0x1cf)]['cssText']=_0x334c44[_0x54ef6f(0x1e1)];const _0xc5f832=_0x2514d1[_0x54ef6f(0x1ef)]({'mode':_0x54ef6f(0x1d8)}),_0x3943ef=_0x334c44['QywiV'](_0x334c44[_0x54ef6f(0x207)](_0x334c44['RSjvT'](_0x334c44['RSjvT'](_0x334c44['QywiV'](_0x2e4bbf[_0x54ef6f(0x1b4)](([_0x16fc26,_0x2d68db])=>'<section><h3>'+_0x16fc26+_0x54ef6f(0x1b6)+_0x2d68db['map'](_0x156de8=>_0x54ef6f(0x1e0)+_0x156de8['replace'](/&/g,_0x54ef6f(0x1f0))['replace'](/</g,'&lt;')+_0x54ef6f(0x1c0))['join']('')+'</ul></section>')['join']('')+'<section\x20class=\x22locked\x22\x20aria-label=\x22Plugins\x22><h3>Plugins</h3>',_0x334c44['QkeAR'])+'<defs>'+_0x54ef6f(0x224)+'<stop\x20offset=\x220\x22\x20stop-color=\x22#3b3e43\x22/><stop\x20offset=\x22.45\x22\x20stop-color=\x22#8a8f96\x22/><stop\x20offset=\x221\x22\x20stop-color=\x22#34373c\x22/>'+_0x54ef6f(0x1ba)+_0x54ef6f(0x1df)+_0x54ef6f(0x204),_0x334c44['zjMrQ'])+'</defs>','<path\x20d=\x22M16\x2036V24a16\x2016\x200\x200\x201\x2032\x200v12\x22\x20fill=\x22none\x22\x20stroke=\x22url(#hxShackle)\x22\x20stroke-width=\x227\x22\x20stroke-linecap=\x22round\x22/>')+'<rect\x20x=\x226\x22\x20y=\x2234\x22\x20width=\x2252\x22\x20height=\x2242\x22\x20rx=\x228\x22\x20fill=\x22url(#hxBody)\x22\x20stroke=\x22#1b1c1f\x22\x20stroke-width=\x222\x22/>'+'<rect\x20x=\x229\x22\x20y=\x2237\x22\x20width=\x2246\x22\x20height=\x225\x22\x20rx=\x222.5\x22\x20fill=\x22#ffffff\x22\x20opacity=\x22.12\x22/>',_0x54ef6f(0x211))+_0x54ef6f(0x208),_0x54ef6f(0x1b0));_0xc5f832['innerHTML']='\x0a\x20\x20\x20\x20\x20\x20<style>\x0a\x20\x20\x20\x20\x20\x20\x20\x20:host\x20{\x20all:\x20initial;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20*\x20{\x20box-sizing:\x20border-box;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.backdrop\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20position:\x20fixed;\x20inset:\x200;\x20display:\x20flex;\x20align-items:\x20center;\x20justify-content:\x20center;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20background:\x20rgba(0,0,0,0.72);\x20backdrop-filter:\x20blur(3px);\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20font-family:\x20system-ui,\x20-apple-system,\x20\x22Segoe\x20UI\x22,\x20Roboto,\x20sans-serif;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20animation:\x20fade\x20300ms\x20ease\x20both;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.win\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20position:\x20relative;\x20width:\x20min(1010px,\x2095vw);\x20max-height:\x2094vh;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20display:\x20flex;\x20flex-direction:\x20column;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20background:\x20#242424;\x20color:\x20#e8e8e8;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20border:\x202px\x20solid\x20#000;\x20border-radius:\x2016px;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x200\x200\x200\x201px\x20#3a3a3a\x20inset,\x200\x2024px\x2070px\x20rgba(0,0,0,0.65);\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20animation:\x20pop\x20450ms\x20cubic-bezier(.2,1.4,.4,1)\x20both;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20overflow:\x20hidden;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.close\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20position:\x20absolute;\x20top:\x2012px;\x20right:\x2012px;\x20z-index:\x202;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20min-width:\x2038px;\x20height:\x2038px;\x20padding:\x200\x2010px;\x20border-radius:\x2019px;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20border:\x202px\x20solid\x20#000;\x20background:\x20#1a1a1a;\x20color:\x20#888;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20font:\x20600\x2014px/1\x20inherit;\x20font-family:\x20inherit;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20display:\x20flex;\x20align-items:\x20center;\x20justify-content:\x20center;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20cursor:\x20not-allowed;\x20user-select:\x20none;\x0a\x20\x20\x20\x20\x20\x20\x20\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.close.ready\x20{\x20color:\x20#fff;\x20background:\x20#F07818;\x20cursor:\x20pointer;\x20font-size:\x2018px;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.close.ready:hover\x20{\x20filter:\x20brightness(1.12);\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.top\x20{\x20padding:\x2018px\x2028px\x2012px;\x20text-align:\x20center;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20The\x20logo:\x20the\x20word\x20\x22Hexed\x22\x20fades\x20in\x20out\x20of\x20a\x20blur,\x20and\x20voodoo\x20dust\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20keeps\x20drifting\x20up\x20off\x20it\x20until\x20the\x20window\x20is\x20closed.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20.logo\x20{\x20position:\x20relative;\x20height:\x2092px;\x20margin:\x200\x20auto;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20display:\x20flex;\x20align-items:\x20center;\x20justify-content:\x20center;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.word\x20{\x20position:\x20relative;\x20margin:\x200;\x20z-index:\x201;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20font-family:\x20\x22Cinzel\x22,\x20\x22Trajan\x20Pro\x22,\x20\x22Palatino\x20Linotype\x22,\x20Palatino,\x20\x22Book\x20Antiqua\x22,\x20Georgia,\x20serif;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20font-size:\x2064px;\x20font-weight:\x20700;\x20line-height:\x201;\x20letter-spacing:\x204px;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20background:\x20linear-gradient(100deg,\x20#b98cff\x200%,\x20#e9dcff\x2038%,\x20#ffffff\x2050%,\x20#e9dcff\x2062%,\x20#9a6cf0\x20100%);\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20background-size:\x20250%\x20100%;\x20background-position:\x20100%\x200;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20-webkit-background-clip:\x20text;\x20background-clip:\x20text;\x20color:\x20transparent;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20filter:\x20drop-shadow(0\x200\x2018px\x20rgba(139,92,246,.45));\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20animation:\x20conjure\x201400ms\x20cubic-bezier(.16,1,.3,1)\x20both,\x20sweep\x201600ms\x20900ms\x20ease-in-out\x20both;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.dust\x20{\x20position:\x20absolute;\x20inset:\x200;\x20pointer-events:\x20none;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.dust\x20i\x20{\x20position:\x20absolute;\x20bottom:\x2030%;\x20border-radius:\x2050%;\x20opacity:\x200;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20background:\x20radial-gradient(circle,\x20#fff\x200%,\x20var(--c)\x2045%,\x20transparent\x2072%);\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20box-shadow:\x200\x200\x206px\x20var(--c);\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20animation:\x20drift\x20var(--t)\x20var(--d)\x20cubic-bezier(.25,.6,.35,1)\x20infinite\x20both;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.brought\x20{\x20margin:\x202px\x200\x202px;\x20font-size:\x2013px;\x20letter-spacing:\x203px;\x20text-transform:\x20uppercase;\x20color:\x20#9a9a9a;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20animation:\x20rise\x20600ms\x20350ms\x20ease\x20both;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.brand\x20{\x20margin:\x200;\x20font-size:\x2034px;\x20font-weight:\x20900;\x20letter-spacing:\x201px;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20background:\x20linear-gradient(90deg,\x20#F07818,\x20#E07AA5,\x20#8B5CF6,\x20#6AA8E8,\x20#F07818);\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20background-size:\x20200%\x20auto;\x20-webkit-background-clip:\x20text;\x20background-clip:\x20text;\x20color:\x20transparent;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20animation:\x20rise\x20600ms\x20500ms\x20ease\x20both,\x20shimmer\x204s\x20linear\x20infinite;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.greet\x20{\x20margin:\x2010px\x200\x200;\x20font-size:\x2018px;\x20font-weight:\x20700;\x20color:\x20#fff;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.once\x20{\x20margin:\x202px\x200\x200;\x20font-size:\x2013px;\x20color:\x20#a8a8a8;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.list\x20{\x20overflow-y:\x20auto;\x20padding:\x204px\x2028px\x208px;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20/*\x20Every\x20card\x20is\x20the\x20same\x20size:\x20equal\x20columns,\x20and\x20every\x20row\x20as\x20tall\x20as\x20the\x20tallest\x20card.\x20*/\x0a\x20\x20\x20\x20\x20\x20\x20\x20.grid\x20{\x20display:\x20grid;\x20grid-template-columns:\x20repeat(3,\x20minmax(0,\x201fr));\x20grid-auto-rows:\x201fr;\x20gap:\x2010px;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@media\x20(max-width:\x20760px)\x20{\x20.grid\x20{\x20grid-template-columns:\x20repeat(2,\x20minmax(0,\x201fr));\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@media\x20(max-width:\x20480px)\x20{\x20.grid\x20{\x20grid-template-columns:\x20minmax(0,\x201fr);\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20section\x20{\x20background:\x20#1c1c1c;\x20border:\x201px\x20solid\x20#000;\x20border-radius:\x2010px;\x20padding:\x2010px\x2014px;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20h3\x20{\x20margin:\x200\x200\x206px;\x20font-size:\x2014px;\x20color:\x20#F07818;\x20letter-spacing:\x20.5px;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20section.locked\x20{\x20display:\x20flex;\x20flex-direction:\x20column;\x20align-items:\x20center;\x20justify-content:\x20center;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20gap:\x208px;\x20min-height:\x20120px;\x20background:\x20#1a1a1b;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20section.locked\x20h3\x20{\x20margin:\x200;\x20color:\x20#7d8187;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.lock\x20{\x20width:\x2046px;\x20height:\x2058px;\x20filter:\x20drop-shadow(0\x203px\x206px\x20rgba(0,0,0,.6));\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20ul\x20{\x20margin:\x200;\x20padding-left:\x2018px;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20li\x20{\x20font-size:\x2012.5px;\x20line-height:\x201.4;\x20color:\x20#d6d6d6;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.foot\x20{\x20padding:\x2010px\x2028px\x2014px;\x20text-align:\x20center;\x20font-size:\x2013px;\x20color:\x20#9a9a9a;\x20border-top:\x201px\x20solid\x20#000;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.foot\x20b\x20{\x20color:\x20#fff;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.disclaimer\x20{\x20margin:\x2010px\x200\x200;\x20font-size:\x2011px;\x20line-height:\x201.5;\x20color:\x20#7d8187;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.disclaimer\x20span\x20{\x20display:\x20block;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.bar\x20{\x20height:\x204px;\x20margin-top:\x208px;\x20border-radius:\x202px;\x20background:\x20#1a1a1a;\x20overflow:\x20hidden;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20.bar\x20i\x20{\x20display:\x20block;\x20height:\x20100%;\x20width:\x20100%;\x20background:\x20#F07818;\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20transform-origin:\x20left;\x20animation:\x20drain\x20'+_0x373d7f+'s\x20linear\x20both;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20fade\x20{\x20from\x20{\x20opacity:\x200\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20pop\x20{\x20from\x20{\x20opacity:\x200;\x20transform:\x20scale(.6)\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20rise\x20{\x20from\x20{\x20opacity:\x200;\x20transform:\x20translateY(10px)\x20scale(.9)\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20conjure\x20{\x20from\x20{\x20opacity:\x200;\x20letter-spacing:\x2022px;\x20filter:\x20blur(12px)\x20drop-shadow(0\x200\x200\x20rgba(139,92,246,0));\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20sweep\x20{\x20to\x20{\x20background-position:\x200\x200\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20drift\x20{\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x200%\x20\x20\x20{\x20opacity:\x200;\x20transform:\x20translate(0,\x200)\x20scale(.4);\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x2020%\x20\x20{\x20opacity:\x20.95;\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20100%\x20{\x20opacity:\x200;\x20transform:\x20translate(var(--x),\x20var(--y))\x20scale(1);\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20shimmer\x20{\x20to\x20{\x20background-position:\x20200%\x20center\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@keyframes\x20drain\x20{\x20to\x20{\x20transform:\x20scaleX(0)\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20\x20\x20@media\x20(prefers-reduced-motion:\x20reduce)\x20{\x20*\x20{\x20animation-duration:\x201ms\x20!important;\x20animation-iteration-count:\x201\x20!important;\x20}\x20.bar\x20i\x20{\x20animation-duration:\x20'+_0x373d7f+_0x54ef6f(0x1b1)+_0x373d7f+_0x54ef6f(0x1ae)+_0x373d7f+_0x54ef6f(0x1fd)+_0x3943ef+'</div></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22foot\x22><span\x20class=\x22msg\x22>You\x20can\x20close\x20this\x20in\x20<b>'+_0x373d7f+'</b>\x20seconds</span>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22bar\x22><i></i></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22disclaimer\x22><span>Please\x20use\x20only\x20as\x20intended,\x20responsibly\x20and\x20respectfully.</span><span>There\x20may\x20be\x20periodic\x20updates.</span></p></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20</div>';const _0x2c135c=_0xc5f832[_0x54ef6f(0x1d1)](_0x54ef6f(0x1d3)),_0x7e2995=[_0x54ef6f(0x1b2),'#8B5CF6',_0x54ef6f(0x205),_0x54ef6f(0x21e),'#f5d48a'];for(let _0x442256=0x0;_0x442256<0x2a;_0x442256++){const _0x9e54cb=document[_0x54ef6f(0x1b7)]('i'),_0x246cec=2.5+Math[_0x54ef6f(0x1f8)]()*0x4;_0x9e54cb[_0x54ef6f(0x1cf)][_0x54ef6f(0x20c)]=_0x334c44['zpakt'](_0x334c44[_0x54ef6f(0x210)](_0x334c44[_0x54ef6f(0x1f5)](_0x334c44['Xgpni'],_0x334c44['IepDC'](0xe,_0x334c44['AHivG'](Math['random'](),0x48)))+'%;'+_0x54ef6f(0x20a)+_0x246cec+_0x334c44[_0x54ef6f(0x1bb)]+_0x246cec+'px;',_0x54ef6f(0x1d6))+_0x7e2995[_0x334c44['ReIeK'](_0x442256,_0x7e2995['length'])]+';'+'--x:'+(_0x334c44['UIreH'](Math['random'](),0.5)*0x46)['toFixed'](0x1)+_0x54ef6f(0x1cc)+'--y:'+(-0x28-Math[_0x54ef6f(0x1f8)]()*0x46)['toFixed'](0x1)+_0x54ef6f(0x1cc)+_0x54ef6f(0x1e2),(0x708+Math['random']()*0x640)[_0x54ef6f(0x1c2)](0x0))+_0x54ef6f(0x220)+_0x54ef6f(0x1e5)+(0xc8+Math[_0x54ef6f(0x1f8)]()*0xa28)[_0x54ef6f(0x1c2)](0x0)+_0x334c44['hFqLG'],_0x2c135c[_0x54ef6f(0x217)](_0x9e54cb);}const _0x13383d=_0xc5f832[_0x54ef6f(0x1d1)]('.close'),_0x1d5742=_0xc5f832[_0x54ef6f(0x1d1)]('.msg');let _0x20a11a=_0x373d7f,_0x439334=![];const _0x27382c=_0x47c0d6=>{const _0x4a932e=_0x54ef6f;if(!document[_0x4a932e(0x1db)][_0x4a932e(0x1c8)](_0x2514d1))return;if(_0x439334&&_0x47c0d6['key']===_0x4a932e(0x1af)&&_0x47c0d6['type']===_0x4a932e(0x218)){_0x47c0d6[_0x4a932e(0x1fa)](),_0x562ad7();return;}_0x47c0d6[_0x4a932e(0x1ac)]();if(!_0x439334||_0x334c44[_0x4a932e(0x1e9)](_0x47c0d6[_0x4a932e(0x1eb)],_0x4a932e(0x203)))_0x47c0d6[_0x4a932e(0x1fa)]();};['keydown',_0x54ef6f(0x1d7),'keypress']['forEach'](_0x267f7a=>window[_0x54ef6f(0x1fb)](_0x267f7a,_0x27382c,!![]));function _0x562ad7(){const _0x476828=_0x54ef6f;try{localStorage['setItem'](_0x23d032,new Date()['toISOString']());}catch(_0x322064){}[_0x2853ab[_0x476828(0x215)],_0x2853ab[_0x476828(0x1f3)],_0x476828(0x225)][_0x476828(0x214)](_0x5f5568=>window[_0x476828(0x222)](_0x5f5568,_0x27382c,!![])),_0x2514d1[_0x476828(0x219)]();}const _0x1a7a4d=setInterval(()=>{const _0x13bd35=_0x54ef6f;_0x20a11a-=0x1;if(_0x20a11a>0x0){_0x13383d['textContent']=_0x2853ab[_0x13bd35(0x1c7)](String,_0x20a11a),_0x13383d[_0x13bd35(0x21a)]('aria-label','Close\x20in\x20'+_0x20a11a+_0x13bd35(0x1c3)),_0x1d5742[_0x13bd35(0x1cd)]=_0x2853ab['uomwN']+_0x20a11a+_0x13bd35(0x21b)+(_0x20a11a===0x1?'':'s');return;}clearInterval(_0x1a7a4d),_0x439334=!![],_0x13383d['disabled']=![],_0x13383d[_0x13bd35(0x212)]['add'](_0x13bd35(0x1e7)),_0x13383d[_0x13bd35(0x1e3)]='✕',_0x13383d['setAttribute'](_0x13bd35(0x21c),_0x13bd35(0x1c5)),_0x1d5742['innerHTML']='Enjoy!\x20Press\x20<b>✕</b>\x20to\x20close.',_0x13383d['focus']();},0x3e8);_0x13383d['addEventListener'](_0x54ef6f(0x21d),()=>{const _0x7b9236=_0x54ef6f;if(_0x439334)_0x2853ab[_0x7b9236(0x213)](_0x562ad7);}),document[_0x54ef6f(0x1db)][_0x54ef6f(0x217)](_0x2514d1);}}function _hxc_0x5814(_0x1e08cc,_0x281f31){_0x1e08cc=_0x1e08cc-0x1ac;const _0x25d4e0=_hxc_0x1154();let _0x24cd33=_0x25d4e0[_0x1e08cc];return _0x24cd33;}function _hxc_0x1154(){const _0x3c6ebb=['hexed_welcome_seen_','aMJlj','8aIcvVW','RSjvT','mBrpi','Hide\x20All\x20Objects','random','rEOTm','preventDefault','addEventListener','91860QTxeBM','</button>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22top\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22logo\x22><div\x20class=\x22dust\x22></div><h2\x20class=\x22word\x22>Hexed</h2></div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22brought\x22>Brought\x20to\x20you\x20by</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<h1\x20class=\x22brand\x22>PrøxyLAB</h1>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22greet\x22\x20id=\x22hx-greet\x22>Greetings...</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<p\x20class=\x22once\x22>You\x20will\x20only\x20see\x20this\x20message\x20once.</p>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22list\x22><div\x20class=\x22grid\x22>','8694IPEkkq','Tabs\x20for\x20Faces,\x20Nature,\x20Food,\x20Objects\x20and\x20Flags','Mini-games\x20in\x20a\x20floating\x20window','none','Game\x20Hub','Tab','<stop\x20offset=\x220\x22\x20stop-color=\x22#6b7077\x22/><stop\x20offset=\x22.5\x22\x20stop-color=\x22#4a4e54\x22/><stop\x20offset=\x221\x22\x20stop-color=\x22#2f3237\x22/>','#d9c6ff','documentElement','TYRVq','<path\x20d=\x22M29.5\x2055h5l1.5\x2011h-8z\x22\x20fill=\x22#1b1c1f\x22/>','Your\x2024\x20most\x20recent\x20emojis\x20up\x20front','width:','(((.+)+)+)+$','cssText','Show\x20Hexed\x20welcome\x20screen','678hnigxa','Shrink\x20it\x20to\x20a\x20mini\x20bar\x20and\x20restore\x20it','QywiV','<circle\x20cx=\x2232\x22\x20cy=\x2252\x22\x20r=\x225.5\x22\x20fill=\x22#1b1c1f\x22/>','classList','yiDcH','forEach','CzCqQ','Charcoal\x20(dark),\x20White\x20(light)\x20and\x20Glass\x20backgrounds','appendChild','keydown','remove','setAttribute','</b>\x20second','aria-label','click','#7ee0b0','length','ms;','4333571GLkCvC','removeEventListener','6.1','<linearGradient\x20id=\x22hxShackle\x22\x20x1=\x220\x22\x20y1=\x220\x22\x20x2=\x221\x22\x20y2=\x220\x22>','keypress','NZOLs','stopPropagation','Hides\x20emojis\x20your\x20device\x20can\x27t\x20show','\x20seconds\x22>','Escape','</svg></section>','s\x20!important;\x20}\x20}\x0a\x20\x20\x20\x20\x20\x20</style>\x0a\x20\x20\x20\x20\x20\x20<div\x20class=\x22backdrop\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20class=\x22win\x22\x20role=\x22dialog\x22\x20aria-modal=\x22true\x22\x20aria-labelledby=\x22hx-greet\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<button\x20class=\x22close\x22\x20type=\x22button\x22\x20disabled\x20aria-label=\x22Close\x20in\x20','#b98cff','.mp-auth','map','Copy\x20every\x20item\x20in\x20a\x20room\x20while\x20in\x20Edit\x20mode','</h3><ul>','createElement','12SodOXs','apply','</linearGradient>','dqHHs','78LhnKCv','Themes\x20button\x20in\x20the\x20menu,\x20plus\x20quick\x20picks\x20in\x20the\x20userscript\x20menu','gduXi','3079503TsKCaH','</li>','position:fixed;inset:0;z-index:2147483647;','toFixed','\x20seconds','IzurV','Close','Move\x20the\x20navigation\x20menu\x20to\x20the\x20left\x20side\x20or\x20the\x20bottom','GUbVU','contains','Custom\x20color\x20wheel\x20for\x20the\x20accent\x20color','hexed-welcome-host','RfUqm','px;','innerHTML','search','style','hidden','querySelector','Night\x20Shift','.dust','Snap\x20it\x20to\x20the\x20left\x20or\x20right\x20half\x20of\x20the\x20screen','Room\x20Copier','--c:','keyup','open','hexedRunning','toString','body','5684JyVgFf','3206930XXXtlU','2172260qcYJXg','<linearGradient\x20id=\x22hxBody\x22\x20x1=\x220\x22\x20y1=\x220\x22\x20x2=\x220\x22\x20y2=\x221\x22>','<li>','qtrtj','--t:','textContent','.mp-loading','--d:','getItem','ready','APGVJ','NAggi','30sqVKag','key','Drag\x20and\x20resize\x20it\x20anywhere','Lightning\x20button\x20opens\x20the\x20Performance\x20panel','SqpfF','attachShadow','&amp;','.mp-welcome'];_hxc_0x1154=function(){return _0x3c6ebb;};return _hxc_0x1154();}
+  function partWelcome() {
+    const VERSION = document.documentElement.dataset.hexedRunning || '6.1';
+    const SEEN_KEY = 'hexed_welcome_seen_' + VERSION;   // a new version shows it again
+    const LOCK_SECONDS = 30;
 
-  // Startup is integrity-coupled. The code that launches each part is kept
-  // only in the sealed blob below; the key that opens it is a SHA-256 digest of
-  // this file's own source. Change anything and the digest changes, the key is
-  // wrong, the blob opens to nonsense, and the parts never run. No readable copy
-  // of the startup exists anywhere in this file.
-  /*SIG:START*/
-  const __x9 = "ViUqA1PUwixZoqdYxqUQmcQB3WA4KW4SNTrZ1XtxFAoyfQfxqkPUU2cM7xmiNIoY0ACT5gCImSHx/6uGeFOjUAFnl9uhVUWziRsJfo0H4BcchUmlwxVxKXgh7+ADP1AoCkeECYtY/0LquDMztjj13kGjfw72wwHTzGmVr+xnlQvcjC8rvr+8VOaRGM4oKENm/q3IEMzwiALuEJbzkSE6FL7nukHx+P280TE6up1u+Tjz9YPpWLCv+0ea9gX5w9EcJmmGOwDBHDaJbLL1aa+Bst1Hx6oZfFIH9okKaGm3h9kTJs4bCvLUJhLTb9iteHDMsV7Tgpcsy2bww+tB7/Xy1MIswDYe8+YAeH7u1SkTkdOS6ozhAY36KZXfkpc6tdjGIvl1GKhqGtofjxq+dq1dN1uBmiXmpp+QWxSs9F51G/bIw+zFvSRe7NzAOdgEWZfvEgK331hz45MNF9xDj9hlBJP4CPYkkjnrTLPTX0aNuK3FmiP/YGHi6P0/QntLaLC502q2Hq189TuYWOTx/xj8FK/5lCWkT4D6BoTif736DesoMaBAcJtRdVA0Ub+KdHVgujlXpKW2kSCGgxuL0GxNh7+L";
-  /*SIG:END*/
-  (() => {
-    function h256(msg){
-var K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
-var h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
-var l=msg.length,withOne=l+1,k=(56-withOne%64+64)%64,total=withOne+k+8;
-var m=new Uint8Array(total);m.set(msg);m[l]=0x80;
-var bits=l*8,hi=Math.floor(bits/0x100000000),lo=bits>>>0;
-m[total-8]=(hi>>>24)&255;m[total-7]=(hi>>>16)&255;m[total-6]=(hi>>>8)&255;m[total-5]=hi&255;
-m[total-4]=(lo>>>24)&255;m[total-3]=(lo>>>16)&255;m[total-2]=(lo>>>8)&255;m[total-1]=lo&255;
-var w=new Uint32Array(64),r=function(x,n){return (x>>>n)|(x<<(32-n));};
-for(var off=0;off<total;off+=64){
-for(var i=0;i<16;i++){var j=off+i*4;w[i]=(m[j]<<24)|(m[j+1]<<16)|(m[j+2]<<8)|m[j+3];}
-for(var i=16;i<64;i++){var s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3);var s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)>>>0;}
-var a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,hh=h7;
-for(var i=0;i<64;i++){var S1=r(e,6)^r(e,11)^r(e,25);var ch=(e&f)^((~e)&g);var t1=(hh+S1+ch+K[i]+w[i])>>>0;var S0=r(a,2)^r(a,13)^r(a,22);var mj=(a&b)^(a&c)^(b&c);var t2=(S0+mj)>>>0;hh=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
-h0=(h0+a)>>>0;h1=(h1+b)>>>0;h2=(h2+c)>>>0;h3=(h3+d)>>>0;h4=(h4+e)>>>0;h5=(h5+f)>>>0;h6=(h6+g)>>>0;h7=(h7+hh)>>>0;
-}
-var out=new Uint8Array(32),hs=[h0,h1,h2,h3,h4,h5,h6,h7];
-for(var i=0;i<8;i++){out[i*4]=(hs[i]>>>24)&255;out[i*4+1]=(hs[i]>>>16)&255;out[i*4+2]=(hs[i]>>>8)&255;out[i*4+3]=hs[i]&255;}
-return out;
-}
-    const te = new TextEncoder(), td = new TextDecoder();
-    const src = ((typeof GM_info === 'object' && GM_info && GM_info.scriptSource) || '')
-      .replace(/\r/g, '')
-      .replace(/\/\*SIG:START\*\/[\s\S]*?\/\*SIG:END\*\//, '/*SIG:START*//*SIG:END*/')
-      .replace(/\s+$/, '');
-    const seed = h256(te.encode(src));
-    const raw = Uint8Array.from(atob(__x9), (c) => c.charCodeAt(0));
-    const ks = new Uint8Array(raw.length);
-    for (let o = 0; o < raw.length; o += 32) {
-      const blk = new Uint8Array(36);
-      blk.set(seed, 0);
-      const i = o / 32;
-      blk[32] = i & 255; blk[33] = (i >> 8) & 255; blk[34] = (i >> 16) & 255; blk[35] = (i >> 24) & 255;
-      ks.set(h256(blk).subarray(0, Math.min(32, raw.length - o)), o);
+    // Open it yourself any time: userscript manager menu > "Show Hexed welcome screen".
+    try { GM_registerMenuCommand('Show Hexed welcome screen', () => showWelcome()); } catch (_) {}
+
+    let seen = true;
+    try { seen = !!localStorage.getItem(SEEN_KEY); } catch (_) {}
+    if (!seen) whenGameLoaded(() => showWelcome());
+
+    // Wait until the player is in: the loading screen is gone and the sign-in /
+    // welcome screens are not up. It must stay that way for a moment, so a
+    // quick flash between loading steps does not count.
+    function whenGameLoaded(done) {
+      const shown = (sel) => {
+        const n = document.querySelector(sel);
+        return !!n && !n.hidden && getComputedStyle(n).display !== 'none' && n.getClientRects().length > 0;
+      };
+      let steady = 0;
+      const t = setInterval(() => {
+        const ready = document.querySelector('.mp-loading') &&
+          !shown('.mp-loading') && !shown('.mp-welcome') && !shown('.mp-auth');
+        steady = ready ? steady + 1 : 0;
+        if (steady >= 3) { clearInterval(t); setTimeout(done, 600); }
+      }, 500);
     }
-    const out = new Uint8Array(raw.length);
-    for (let i = 0; i < raw.length; i++) out[i] = raw[i] ^ ks[i];
-    const boot = new Function('runHere', 'runInPage', 'partNightShift', 'partPerformance', 'partGameHub', 'partRoomCopier', 'partTypingDots', 'partWelcome', 'document', 'setTimeout', td.decode(out));
-    boot(runHere, runInPage, partNightShift, partPerformance, partGameHub, partRoomCopier, partTypingDots, partWelcome, document, setTimeout);
-  })();
+
+  function showWelcome() {
+    if (document.getElementById('hexed-welcome-host')) return;
+
+    const FEATURES = [
+      ['Night Shift', [
+        'Charcoal (dark), White (light) and Glass backgrounds',
+        'Theme colors: Orange, Red, Blue, Green, Purple, Pink, Amber, Charcoal',
+        'Custom color wheel for the accent color',
+        'Move the navigation menu to the left side or the bottom',
+        'Themes button in the menu, plus quick picks in the userscript menu'
+      ]],
+      ['Performance', [
+        'Lightning button opens the Performance panel',
+        'Turn off Shadows',
+        'Turn off Shines / Sparkles',
+        'Pause Object Animations',
+        'Hide All Objects',
+        'Live FPS, frame time and stutter counter'
+      ]],
+      ['Game Hub', [
+        'Mini-games in a floating window',
+        'Drag and resize it anywhere',
+        'Snap it to the left or right half of the screen',
+        'Shrink it to a mini bar and restore it'
+      ]],
+      ['Room Copier', [
+        'Copy every item in a room while in Edit mode',
+        'Paste the whole room into another room'
+      ]],
+      ['Emojis', [
+        'Emoji picker in chat with search',
+        'The full official emoji list',
+        'Tabs for Faces, Nature, Food, Objects and Flags',
+        'Your 24 most recent emojis up front',
+        'Hides emojis your device can\'t show'
+      ]]
+    ];
+
+    const host = document.createElement('div');
+    host.id = 'hexed-welcome-host';
+    host.style.cssText = 'position:fixed;inset:0;z-index:2147483647;';
+    // Shadow DOM keeps the game's styles and the Night Shift theme off the popup.
+    const root = host.attachShadow({ mode: 'open' });
+
+    const list = FEATURES.map(([name, items]) =>
+      '<section><h3>' + name + '</h3><ul>' +
+      items.map(i => '<li>' + i.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>').join('') +
+      '</ul></section>').join('') +
+      // The Plugins card: locked for now.
+      '<section class="locked" aria-label="Plugins"><h3>Plugins</h3>' +
+      '<svg class="lock" viewBox="0 0 64 80" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="hxShackle" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0" stop-color="#3b3e43"/><stop offset=".45" stop-color="#8a8f96"/><stop offset="1" stop-color="#34373c"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="hxBody" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#6b7077"/><stop offset=".5" stop-color="#4a4e54"/><stop offset="1" stop-color="#2f3237"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<path d="M16 36V24a16 16 0 0 1 32 0v12" fill="none" stroke="url(#hxShackle)" stroke-width="7" stroke-linecap="round"/>' +
+        '<rect x="6" y="34" width="52" height="42" rx="8" fill="url(#hxBody)" stroke="#1b1c1f" stroke-width="2"/>' +
+        '<rect x="9" y="37" width="46" height="5" rx="2.5" fill="#ffffff" opacity=".12"/>' +
+        '<circle cx="32" cy="52" r="5.5" fill="#1b1c1f"/>' +
+        '<path d="M29.5 55h5l1.5 11h-8z" fill="#1b1c1f"/>' +
+      '</svg></section>';
+
+    root.innerHTML = `
+      <style>
+        :host { all: initial; }
+        * { box-sizing: border-box; }
+        .backdrop {
+          position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+          background: rgba(0,0,0,0.72); backdrop-filter: blur(3px);
+          font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+          animation: fade 300ms ease both;
+        }
+        .win {
+          position: relative; width: min(1010px, 95vw); max-height: 94vh;
+          display: flex; flex-direction: column;
+          background: #242424; color: #e8e8e8;
+          border: 2px solid #000; border-radius: 16px;
+          box-shadow: 0 0 0 1px #3a3a3a inset, 0 24px 70px rgba(0,0,0,0.65);
+          animation: pop 450ms cubic-bezier(.2,1.4,.4,1) both;
+          overflow: hidden;
+        }
+        .close {
+          position: absolute; top: 12px; right: 12px; z-index: 2;
+          min-width: 38px; height: 38px; padding: 0 10px; border-radius: 19px;
+          border: 2px solid #000; background: #1a1a1a; color: #888;
+          font: 600 14px/1 inherit; font-family: inherit;
+          display: flex; align-items: center; justify-content: center;
+          cursor: not-allowed; user-select: none;
+        }
+        .close.ready { color: #fff; background: #F07818; cursor: pointer; font-size: 18px; }
+        .close.ready:hover { filter: brightness(1.12); }
+        .top { padding: 18px 28px 12px; text-align: center; }
+        /* The logo: the word "Hexed" fades in out of a blur, and voodoo dust
+           keeps drifting up off it until the window is closed. */
+        .logo { position: relative; height: 92px; margin: 0 auto;
+          display: flex; align-items: center; justify-content: center; }
+        .word { position: relative; margin: 0; z-index: 1;
+          font-family: "Cinzel", "Trajan Pro", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+          font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: 4px;
+          background: linear-gradient(100deg, #b98cff 0%, #e9dcff 38%, #ffffff 50%, #e9dcff 62%, #9a6cf0 100%);
+          background-size: 250% 100%; background-position: 100% 0;
+          -webkit-background-clip: text; background-clip: text; color: transparent;
+          filter: drop-shadow(0 0 18px rgba(139,92,246,.45));
+          animation: conjure 1400ms cubic-bezier(.16,1,.3,1) both, sweep 1600ms 900ms ease-in-out both; }
+        .dust { position: absolute; inset: 0; pointer-events: none; }
+        .dust i { position: absolute; bottom: 30%; border-radius: 50%; opacity: 0;
+          background: radial-gradient(circle, #fff 0%, var(--c) 45%, transparent 72%);
+          box-shadow: 0 0 6px var(--c);
+          animation: drift var(--t) var(--d) cubic-bezier(.25,.6,.35,1) infinite both; }
+        .brought { margin: 2px 0 2px; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #9a9a9a;
+          animation: rise 600ms 350ms ease both; }
+        .brand { margin: 0; font-size: 34px; font-weight: 900; letter-spacing: 1px;
+          background: linear-gradient(90deg, #F07818, #E07AA5, #8B5CF6, #6AA8E8, #F07818);
+          background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+          animation: rise 600ms 500ms ease both, shimmer 4s linear infinite; }
+        .greet { margin: 10px 0 0; font-size: 18px; font-weight: 700; color: #fff; }
+        .once { margin: 2px 0 0; font-size: 13px; color: #a8a8a8; }
+        .list { overflow-y: auto; padding: 4px 28px 8px; }
+        /* Every card is the same size: equal columns, and every row as tall as the tallest card. */
+        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+        @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 480px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+        section { background: #1c1c1c; border: 1px solid #000; border-radius: 10px; padding: 10px 14px; }
+        h3 { margin: 0 0 6px; font-size: 14px; color: #F07818; letter-spacing: .5px; }
+        section.locked { display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 8px; min-height: 120px; background: #1a1a1b; }
+        section.locked h3 { margin: 0; color: #7d8187; }
+        .lock { width: 46px; height: 58px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+        ul { margin: 0; padding-left: 18px; }
+        li { font-size: 12.5px; line-height: 1.4; color: #d6d6d6; }
+        .foot { padding: 10px 28px 14px; text-align: center; font-size: 13px; color: #9a9a9a; border-top: 1px solid #000; }
+        .foot b { color: #fff; }
+        .disclaimer { margin: 10px 0 0; font-size: 11px; line-height: 1.5; color: #7d8187; }
+        .disclaimer span { display: block; }
+        .bar { height: 4px; margin-top: 8px; border-radius: 2px; background: #1a1a1a; overflow: hidden; }
+        .bar i { display: block; height: 100%; width: 100%; background: #F07818;
+          transform-origin: left; animation: drain ${LOCK_SECONDS}s linear both; }
+        @keyframes fade { from { opacity: 0 } }
+        @keyframes pop { from { opacity: 0; transform: scale(.6) } }
+        @keyframes rise { from { opacity: 0; transform: translateY(10px) scale(.9) } }
+        @keyframes conjure { from { opacity: 0; letter-spacing: 22px; filter: blur(12px) drop-shadow(0 0 0 rgba(139,92,246,0)); } }
+        @keyframes sweep { to { background-position: 0 0 } }
+        @keyframes drift {
+          0%   { opacity: 0; transform: translate(0, 0) scale(.4); }
+          20%  { opacity: .95; }
+          100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); } }
+        @keyframes shimmer { to { background-position: 200% center } }
+        @keyframes drain { to { transform: scaleX(0) } }
+        @media (prefers-reduced-motion: reduce) { * { animation-duration: 1ms !important; animation-iteration-count: 1 !important; } .bar i { animation-duration: ${LOCK_SECONDS}s !important; } }
+      </style>
+      <div class="backdrop">
+        <div class="win" role="dialog" aria-modal="true" aria-labelledby="hx-greet">
+          <button class="close" type="button" disabled aria-label="Close in ${LOCK_SECONDS} seconds">${LOCK_SECONDS}</button>
+          <div class="top">
+            <div class="logo"><div class="dust"></div><h2 class="word">Hexed</h2></div>
+            <p class="brought">Brought to you by</p>
+            <h1 class="brand">PrøxyLAB</h1>
+            <p class="greet" id="hx-greet">Greetings...</p>
+            <p class="once">You will only see this message once.</p>
+          </div>
+          <div class="list"><div class="grid">${list}</div></div>
+          <div class="foot"><span class="msg">You can close this in <b>${LOCK_SECONDS}</b> seconds</span>
+            <div class="bar"><i></i></div>
+            <p class="disclaimer"><span>Please use only as intended, responsibly and respectfully.</span><span>There may be periodic updates.</span></p></div>
+        </div>
+      </div>`;
+
+    // Voodoo dust: motes keep rising off the word, each on its own timing.
+    const dust = root.querySelector('.dust');
+    const DUST_COLORS = ['#b98cff', '#8B5CF6', '#d9c6ff', '#7ee0b0', '#f5d48a'];
+    for (let i = 0; i < 42; i++) {
+      const m = document.createElement('i');
+      const size = 2.5 + Math.random() * 4;
+      m.style.cssText =
+        'left:' + (14 + Math.random() * 72) + '%;' +
+        'width:' + size + 'px;height:' + size + 'px;' +
+        '--c:' + DUST_COLORS[i % DUST_COLORS.length] + ';' +
+        '--x:' + ((Math.random() - 0.5) * 70).toFixed(1) + 'px;' +
+        '--y:' + (-40 - Math.random() * 70).toFixed(1) + 'px;' +
+        '--t:' + (1800 + Math.random() * 1600).toFixed(0) + 'ms;' +
+        '--d:' + (200 + Math.random() * 2600).toFixed(0) + 'ms;';
+      dust.appendChild(m);
+    }
+
+    const closeBtn = root.querySelector('.close');
+    const msg = root.querySelector('.msg');
+    let left = LOCK_SECONDS;
+    let unlocked = false;
+
+    // Until it unlocks, keep keys (Escape, game hotkeys) from reaching the page.
+    const blockKeys = (e) => {
+      if (!document.body.contains(host)) return;
+      if (unlocked && (e.key === 'Escape') && e.type === 'keydown') { e.preventDefault(); close(); return; }
+      e.stopPropagation();
+      if (!unlocked || e.key !== 'Tab') e.preventDefault();
+    };
+    ['keydown', 'keyup', 'keypress'].forEach(t => window.addEventListener(t, blockKeys, true));
+
+    function close() {
+      try { localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch (_) {}
+      ['keydown', 'keyup', 'keypress'].forEach(t => window.removeEventListener(t, blockKeys, true));
+      host.remove();
+    }
+
+    const timer = setInterval(() => {
+      left -= 1;
+      if (left > 0) {
+        closeBtn.textContent = String(left);
+        closeBtn.setAttribute('aria-label', 'Close in ' + left + ' seconds');
+        msg.innerHTML = 'You can close this in <b>' + left + '</b> second' + (left === 1 ? '' : 's');
+        return;
+      }
+      clearInterval(timer);
+      unlocked = true;
+      closeBtn.disabled = false;
+      closeBtn.classList.add('ready');
+      closeBtn.textContent = '✕';
+      closeBtn.setAttribute('aria-label', 'Close');
+      msg.innerHTML = 'Enjoy! Press <b>✕</b> to close.';
+      closeBtn.focus();
+    }, 1000);
+
+    closeBtn.addEventListener('click', () => { if (unlocked) close(); });
+    document.body.appendChild(host);
+  }
+  }
+
+  runHere('Night Shift', partNightShift);
+  const startPageParts = () => {
+  runInPage('Performance', partPerformance);
+  runInPage('Game Hub', partGameHub);
+  runInPage('Room Copier', partRoomCopier);
+  runHere('Typing Dots', partTypingDots);
+  runHere('Welcome', partWelcome);
+  };
+  if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => setTimeout(startPageParts, 0), { once: true });
+  } else {
+  setTimeout(startPageParts, 0);
+  }
 })();
