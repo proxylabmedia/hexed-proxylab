@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.3
+// @version      6.1.4
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9365,47 +9365,43 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
   function showWelcome() {
     if (document.getElementById('hexed-welcome-host')) return;
 
+    // Six cards, four short lines each, so they all look about the same.
     const FEATURES = [
       ['Custom UI', [
-        'Charcoal (dark), White (light) and Glass backgrounds',
-        'Theme colors: Orange, Red, Blue, Green, Purple, Pink, Amber, Charcoal',
-        'Custom color wheel for the accent color',
-        'Move the navigation menu to the left side or the bottom',
-        'Themes button in the menu, plus quick picks in the userscript menu'
+        'Charcoal, White and Glass backgrounds',
+        '8 theme colors plus a color wheel',
+        'Menu on the left side or the bottom',
+        'Themes button right in the menu'
       ]],
       ['Performance', [
-        'Lightning button opens the Performance panel',
-        'Turn off Shadows',
-        'Turn off Shines / Sparkles',
-        'Pause Object Animations',
-        'Hide All Objects',
-        'Live FPS, frame time and stutter counter'
+        'Lightning button opens the panel',
+        'Turn off Shadows and Shines',
+        'Pause or hide room objects',
+        'Live FPS and stutter counter'
       ]],
       ['Game Hub', [
         'Mini-games in a floating window',
         'Drag and resize it anywhere',
-        'Snap it to the left or right half of the screen',
-        'Shrink it to a mini bar and restore it'
+        'Snap it to either half of the screen',
+        'Shrink it down to a mini bar'
       ]],
       ['Room Copier', [
-        'Copy every item in a room while in Edit mode',
-        'Paste the whole room into another room'
+        'Copy every item in a room',
+        'Paste it all into another room',
+        'Works right from Edit mode',
+        'No rebuilding rooms by hand'
       ]],
       ['Chat UI', [
-        'Whispers stand out in deep red',
-        'Colored names: everyone keeps one color all session',
-        'Your own name gets its own color each session',
-        'Matching charcoal overhead chat bubbles',
-        'Animated typing dots over players\' heads',
-        'Pad Chat styled to match your theme',
-        'Hearts rain down when someone gives you luv'
+        'Red whisper UI',
+        'Colored names for everyone',
+        'Charcoal overhead chat bubbles',
+        'Animated typing dots'
       ]],
       ['Emojis', [
-        'Emoji picker in chat with search',
+        'Emoji picker with search',
         'The full official emoji list',
-        'Tabs for Faces, Nature, Food, Objects and Flags',
-        'Your 24 most recent emojis up front',
-        'Hides emojis your device can\'t show'
+        'Tabs for every category',
+        'Your recent emojis up front'
       ]]
     ];
 
