@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.10
+// @version      6.1.11
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9472,7 +9472,6 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
           background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
           animation: rise 600ms 500ms ease both, shimmer 4s linear infinite; }
         .greet { margin: 10px 0 0; font-size: 18px; font-weight: 700; color: #fff; }
-        .once { margin: 2px 0 0; font-size: 13px; color: #a8a8a8; }
         .list { overflow-y: auto; padding: 4px 28px 8px; }
         /* Every card is the same size: equal columns, and every row as tall as the tallest card. */
         /* Fits its content: three equal columns, each as wide as the longest line. */
@@ -9513,7 +9512,6 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
             <p class="brought">Brought to you by</p>
             <h1 class="brand">PrøxyLAB</h1>
             <p class="greet" id="hx-greet">Greetings...</p>
-            <p class="once">You will see this message once per update.</p>
           </div>
           <div class="list"><div class="grid">${list}</div></div>
           <div class="foot"><span class="msg">You can close this in <b>${LOCK_SECONDS}</b> seconds</span>
