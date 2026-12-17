@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.7
+// @version      6.1.8
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9368,33 +9368,33 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     // Six cards, four short lines each, so they all look about the same.
     const FEATURES = [
       ['Custom UI', [
-        'Charcoal, White and Glass backgrounds',
-        '8 theme colors plus a color wheel',
-        'Menu on the left side or the bottom',
-        'Themes button right in the menu'
+        'Charcoal, White or Glass look',
+        '8 theme colors + color wheel',
+        'Menu on the left or bottom',
+        'Themes button in the menu'
       ]],
       ['Performance', [
-        'Lightning button opens the panel',
+        'Opens from the lightning button',
         'Turn off Shadows and Shines',
         'Pause or hide room objects',
         'Live FPS and stutter counter'
       ]],
       ['Game Hub', [
-        'Mini-games in a floating window',
+        'Floating mini-games window',
         'Drag and resize it anywhere',
-        'Snap it to either half of the screen',
-        'Shrink it down to a mini bar'
+        'Snap it to half the screen',
+        'Shrink it to a mini bar'
       ]],
       ['Room Copier', [
         'Copy every item in a room',
-        'Paste it all into another room',
+        'Paste it into another room',
         'Works right from Edit mode',
         'No rebuilding rooms by hand'
       ]],
       ['Chat UI', [
         'Red whisper UI',
         'Colored names for everyone',
-        'Charcoal overhead chat bubbles',
+        'Charcoal chat bubbles',
         'Animated typing dots'
       ]],
       ['Emojis', [
@@ -9427,7 +9427,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
           animation: fade 300ms ease both;
         }
         .win {
-          position: relative; width: min(1010px, 95vw); max-height: 94vh;
+          position: relative; width: fit-content; max-width: 95vw; max-height: 94vh;
           display: flex; flex-direction: column;
           background: #242424; color: #e8e8e8;
           border: 2px solid #000; border-radius: 16px;
@@ -9473,9 +9473,12 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         .once { margin: 2px 0 0; font-size: 13px; color: #a8a8a8; }
         .list { overflow-y: auto; padding: 4px 28px 8px; }
         /* Every card is the same size: equal columns, and every row as tall as the tallest card. */
-        .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
-        @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 480px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+        /* Fits its content: three equal columns, each as wide as the longest line. */
+        .grid { display: grid; width: max-content; max-width: 100%; margin: 0 auto;
+          grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 10px; }
+        li { white-space: nowrap; }
+        @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 560px) { .grid { width: auto; grid-template-columns: minmax(0, 1fr); } li { white-space: normal; } }
         section { background: #1c1c1c; border: 1px solid #000; border-radius: 10px; padding: 10px 14px; }
         h3 { margin: 0 0 6px; font-size: 14px; color: #F07818; letter-spacing: .5px; }
         ul { margin: 0; padding-left: 18px; }
