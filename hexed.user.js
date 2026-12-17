@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.12
+// @version      6.1.13
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9371,7 +9371,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         'Charcoal, White or Glass look',
         '8 theme colors + color wheel',
         'Menu on the left or bottom',
-        'Cascading Luv Hearts'
+        'Luv animations/Cascading hearts'
       ]],
       ['Performance', [
         'Opens from the lightning button',
