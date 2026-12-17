@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.4
+// @version      6.1.5
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9579,14 +9579,14 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
 
   /* =====================================================
    * LUV HEARTS – when someone gives you luv, hearts rain
-   * down the screen for 3 seconds. It watches the Luv
+   * down the screen for 5 seconds. It watches the Luv
    * counter in the top bar: any time it goes up, hearts.
    * ===================================================== */
   function partLuvHearts() {
     if (window.__hexedLuvHearts) return;
     window.__hexedLuvHearts = true;
 
-    const RAIN_MS = 3000;                 // the whole shower lasts 3 seconds
+    const RAIN_MS = 5000;                 // the whole shower lasts 5 seconds
     const REDS = ['#e0192f', '#ff2a3d', '#c8102e', '#ff3b3b', '#b3122a'];
     const PINK = '#ff7aa8';                // only the odd heart is pink
     const pickColor = () => (Math.random() < 0.08 ? PINK : REDS[Math.floor(Math.random() * REDS.length)]);
@@ -9644,11 +9644,12 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         '10%{opacity:1}85%{opacity:1}' +
         '100%{opacity:0;transform:translate3d(var(--x),' + (window.innerHeight + 90) + 'px,0) rotate(var(--r1)) scale(1)}}';
       root.appendChild(style);
-      const count = window.innerWidth < 700 ? 20 : 32;   // kept small so it stays smooth
+      // Same number on screen at once as before, just for longer, so it stays smooth.
+      const count = window.innerWidth < 700 ? 33 : 53;
       for (let i = 0; i < count; i++) {
         const size = 16 + Math.random() * 22;
-        const delay = Math.random() * 1300;                 // start within 1.3 s
-        const dur = 1200 + Math.random() * (RAIN_MS - 1300 - 1250); // done by 3 s
+        const delay = Math.random() * (RAIN_MS - 1700);     // keep starting until 3.3 s
+        const dur = 1200 + Math.random() * 450;             // every heart done by 5 s
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox', '0 0 32 29');
         svg.setAttribute('width', size.toFixed(0));
