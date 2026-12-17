@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.8
+// @version      6.1.9
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9427,7 +9427,9 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
           animation: fade 300ms ease both;
         }
         .win {
-          position: relative; width: fit-content; max-width: 95vw; max-height: 94vh;
+          position: relative; width: fit-content;
+          /* Everything a bit bigger, same proportions. */
+          zoom: 1.15; max-width: calc(95vw / 1.15); max-height: calc(94vh / 1.15);
           display: flex; flex-direction: column;
           background: #242424; color: #e8e8e8;
           border: 2px solid #000; border-radius: 16px;
@@ -9582,14 +9584,14 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
 
   /* =====================================================
    * LUV HEARTS – when someone gives you luv, hearts rain
-   * down the screen for 5 seconds. It watches the Luv
+   * down the screen for 4 seconds. It watches the Luv
    * counter in the top bar: any time it goes up, hearts.
    * ===================================================== */
   function partLuvHearts() {
     if (window.__hexedLuvHearts) return;
     window.__hexedLuvHearts = true;
 
-    const RAIN_MS = 5000;                 // the whole shower lasts 5 seconds
+    const RAIN_MS = 4000;                 // the whole shower lasts 4 seconds
     const REDS = ['#e0192f', '#ff2a3d', '#c8102e', '#ff3b3b', '#b3122a'];
     const PINK = '#ff7aa8';                // only the odd heart is pink
     const pickColor = () => (Math.random() < 0.08 ? PINK : REDS[Math.floor(Math.random() * REDS.length)]);
@@ -9648,12 +9650,12 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         '100%{opacity:0;transform:translate3d(var(--x),' + (window.innerHeight + 90) + 'px,0) rotate(var(--r1)) scale(1)}}';
       root.appendChild(style);
       // Same number on screen at once as before, just for longer, so it stays smooth.
-      const count = window.innerWidth < 700 ? 20 : 32;
+      const count = window.innerWidth < 700 ? 16 : 26;
       for (let i = 0; i < count; i++) {
         // Every 5th heart is a big one, so big hearts are there the whole time.
         const size = i % 5 === 0 ? 46 + Math.random() * 16 : 16 + Math.random() * 22;
-        const delay = Math.random() * (RAIN_MS - 2350);     // keep starting until 2.65 s
-        const dur = 1700 + Math.random() * 600;             // a gentler fall; all done by 5 s
+        const delay = Math.random() * (RAIN_MS - 2350);     // keep starting until 1.65 s
+        const dur = 1700 + Math.random() * 600;             // a gentler fall; all done by 4 s
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox', '0 0 32 29');
         svg.setAttribute('width', size.toFixed(0));
