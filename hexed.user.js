@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.5
+// @version      6.1.6
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9645,11 +9645,12 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
         '100%{opacity:0;transform:translate3d(var(--x),' + (window.innerHeight + 90) + 'px,0) rotate(var(--r1)) scale(1)}}';
       root.appendChild(style);
       // Same number on screen at once as before, just for longer, so it stays smooth.
-      const count = window.innerWidth < 700 ? 33 : 53;
+      const count = window.innerWidth < 700 ? 20 : 32;
       for (let i = 0; i < count; i++) {
-        const size = 16 + Math.random() * 22;
-        const delay = Math.random() * (RAIN_MS - 1700);     // keep starting until 3.3 s
-        const dur = 1200 + Math.random() * 450;             // every heart done by 5 s
+        // A few hearts (about 1 in 12) are big ones.
+        const size = Math.random() < 0.08 ? 46 + Math.random() * 16 : 16 + Math.random() * 22;
+        const delay = Math.random() * (RAIN_MS - 2350);     // keep starting until 2.65 s
+        const dur = 1700 + Math.random() * 600;             // a gentler fall; all done by 5 s
         const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
         svg.setAttribute('viewBox', '0 0 32 29');
         svg.setAttribute('width', size.toFixed(0));
