@@ -1,15 +1,15 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.13
+// @version      6.1.14
 // @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
 // @match        https://www.miplanetgame.com/*
 // @grant        GM_registerMenuCommand
 // @run-at       document-end
-// @updateURL    https://raw.githubusercontent.com/r8vnb4tjth-png/hexed-proxylab/main/hexed.user.js
-// @downloadURL  https://raw.githubusercontent.com/r8vnb4tjth-png/hexed-proxylab/main/hexed.user.js
+// @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
+// @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
 // ==/UserScript==
 
 /*
