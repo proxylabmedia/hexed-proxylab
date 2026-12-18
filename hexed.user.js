@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.28
+// @version      6.2.29
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11069,18 +11069,114 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     }
   }
 
-runHere('Night Shift', partNightShift);
-const startPageParts = () => {
-runInPage('Performance', partPerformance);
-runInPage('Game Hub', partGameHub);
-runInPage('Room Copier', partRoomCopier);
-runHere('Typing Dots', partTypingDots);
-runHere('Luv Hearts', partLuvHearts);
-runHere('Welcome', partWelcome);
-};
-if (document.readyState === 'loading') {
-document.addEventListener('DOMContentLoaded', () => setTimeout(startPageParts, 0), { once: true });
-} else {
-setTimeout(startPageParts, 0);
+/* ======================================================================
+ * ACCESS – who uses Hexed, and revoking
+ *
+ * When ACCESS_URL is set (the Google Apps Script web app from
+ * access/ACCESS-SETUP.md), every player's username is reported to the
+ * owner's Google Sheet when the game loads, and players the owner revoked
+ * can't use Hexed. Everyone else uses it as normal.
+ * No names and no secrets are in this file: the list lives in the owner's
+ * Sheet. Revoking is done from the separate Hexed Admin script, which only
+ * works with the owner's admin key (kept in the Apps Script, never here).
+ * With ACCESS_URL empty, Hexed runs for everyone and reports nothing.
+ * ==================================================================== */
+const ACCESS_URL = '';
+let hexedStarted = false;
+function startHexed() {
+  if (hexedStarted) return;
+  hexedStarted = true;
+  runHere('Night Shift', partNightShift);
+  const startPageParts = () => {
+    runInPage('Performance', partPerformance);
+    runInPage('Game Hub', partGameHub);
+    runInPage('Room Copier', partRoomCopier);
+    runHere('Typing Dots', partTypingDots);
+    runHere('Luv Hearts', partLuvHearts);
+    runHere('Welcome', partWelcome);
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(startPageParts, 0), { once: true });
+  } else {
+    setTimeout(startPageParts, 0);
+  }
 }
+
+function partAccess() {
+  const store = {
+    get: (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} },
+    del: (k) => { try { localStorage.removeItem(k); } catch (_) {} }
+  };
+  const call = async (params) => {
+    const res = await fetch(ACCESS_URL + '?' + new URLSearchParams(params), { credentials: 'omit', cache: 'no-store' });
+    return res.json();
+  };
+  const REVOKED_STORE = 'hexed_access_revoked';
+
+  // ---- Messages: a small charcoal card at the top middle ------------------
+  let card = null;
+  function showCard(text, { seconds = 0 } = {}) {
+    if (card) card.remove();
+    card = document.createElement('div');
+    card.setAttribute('role', 'status');
+    card.setAttribute('data-hexed-access-card', '');
+    card.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483646;' +
+      'max-width:min(460px,calc(100vw - 24px));box-sizing:border-box;min-height:50px;display:flex;align-items:center;' +
+      'padding:8px 42px 8px 18px;background:#242424;color:#fff;border:1px solid #000;border-radius:8px;' +
+      'box-shadow:0 8px 22px rgba(0,0,0,.38);font:bold 14px/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
+    const t = document.createElement('span'); t.textContent = text;
+    const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
+    x.style.cssText = 'position:absolute;top:50%;right:10px;transform:translateY(-50%);width:22px;height:22px;padding:0;' +
+      'border:1px solid #000;border-radius:5px;background:#3a3a3a;color:#fff;font:16px/1 Arial,sans-serif;cursor:pointer;' +
+      'display:flex;align-items:center;justify-content:center';
+    const mine = card;
+    x.onclick = () => mine.remove();
+    card.append(t, x);
+    (document.body || document.documentElement).appendChild(card);
+    if (seconds) setTimeout(() => mine.remove(), seconds * 1000);
+  }
+  const REVOKED_TEXT = 'Your privileges to Hexed have been revoked...';
+
+  // ---- Who is playing --------------------------------------------------------
+  const playerName = () => {
+    const el = document.getElementById('hud-player-name');
+    const name = el && el.textContent.trim();
+    const loggedIn = document.body && !document.body.classList.contains('mp-locked');
+    return name && name !== 'Player' && loggedIn ? name : '';
+  };
+  const whenPlayer = (fn) => {
+    const tick = () => { const n = playerName(); if (n) fn(n); else setTimeout(tick, 700); };
+    tick();
+  };
+
+  // ---- Everyone: report, and stay off if revoked -------------------------------
+  // Revoked before on this browser: stay off until the owner restores them.
+  const wasRevoked = store.get(REVOKED_STORE) === '1';
+  if (wasRevoked) showCard(REVOKED_TEXT);
+  else startHexed();
+  let revokedNow = wasRevoked;
+  const check = (name) => call({ action: 'check', user: name }).then((r) => {
+    const status = r && r.status;
+    if (status === 'revoked') {
+      store.set(REVOKED_STORE, '1');
+      if (!revokedNow) {
+        revokedNow = true;
+        showCard(REVOKED_TEXT);
+        // Hexed is already running in this tab: reload so it turns off now.
+        setTimeout(() => location.reload(), 4000);
+      }
+    } else if (status === 'approved') {
+      store.del(REVOKED_STORE);
+      if (revokedNow) { revokedNow = false; if (card) card.remove(); startHexed(); }
+    }
+  }).catch(() => { /* offline: keep whatever applied before */ });
+  whenPlayer((name) => {
+    const loop = () => check(playerName() || name).finally(() => setTimeout(loop, 5 * 60 * 1000));
+    loop();
+  });
+
+}
+
+if (ACCESS_URL) runHere('Access', partAccess); else startHexed();
 })();
