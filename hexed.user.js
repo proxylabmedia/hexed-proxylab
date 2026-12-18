@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.30
+// @version      6.2.31
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11156,7 +11156,14 @@ function partAccess() {
   if (wasRevoked) showCard(REVOKED_TEXT);
   else startHexed();
   let revokedNow = wasRevoked;
-  const check = (name) => call({ action: 'check', user: name }).then((r) => {
+  // The game's own account ID, so a name change doesn't make a new player.
+  let playerId = '';
+  const fetchId = () => playerId ? Promise.resolve(playerId)
+    : fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => r.json())
+      .then((r) => { const u = (r && (r.user || r)) || {}; playerId = String(u.id || u._id || u.userId || ''); return playerId; })
+      .catch(() => '');
+  const check = (name) => fetchId().then((id) => call({ action: 'check', user: name, id })).then((r) => {
     const status = r && r.status;
     if (status === 'revoked') {
       store.set(REVOKED_STORE, '1');

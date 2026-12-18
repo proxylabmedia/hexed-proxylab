@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.3
+// @version      1.0.4
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -58,6 +58,14 @@
     b.onclick = fn;
     return b;
   };
+  // Compact buttons for the player rows (kept against Hexed's re-skinning).
+  const small = (b) => {
+    const size = { 'flex-grow': '0', 'flex-shrink': '0', 'padding': '3px 10px', 'min-height': '0px', 'height': 'auto', 'min-width': '0px',
+      'width': 'auto', 'font-size': '11px', 'line-height': '1.3', 'border-radius': '6px', 'margin': '0px' };
+    const paint = () => { for (const k in size) if (b.style.getPropertyValue(k) !== size[k]) b.style.setProperty(k, size[k], 'important'); };
+    paint();
+    new MutationObserver(paint).observe(b, { attributes: true, attributeFilter: ['style'] });
+  };
   const ago = (t) => {
     if (!t) return '—';
     const m = Math.max(0, Math.round((Date.now() - t) / 60000));
@@ -81,7 +89,7 @@
       if (b) b.textContent = label();
     }).catch(() => {});
   };
-  const label = () => newCount ? `Hexed Access (${newCount} new)` : 'Hexed Access';
+  const label = () => newCount ? `"Hexed" Access (${newCount} new)` : '"Hexed" Access';
   refreshCount();
   setInterval(refreshCount, 60 * 1000);
 
@@ -90,8 +98,15 @@
     if (box.querySelector('#hexed-admin-open')) return;
     const b = gameButton(label(), () => openPanel(box));
     b.id = 'hexed-admin-open';
-    const logout = [...box.querySelectorAll('button')].find((x) => /^log out$/i.test(x.textContent.trim()));
-    if (logout) logout.before(b); else box.append(b);
+    // Its own row under all the Settings buttons, centered left-to-right and
+    // halfway between those buttons and the bottom of the window.
+    const wrap = el('div', 'display:flex;justify-content:center;align-items:center;width:100%');
+    wrap.id = 'hexed-admin-row';
+    wrap.append(b);
+    box.append(wrap);
+    const pb = parseFloat(getComputedStyle(box).paddingBottom) || 16;
+    wrap.style.padding = pb + 'px 0';
+    wrap.style.marginBottom = -pb + 'px';
   };
   new MutationObserver(() => {
     const box = document.querySelector('.mp-dialog.mp-view-settings');
@@ -103,8 +118,8 @@
     box.dataset.hexedAdmin = '1';
     const head = box.querySelector(':scope > header');
     const h2 = head && head.querySelector('h2');
-    if (h2) h2.textContent = 'Hexed Access';
-    box.setAttribute('aria-label', 'Hexed Access');
+    if (h2) h2.textContent = '"Hexed" Access';
+    box.setAttribute('aria-label', '"Hexed" Access');
     [...box.children].forEach((c) => { if (c !== head) c.remove(); });
     const body = el('div', 'display:flex;flex-direction:column;gap:6px;min-width:min(340px,80vw);max-height:60vh;overflow:auto');
     box.append(body);
@@ -149,7 +164,7 @@
     const online = (u) => u.lastSeen && Date.now() - u.lastSeen < 7 * 60 * 1000;
     const active = users.filter((u) => u.status !== 'revoked');
     const groups = [
-      ['Online now', active.filter(online), 'Revoke', 'revoked', true],
+      ['Hexed Online', active.filter(online), 'Revoke', 'revoked', true],
       ['Everyone who has used Hexed', active, 'Revoke', 'revoked', true],
       ['Revoked', users.filter((u) => u.status === 'revoked'), 'Restore', 'approved', false]
     ];
@@ -157,25 +172,26 @@
       body.append(el('h3', 'margin:8px 0 2px;font-size:14px', `${title} (${list.length})`));
       if (!list.length) body.append(el('p', 'margin:0 0 4px;font-size:12px;opacity:.75', 'Nobody'));
       list.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0)).forEach((u) => {
-        const row = el('div', 'display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.12)');
+        const row = el('div', 'display:flex;align-items:center;gap:8px;padding:4px 6px 4px 8px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.12)');
         const info = el('div', 'flex:1;min-width:0');
-        const name = el('div', 'font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', u.user);
+        const name = el('div', 'font-weight:bold;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', u.user);
         if (online(u) && u.status !== 'revoked') {
           const dot = el('span', 'display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#3ccf5a;box-shadow:0 0 4px #3ccf5a;vertical-align:1px');
-          dot.title = 'Online now';
+          dot.title = 'Hexed Online';
           name.prepend(dot);
         }
+        if (u.pastNames) name.append(el('span', 'font-weight:normal;font-size:10px;opacity:.7;margin-left:6px', `(was ${u.pastNames})`));
         info.append(
           name,
-          el('div', 'font-size:11px;opacity:.75', online(u) && u.status !== 'revoked' ? `Online now · first ${ago(u.firstSeen)}` : `Last seen ${ago(u.lastSeen)} · first ${ago(u.firstSeen)}`)
+          el('div', 'font-size:10px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', online(u) && u.status !== 'revoked' ? `Online · first ${ago(u.firstSeen)}` : `Last seen ${ago(u.lastSeen)} · first ${ago(u.firstSeen)}`)
         );
         const b = gameButton(action, async () => {
           b.disabled = true;
-          try { await call({ action: 'set', user: u.user, status: next, key }); }
+          try { await call({ action: 'set', user: u.user, id: u.id || '', status: next, key }); }
           catch (_) {}
           fill(body);
         }, red);
-        b.style.flex = 'none';
+        small(b);
         row.append(info, b);
         body.append(row);
       });

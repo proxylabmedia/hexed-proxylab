@@ -19,9 +19,11 @@ function sheet_() {
   let sh = ss.getSheetByName(SHEET_NAME);
   if (!sh) {
     sh = ss.insertSheet(SHEET_NAME);
-    sh.appendRow(['Username', 'Status', 'First seen', 'Last seen']);
+    sh.appendRow(['Username', 'Status', 'First seen', 'Last seen', 'User ID', 'Past names']);
     sh.setFrozenRows(1);
   }
+  // Sheets made before User ID was tracked: add the two new headers.
+  if (!sh.getRange(1, 5).getValue()) sh.getRange(1, 5, 1, 2).setValues([['User ID', 'Past names']]);
   return sh;
 }
 
@@ -38,11 +40,24 @@ function cleanName_(name) {
   return String(name || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 40);
 }
 
-function rowOf_(sh, name) {
+function cleanId_(id) {
+  return String(id || '').replace(/[^\w-]/g, '').slice(0, 64);
+}
+
+// The player's row: found by user ID first (it survives name changes), then
+// by name for rows that don't have an ID yet.
+function rowOf_(sh, name, id) {
   const values = sh.getDataRange().getValues();
-  const wanted = name.toLowerCase();
+  if (id) {
+    for (let i = 1; i < values.length; i++) {
+      if (String(values[i][4]) === id) return i + 1;
+    }
+  }
+  const wanted = String(name || '').toLowerCase();
+  if (!wanted) return 0;
   for (let i = 1; i < values.length; i++) {
-    if (String(values[i][0]).toLowerCase() === wanted) return i + 1;
+    const rowId = String(values[i][4] || '');
+    if (String(values[i][0]).toLowerCase() === wanted && (!id || !rowId)) return i + 1;
   }
   return 0;
 }
@@ -53,15 +68,24 @@ function handle_(p) {
 
   if (action === 'check') {
     const user = cleanName_(p.user);
+    const id = cleanId_(p.id);
     if (!user) return { error: 'missing user' };
     const lock = LockService.getScriptLock();
     lock.waitLock(5000);
     try {
-      const row = rowOf_(sh, user);
+      const row = rowOf_(sh, user, id);
       const now = new Date();
       if (!row) {
-        sh.appendRow([user, 'approved', now, now]);
+        sh.appendRow([user, 'approved', now, now, id, '']);
         return { status: 'approved' };
+      }
+      const cur = sh.getRange(row, 1, 1, 6).getValues()[0];
+      if (id && !cur[4]) sh.getRange(row, 5).setValue(id);
+      if (String(cur[0]).toLowerCase() !== user.toLowerCase()) { // they changed their name
+        const past = String(cur[5] || '').split(', ').filter(Boolean);
+        if (past.indexOf(String(cur[0])) < 0) past.push(String(cur[0]));
+        sh.getRange(row, 1).setValue(user);
+        sh.getRange(row, 6).setValue(past.join(', '));
       }
       sh.getRange(row, 4).setValue(now);                       // last seen
       const status = String(sh.getRange(row, 2).getValue() || 'approved').toLowerCase();
@@ -82,21 +106,24 @@ function handle_(p) {
         user: String(r[0]),
         status: /^(revoked|denied)$/i.test(String(r[1])) ? 'revoked' : 'approved',
         firstSeen: r[2] ? new Date(r[2]).getTime() : 0,
-        lastSeen: r[3] ? new Date(r[3]).getTime() : 0
+        lastSeen: r[3] ? new Date(r[3]).getTime() : 0,
+        id: String(r[4] || ''),
+        pastNames: String(r[5] || '')
       }));
     return { users: rows };
   }
 
   if (action === 'set') {
     const user = cleanName_(p.user);
+    const id = cleanId_(p.id);
     const status = String(p.status || '').toLowerCase();
     if (!user || STATUSES.indexOf(status) < 0) return { error: 'bad request' };
     const lock = LockService.getScriptLock();
     lock.waitLock(5000);
     try {
-      const row = rowOf_(sh, user);
+      const row = rowOf_(sh, user, id);
       const now = new Date();
-      if (!row) sh.appendRow([user, status, now, '']);
+      if (!row) sh.appendRow([user, status, now, '', id, '']);
       else sh.getRange(row, 2).setValue(status);
     } finally {
       lock.releaseLock();
