@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.17
+// @version      6.2.18
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6142,9 +6142,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   var panelSkinReady = false;
   // Never styled by the panel skin: Christmas / calendar / holiday parts and
   // everything memo-related (memo windows, memo items).
-  // Update notes ("What's new"), live announcements and the first-time tour
-  // are left exactly as the game makes them.
-  const HANDS_OFF_SELECTOR = `${SEASONAL_SELECTOR}, [class*="memo" i], [id*="memo" i], .mp-view-whats-new, .mp-live-announcement, .mp-tutorial, .mp-tour-review, .mp-view-club-drinks, [class*="club-" i]`;
+  // Live announcements and the first-time tour are left exactly as the game
+  // makes them. (The NEW / "What's new" window follows the theme.)
+  const HANDS_OFF_SELECTOR = `${SEASONAL_SELECTOR}, [class*="memo" i], [id*="memo" i], .mp-live-announcement, .mp-tutorial, .mp-tour-review, .mp-view-club-drinks, [class*="club-" i]`;
   function refreshPanelSkins() { if (panelSkinReady) { writeSkinStyle(); skinAllPanels(); } }
   const SKIN_ROOT_SELECTOR = [
     '.catalog-modal.visible', '.hud-popup.visible', '.mp-overlay > .mp-dialog',
@@ -6449,7 +6449,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       const title = ((root.querySelector(':scope > header') || {}).textContent || '').trim();
       const text = root.textContent || '';
       let fixed = null;
-      if (/little luv/i.test(title)) fixed = DANGER_FILL;
+      if (root.matches('.mp-toast')) fixed = '#242424';      // top-middle messages: always charcoal
+      else if (/little luv/i.test(title)) fixed = DANGER_FILL;
       else if (/drink/i.test(title)) {
         if (/sunset/i.test(text)) fixed = '#FFB95C';          // Sunset Squeeze: warm yellow-orange
         else if (/lagoon/i.test(text)) fixed = '#6FC3EC';     // Blue Lagoon: lagoon blue
@@ -6685,8 +6686,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
             // Button words: plain white/charcoal (Collectables, Refresh…);
             // dimmed only on a disabled button.
             ink = el.closest('button:disabled, [aria-disabled="true"]') ? pal.muted : pal.text;
-          } else if (root.matches('.mp-context') && !ownRed) {
-            ink = pal.text;                                  // player panel: plain words (Luv keeps its pink)
+          } else if (root.matches('.mp-context, .mp-view-whats-new') && (!ownRed || inButton)) {
+            ink = pal.text;                                  // player panel: plain words, buttons too (Luv count keeps its red)
           } else if (pal.glass && !ownRed && own && hslOf(own).s > 0.3) {
             ink = '#FFFFFF';                                 // Glass: words are white with the black glow (names too)
           } else if (own && own.a > 0.6 && hslOf(own).s > 0.45 && contrast(own, pal.readBg) >= 3) {
@@ -6760,6 +6761,22 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           const ink = onAccentBtn ? pal.accentInk : onButton ? (notice.fixed ? '#FFFFFF' : pal.text) : notice.ink;
           s['color'] = ink; s['-webkit-text-fill-color'] = ink;
           s['text-shadow'] = (pal.glass && !notice.fixed && ink === '#FFFFFF') ? pal.glow : 'none';
+        }
+      }
+      // Player menu: the header is the panel's own color (charcoal / white /
+      // glass), not the accent, with a thin line under it.
+      if (root.matches('.mp-context') && role !== 'art' && role !== 'close') {
+        if (titleBars.includes(el)) {
+          s['background-color'] = 'transparent';
+          s['background-image'] = 'none';
+          s['box-shadow'] = 'none';
+          s['border-bottom-color'] = pal.innerLine;
+          s['border-bottom-width'] = '1px';
+          s['border-bottom-style'] = 'solid';
+        }
+        if (titleBars.some((bar) => bar.contains(el)) && s['color']) {
+          s['color'] = pal.text; s['-webkit-text-fill-color'] = pal.text;
+          s['text-shadow'] = pal.glass ? pal.glow : 'none';
         }
       }
       // Headers pinned at the top of a scrolling list (Furniture / Clothing /
@@ -6919,9 +6936,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           // Shapes without words (online/offline dots, markers) keep the
           // game's colors: online stays green, offline stays gray.
           const hasWords = !/^(["'])\1$/.test(ps.content.trim());
+          const paleDecor = !hasWords && pstops && pbase && hslOf(pbase).l > 0.8;   // white clouds / gloss
           if (hasWords && kind === 'card') mark = 'card';
           else if (hasWords && kind === 'accent') mark = 'accent';
-          else if (kind === 'clear' && pstops) mark = 'clear';
+          else if ((kind === 'clear' && pstops) || paleDecor) mark = 'clear';
         }
         const attr = `data-mp-skin-${which}`;
         if (mark) { if (el.getAttribute(attr) !== mark) el.setAttribute(attr, mark); }
@@ -7176,7 +7194,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       /* Anything inside an X button (its own icon or text) is replaced by the centered X. */
       [data-mp-skin-close] > * { display: none !important; }
       [data-mp-skin="root"] :focus { outline: none !important; }
-      [data-mp-skin="root"] :is(button, a, input, select, textarea, summary):focus-visible {
+      [data-mp-skin="root"] :is(input, select, textarea):focus-visible {
         outline: 2px solid ${pal.accent} !important; outline-offset: 1px !important;
       }
       [data-mp-skin="root"] :is(input, textarea)::placeholder { color: ${pal.muted} !important; -webkit-text-fill-color: ${pal.muted} !important; opacity: 1 !important; }
@@ -10828,8 +10846,30 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     const pickColor = () => (Math.random() < 0.08 ? PINK : REDS[Math.floor(Math.random() * REDS.length)]);
     let lastCard = null;
     let lastAmount = null;
+    // Hearts are for luv someone gives you, not for a drink (a drink adds luv
+    // too). The game shows "A little luv" for luv and "A drink for you" for a
+    // drink at the same moment it raises the counter.
+    let lastLuvNoticeAt = 0;
+    let watchedStack = null;
+    const stackWatcher = new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1 || !node.matches || !node.matches('.mp-notification')) continue;
+          const head = node.querySelector('header');
+          if (/little luv/i.test((head && head.textContent) || '')) lastLuvNoticeAt = Date.now();
+        }
+      }
+    });
+    const watchStack = () => {
+      const stack = document.querySelector('.mp-notifications');
+      if (!stack || stack === watchedStack) return;
+      watchedStack = stack;
+      stackWatcher.disconnect();
+      stackWatcher.observe(stack, { childList: true });
+    };
 
     setInterval(() => {
+      watchStack();
       const value = document.querySelector('#luv-hud .balance-value');
       if (!value || value.dataset.amount == null) return;
       const amount = Number(value.dataset.amount);
@@ -10837,7 +10877,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
       const card = value.closest('#luv-hud');
       // First reading (or a fresh counter after logging in) is only a baseline.
       if (card !== lastCard || lastAmount === null) { lastCard = card; lastAmount = amount; return; }
-      if (amount > lastAmount) rain();
+      if (amount > lastAmount && Date.now() - lastLuvNoticeAt < 3000) rain();
       lastAmount = amount;
     }, 400);
 
