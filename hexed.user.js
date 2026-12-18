@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.12
+// @version      6.2.13
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6163,6 +6163,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     'display', 'align-items', 'justify-content', 'font-size', 'line-height', 'border-width', 'border-style'
   ];
   const DANGER_FILL = '#D9363E';
+  // A rounded heart as a CSS image, in any color.
+  const HEART_SVG = (fill) => `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'><path fill='${fill}' d='M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6L12 21.4z'/></svg>`
+  )}")`;
 
   const parseCssColor = (str) => {
     const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/i.exec(str || '');
@@ -6437,6 +6441,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         else if (/violet/i.test(text)) fixed = '#B08CEB';     // Violet Punch: violet
       }
       notice = { fixed, ink: fixed ? inkOn(hexToObj(fixed)) : pal.text };
+      const kind = /little luv/i.test(title) ? 'luv' : '';
+      if ((root.getAttribute('data-mp-notice') || '') !== kind) {
+        if (kind) root.setAttribute('data-mp-notice', kind); else root.removeAttribute('data-mp-notice');
+      }
     }
     const titleBottom = titleBars.length && titleBars[0].parentElement === root
       ? titleBars[0].getBoundingClientRect().bottom : null;
@@ -7042,6 +7050,24 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       html body .mp-context > header > strong:is(#mpz#mpz#mpz, *) { font-size: 15px !important; padding: 0 !important; }
       html body .mp-context > button:is(#mpz#mpz#mpz, *) { margin: 5px 0 !important; padding: 8px 12px !important; font-size: 14px !important; }
       html body .mp-context > .mp-player-stats:is(#mpz#mpz#mpz, *) { margin-bottom: 4px !important; }
+      /* Luv notification: a heart before the title and soft hearts floating
+         on the right of the red card (behind the words). */
+      .mp-notification[data-mp-notice="luv"] { position: relative !important; }
+      .mp-notification[data-mp-notice="luv"] > * { position: relative; z-index: 1; }
+      .mp-notification[data-mp-notice="luv"]::before {
+        content: "" !important; position: absolute !important; inset: 0 !important; z-index: 0 !important;
+        pointer-events: none !important; display: block !important;
+        background-image: ${HEART_SVG('rgba(255,255,255,0.34)')}, ${HEART_SVG('rgba(255,255,255,0.22)')}, ${HEART_SVG('rgba(255,255,255,0.16)')}, ${HEART_SVG('rgba(255,255,255,0.26)')} !important;
+        background-repeat: no-repeat !important;
+        background-size: 30px 30px, 20px 20px, 15px 15px, 13px 13px !important;
+        background-position: right 44px bottom 9px, right 88px top 12px, right 14px bottom 8px, right 128px bottom 12px !important;
+      }
+      .mp-notification[data-mp-notice="luv"] > header strong::before {
+        content: "" !important; display: inline-block !important; vertical-align: -2px !important;
+        width: 15px !important; height: 15px !important; margin-right: 6px !important;
+        background: ${HEART_SVG('#FFFFFF')} center / contain no-repeat !important;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)) !important;
+      }
       /* Community: the Nightclub picture fills its card edge to edge with
          square corners, so the outline sits right on the picture. */
       html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
