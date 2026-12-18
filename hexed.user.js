@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.34
+// @version      6.2.35
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11119,45 +11119,70 @@ function partAccess() {
   // The revoked notice: centered, charcoal, red text, stays until closed.
   function showRevoked() {
     if (card) card.remove();
-    card = document.createElement('div');
-    card.setAttribute('role', 'alertdialog');
-    card.setAttribute('aria-label', 'Hexed access revoked');
-    card.setAttribute('data-hexed-access-card', '');
-    card.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2147483646;' +
-      'width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:34px 56px 26px;text-align:center;' +
-      'background:#242424;border:1px solid #000;border-radius:14px;' +
-      'box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);' +
-      'font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#E5484D';
-    const rule = 'display:block;width:44px;height:2px;margin:0 auto;border-radius:2px;background:#E5484D;opacity:.85';
-    const top = document.createElement('span'); top.style.cssText = rule + ';margin-bottom:20px';
-    const msg = document.createElement('div');
-    msg.textContent = REVOKED_TEXT;
-    msg.style.cssText = 'white-space:nowrap;font-size:min(20px,3.4vw);line-height:1.4;font-weight:700;letter-spacing:.01em;color:#E5484D';
-    const bottom = document.createElement('span'); bottom.style.cssText = rule + ';margin-top:20px';
-    const sig = document.createElement('div');
-    // Same shimmering gradient as "PrøxyLAB" on the welcome panel.
     if (!document.getElementById('hexed-revoked-style')) {
       const st = document.createElement('style');
       st.id = 'hexed-revoked-style';
-      st.textContent = '@keyframes hexedRevokedShimmer{to{background-position:200% center}}' +
-        '@media (prefers-reduced-motion: reduce){[data-hexed-brand]{animation:none!important}}';
+      st.textContent = `
+        .hxr-veil{position:fixed;inset:0;z-index:2147483646;display:flex;align-items:center;justify-content:center;
+          background:radial-gradient(ellipse at center,rgba(20,4,6,.55),rgba(0,0,0,.72));
+          -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:hxrFade .45s ease both;
+          font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+        .hxr-frame{position:relative;padding:1.5px;border-radius:18px;max-width:calc(100vw - 32px);
+          background:linear-gradient(120deg,#E5484D,#F07818,#E07AA5,#8B5CF6,#6AA8E8,#E5484D);background-size:300% 300%;
+          box-shadow:0 0 0 1px #000,0 24px 70px rgba(0,0,0,.7),0 0 46px rgba(229,72,77,.28);
+          animation:hxrPop .55s cubic-bezier(.2,1.3,.4,1) both,hxrFlow 6s linear infinite}
+        .hxr-card{position:relative;overflow:hidden;border-radius:16.5px;padding:34px 60px 26px;text-align:center;
+          background:radial-gradient(120% 90% at 50% 0%,#2f2a2b 0%,#232323 55%,#1c1c1c 100%)}
+        .hxr-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+          background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.05) 50%,transparent 65%);
+          background-size:250% 100%;animation:hxrGlint 5s ease-in-out 1s infinite}
+        .hxr-icon{width:58px;height:58px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+          background:radial-gradient(circle at 50% 40%,rgba(229,72,77,.22),rgba(229,72,77,.06) 70%);
+          border:1px solid rgba(229,72,77,.45);animation:hxrPulse 2.4s ease-in-out infinite}
+        .hxr-icon svg{width:28px;height:28px;filter:drop-shadow(0 0 6px rgba(229,72,77,.6))}
+        .hxr-tag{font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:#E5484D;opacity:.75;margin-bottom:10px}
+        .hxr-msg{white-space:nowrap;font-size:min(21px,3.6vw);line-height:1.35;font-weight:800;color:#E5484D;letter-spacing:.01em;
+          text-shadow:0 0 18px rgba(229,72,77,.35)}
+        .hxr-line{width:120px;height:1px;margin:20px auto 16px;
+          background:linear-gradient(90deg,transparent,#E5484D 30%,#8B5CF6 70%,transparent)}
+        .hxr-sig{font-size:15px;font-weight:700;letter-spacing:.16em;color:#E5484D}
+        .hxr-brand{font-weight:900;background:linear-gradient(90deg,#F07818,#E07AA5,#8B5CF6,#6AA8E8,#F07818);
+          background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+          -webkit-text-fill-color:transparent;animation:hxrShimmer 4s linear infinite;filter:drop-shadow(0 0 8px rgba(139,92,246,.35))}
+        .hxr-x{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;border:1px solid #000;border-radius:8px;
+          background:#D9363E;color:#fff;font:18px/1 Arial,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;
+          box-shadow:0 2px 8px rgba(0,0,0,.4);transition:transform .15s,filter .15s}
+        .hxr-x:hover{transform:scale(1.08);filter:brightness(1.12)}
+        .hxr-out{animation:hxrFade .25s ease reverse forwards}
+        @keyframes hxrFade{from{opacity:0}}
+        @keyframes hxrPop{from{opacity:0;transform:translateY(14px) scale(.9)}}
+        @keyframes hxrFlow{to{background-position:300% 0}}
+        @keyframes hxrGlint{0%,100%{background-position:150% 0}50%{background-position:-50% 0}}
+        @keyframes hxrPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.35)}50%{box-shadow:0 0 0 10px rgba(229,72,77,0)}}
+        @keyframes hxrShimmer{to{background-position:200% center}}
+        @media (prefers-reduced-motion: reduce){.hxr-veil,.hxr-veil *,.hxr-veil *::before{animation:none!important}}`;
       (document.head || document.documentElement).appendChild(st);
     }
-    sig.style.cssText = 'margin-top:14px;font-size:14px;font-weight:700;letter-spacing:.14em;color:#E5484D';
-    const brand = document.createElement('span');
-    brand.setAttribute('data-hexed-brand', '');
-    brand.textContent = 'PrøxyLAB';
-    brand.style.cssText = 'font-weight:900;background:linear-gradient(90deg,#F07818,#E07AA5,#8B5CF6,#6AA8E8,#F07818);' +
-      'background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;' +
-      '-webkit-text-fill-color:transparent;animation:hexedRevokedShimmer 4s linear infinite';
-    sig.append('- ', brand, ' -');
-    const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
-    x.style.cssText = 'position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;border:1px solid #000;' +
-      'border-radius:7px;background:#3a3a3a;color:#fff;font:19px/1 Arial,sans-serif;cursor:pointer;' +
-      'display:flex;align-items:center;justify-content:center';
+    card = document.createElement('div');
+    card.className = 'hxr-veil';
+    card.setAttribute('role', 'alertdialog');
+    card.setAttribute('aria-label', 'Hexed access revoked');
+    card.setAttribute('data-hexed-access-card', '');
+    card.innerHTML = `<div class="hxr-frame"><div class="hxr-card">
+        <button type="button" class="hxr-x" aria-label="Close">×</button>
+        <div class="hxr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></div>
+        <div class="hxr-tag">Access revoked</div>
+        <div class="hxr-msg"></div>
+        <div class="hxr-line"></div>
+        <div class="hxr-sig">- <span class="hxr-brand">PrøxyLAB</span> -</div>
+      </div></div>`;
+    card.querySelector('.hxr-msg').textContent = REVOKED_TEXT;
     const mine = card;
-    x.onclick = () => mine.remove();
-    card.append(top, msg, bottom, sig, x);
+    card.querySelector('.hxr-x').onclick = () => {
+      mine.classList.add('hxr-out');
+      setTimeout(() => mine.remove(), 250);
+    };
     (document.body || document.documentElement).appendChild(card);
   }
 
