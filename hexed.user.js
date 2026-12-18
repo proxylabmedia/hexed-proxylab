@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         Hexed 6.1 by PrøxyLAB
+// @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.23
+// @version      6.2.24
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13,7 +13,7 @@
 // ==/UserScript==
 
 /*
- * Hexed 6.1 by PrøxyLAB
+ * Hexed 6.0 by PrøxyLAB
  *
  *   1. Night Shift    – dark / light / glass theme, colours, emoji picker, nav
  *   2. Performance    – lightning button: shadows, shines, animations, objects, FPS
@@ -37,12 +37,12 @@
   'use strict';
   if (!/(^|\.)miplanetgame\.com$/i.test(location.hostname)) return;
   if (document.documentElement.dataset.hexedRunning) {
-    console.warn('[Hexed 6.1 by PrøxyLAB] Already running; this extra copy is not starting.');
+    console.warn('[Hexed 6.0 by PrøxyLAB] Already running; this extra copy is not starting.');
     return;
   }
-  document.documentElement.dataset.hexedRunning = '6.1';
+  document.documentElement.dataset.hexedRunning = '6.0';
 
-  const TAG = '[Hexed 6.1 by PrøxyLAB]';
+  const TAG = '[Hexed 6.0 by PrøxyLAB]';
 
   // Run a part in this (sandboxed) script.
   function runHere(name, part) {
@@ -10700,7 +10700,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     // Follows the script's real @version, so every real update shows it again.
     let VERSION = '';
     try { VERSION = (GM_info && GM_info.script && GM_info.script.version) || ''; } catch (_) {}
-    if (!VERSION) VERSION = document.documentElement.dataset.hexedRunning || '6.1';
+    if (!VERSION) VERSION = document.documentElement.dataset.hexedRunning || '6.0';
     const SEEN_KEY = 'hexed_welcome_seen_' + VERSION;   // a new version shows it again
     const LOCK_SECONDS = 30;
 
@@ -10812,6 +10812,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
           cursor: not-allowed; user-select: none;
         }
         .close.ready { color: #fff; background: #8B5CF6; cursor: pointer; font-size: 18px; }
+        .howto { margin: 4px auto 0; font-size: 10.5px; line-height: 1.4; color: #FFFFFF; white-space: nowrap; text-shadow: 0 0 4px rgba(255, 255, 255, 0.28); }
         .surprise { margin: 10px 0 0; text-align: center; font-size: 11px; font-style: italic; color: #8a8a8a; letter-spacing: 0.02em; }
         .close.ready:hover { filter: brightness(1.12); }
         .top { padding: 18px 28px 12px; text-align: center; }
@@ -10881,6 +10882,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
             <h1 class="brand">PrøxyLAB</h1>
             <p class="greet" id="hx-greet">Greetings...</p>
             <p class="once">You may see this message once per update.</p>
+            <p class="howto">Hexed updates automatically every day at 12:00 noon, in your local time zone.</p>
           </div>
           <div class="list"><div class="grid">${list}</div><p class="surprise">And other tiny surprises...</p></div>
           <div class="foot"><span class="msg">You can close this in <b>${LOCK_SECONDS}</b> seconds</span>
