@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.14
+// @version      6.2.15
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6179,6 +6179,36 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     } catch (_) {}
     return drinkSprite;
   };
+  // Each drink cut out of the game's picture strip once: full strength for
+  // the title icon, softer copies for the ones floating on the card.
+  const drinkImages = {};
+  let drinkImagesStarted = false;
+  const buildDrinkImages = () => {
+    if (drinkImagesStarted) return;
+    const sprite = DRINK_SPRITE();
+    const m = /url\(["']?([^"')]+)["']?\)/i.exec(sprite || '');
+    if (!m) return;
+    drinkImagesStarted = true;
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const frame = img.naturalHeight;
+        ['sunset', 'lagoon', 'strawberry', 'violet'].forEach((key, i) => {
+          const cut = (alpha, size) => {
+            const c = document.createElement('canvas');
+            c.width = size; c.height = size;
+            const g = c.getContext('2d');
+            g.globalAlpha = alpha;
+            g.drawImage(img, i * frame, 0, frame, frame, 0, 0, size, size);
+            return c.toDataURL('image/png');
+          };
+          drinkImages[key] = { icon: cut(1, 64), soft: cut(0.5, 96), faint: cut(0.32, 64) };
+        });
+        if (panelSkinReady) writeSkinStyle();
+      } catch (_) { /* pictures unavailable: drink cards just keep their color */ }
+    };
+    img.src = m[1];
+  };
   // A rounded heart as a CSS image, in any color.
   const HEART_SVG = (fill) => `url("data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'><path fill='${fill}' d='M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6L12 21.4z'/></svg>`
@@ -7016,6 +7046,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   const SKIN_STYLE_ID = 'mp-panel-skin-style';
   const writeSkinStyle = () => {
     const pal = skinPalette();
+    buildDrinkImages();
     const css = `
       [data-mp-skin="root"] {
         --mp-skin-card: ${pal.cardBg}; --mp-skin-text: ${pal.text}; --mp-skin-line: ${pal.innerLine};
@@ -7091,21 +7122,25 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         background: ${HEART_SVG('#FFFFFF')} center / contain no-repeat !important;
         filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)) !important;
       }
-      /* Drink notifications: the drink itself on the right of the card (the
-         game's own drink pictures). */
-      ${DRINK_SPRITE() ? `
-      .mp-notification[data-mp-notice^="drink-"] { position: relative !important; min-height: 86px !important; }
-      .mp-notification[data-mp-notice^="drink-"] > * { position: relative; z-index: 1; }
-      .mp-notification[data-mp-notice^="drink-"] > p { padding-right: 56px !important; }
-      .mp-notification[data-mp-notice^="drink-"]::before {
-        content: "" !important; position: absolute !important; z-index: 0 !important; pointer-events: none !important;
-        display: block !important; right: 6px !important; bottom: 2px !important; width: 48px !important; height: 48px !important;
-        background: ${DRINK_SPRITE()} no-repeat 0% 50% / 400% 100% !important;
-        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22)) !important;
+      /* Drink notifications: done like the luv hearts — the drink before the
+         title, and soft copies of it floating on the right behind the words. */
+      ${Object.entries(drinkImages).map(([k, img]) => `
+      .mp-notification[data-mp-notice="drink-${k}"] { position: relative !important; }
+      .mp-notification[data-mp-notice="drink-${k}"] > * { position: relative; z-index: 1; }
+      .mp-notification[data-mp-notice="drink-${k}"]::before {
+        content: "" !important; position: absolute !important; inset: 0 !important; z-index: 0 !important;
+        pointer-events: none !important; display: block !important;
+        background-image: url("${img.soft}"), url("${img.faint}"), url("${img.faint}"), url("${img.soft}") !important;
+        background-repeat: no-repeat !important;
+        background-size: 34px 34px, 26px 26px, 19px 19px, 16px 16px !important;
+        background-position: right 8px bottom 4px, right 46px top 4px, right 84px top 17px, right 114px top 6px !important;
       }
-      .mp-notification[data-mp-notice="drink-lagoon"]::before { background-position-x: 33.333333% !important; }
-      .mp-notification[data-mp-notice="drink-strawberry"]::before { background-position-x: 66.666667% !important; }
-      .mp-notification[data-mp-notice="drink-violet"]::before { background-position-x: 100% !important; }` : ''}
+      .mp-notification[data-mp-notice="drink-${k}"] > header strong::before {
+        content: "" !important; display: inline-block !important; vertical-align: -4px !important;
+        width: 20px !important; height: 20px !important; margin-right: 5px !important;
+        background: url("${img.icon}") center / contain no-repeat !important;
+        filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)) !important;
+      }`).join('')}
       /* Community: the Nightclub picture fills its card edge to edge with
          square corners, so the outline sits right on the picture. */
       html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
