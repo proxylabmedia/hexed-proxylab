@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.8
+// @version      6.2.9
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6538,7 +6538,6 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           s['top'] = `${Math.round(rowTop)}px`;
           s['box-sizing'] = 'border-box';
           s['min-height'] = `${Math.round(rowH)}px`;
-          s['display'] = 'flex';
           s['align-items'] = 'center';
           s['justify-content'] = 'center';
           s['padding'] = '6px 20px';
@@ -6692,6 +6691,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           if (!r.hasBorder) { s['border-width'] = '1px'; s['border-style'] = 'solid'; }
         }
         if (role === 'close') {
+          // Notification X: charcoal with a white X (not red).
+          s['background-color'] = '#242424';
+          s['border-color'] = '#000000';
           Object.assign(s, { 'width': '22px', 'height': '22px', 'min-width': '22px', 'min-height': '22px', 'max-width': '22px', 'max-height': '22px', 'background-size': '9px 9px', 'border-radius': '5px' });
         } else if (s['color']) {
           const onButton = ['accent', 'card', 'tone'].includes(role) || (el.closest('button, [role="button"]') && el.closest('button, [role="button"]') !== root && root.contains(el.closest('button, [role="button"]')));
@@ -6941,6 +6943,27 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     attributeFilter: ['class', 'style', 'hidden', 'open', 'disabled', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-expanded', 'data-active']
   });
 
+  // The top message bar goes away 2.7 seconds after each message appears
+  // (the game's own timer is 4.5 s). A new message restarts the count.
+  const TOAST_SECONDS = 2.7;
+  let toastHideTimer = 0;
+  let watchedToast = null;
+  const toastWatcher = new MutationObserver(() => {
+    const toast = watchedToast;
+    if (!toast || toast.hidden) { clearTimeout(toastHideTimer); return; }
+    clearTimeout(toastHideTimer);
+    toastHideTimer = setTimeout(() => { if (toast.isConnected) toast.hidden = true; }, TOAST_SECONDS * 1000);
+  });
+  const watchToast = () => {
+    const toast = document.querySelector('.mp-toast');
+    if (!toast || toast === watchedToast) return;
+    watchedToast = toast;
+    toastWatcher.disconnect();
+    toastWatcher.observe(toast, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  };
+  watchToast();
+  setInterval(watchToast, 2000);
+
   // Hover, focus, placeholders and scrollbars can't be inline, so they are a
   // small stylesheet that follows the theme.
   const SKIN_STYLE_ID = 'mp-panel-skin-style';
@@ -6992,6 +7015,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       /* Friends: the online (green) / offline (gray) dot keeps its color; its
          ring matches the panel instead of a white ring. */
       [data-mp-skin="root"] .mp-person-token::after { border-color: ${pal.glass ? 'rgba(0, 0, 0, 0.45)' : pal.light ? '#EFECE4' : '#242424'} !important; }
+      /* Top message bar: centered words while it shows; hidden means hidden. */
+      .mp-toast:not([hidden]) { display: flex !important; }
+      .mp-toast[hidden] { display: none !important; }
       /* Community: the Nightclub picture fills its card edge to edge with
          square corners, so the outline sits right on the picture. */
       html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
