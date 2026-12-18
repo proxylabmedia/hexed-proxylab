@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.18
+// @version      6.2.19
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6722,7 +6722,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           const deep = /pink|luv/i.test(el.className && el.className.baseVal === undefined ? el.className : '') ? '#C8285A' : '#D42A36';
           s['color'] = deep; s['-webkit-text-fill-color'] = deep;
         }
-        s['text-shadow'] = !pal.glass || darkInk ? 'none' : redInk ? '0 0 3px rgba(255, 255, 255, 0.9)' : pal.glow;
+        s['text-shadow'] = !pal.glass || darkInk ? 'none' : redInk ? '0 0 2px rgba(255, 255, 255, 0.55)' : pal.glow;
       }
       if (notice && role !== 'art') {
         if (el === root) {
@@ -7096,6 +7096,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       /* Top message bar: centered words while it shows; hidden means hidden. */
       .mp-toast:not([hidden]) { display: flex !important; }
       .mp-toast[hidden] { display: none !important; }
+      /* Player panel stats: the numbers cut off very long values, which also
+         cut off their glow — a little room inside, same layout outside. */
+      html body .mp-context .mp-player-stat-value:is(#mpz#mpz#mpz, *) { padding: 0 4px !important; margin: 0 -4px !important; }
       /* Player panel (click a player): a little smaller, thinner header. */
       html body .mp-context:is(#mpz#mpz#mpz, *) { width: 224px !important; padding: 0 10px 10px !important; }
       html body .mp-context > header:is(#mpz#mpz#mpz, *) {
