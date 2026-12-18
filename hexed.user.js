@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.42
+// @version      6.2.43
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -39,11 +39,11 @@
 (() => {
   'use strict';
   if (!/(^|\.)miplanetgame\.com$/i.test(location.hostname)) return;
-  if (document.documentElement.dataset.hexedRunning) {
-    console.warn('[Hexed 6.0 by PrøxyLAB] Already running; this extra copy is not starting.');
-    return;
-  }
-  document.documentElement.dataset.hexedRunning = '6.0';
+  // A second installed copy (often an old one left behind) doesn't start its
+  // features, but it still checks in, so the player is never missed.
+  const extraCopy = !!document.documentElement.dataset.hexedRunning;
+  if (extraCopy) console.warn('[Hexed 6.0 by PrøxyLAB] Another copy is already running; this copy only checks in.');
+  else document.documentElement.dataset.hexedRunning = '6.0';
 
   const TAG = '[Hexed 6.0 by PrøxyLAB]';
 
@@ -11086,7 +11086,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
 const ACCESS_URL = 'https://script.google.com/macros/s/AKfycbyYnA0qd47WnTfwOPAvSeroX6Blv7bZBwMkj-45dnu8z4s1MEZuANqZe1OKaoQl6Jcbog/exec';
 let hexedStarted = false;
 function startHexed() {
-  if (hexedStarted) return;
+  if (hexedStarted || extraCopy) return;
   hexedStarted = true;
   runHere('Night Shift', partNightShift);
   const startPageParts = () => {
@@ -11134,6 +11134,8 @@ function partAccess() {
   const REVOKED_TEXT = 'Your privileges to Hexed have been revoked';
   // The revoked notice: centered, charcoal, red text, stays until closed.
   function showRevoked() {
+    // Another copy is already showing it.
+    if (!card && document.querySelector('[data-hexed-access-card]')) return;
     if (card) card.remove();
     if (!document.getElementById('hexed-revoked-style')) {
       const st = document.createElement('style');
