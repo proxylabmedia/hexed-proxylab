@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.32
+// @version      6.2.33
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11124,7 +11124,7 @@ function partAccess() {
     card.setAttribute('aria-label', 'Hexed access revoked');
     card.setAttribute('data-hexed-access-card', '');
     card.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2147483646;' +
-      'width:min(480px,calc(100vw - 32px));box-sizing:border-box;padding:34px 40px 26px;text-align:center;' +
+      'width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:34px 56px 26px;text-align:center;' +
       'background:#242424;border:1px solid #000;border-radius:14px;' +
       'box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);' +
       'font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#E5484D';
@@ -11132,7 +11132,7 @@ function partAccess() {
     const top = document.createElement('span'); top.style.cssText = rule + ';margin-bottom:20px';
     const msg = document.createElement('div');
     msg.textContent = REVOKED_TEXT;
-    msg.style.cssText = 'font-size:20px;line-height:1.4;font-weight:700;letter-spacing:.01em;color:#E5484D';
+    msg.style.cssText = 'white-space:nowrap;font-size:min(20px,3.4vw);line-height:1.4;font-weight:700;letter-spacing:.01em;color:#E5484D';
     const bottom = document.createElement('span'); bottom.style.cssText = rule + ';margin-top:20px';
     const sig = document.createElement('div');
     sig.textContent = '- PrøxyLAB -';
