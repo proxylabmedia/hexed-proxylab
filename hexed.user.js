@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.35
+// @version      6.2.36
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11172,7 +11172,7 @@ function partAccess() {
         <button type="button" class="hxr-x" aria-label="Close">×</button>
         <div class="hxr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></div>
-        <div class="hxr-tag">Access revoked</div>
+        <div class="hxr-tag">Access denied</div>
         <div class="hxr-msg"></div>
         <div class="hxr-line"></div>
         <div class="hxr-sig">- <span class="hxr-brand">PrøxyLAB</span> -</div>
