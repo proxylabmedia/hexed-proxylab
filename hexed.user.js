@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.11
+// @version      6.2.12
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6151,7 +6151,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     '#edit-bar.visible', '#edit-controls', 'dialog#room-shop-confirm[open]',
     // On-screen notifications: the message toast (room names, "no more
     // random rooms"…) and the notification cards (luv, friends, trades…).
-    '.mp-toast:not([hidden])', '.mp-notifications > .mp-notification'
+    '.mp-toast:not([hidden])', '.mp-notifications > .mp-notification',
+    // The panel that opens when you click a player.
+    '.mp-context'
   ].join(', ');
   const SKIN_SKIP_SELECTOR = 'img, canvas, video, iframe, svg, svg *, picture, .nav-icon, #mp-game-hub, #mp-game-hub *';
   const SKIN_PROPS = [
@@ -6416,7 +6418,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       };
     });
     // The panel's title bar ("Shop", "Clothes", "Pad events"…): white words.
-    const titleBars = Array.from(root.querySelectorAll(root.matches('.mp-dialog, .mp-notification')
+    const titleBars = Array.from(root.querySelectorAll(root.matches('.mp-dialog, .mp-notification, .mp-context')
       ? ':scope > header' : ':scope > .mp-catalog-title, #edit-bar-title'));
     const isNotice = root.matches('.mp-toast, .mp-notification');
     // Notification colors: plain theme surface (charcoal), except luv (red,
@@ -6601,6 +6603,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         s['background-image'] = 'none';
         s['background-color'] = 'transparent';
       } else if (role === 'close') {
+        const compactX = root.matches('.mp-context');
         // The X is drawn as a small centered picture (a font's × sits low),
         // so it is exactly in the middle of the button.
         const xInk = encodeURIComponent('#FFFFFF');
@@ -6613,7 +6616,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           'background-color': DANGER_FILL,   // every panel's X is red
           'border-color': '#000000', 'border-width': '1px', 'border-style': 'solid',
           'border-radius': '6px', 'box-shadow': 'none', 'outline': 'none',
-          'width': '28px', 'height': '28px', 'min-width': '28px', 'min-height': '28px', 'max-width': '28px', 'max-height': '28px',
+          ...(compactX
+            ? { 'width': '24px', 'height': '24px', 'min-width': '24px', 'min-height': '24px', 'max-width': '24px', 'max-height': '24px', 'background-size': '10px 10px', 'border-radius': '5px' }
+            : { 'width': '28px', 'height': '28px', 'min-width': '28px', 'min-height': '28px', 'max-width': '28px', 'max-height': '28px' }),
           'padding': '0', 'display': 'inline-flex', 'align-items': 'center', 'justify-content': 'center',
           'line-height': '0'
         });
@@ -6653,6 +6658,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
             // Button words: plain white/charcoal (Collectables, Refresh…);
             // dimmed only on a disabled button.
             ink = el.closest('button:disabled, [aria-disabled="true"]') ? pal.muted : pal.text;
+          } else if (root.matches('.mp-context') && !ownRed) {
+            ink = pal.text;                                  // player panel: plain words (Luv keeps its pink)
           } else if (pal.glass && !ownRed && own && hslOf(own).s > 0.3) {
             ink = '#FFFFFF';                                 // Glass: words are white with the black glow (names too)
           } else if (own && own.a > 0.6 && hslOf(own).s > 0.45 && contrast(own, pal.readBg) >= 3) {
@@ -6918,7 +6925,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
   // Cheap watching: walking avatars change styles every frame, so only
   // panels opening/closing and changes inside an open panel count.
-  const SKIN_TRIGGER = '.catalog-modal, .hud-popup, #edit-bar, #edit-controls, dialog, .mp-overlay, .mp-dialog, .mp-toast, .mp-notifications, .mp-notification';
+  const SKIN_TRIGGER = '.catalog-modal, .hud-popup, #edit-bar, #edit-controls, dialog, .mp-overlay, .mp-dialog, .mp-toast, .mp-notifications, .mp-notification, .mp-context';
   let openSkinRoots = [];
   skinObserver = new MutationObserver((records) => {
     if (skinQueued) return;
@@ -7027,6 +7034,14 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       /* Top message bar: centered words while it shows; hidden means hidden. */
       .mp-toast:not([hidden]) { display: flex !important; }
       .mp-toast[hidden] { display: none !important; }
+      /* Player panel (click a player): a little smaller, thinner header. */
+      html body .mp-context:is(#mpz#mpz#mpz, *) { width: 224px !important; padding: 0 10px 10px !important; }
+      html body .mp-context > header:is(#mpz#mpz#mpz, *) {
+        margin: 0 -10px 8px !important; padding: 6px 8px 6px 12px !important; min-height: 0 !important;
+      }
+      html body .mp-context > header > strong:is(#mpz#mpz#mpz, *) { font-size: 15px !important; padding: 0 !important; }
+      html body .mp-context > button:is(#mpz#mpz#mpz, *) { margin: 5px 0 !important; padding: 8px 12px !important; font-size: 14px !important; }
+      html body .mp-context > .mp-player-stats:is(#mpz#mpz#mpz, *) { margin-bottom: 4px !important; }
       /* Community: the Nightclub picture fills its card edge to edge with
          square corners, so the outline sits right on the picture. */
       html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
