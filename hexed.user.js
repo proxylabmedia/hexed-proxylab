@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.16
+// @version      6.2.17
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6708,7 +6708,20 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         s['color'] = ink;
         s['-webkit-text-fill-color'] = ink;
         const darkInk = /^#2/.test(ink) || ink === pal.accentInk && pal.accentInk !== '#FFFFFF';
-        s['text-shadow'] = (pal.glass && !darkInk) ? pal.glow : 'none';
+        // Red words (Luv, Remove friend, Block, Report player…) glow white on
+        // Glass instead of black.
+        const redInk = (() => {
+          const rgb = parseCssColor(ink);
+          if (rgb) { const t = hslOf(rgb); return t.s > 0.3 && (t.h < 15 || t.h > 335); }
+          const m = /^hsl\(\s*([\d.]+)/i.exec(ink);
+          return Boolean(m) && (+m[1] < 15 || +m[1] > 335);
+        })();
+        if (pal.glass && redInk && !darkInk) {
+          // A true red reads clearly against the white glow (light reds wash out).
+          const deep = /pink|luv/i.test(el.className && el.className.baseVal === undefined ? el.className : '') ? '#C8285A' : '#D42A36';
+          s['color'] = deep; s['-webkit-text-fill-color'] = deep;
+        }
+        s['text-shadow'] = !pal.glass || darkInk ? 'none' : redInk ? '0 0 3px rgba(255, 255, 255, 0.9)' : pal.glow;
       }
       if (notice && role !== 'art') {
         if (el === root) {
