@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.19
+// @version      6.2.20
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -7021,6 +7021,98 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     attributeFilter: ['class', 'style', 'hidden', 'open', 'disabled', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-expanded', 'data-active']
   });
 
+  // ---- Farkle ---------------------------------------------------------------
+  // 1) Turn order: "1st", "2nd" (and "3rd" when there is a third player) above
+  //    each player's picture. The game doesn't send the order (an opening roll
+  //    decides it on the server), so it is learned by watching whose turn it
+  //    is: whoever starts a round is 1st, the next player 2nd, and so on.
+  // 2) Dice being chosen sit in the tray as flat squares that fill their cell
+  //    (some browsers drew those small 3D dice as tiny round chips).
+  const farkleMemory = new Map();
+  let farklePanel = null;
+  let farkleQueued = false;
+  const ORDINALS = ['1st', '2nd', '3rd'];
+  const farkleUpdate = () => {
+    farkleQueued = false;
+    const panel = farklePanel;
+    if (!panel || !panel.isConnected) return;
+    // Chosen dice in the tray: mark their face so CSS can show it flat.
+    panel.querySelectorAll('.fk-cell > .fk-choose').forEach((b) => {
+      const m = /,\s*(\d)\s*$/.exec(b.getAttribute('aria-label') || '');
+      if (m && b.getAttribute('data-mp-face') !== m[1]) b.setAttribute('data-mp-face', m[1]);
+    });
+    const seats = Array.from(panel.querySelectorAll('.fk-roster > .fk-seat'));
+    const names = seats.map((s) => ((s.querySelector('.fk-nametag') || {}).textContent || '').trim());
+    const current = seats.findIndex((s) => s.classList.contains('fk-current'));
+    const roundText = ((panel.querySelector('.fk-round strong') || {}).textContent || '');
+    const roundMatch = /Round\s+(\d+)/i.exec(roundText);
+    const key = names.join('\u0001');
+    let mem = farkleMemory.get(key);
+    // Seen before the game started (waiting for players): the first turn
+    // after the start is surely the 1st player.
+    if (current < 0 && /waiting/i.test(roundText) && seats.length >= 1) {
+      if (!mem) { mem = { round: 0, seq: [], startKnown: false, order: null, sawWaiting: true }; farkleMemory.set(key, mem); }
+      mem.sawWaiting = true;
+    }
+    if (current >= 0 && seats.length >= 2) {
+      const round = roundMatch ? +roundMatch[1] : (mem ? mem.round : 0);
+      if (!mem) {
+        // First look at this table mid-game: who started this round is not
+        // known yet; it will be at the start of the next round.
+        mem = { round, seq: [current], startKnown: false, order: null };
+        farkleMemory.set(key, mem);
+      } else if (mem.sawWaiting && !mem.seq.length) {
+        mem.round = round; mem.seq = [current]; mem.startKnown = true; mem.sawWaiting = false;
+      } else if (round !== mem.round) {
+        if (mem.startKnown && mem.seq.length === seats.length) mem.order = mem.seq.slice();
+        mem.round = round; mem.seq = [current]; mem.startKnown = true;
+      } else if (!mem.seq.includes(current)) {
+        mem.seq.push(current);
+      }
+    }
+    // Work out who is 1st / 2nd / 3rd as far as it is known.
+    const labels = new Array(seats.length).fill('');
+    if (mem && current >= 0) {
+      let order = null;
+      if (mem.startKnown && mem.order && mem.order.length === seats.length && mem.seq.every((seat, i) => mem.order[i] === seat)) {
+        order = mem.order.slice();            // same order as last round
+      } else if (mem.startKnown) {
+        order = mem.seq.slice();
+        if (order.length === seats.length - 1) order.push(seats.findIndex((_, i) => !order.includes(i)));
+        if (order.length === seats.length) mem.order = order.slice();
+      } else if (mem.order && mem.order.includes(current)) {
+        order = mem.order.slice();
+      }
+      if (order) order.forEach((seat, n) => { if (seat >= 0 && seat < labels.length && ORDINALS[n]) labels[seat] = ORDINALS[n]; });
+    }
+    seats.forEach((seat, i) => {
+      let tag = seat.querySelector(':scope > .mp-fk-order');
+      if (!labels[i]) { if (tag) tag.remove(); return; }
+      const avatar = seat.querySelector('.fk-avatar');
+      if (!avatar) return;
+      if (!tag) { tag = document.createElement('span'); tag.className = 'mp-fk-order'; seat.appendChild(tag); }
+      if (tag.textContent !== labels[i]) tag.textContent = labels[i];
+      tag.classList.toggle('mp-fk-now', i === current);
+      const left = `${Math.round(avatar.offsetLeft + avatar.offsetWidth / 2)}px`;
+      const top = `${Math.round(avatar.offsetTop - 9)}px`;
+      if (tag.style.left !== left) tag.style.left = left;
+      if (tag.style.top !== top) tag.style.top = top;
+    });
+    farkleWatcher.takeRecords();
+  };
+  const farkleWatcher = new MutationObserver(() => {
+    if (farkleQueued) return;
+    farkleQueued = true;
+    queueMicrotask(farkleUpdate);
+  });
+  setInterval(() => {
+    const panel = document.getElementById('mp-farkle-panel');
+    if (panel === farklePanel) return;
+    farkleWatcher.disconnect();
+    farklePanel = panel;
+    if (panel) { farkleWatcher.observe(panel, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] }); farkleUpdate(); }
+  }, 1000);
+
   // The top message bar goes away 2.7 seconds after each message appears
   // (the game's own timer is 4.5 s). A new message restarts the count.
   const TOAST_SECONDS = 2.7;
@@ -7140,6 +7232,28 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       .mp-notification[data-mp-notice="drink-lagoon"]::before { background-position-x: 33.333333% !important; }
       .mp-notification[data-mp-notice="drink-strawberry"]::before { background-position-x: 66.666667% !important; }
       .mp-notification[data-mp-notice="drink-violet"]::before { background-position-x: 100% !important; }` : ''}
+      /* Farkle: turn order above each player's picture. */
+      #mp-farkle-panel .fk-seat { position: relative; }
+      #mp-farkle-panel .mp-fk-order {
+        position: absolute; z-index: 4; transform: translateX(-50%); pointer-events: none;
+        padding: 1px 7px; border-radius: 8px; white-space: nowrap;
+        font: bold 11px/1.25 Arial, sans-serif; letter-spacing: 0.02em; color: #fff5c6;
+        background: rgba(9, 52, 30, 0.88); border: 1px solid rgba(174, 215, 131, 0.45);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+      }
+      #mp-farkle-panel .mp-fk-order.mp-fk-now { border-color: rgba(242, 201, 76, 0.9); }
+      /* Farkle: dice being chosen sit flat in the tray, filling their cell. */
+      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] { transform: none !important; }
+      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] .fk-tumble,
+      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] .fk-cube {
+        position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+        transform: none !important; transform-style: flat !important; animation: none !important;
+      }
+      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] .fk-cube > .fk-die { display: none !important; }
+      ${[1, 2, 3, 4, 5, 6].map((n) => `#mp-farkle-panel .fk-cell > .fk-choose[data-mp-face="${n}"] .fk-cube > .fk-die[data-face="${n}"]`).join(',\n      ')} {
+        display: grid !important; position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
+        transform: none !important; backface-visibility: visible !important;
+      }
       /* Community: the Nightclub picture fills its card edge to edge with
          square corners, so the outline sits right on the picture. */
       html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
@@ -10619,7 +10733,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
 
     // Six cards, four short lines each, so they all look about the same.
     const FEATURES = [
-      ['Custom UI', [
+      ['Full Custom UI', [
         'Charcoal, White or Glass look',
         '8 theme colors + color wheel',
         'Menu on the left or bottom',
@@ -10698,6 +10812,8 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
           cursor: not-allowed; user-select: none;
         }
         .close.ready { color: #fff; background: #8B5CF6; cursor: pointer; font-size: 18px; }
+        .howto { margin: 4px auto 0; max-width: 560px; font-size: 10.5px; line-height: 1.4; color: #8B5CF6; }
+        .surprise { margin: 10px 0 0; text-align: center; font-size: 11px; font-style: italic; color: #8a8a8a; letter-spacing: 0.02em; }
         .close.ready:hover { filter: brightness(1.12); }
         .top { padding: 18px 28px 12px; text-align: center; }
         /* The logo: the word "Hexed" fades in out of a blur, and voodoo dust
@@ -10759,15 +10875,16 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
       </style>
       <div class="backdrop">
         <div class="win" role="dialog" aria-modal="true" aria-labelledby="hx-greet">
-          <button class="close" type="button" disabled aria-label="Close in ${LOCK_SECONDS} seconds">${LOCK_SECONDS}</button>
+          <button class="close" type="button" aria-disabled="true" aria-label="Close in ${LOCK_SECONDS} seconds">${LOCK_SECONDS}</button>
           <div class="top">
             <div class="logo"><div class="dust"></div><h2 class="word">Hexed</h2></div>
             <p class="brought">Brought to you by</p>
             <h1 class="brand">PrøxyLAB</h1>
             <p class="greet" id="hx-greet">Greetings...</p>
             <p class="once">You may see this message once per update.</p>
+            <p class="howto">(To receive latest update: click ViolentMonkey/TamperMonkey extension &gt; click the 3 vertical dots button &gt; click "Update" &gt; wait a few seconds &gt; refresh...)</p>
           </div>
-          <div class="list"><div class="grid">${list}</div></div>
+          <div class="list"><div class="grid">${list}</div><p class="surprise">any other tiny surprises...</p></div>
           <div class="foot"><span class="msg">You can close this in <b>${LOCK_SECONDS}</b> seconds</span>
             <div class="bar"><i></i></div>
             <p class="disclaimer"><span>Please use only as intended, responsibly and respectfully.</span></p></div>
@@ -10821,7 +10938,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
       }
       clearInterval(timer);
       unlocked = true;
-      closeBtn.disabled = false;
+      closeBtn.removeAttribute('aria-disabled');
       closeBtn.classList.add('ready');
       closeBtn.textContent = '✕';
       closeBtn.setAttribute('aria-label', 'Close');
@@ -10830,6 +10947,9 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     }, 1000);
 
     closeBtn.addEventListener('click', () => { if (unlocked) close(); });
+    // A little secret: a double-click on the X closes it even while it is
+    // still counting down.
+    closeBtn.addEventListener('dblclick', (e) => { e.preventDefault(); close(); });
     document.body.appendChild(host);
   }
   }
