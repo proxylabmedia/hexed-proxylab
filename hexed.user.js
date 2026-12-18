@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.48
+// @version      6.2.49
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6317,7 +6317,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     return usable.reduce((acc, c) => ({ r: acc.r + c.r / n, g: acc.g + c.g / n, b: acc.b + c.b / n, a: acc.a + c.a / n }), { r: 0, g: 0, b: 0, a: 0 });
   };
 
-  const elementSignature = (el, pal, geo = '') => `${pal.sig}|${geo}|${el.className && el.className.baseVal === undefined ? el.className : ''}|${el.getAttribute('aria-pressed') || ''}|${el.getAttribute('aria-selected') || ''}|${el.getAttribute('aria-current') || ''}|${el.getAttribute('aria-expanded') || ''}|${el.disabled ? 1 : 0}|${el.dataset ? (el.dataset.active || '') : ''}`;
+  // (Whether a box sits right before it is part of it: lists reuse rows when
+  // they reorder, and a row that moved off the top needs its gap above.)
+  const elementSignature = (el, pal, geo = '') => `${pal.sig}|${geo}|${el.previousElementSibling ? 1 : 0}|${el.className && el.className.baseVal === undefined ? el.className : ''}|${el.getAttribute('aria-pressed') || ''}|${el.getAttribute('aria-selected') || ''}|${el.getAttribute('aria-current') || ''}|${el.getAttribute('aria-expanded') || ''}|${el.disabled ? 1 : 0}|${el.dataset ? (el.dataset.active || '') : ''}`;
 
   // Our values were overwritten by the game (inline style change)?
   const skinStillApplied = (el) => {
@@ -6852,14 +6854,23 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       // even 6px gap, so outlines never double up or notch at the corners.
       if ((role === 'card' || role === 'accent' || role === 'danger' || role === 'tone' || role === 'art') && (r.hasBorder || s['border-width'])) {
         const prev = r.above;
+        // Work from the row's natural spacing: take away the gap we added on
+        // an earlier pass if it is still there. (Measuring with it included
+        // made a re-rendered list lose the gap on some rows: rows in pairs.)
+        const ours = el.__mpSkinApplied && el.__mpSkinApplied['margin-top'];
+        const added = (ours && el.style.getPropertyValue('margin-top') === ours && el.__mpGapAdded) || 0;
+        el.__mpGapAdded = 0;
         if (prev && prev.rect.height > 0) {
-          const gapY = r.rect.top - prev.rect.bottom;
+          const gapY = r.rect.top - prev.rect.bottom - added;
+          const baseMargin = r.marginTop - added;
           const overlapX = Math.min(r.rect.right, prev.rect.right) - Math.max(r.rect.left, prev.rect.left);
           // Only list items: about the same width, and not big areas.
           const sameWidth = Math.abs(r.rect.width - prev.rect.width) <= Math.max(r.rect.width, prev.rect.width) * 0.1;
           if (sameWidth && r.rect.height < 140 && prev.rect.height < 140 &&
               gapY > -3 && gapY < 2 && overlapX > Math.min(r.rect.width, prev.rect.width) * 0.6) {
-            s['margin-top'] = `${Math.round(r.marginTop + 6 - Math.max(0, gapY))}px`;
+            const add = 6 - Math.max(0, gapY);
+            s['margin-top'] = `${Math.round(baseMargin + add)}px`;
+            el.__mpGapAdded = add;
           }
         }
       }
