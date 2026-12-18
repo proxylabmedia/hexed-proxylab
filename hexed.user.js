@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.22
+// @version      6.2.23
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -10812,7 +10812,6 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
           cursor: not-allowed; user-select: none;
         }
         .close.ready { color: #fff; background: #8B5CF6; cursor: pointer; font-size: 18px; }
-        .howto { margin: 4px auto 0; font-size: 10.5px; line-height: 1.4; color: #FFFFFF; white-space: nowrap; text-shadow: 0 0 4px rgba(255, 255, 255, 0.28); }
         .surprise { margin: 10px 0 0; text-align: center; font-size: 11px; font-style: italic; color: #8a8a8a; letter-spacing: 0.02em; }
         .close.ready:hover { filter: brightness(1.12); }
         .top { padding: 18px 28px 12px; text-align: center; }
@@ -10882,7 +10881,6 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
             <h1 class="brand">PrøxyLAB</h1>
             <p class="greet" id="hx-greet">Greetings...</p>
             <p class="once">You may see this message once per update.</p>
-            <p class="howto">(For latest update: click ViolentMonkey/TamperMonkey extension &gt; click 3 vertical dots &gt; click "Update" &gt; wait for confirmation &gt; refresh...)</p>
           </div>
           <div class="list"><div class="grid">${list}</div><p class="surprise">And other tiny surprises...</p></div>
           <div class="foot"><span class="msg">You can close this in <b>${LOCK_SECONDS}</b> seconds</span>
