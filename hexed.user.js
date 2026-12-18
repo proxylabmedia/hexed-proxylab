@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.44
+// @version      6.2.46
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -277,6 +277,10 @@
   let cachedToggleDims = { width: 0, height: 0 };
   let lastSpeakerPassCount = -1;
   let isApplying = false;
+  // Observers whose records our own writes create; a pass drops them so it
+  // never wakes itself up again (that was a restyle loop several times a second).
+  const ownObservers = [];
+  const dropOwnRecords = () => { for (const o of ownObservers) { try { o.takeRecords(); } catch (_) {} } };
 
   // Glass: a clear, light frost (like standard iOS glass); the blur is added in
   // the CSS. Text on it is charcoal, as on the White background.
@@ -494,6 +498,14 @@
   const setStylePropIfChanged = (el, prop, value, priority = 'important') => {
     if (!el || !el.style) return;
     if ((prop === 'background' || prop === 'background-color') && value === '#242424') value = getSurfaceColor();
+    // The browser rewrites a "background" shorthand next to a separate
+    // background-color, so it never reads back the same and was written again
+    // on every pass. A plain color goes in as its two longhands instead.
+    if (prop === 'background' && value && !/url\(|gradient\(|\s/.test(String(value).replace(/\s*,\s*/g, ','))) {
+      setStylePropIfChanged(el, 'background-color', value, priority);
+      setStylePropIfChanged(el, 'background-image', 'none', priority);
+      return;
+    }
     const current = el.style.getPropertyValue(prop);
     const currentPrio = el.style.getPropertyPriority(prop);
     if (currentPrio === priority && (current === value || (current && current === normalizeCssValue(prop, value)))) return;
@@ -2914,6 +2926,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         if (!auxControls.has(el)) el.removeAttribute('data-mp-pad-aux');
       });
       auxControls.forEach((el) => {
+        // Whisper buttons keep their whisper red (below); painting them here
+        // too made the two rules undo each other on every pass.
+        if (isWhisperButton(el)) { if (el.hasAttribute('data-mp-pad-aux')) el.removeAttribute('data-mp-pad-aux'); return; }
         if (el.getAttribute('data-mp-pad-aux') !== 'true') el.setAttribute('data-mp-pad-aux', 'true');
         const inHeader = Boolean(el.closest('#phone-pad-chat > header'));
         const ink = getPadHeaderInk();
@@ -5663,6 +5678,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (!uiStyleObserver) {
       if (typeof handleMutations !== 'function') return;
       uiStyleObserver = new MutationObserver(handleMutations);
+      ownObservers.push(uiStyleObserver);
     }
     const roots = Array.from(document.querySelectorAll(UI_ROOT_SELECTOR));
     roots.forEach((root) => {
@@ -5743,6 +5759,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       // The first pass builds UI before the observer is watching: tag it now.
       if (firstPass) { firstPassDone = true; markGuardAll(); }
     } finally {
+      dropOwnRecords();
       isApplying = false;
     }
   };
@@ -5903,6 +5920,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         // bubble to trigger this) get their name colors straight away.
         if (logs.some((log) => log.isConnected)) tagSpeakerNamesAndBubbles();
       } finally {
+        dropOwnRecords();
         isApplying = false;
       }
 
@@ -5953,6 +5971,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         : mutation.target.parentElement;
 
       if (!target) continue;
+      // Hexed's own performance panel (its numbers tick every second).
+      if (target.closest('#mp-perf-panel, #mp-perf-launcher')) continue;
 
       if (mutation.type === 'childList') {
         const changed = [...mutation.addedNodes, ...mutation.removedNodes];
@@ -6105,6 +6125,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   // walks, and just receiving those records was a real cost. Inline styles
   // are watched only on the UI (see attachUiStyleObserver).
   const observer = new MutationObserver(handleMutations);
+  ownObservers.push(observer);
   observer.observe(document.documentElement, {
     childList: true,
     subtree: true,
@@ -7973,7 +7994,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       if (!lastUpdate || timestamp - lastUpdate >= 1000) {
         lastUpdate = timestamp;
 
-        if (recent.length) {
+        // Only while the panel is showing: changing its text makes the browser
+        // recheck the page's styles, which with Hexed's styles cost ~30 ms a time.
+        if (recent.length && panel.getClientRects().length) {
           const avg = recent.reduce((sum, value) => sum + value, 0) / recent.length;
           const fps = 1000 / avg;
 
@@ -10239,11 +10262,16 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     syncHub();
   }
 
+  // Walking avatars change styles every frame, and each of those woke a full
+  // scan of the page's buttons. Now at most about 4 scans a second: right away
+  // after a quiet spell, otherwise at the next 250 ms mark.
+  let lastSyncAt = 0;
   function scheduleSyncPage() {
     if (rafScheduled) return;
-
     rafScheduled = true;
-    requestAnimationFrame(syncPage);
+    const wait = Math.max(0, lastSyncAt + 250 - performance.now());
+    const run = () => requestAnimationFrame(() => { lastSyncAt = performance.now(); syncPage(); });
+    if (wait) setTimeout(run, wait); else run();
   }
 
   const observer = new MutationObserver(scheduleSyncPage);
@@ -11245,10 +11273,15 @@ function partAccess() {
   // Revoked before on this browser: stay off until the owner restores them.
   const isOwner = () => store.get('hexed_owner') === '1';
   if (isOwner()) store.del(REVOKED_STORE);
+  // Revoked last time on this browser: Hexed stays off, but the message waits
+  // for the Sheet's answer, so someone restored in the meantime never sees it.
+  // Only if the Sheet can't be reached does the remembered answer show.
   const wasRevoked = store.get(REVOKED_STORE) === '1';
-  if (wasRevoked) showRevoked();
-  else startHexed();
   let revokedNow = wasRevoked;
+  let answered = false;
+  let shownRevoked = false;
+  const revealRevoked = () => { if (!shownRevoked) { shownRevoked = true; showRevoked(); } };
+  if (!wasRevoked) startHexed();
   // The game's own account ID, so a name change doesn't make a new player.
   // The game's own account (ID and name), so a name change doesn't make a new
   // player. The ID is only used when the account's name matches the name the
@@ -11272,23 +11305,30 @@ function partAccess() {
       .catch((e) => { log('account lookup failed:', why(e)); return { id: '', name: playerName() }; });
   const check = (name) => fetchMe().then((me) => {
     log('checking in as', me.name || name);
+    if (revokedNow && !answered) setTimeout(() => { if (revokedNow && !answered) revealRevoked(); }, 12000);
     return call({ action: 'check', user: me.name || name, id: me.id });
   }).then((r) => {
     log('answer', JSON.stringify(r));
     const status = r && r.status;
     if (status === 'revoked') {
+      answered = true;
       store.set(REVOKED_STORE, '1');
       if (!revokedNow) {
         revokedNow = true;
-        showRevoked();
+        revealRevoked();
         // Hexed is already running in this tab: reload so it turns off now.
         setTimeout(() => location.reload(), 4000);
-      }
+      } else revealRevoked();
     } else if (status === 'approved') {
+      answered = true;
       store.del(REVOKED_STORE);
       if (revokedNow) { revokedNow = false; if (card) card.remove(); startHexed(); }
     }
-  }).catch((e) => { log('check-in failed:', why(e)); /* keep whatever applied before */ });
+  }).catch((e) => {
+    log('check-in failed:', why(e));
+    // Can't reach the Sheet: keep whatever applied before.
+    if (revokedNow && !answered) revealRevoked();
+  });
   log('started', isOwner() ? '(owner browser: no check-ins)' : '', extraCopy ? '(extra copy)' : '');
   if (!isOwner()) whenPlayer((name) => {
     const loop = () => {
