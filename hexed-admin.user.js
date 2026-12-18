@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.1
+// @version      1.0.2
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -43,8 +43,18 @@
     return n;
   };
   const gameButton = (text, fn, red) => {
-    const b = el('button', red ? 'background:#D9363E;color:#fff;border-color:#9e1f26' : '', text);
+    const b = el('button', '', text);
     b.type = 'button';
+    if (red) {
+      // Flat red like the panel's X: black edge, no light rim.
+      const flat = { 'background': '#D9363E', 'background-image': 'none', 'color': '#fff', '-webkit-text-fill-color': '#fff',
+        'border': '1px solid #000', 'box-shadow': 'none', 'outline': 'none' };
+      const paint = () => { for (const k in flat) b.style.setProperty(k, flat[k], 'important'); };
+      paint();
+      // Hexed's theme re-skins buttons as the panel changes; keep this one flat.
+      new MutationObserver(() => { if (b.style.getPropertyValue('box-shadow') !== 'none' || b.style.getPropertyValue('border') !== '1px solid rgb(0, 0, 0)') paint(); })
+        .observe(b, { attributes: true, attributeFilter: ['style'] });
+    }
     b.onclick = fn;
     return b;
   };
