@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.0
+// @version      1.0.1
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -23,7 +23,7 @@
  */
 (function () {
   'use strict';
-  const ACCESS_URL = '';
+  const ACCESS_URL = 'https://script.google.com/macros/s/AKfycbyYnA0qd47WnTfwOPAvSeroX6Blv7bZBwMkj-45dnu8z4s1MEZuANqZe1OKaoQl6Jcbog/exec';
   const KEY = 'hexed_admin_key';
   const SEEN = 'hexed_admin_seen_at';
   const get = (k, d) => { try { return GM_getValue(k, d); } catch (_) { return d; } };

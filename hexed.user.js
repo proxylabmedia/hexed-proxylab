@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.29
+// @version      6.2.30
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11081,7 +11081,7 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
  * works with the owner's admin key (kept in the Apps Script, never here).
  * With ACCESS_URL empty, Hexed runs for everyone and reports nothing.
  * ==================================================================== */
-const ACCESS_URL = '';
+const ACCESS_URL = 'https://script.google.com/macros/s/AKfycbyYnA0qd47WnTfwOPAvSeroX6Blv7bZBwMkj-45dnu8z4s1MEZuANqZe1OKaoQl6Jcbog/exec';
 let hexedStarted = false;
 function startHexed() {
   if (hexedStarted) return;
