@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.46
+// @version      6.2.47
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -3491,6 +3491,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       .mp-emoji-heading {
         display: none !important;
       }
+      /* Closed emoji menu: its ~1,900 emoji buttons are skipped by the browser.
+         Without this, every chat line and every change nearby re-checked all of
+         them (about 30 ms each time). Opening the menu lifts it at once. */
+      #mp-emoji-picker[hidden]:not([data-mp-user-opened="true"]) .mp-ios-faces-grid {
+        content-visibility: hidden !important;
+      }
       [data-mp-emoji-tab="default"] > :not(.mp-ios-faces-tab-bar):not(.mp-emoji-search-wrap):not(.mp-emoji-cat-bar):not(.mp-ios-faces-grid) {
         margin-left: auto !important;
         margin-right: auto !important;
@@ -3673,6 +3679,14 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14) !important;
         }
         #phone-pad-chat.mp-chat${guard} { border-color: #000000 !important; }
+        /* Top bar on Glass: a tighter shadow that stays inside the 8px gap
+           between rows. On narrow screens the coin cards wrap under the level
+           card, and their frosted blur picked up its longer shadow, which the
+           GPU cut off in a hard line at the level card's right edge. */
+        ${['#top-hud .hud-card', '#player-hud-card .hud-card', '#currency-hud button', '#current-room-panel',
+           '#mailbox-button', '#random-room-button'].map((sel) => `${sel}${guard}`).join(', ')} {
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 0.14) !important;
+        }
         /* Glass: the bottom-right menu buttons (NEW, Lock pad, Socials,
            Settings) get the same frosted glass as the other buttons. */
         html body #corner-tools #corner-tools-list > button {
@@ -6983,6 +6997,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
 
   let skinObserver = null;
+  let skinStyleObserver = null;
   let skinQueued = false;
   function skinAllPanels() {
     skinQueued = false;
@@ -7002,6 +7017,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     openSkinRoots = Array.from(document.querySelectorAll(SKIN_ROOT_SELECTOR));
     // Our own writes are not changes to react to.
     if (skinObserver) skinObserver.takeRecords();
+    // Inline styles are watched inside open panels only (late thumbnails
+    // loading in). Re-attached after our writes, so they aren't seen.
+    if (skinStyleObserver) {
+      skinStyleObserver.disconnect();
+      openSkinRoots.forEach((root) => skinStyleObserver.observe(root, { attributes: true, subtree: true, attributeFilter: ['style'] }));
+    }
   }
   const queueSkin = () => {
     if (skinQueued) return;
@@ -7032,6 +7053,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       if (openSkinRoots.length && openSkinRoots.some((root) => root.contains(t))) { queueSkin(); return; }
     }
   });
+  skinStyleObserver = new MutationObserver(() => { if (!skinQueued) queueSkin(); });
   // Panels zoom/slide in: measure again once that settles.
   const settleSkin = (e) => {
     const t = e.target;
@@ -7042,7 +7064,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   window.addEventListener('resize', () => { if (openSkinRoots.length) queueSkin(); }, { passive: true });
   skinObserver.observe(document.documentElement, {
     childList: true, subtree: true, attributes: true,
-    attributeFilter: ['class', 'style', 'hidden', 'open', 'disabled', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-expanded', 'data-active']
+    // (No 'style' here: walking avatars restyle every frame. Styles inside
+    // open panels are watched by skinStyleObserver.)
+    attributeFilter: ['class', 'hidden', 'open', 'disabled', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-expanded', 'data-active']
   });
 
   // ---- Farkle ---------------------------------------------------------------
@@ -7700,6 +7724,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       panel.classList.add('mp-perf-hidden');
     }
     launcher.classList.toggle('mp-perf-open', settings.panelOpen);
+    if (settings.panelOpen && typeof startFpsMonitor === 'function') startFpsMonitor();
     save();
   }
   // Safari/game HUD suppresses the synthetic click in some cases; pointerup was
@@ -7965,6 +7990,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     setRemoveObjects(enabled){setObjects(enabled);updateButtons();save();}
   };
   // ---- Lightweight FPS/frame/stutter monitor ----
+  var startFpsMonitor = null;
   (() => {
     const fpsEl = panel.querySelector('#mp-perf-fps');
     const frameEl = panel.querySelector('#mp-perf-frame');
@@ -8006,10 +8032,15 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         }
       }
 
+      // Asleep while the panel is closed: a loop running every frame keeps the
+      // browser drawing frames even when nothing on the page changes.
+      if (!panel.getClientRects().length) { running = false; lastTimestamp = 0; recent.length = 0; return; }
       requestAnimationFrame(frame);
     }
 
-    requestAnimationFrame(frame);
+    let running = false;
+    startFpsMonitor = () => { if (running) return; running = true; lastUpdate = 0; requestAnimationFrame(frame); };
+    startFpsMonitor();
   })();
 
 })();
@@ -8233,10 +8264,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   function isLegacyBotButton(el) {
     if (!el || el.tagName !== 'BUTTON') return false;
     if (el.dataset.tmHubControl === '1') return false;
-    if (el.closest(`.${BAR_CLASS}`)) return false;
-    if (el.closest(SELECTOR)) return false;
-    if (isDanceOrRoomEmoteControl(el)) return false;
+    // Emoji buttons (about 1,900 of them) are never bot buttons.
+    if (el.classList.contains('mp-ios-face-item')) return false;
 
+    // The label is checked first; the costlier "where is it" checks below run
+    // only for the rare button whose label could be a bot button. (This runs
+    // for every button on the page, several times a second while a game is open.)
     const text = (el.textContent || '').trim().toLowerCase();
     const aria = (el.getAttribute('aria-label') || '').trim().toLowerCase();
     const title = (el.getAttribute('title') || '').trim().toLowerCase();
@@ -8257,6 +8290,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       /\b(start auto|run auto|auto job|auto play|start golf|start bartend)\b/.test(combinedLabel);
 
     if (!explicitlyMarked && !hasStartOrAutoLabel) return false;
+    if (el.closest(`.${BAR_CLASS}`)) return false;
+    if (el.closest(SELECTOR)) return false;
+    if (isDanceOrRoomEmoteControl(el)) return false;
 
     const inlineStyle = (el.getAttribute('style') || '').toLowerCase();
     const hasCustomButtonStyle =
@@ -10254,8 +10290,17 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     wasHubOpen = isOpen;
   }
 
+  const hubStyleObserver = new MutationObserver(scheduleSyncPage);
+  let hubStyleWatched = null;
   function syncPage() {
     rafScheduled = false;
+
+    const hubEl = document.querySelector(SELECTOR);
+    if (hubEl !== hubStyleWatched) {
+      hubStyleObserver.disconnect();
+      if (hubEl) hubStyleObserver.observe(hubEl, { attributes: true, attributeFilter: ['style'] });
+      hubStyleWatched = hubEl;
+    }
 
     protectHudStylesheets();
     positionLevelCard();
@@ -10276,11 +10321,14 @@ const idx = getPastelIndexForSpeaker(cleanKey);
 
   const observer = new MutationObserver(scheduleSyncPage);
 
+  // Not inline styles page-wide: every walking avatar rewrites its style every
+  // frame, so in a full room that was thousands of notices a second. Styles
+  // are only watched on the hub itself (attached in syncPage once it exists).
   observer.observe(document.documentElement, {
     childList: true,
     subtree: true,
     attributes: true,
-    attributeFilter: ['class', 'style', 'open', 'aria-selected', 'aria-pressed', 'data-active']
+    attributeFilter: ['class', 'open', 'aria-selected', 'aria-pressed', 'data-active']
   });
 
   window.setInterval(() => {
