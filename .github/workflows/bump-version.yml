@@ -1,0 +1,44 @@
+name: Bump version
+
+# Every upload of hexed.user.js gets a higher @version, so Violentmonkey /
+# Tampermonkey always see it as an update. If the upload already raised the
+# version, nothing happens.
+on:
+  push:
+    branches: [main]
+    paths: ['hexed.user.js']
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Raise @version by one if this upload did not
+        run: |
+          set -euo pipefail
+          read_version() { grep -m1 -oP '^// @version\s+\K\S+' ; }
+          now=$(read_version < hexed.user.js)
+          before='${{ github.event.before }}'
+          old=''
+          if git cat-file -e "$before:hexed.user.js" 2>/dev/null; then
+            old=$(git show "$before:hexed.user.js" | read_version || true)
+          fi
+          if [ -n "$old" ] && [ "$now" != "$old" ]; then
+            echo "Version already changed ($old -> $now); nothing to do."
+            exit 0
+          fi
+          IFS=. read -r major minor patch <<<"$now"
+          next="$major.$minor.$(( ${patch:-0} + 1 ))"
+          sed -i -E "0,/^\/\/ @version[[:space:]]+[^[:space:]]+/s//\/\/ @version      $next/" hexed.user.js
+          grep -m1 '^// @version' hexed.user.js
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898283+github-actions[bot]@users.noreply.github.com'
+          git commit -am "Bump version to $next"
+          git push
