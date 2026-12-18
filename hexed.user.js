@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.40
+// @version      6.2.41
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -10881,7 +10881,6 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
             <p class="brought">Brought to you by</p>
             <h1 class="brand">PrøxyLAB</h1>
             <p class="greet" id="hx-greet">Greetings...</p>
-            <p class="once">You will see this message once per update.</p>
             <p class="howto">Hexed will automatically check for updates every day at 12:00 noon, in your local time zone...</p>
           </div>
           <div class="list"><div class="grid">${list}</div></div>
