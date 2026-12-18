@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.1.14
-// @description  PrøxyLAB tools in one: Night Shift theme, Performance controls, Floating Game Hub, Room Copier and Emojis.
+// @version      6.2.8
+// @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
 // @match        https://www.miplanetgame.com/*
@@ -92,6 +92,31 @@
     earlyStyle.id = STYLE_ID;
     earlyStyle.textContent = '#navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; }';
     target.appendChild(earlyStyle);
+  })();
+  // 6.1.15: no hover tooltip on the arrow that opens and closes the menu.
+  // The game writes title="Close navigation" / "Open navigation" on it every
+  // time it is clicked, so the title is taken off again as soon as it appears.
+  // (aria-label stays, so screen readers still announce the button.)
+  (() => {
+    const stripToggleTitle = (el) => {
+      if (el && el.id === 'navigation-toggle' && el.hasAttribute('title')) el.removeAttribute('title');
+    };
+    const sweep = () => document.querySelectorAll('#navigation-toggle[title]').forEach(stripToggleTitle);
+    sweep();
+    try {
+      new MutationObserver((records) => {
+        for (const record of records) {
+          if (record.type === 'attributes') stripToggleTitle(record.target);
+          else if (record.addedNodes.length) { sweep(); break; }
+        }
+      }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['title'] });
+    } catch (_) {}
+    // Belt and braces: clear it the moment the pointer reaches the arrow,
+    // before the browser's tooltip delay runs out.
+    document.addEventListener('pointerover', (e) => {
+      const toggle = e.target && e.target.closest ? e.target.closest('#navigation-toggle') : null;
+      if (toggle) stripToggleTitle(toggle);
+    }, true);
   })();
   // 6.1: the game's phone mode (window 600px wide or less, or a touch screen)
   // turns the arrow into an orange "Menu" rectangle. Never: it always stays
@@ -549,7 +574,7 @@
     '#edit-items', '#edit-bar', '#edit-bar-header', '#edit-bar-title', '#pad-lock-button',
     '#pad-remove-item', '#pad-link-door', '#pad-set-spawn', '#pad-spawn-hint',
     '[id*="edit-mode" i]', '[class*="edit-mode" i]', '[id*="editmode" i]', '[class*="editmode" i]',
-    '[data-edit-mode="true"]', '[data-editing="true"]', '.editing', '.is-editing', '.edit-mode', '.mp-edit-mode',
+    '[data-edit-mode="true"]', '[data-editing="true"]', '.editing:not(#ui)', '.is-editing', '.edit-mode', '.mp-edit-mode',
     '[id*="follow" i]', '[class*="follow" i]', '[id*="player-preview" i]', '[class*="player-preview" i]',
     '[id*="profile-preview" i]', '[class*="profile-preview" i]',
     '#hud-level', '[id*="level-card" i]', '[class*="level-card" i]', '[data-mp-locked-notice]'
@@ -668,7 +693,7 @@
         '#edit-items, #edit-bar, #edit-bar-header, #edit-bar-title, ' +
         '#pad-lock-button, #pad-remove-item, #pad-link-door, #pad-set-spawn, #pad-spawn-hint, ' +
         '[id*="edit-mode" i], [class*="edit-mode" i], [id*="editmode" i], [class*="editmode" i], ' +
-        '[data-edit-mode="true"], [data-editing="true"], .editing, .is-editing, .edit-mode, .mp-edit-mode'
+        '[data-edit-mode="true"], [data-editing="true"], .editing:not(#ui), .is-editing, .edit-mode, .mp-edit-mode'
       )
     ) return true;
 
@@ -695,7 +720,7 @@
   const EXCLUDE_BAD_SELECTOR = [
     '[id*="trade" i], [class*="trade" i], [id*="trading" i], [class*="trading" i], [data-mode*="trade" i], [data-screen*="trade" i], [data-view*="trade" i]',
     '#edit-items, #edit-bar, #edit-bar-header, #edit-bar-title, #pad-lock-button, #pad-remove-item, #pad-link-door, #pad-set-spawn, #pad-spawn-hint',
-    '[id*="edit-mode" i], [class*="edit-mode" i], [id*="editmode" i], [class*="editmode" i], [data-edit-mode="true"], [data-editing="true"], .editing, .is-editing, .edit-mode, .mp-edit-mode',
+    '[id*="edit-mode" i], [class*="edit-mode" i], [id*="editmode" i], [class*="editmode" i], [data-edit-mode="true"], [data-editing="true"], .editing:not(#ui), .is-editing, .edit-mode, .mp-edit-mode',
     '[id*="shop" i], [class*="shop" i], [id*="community" i], [class*="community" i], [id*="event" i], [class*="event" i], #inventory-panel, #clothes-panel'
   ].join(', ');
   const EXCLUDE_EDIT_ZONE_SELECTOR = '#places-panel, #corner-tools, [id*="pad-" i]';
@@ -1926,6 +1951,75 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       setStylePropIfChanged(el, 'flex', `0 0 ${w}px`);
       setStylePropIfChanged(el, 'aspect-ratio', 'auto');
     });
+    alignThemeLabel(nav, toggleBtn);
+  };
+
+  // 6.1.15: in the bottom dock the game's buttons put a fixed-height icon box
+  // above a 9px Arial label, so all their labels share one baseline. Themes
+  // copies that layout (padding, gap, icon box height, label font) from a real
+  // menu button, so "Themes" lines up with the other words. The left dock
+  // keeps its own look: the overrides are removed again there.
+  const THEME_ALIGN_PROPS = {
+    btn: ['padding', 'gap', 'justify-content'],
+    emoji: ['display', 'align-items', 'justify-content', 'height', 'min-height', 'max-height', 'margin'],
+    label: ['font-family', 'font-size', 'font-weight', 'line-height', 'margin']
+  };
+  const alignThemeLabel = (nav, toggleBtn) => {
+    const emoji = toggleBtn.querySelector('.mp-theme-emoji');
+    const label = toggleBtn.querySelector('.mp-theme-label');
+    if (!emoji || !label) return;
+    const reference = Array.from(nav.querySelectorAll('.nav-button')).find((btn) =>
+      btn instanceof HTMLElement && btn.id !== TOGGLE_ID && !btn.closest(`#${NAV_ITEM_ID}`) &&
+      !isExcluded(btn) && btn.querySelector('.nav-icon')
+    );
+    let padding = '4px';
+    let gap = '1px';
+    let justify = 'center';
+    let iconHeight = 32;
+    let labelFont = { family: 'Arial, sans-serif', size: '9px', weight: '700', lineHeight: '1.05' };
+    if (reference) {
+      const cs = window.getComputedStyle(reference);
+      if (cs.padding) padding = cs.padding;
+      if (cs.rowGap && cs.rowGap !== 'normal') gap = cs.rowGap;
+      if (cs.justifyContent && cs.justifyContent !== 'normal') justify = cs.justifyContent;
+      const icon = reference.querySelector('.nav-icon');
+      const iconRect = icon ? icon.getBoundingClientRect() : null;
+      if (iconRect && iconRect.height >= 16 && iconRect.height <= 48) iconHeight = Math.round(iconRect.height);
+      const refLabel = Array.from(reference.children).find((child) =>
+        child instanceof HTMLElement && child !== icon && (child.textContent || '').trim()
+      );
+      if (refLabel) {
+        const ls = window.getComputedStyle(refLabel);
+        labelFont = { family: ls.fontFamily, size: ls.fontSize, weight: ls.fontWeight, lineHeight: ls.lineHeight };
+      }
+    }
+    if (navPosition !== 'bottom') {
+      // Left dock: keep its own layout, but "Themes" uses exactly the same
+      // font as the other menu words (size, typeface and weight).
+      THEME_ALIGN_PROPS.btn.forEach((prop) => setStylePropIfChanged(toggleBtn, prop, ''));
+      THEME_ALIGN_PROPS.emoji.forEach((prop) => setStylePropIfChanged(emoji, prop, ''));
+      setStylePropIfChanged(label, 'line-height', '');
+      setStylePropIfChanged(label, 'margin', '');
+      setStylePropIfChanged(label, 'font-family', labelFont.family);
+      setStylePropIfChanged(label, 'font-size', labelFont.size);
+      setStylePropIfChanged(label, 'font-weight', labelFont.weight);
+      return;
+    }
+    setStylePropIfChanged(toggleBtn, 'padding', padding);
+    setStylePropIfChanged(toggleBtn, 'gap', gap);
+    setStylePropIfChanged(toggleBtn, 'justify-content', justify);
+    setStylePropIfChanged(emoji, 'display', 'flex');
+    setStylePropIfChanged(emoji, 'align-items', 'center');
+    setStylePropIfChanged(emoji, 'justify-content', 'center');
+    setStylePropIfChanged(emoji, 'height', `${iconHeight}px`);
+    setStylePropIfChanged(emoji, 'min-height', `${iconHeight}px`);
+    setStylePropIfChanged(emoji, 'max-height', `${iconHeight}px`);
+    setStylePropIfChanged(emoji, 'margin', '0');
+    setStylePropIfChanged(label, 'font-family', labelFont.family);
+    setStylePropIfChanged(label, 'font-size', labelFont.size);
+    setStylePropIfChanged(label, 'font-weight', labelFont.weight);
+    setStylePropIfChanged(label, 'line-height', labelFont.lineHeight);
+    setStylePropIfChanged(label, 'margin', '0');
   };
 
   // ---- Shorter menu labels ---------------------------------------------------
@@ -3601,6 +3695,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     } else if (style.textContent !== nextCss) {
       style.textContent = nextCss;
     }
+    // Panels follow theme changes right away.
+    refreshPanelSkins();
   };
 
   // Open native color controls directly from the rainbow-button user gesture.
@@ -5497,24 +5593,37 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     setStylePropIfChanged(badge, 'text-shadow', 'none');
   };
 
+  // 6.1.15: the level card stays in the game's own row (it used to be pinned
+  // with position:fixed, so the game could not see it and, in a narrow window,
+  // slid the lightning button and the Credits/Gold/Wealth cards under it).
+  // CSS order puts it right after Random Room without moving it in the page,
+  // and the top bar may wrap: when everything doesn't fit on one line, the
+  // whole right-hand group (lightning, credits, gold, wealth, event button)
+  // moves to a second line on the right, the same way it does with the Game
+  // Hub open in a small window.
+  const HUD_WRAP_STYLE_ID = 'mp-hud-wrap-style';
   const syncLevelCardPosition = () => {
-    const randomButton = document.getElementById('random-room-button');
+    if (!document.getElementById(HUD_WRAP_STYLE_ID)) {
+      const style = document.createElement('style');
+      style.id = HUD_WRAP_STYLE_ID;
+      style.textContent = `
+        html:not(.mp-phone) #ui #top-hud {
+          flex-wrap: wrap !important; row-gap: 8px !important;
+          overflow-x: visible !important; overflow-y: visible !important;
+        }
+        html:not(.mp-phone) #ui #top-hud > #currency-hud { margin-left: auto !important; }
+        html:not(.mp-phone) #ui #player-hud-group > #player-hud-card { order: 1 !important; }
+      `;
+      (document.head || document.documentElement).appendChild(style);
+    }
     const levelCard = document.getElementById('player-hud-card');
-    if (!randomButton || !levelCard) return;
-
-    const rect = randomButton.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    // Keep the player/level card immediately to the right of Random Room.
-    const gap = 8;
-    setStylePropIfChanged(levelCard, 'position', 'fixed');
-    setStylePropIfChanged(levelCard, 'left', `${Math.round(rect.right + gap)}px`);
-    setStylePropIfChanged(levelCard, 'top', `${Math.round(rect.top)}px`);
-    setStylePropIfChanged(levelCard, 'right', 'auto');
-    setStylePropIfChanged(levelCard, 'bottom', 'auto');
+    if (!levelCard) return;
+    // Undo the old fixed pinning (also clears it from a page that already had it).
+    ['position', 'left', 'top', 'right', 'bottom', 'inset', 'z-index'].forEach((prop) => {
+      if (levelCard.style.getPropertyValue(prop)) levelCard.style.removeProperty(prop);
+    });
     setStylePropIfChanged(levelCard, 'margin', '0');
     setStylePropIfChanged(levelCard, 'transform', 'none');
-    setStylePropIfChanged(levelCard, 'z-index', '1000');
   };
 
   // ---- Game world vs. game UI ---------------------------------------------
@@ -6008,6 +6117,963 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     cornerToolsStartupPoll = null;
     scheduleApply({}, 0);
   }, 250);
+
+
+  // ======================================================================
+  // PANEL SKIN (6.2) – Shop, Inventory, Clothes, Events, Rewards, Rankings,
+  // MiBay, Friends, Community, every game dialog, and the Edit bar.
+  //
+  // Each element inside an open panel is read as the game drew it, then
+  // redrawn in the theme:
+  //   panel  – the window itself: charcoal, white, or frosted glass
+  //   card   – boxes inside it: the same surface (charcoal on charcoal, glass
+  //            on glass) with a clean outline instead of gloss and shadows
+  //   accent – anything the game colored (orange bars, selected tabs, Buy,
+  //            Join…): one flat accent color
+  //   danger – red buttons stay red, flattened to one tone
+  //   art    – item pictures and icons are never recolored; only a white or
+  //            gray box behind them is removed
+  // Every word is then set to a color that reads on what is behind it, and
+  // every X (close) button gets one style.
+  // ======================================================================
+  var panelSkinReady = false;
+  // Never styled by the panel skin: Christmas / calendar / holiday parts and
+  // everything memo-related (memo windows, memo items).
+  // Update notes ("What's new"), live announcements and the first-time tour
+  // are left exactly as the game makes them.
+  const HANDS_OFF_SELECTOR = `${SEASONAL_SELECTOR}, [class*="memo" i], [id*="memo" i], .mp-view-whats-new, .mp-live-announcement, .mp-tutorial, .mp-tour-review, .mp-view-club-drinks, [class*="club-" i]`;
+  function refreshPanelSkins() { if (panelSkinReady) { writeSkinStyle(); skinAllPanels(); } }
+  const SKIN_ROOT_SELECTOR = [
+    '.catalog-modal.visible', '.hud-popup.visible', '.mp-overlay > .mp-dialog',
+    '#edit-bar.visible', '#edit-controls', 'dialog#room-shop-confirm[open]',
+    // On-screen notifications: the message toast (room names, "no more
+    // random rooms"…) and the notification cards (luv, friends, trades…).
+    '.mp-toast:not([hidden])', '.mp-notifications > .mp-notification'
+  ].join(', ');
+  const SKIN_SKIP_SELECTOR = 'img, canvas, video, iframe, svg, svg *, picture, .nav-icon, #mp-game-hub, #mp-game-hub *';
+  const SKIN_PROPS = [
+    'background-color', 'background-image', 'border-color', 'box-shadow', 'text-shadow', 'color',
+    '-webkit-text-fill-color', 'backdrop-filter', '-webkit-backdrop-filter', 'outline',
+    'width', 'height', 'min-width', 'min-height', 'max-width', 'max-height', 'padding', 'border-radius',
+    'display', 'align-items', 'justify-content', 'font-size', 'line-height', 'border-width', 'border-style'
+  ];
+  const DANGER_FILL = '#D9363E';
+
+  const parseCssColor = (str) => {
+    const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)/i.exec(str || '');
+    if (!m) return null;
+    let a = m[4] === undefined ? 1 : parseFloat(m[4]);
+    if (m[4] && m[4].endsWith('%')) a /= 100;
+    return { r: +m[1], g: +m[2], b: +m[3], a };
+  };
+  const colorsIn = (str) => (String(str || '').match(/rgba?\([^)]*\)/gi) || []).map(parseCssColor).filter(Boolean);
+  const hslOf = ({ r, g, b }) => {
+    const R = r / 255, G = g / 255, B = b / 255;
+    const max = Math.max(R, G, B), min = Math.min(R, G, B), l = (max + min) / 2;
+    let h = 0, s = 0;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      h = max === R ? ((G - B) / d + (G < B ? 6 : 0)) : max === G ? (B - R) / d + 2 : (R - G) / d + 4;
+      h *= 60;
+    }
+    return { h, s, l };
+  };
+  const luminance = ({ r, g, b }) => {
+    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const contrast = (a, b) => {
+    const x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+  };
+  const hexToObj = (hex) => ({ ...hexToRgb(hex), a: 1 });
+  const inkOn = (bg) => (contrast(bg, { r: 255, g: 255, b: 255 }) >= contrast(bg, { r: 36, g: 36, b: 36 }) ? '#FFFFFF' : '#242424');
+
+  // Palette for the current theme.
+  const skinPalette = () => {
+    const glass = isGlass();
+    const light = isLightSurface();
+    const accent = getActivePreset().accent;
+    const surface = light ? '#EFECE4' : '#242424';
+    return {
+      glass, light, accent,
+      sig: `${themeState.backgroundMode}|${accent}`,
+      panelBg: glass ? GLASS_TINT : surface,
+      cardBg: glass ? 'rgba(255, 255, 255, 0.07)' : surface,
+      // Same as Pad Chat's typing box: the panel's own surface (frosted on glass).
+      fieldBg: getFieldSurfaceColor(),
+      // What words are measured against (glass is read as dark: its text is white).
+      readBg: { ...(glass ? { r: 40, g: 40, b: 40, a: 1 } : hexToObj(surface)), surface: true },
+      line: light ? '#B4B2AC' : '#000000',
+      innerLine: glass ? 'rgba(0, 0, 0, 0.45)' : light ? '#B4B2AC' : '#000000',
+      text: glass ? '#FFFFFF' : light ? '#242424' : '#FFFFFF',
+      muted: glass ? 'rgba(255, 255, 255, 0.86)' : light ? '#55534E' : '#B9B9B9',
+      accentInk: (glass || isAccentDark()) ? '#FFFFFF' : inkOn(hexToObj(accent)),
+      glow: glass ? GLASS_TEXT_GLOW : 'none'
+    };
+  };
+
+  // A window's X: labelled "Close…", or a bare × in the window's title area.
+  // (Clear-search × buttons inside fields are left alone.)
+  const isCloseButton = (el, root) => {
+    if (!el.matches('button, [role="button"], a')) return false;
+    const label = `${el.getAttribute('aria-label') || ''} ${typeof el.className === 'string' ? el.className : ''}`;
+    if (/clear|search|remove|delete/i.test(label)) return false;
+    if (/(^|\s|-)close\b/i.test(label) && !/closet/i.test(label)) return true;
+    const text = (el.textContent || '').trim();
+    if (!/^[×✕✖]$/.test(text)) return false;
+    const r = el.getBoundingClientRect(), top = root.getBoundingClientRect();
+    return r.width <= 56 && r.top - top.top < 64;
+  };
+
+  // Was this an orange/green/blue (etc.) colored part, a red one, or plain?
+  const classifyFill = (col, gradientStops) => {
+    if (!col || col.a < 0.04) return 'clear';
+    const { h, s, l } = hslOf(col);
+    if (gradientStops && gradientStops.length > 1) {
+      // Decorations made of several different colors (holiday tiles) are art.
+      const hues = gradientStops.filter((c) => c.a > 0.3 && hslOf(c).s > 0.35).map((c) => hslOf(c).h);
+      if (hues.length > 1) {
+        const spread = Math.max(...hues.map((a) => Math.max(...hues.map((b) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b))))));
+        if (spread > 70) return 'art';
+      }
+    }
+    if (s > 0.35 && l > 0.18 && l < 0.82 && col.a > 0.45) {
+      if (h < 12 || h > 340) return 'danger';
+      if (h <= 165) return 'accent';   // orange, amber, yellow, green: the game's action color
+      return 'tone';                    // blue, purple, pink: keep the color, one flat tone
+    }
+    return col.a < 0.25 ? 'clear' : 'card';
+  };
+
+  const averageColor = (cols) => {
+    const usable = cols.filter((c) => c.a > 0.02);
+    if (!usable.length) return null;
+    const n = usable.length;
+    return usable.reduce((acc, c) => ({ r: acc.r + c.r / n, g: acc.g + c.g / n, b: acc.b + c.b / n, a: acc.a + c.a / n }), { r: 0, g: 0, b: 0, a: 0 });
+  };
+
+  const elementSignature = (el, pal, geo = '') => `${pal.sig}|${geo}|${el.className && el.className.baseVal === undefined ? el.className : ''}|${el.getAttribute('aria-pressed') || ''}|${el.getAttribute('aria-selected') || ''}|${el.getAttribute('aria-current') || ''}|${el.getAttribute('aria-expanded') || ''}|${el.disabled ? 1 : 0}|${el.dataset ? (el.dataset.active || '') : ''}`;
+
+  // Our values were overwritten by the game (inline style change)?
+  const skinStillApplied = (el) => {
+    const applied = el.__mpSkinApplied;
+    if (!applied) return false;
+    for (const prop in applied) {
+      if (el.style.getPropertyValue(prop) !== applied[prop] || el.style.getPropertyPriority(prop) !== 'important') return false;
+    }
+    return true;
+  };
+
+  // Put the game's own inline values back before reading what it intended.
+  const unskin = (el) => {
+    const applied = el.__mpSkinApplied;
+    if (!applied) return;
+    const orig = el.__mpSkinOrig || {};
+    for (const prop in applied) {
+      const mine = el.style.getPropertyValue(prop) === applied[prop] && el.style.getPropertyPriority(prop) === 'important';
+      if (!mine) { orig[prop] = [el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)]; continue; }
+      const [v, p] = orig[prop] || ['', ''];
+      if (v) el.style.setProperty(prop, v, p); else el.style.removeProperty(prop);
+    }
+    el.__mpSkinOrig = orig;
+    el.__mpSkinApplied = null;
+  };
+
+  const applySkin = (el, styles) => {
+    const orig = el.__mpSkinOrig || {};
+    const applied = {};
+    for (const prop in styles) {
+      if (!(prop in orig)) orig[prop] = [el.style.getPropertyValue(prop), el.style.getPropertyPriority(prop)];
+      el.style.setProperty(prop, styles[prop], 'important');
+      applied[prop] = el.style.getPropertyValue(prop);
+    }
+    el.__mpSkinOrig = orig;
+    el.__mpSkinApplied = applied;
+  };
+
+  // A text button: no picture inside and button-sized (item tiles are taller).
+  const isHoverButton = (el) => {
+    if (!el.matches('button, [role="button"]')) return false;
+    if (el.querySelector('img, canvas, picture, video')) return false;
+    const box = el.getBoundingClientRect();
+    return box.height > 0 && box.height <= 60 && Boolean((el.textContent || '').trim());
+  };
+
+  // The outlined box sitting right above an element in a list, even when one
+  // of them is wrapped in a group (Furniture ▶) or is a holiday tile.
+  const isBoxed = (n) => {
+    const cs = getComputedStyle(n);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    return (cs.boxShadow && cs.boxShadow !== 'none') ||
+      ['Top', 'Bottom'].some((side) => parseFloat(cs[`border${side}Width`]) > 0 && (parseCssColor(cs[`border${side}Color`]) || { a: 0 }).a > 0.05);
+  };
+  const boxAbove = (el, root) => {
+    for (let n = el, hops = 0; n && n !== root && hops < 3; n = n.parentElement, hops++) {
+      let c = n.previousElementSibling;
+      while (c && (c.hidden || getComputedStyle(c).display === 'none')) c = c.previousElementSibling;
+      if (!c) { if (n.parentElement && n.parentElement.firstElementChild === n) continue; return null; }
+      // the last visible outlined box inside that sibling (up to 3 levels)
+      for (let d = 0; d < 3 && !isBoxed(c); d++) {
+        let last = c.lastElementChild;
+        while (last && (last.hidden || getComputedStyle(last).display === 'none')) last = last.previousElementSibling;
+        if (!last) break;
+        c = last;
+      }
+      return isBoxed(c) ? { rect: c.getBoundingClientRect() } : null;
+    }
+    return null;
+  };
+
+  // Size, outline widths and corner rounding of a box.
+  const frameOf = (el, cs = getComputedStyle(el)) => ({
+    rect: el.getBoundingClientRect(),
+    bw: { top: parseFloat(cs.borderTopWidth) || 0, right: parseFloat(cs.borderRightWidth) || 0, bottom: parseFloat(cs.borderBottomWidth) || 0, left: parseFloat(cs.borderLeftWidth) || 0 },
+    rad: { 'top-left': parseFloat(cs.borderTopLeftRadius) || 0, 'top-right': parseFloat(cs.borderTopRightRadius) || 0, 'bottom-right': parseFloat(cs.borderBottomRightRadius) || 0, 'bottom-left': parseFloat(cs.borderBottomLeftRadius) || 0 },
+    boxed: (cs.boxShadow && cs.boxShadow !== 'none') || ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(cs[`border${side}Width`]) > 0 && (parseCssColor(cs[`border${side}Color`]) || { a: 0 }).a > 0.05) ||
+      (parseCssColor(cs.backgroundColor) || { a: 0 }).a > 0.04 || /gradient/i.test(cs.backgroundImage)
+  });
+
+  const hasOwnText = (el) => {
+    for (const n of el.childNodes) if (n.nodeType === 3 && n.nodeValue.trim()) return true;
+    return el.matches('input, textarea, select');
+  };
+
+  const skinPanel = (root, pal) => {
+    if (root.getAttribute('data-mp-skin') !== 'root') root.setAttribute('data-mp-skin', 'root');
+    // Christmas / calendar / holiday parts are never touched: anything we
+    // styled there before is put back exactly as the game drew it.
+    const seasonal = (el) => el.closest(HANDS_OFF_SELECTOR);
+    const all = [root, ...root.querySelectorAll('*')].filter((el) => {
+      if (el.matches(SKIN_SKIP_SELECTOR)) return false;
+      if (seasonal(el)) {
+        if (el.__mpSkinApplied) unskin(el);
+        el.__mpSkinFill = null; el.__mpSkinRole = undefined; el.__mpSkinSig = null;
+        ['data-mp-skin-before', 'data-mp-skin-after', 'data-mp-skin-close'].forEach((a) => el.hasAttribute(a) && el.removeAttribute(a));
+        return false;
+      }
+      return true;
+    });
+    // Edge and corner fixes depend on where things sit, so the panel's size
+    // and each box's size are part of what "unchanged" means.
+    const rb = root.getBoundingClientRect();
+    const rootGeo = `${Math.round(rb.width / 2)}x${Math.round(rb.height / 2)}`;
+    const geoOf = (el) => { const q = el.getBoundingClientRect(); return `${rootGeo}:${Math.round(q.width / 2)}x${Math.round(q.height / 2)}`; };
+    const geos = new Map(all.map((el) => [el, geoOf(el)]));
+    const changed = all.filter((el) => el.__mpSkinSig !== elementSignature(el, pal, geos.get(el)) || !skinStillApplied(el));
+    // A button that changed (selected / unselected) restyles its label and
+    // icon with it, so a label never keeps the old color.
+    const todoSet = new Set(changed);
+    for (const el of changed) {
+      if (el.matches('button, [role="button"]')) el.querySelectorAll('*').forEach((d) => { if (!d.matches(SKIN_SKIP_SELECTOR)) todoSet.add(d); });
+    }
+    const todo = all.filter((el) => todoSet.has(el));
+    if (!todo.length) return;
+    // 1) back to the game's look, 2) read it all at once, 3) restyle.
+    todo.forEach(unskin);
+    const reads = todo.map((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        el,
+        bgColor: parseCssColor(cs.backgroundColor),
+        bgImage: cs.backgroundImage,
+        clipText: /text/.test(cs.webkitBackgroundClip || cs.backgroundClip || ''),
+        color: parseCssColor(cs.color),
+        hasBorder: ['Top', 'Right', 'Bottom', 'Left'].some((side) => parseFloat(cs[`border${side}Width`]) > 0 && (parseCssColor(cs[`border${side}Color`]) || { a: 0 }).a > 0.05),
+        hasShadow: cs.boxShadow && cs.boxShadow !== 'none',
+        rect: el.getBoundingClientRect(),
+        sticky: cs.position === 'sticky',
+        zAuto: cs.zIndex === 'auto',
+        above: boxAbove(el, root),
+        frame: frameOf(el, cs),
+        marginTop: parseFloat(cs.marginTop) || 0,
+        // Thick colored borders (a colour preview stripe…) mean something: kept.
+        thickSides: ['top', 'right', 'bottom', 'left'].filter((side) => parseFloat(cs.getPropertyValue(`border-${side}-width`)) > 2),
+        isField: el.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select'),
+        close: isCloseButton(el, root),
+        iconLike: (() => {
+          if ((el.textContent || '').trim() || el.matches('button, input, select, textarea, a')) return false;
+          const b = el.getBoundingClientRect();
+          return b.width > 0 && b.width <= 40 && b.height <= 40;
+        })(),
+        pseudo: ['before', 'after'].map((which) => {
+          const ps = getComputedStyle(el, `::${which}`);
+          const content = ps.content;
+          if (!content || content === 'none' || content === 'normal' || ps.display === 'none') return null;
+          return { which, content, bgColor: parseCssColor(ps.backgroundColor), bgImage: ps.backgroundImage };
+        }).filter(Boolean),
+        inlineFill: Boolean(el.style.backgroundColor || el.style.backgroundImage || el.style.getPropertyValue('background'))
+      };
+    });
+    // The panel's title bar ("Shop", "Clothes", "Pad events"…): white words.
+    const titleBars = Array.from(root.querySelectorAll(root.matches('.mp-dialog, .mp-notification')
+      ? ':scope > header' : ':scope > .mp-catalog-title, #edit-bar-title'));
+    const isNotice = root.matches('.mp-toast, .mp-notification');
+    // Notification colors: plain theme surface (charcoal), except luv (red,
+    // like the X buttons) and drinks (a pastel of the drink's color) — those
+    // two are the same in every theme.
+    let notice = null;
+    if (isNotice) {
+      const title = ((root.querySelector(':scope > header') || {}).textContent || '').trim();
+      const text = root.textContent || '';
+      let fixed = null;
+      if (/little luv/i.test(title)) fixed = DANGER_FILL;
+      else if (/drink/i.test(title)) {
+        if (/sunset/i.test(text)) fixed = '#FFB95C';          // Sunset Squeeze: warm yellow-orange
+        else if (/lagoon/i.test(text)) fixed = '#6FC3EC';     // Blue Lagoon: lagoon blue
+        else if (/strawberry/i.test(text)) fixed = '#F48BB3'; // Strawberry Blush: strawberry pink
+        else if (/violet/i.test(text)) fixed = '#B08CEB';     // Violet Punch: violet
+      }
+      notice = { fixed, ink: fixed ? inkOn(hexToObj(fixed)) : pal.text };
+    }
+    const titleBottom = titleBars.length && titleBars[0].parentElement === root
+      ? titleBars[0].getBoundingClientRect().bottom : null;
+    const rootRead = reads.find((x) => x.el === root);
+    const rootBox = root.getBoundingClientRect();
+    const rcs = getComputedStyle(root);
+    const rootInner = rootBox.width ? {
+      top: rootBox.top + (parseFloat(rcs.borderTopWidth) || 0), right: rootBox.right - (parseFloat(rcs.borderRightWidth) || 0),
+      bottom: rootBox.bottom - (parseFloat(rcs.borderBottomWidth) || 0), left: rootBox.left + (parseFloat(rcs.borderLeftWidth) || 0)
+    } : null;
+    void rootRead;
+    const roles = new Map();
+    const readOf = new Map(reads.map((r) => [r.el, r]));
+    for (const r of reads) {
+      const { el } = r;
+      const hasUrl = /url\(/i.test(r.bgImage);
+      const stops = /gradient/i.test(r.bgImage) ? colorsIn(r.bgImage) : null;
+      const base = stops && stops.length ? averageColor(stops.concat(r.bgColor && r.bgColor.a > 0.04 ? [r.bgColor] : [])) : r.bgColor;
+      let role;
+      if (el === root) role = 'panel';
+      else if (r.close) role = 'close';
+      else if (r.isField) role = 'field';
+      else if (r.clipText) role = 'cliptext';
+      else if (hasUrl) role = 'art';
+      // Small drawn icons (dice, dots, badges with no words) are art too.
+      // Small drawn shapes with no words (dice, online dots, status lights,
+      // badges) are art: they keep the game's own colors, e.g. online = green.
+      else if (r.iconLike && (stops || r.pseudo.length || (r.bgColor && r.bgColor.a > 0.04))) role = 'art';
+      // Colors the game sets on the element itself (skin tones, color picks)
+      // are content, not decoration.
+      else if ((r.inlineFill && base && base.a > 0.04) || /swatch/i.test(typeof el.className === 'string' ? el.className : '')) role = 'art';
+      else role = classifyFill(base, stops);
+      roles.set(el, role);
+      r.role = role;
+      r.base = base;
+      r.stops = stops;
+    }
+    // What each element is drawn on (for choosing a readable text color).
+    const fillOf = (role, r) => {
+      if (role === 'accent') return hexToObj(pal.accent);
+      if (role === 'danger') return hexToObj(DANGER_FILL);
+      if (role === 'tone' && r && r.base) return { ...r.base, a: 1 };
+      if (role === 'art' && r && r.base && r.base.a > 0.5 && hslOf(r.base).s > 0.35) return r.base;
+      if (role === 'panel' || role === 'card' || role === 'close' || role === 'field') return pal.readBg;
+      return null;
+    };
+    // Side-by-side outlined columns with a small gap: hide the facing edges
+    // and draw one line in the middle of the gap on their parent.
+    const dividerHide = new Map();
+    const dividerLine = new Map();
+    for (const pr of reads) {
+      const kids = Array.from(pr.el.children).map((k) => readOf.get(k)).filter((k) => k && k.hasBorder && k.rect.height > 40 &&
+        ['card', 'clear'].includes(k.role));
+      // Only real layout columns (items | preview): two of them, both wide
+      // and most of the panel's height. Rows of cards are left alone.
+      const rootH = rootBox.height || 1;
+      if (kids.length !== 2 || kids.some((k) => k.rect.width < 150 || k.rect.height < rootH * 0.5)) continue;
+      for (let i = 0; i + 1 < kids.length; i++) {
+        const a = kids[i], b = kids[i + 1];
+        const gap = b.rect.left - a.rect.right;
+        const top = Math.max(a.rect.top, b.rect.top), bottom = Math.min(a.rect.bottom, b.rect.bottom);
+        if (gap < 2 || gap > 28 || bottom - top < Math.min(a.rect.height, b.rect.height) * 0.8) continue;
+        if (!a.frame.bw.right || !b.frame.bw.left) continue;
+        (dividerHide.get(a.el) || dividerHide.set(a.el, new Set()).get(a.el)).add('right');
+        (dividerHide.get(b.el) || dividerHide.set(b.el, new Set()).get(b.el)).add('left');
+        const pf = pr.frame;
+        dividerLine.set(pr.el, {
+          x: Math.round((a.rect.right + b.rect.left) / 2 - pf.rect.left - pf.bw.left - 0.5),
+          y: Math.round(top - pf.rect.top - pf.bw.top), h: Math.round(bottom - top),
+          color: pal.innerLine
+        });
+      }
+    }
+    // Each element's own fill, then the nearest fill behind any element.
+    const OWN_FILL_ROLES = new Set(['accent', 'danger', 'tone', 'art']);
+    for (const r of reads) r.el.__mpSkinFill = fillOf(r.role, r);
+    const backdropOf = (el) => {
+      for (let n = el; n && n !== root.parentElement; n = n.parentElement) {
+        if (n.__mpSkinFill) return { fill: n.__mpSkinFill, role: n.__mpSkinRole === undefined ? roles.get(n) : (roles.get(n) || n.__mpSkinRole) };
+      }
+      return { fill: pal.readBg, role: 'panel' };
+    };
+    const isSurfaceFill = (f) => Boolean(f && f.surface);
+
+    for (const r of reads) {
+      const { el, role } = r;
+      const s = {};
+      const lineFor = role === 'panel' ? pal.line : pal.innerLine;
+      if (role === 'panel') {
+        s['background-color'] = pal.panelBg;
+        s['background-image'] = 'none';
+        s['border-color'] = pal.line;
+        s['box-shadow'] = pal.glass ? '0 8px 24px rgba(0, 0, 0, 0.14)' : 'none';
+        if (root.matches('.mp-toast')) {
+          // The message toast: an accent stripe on the left, a soft shadow so
+          // it lifts off the pad, bold readable words.
+          s['box-shadow'] = `0 8px 22px rgba(0, 0, 0, ${pal.light ? 0.18 : 0.38})`;
+          s['border-width'] = '1px'; s['border-style'] = 'solid';
+          s['border-radius'] = '10px';
+          s['font-weight'] = '700';
+          // Lined up with the cards in the top row: same top edge, same height,
+          // words centered in it.
+          const refEl = Array.from(document.querySelectorAll('#random-room-button, #current-room-panel, #player-hud-card, #currency-hud .balance-card'))
+            .find((n) => { const q = n.getBoundingClientRect(); return q.height > 0 && q.width > 0; });
+          const ref = refEl ? refEl.getBoundingClientRect() : null;
+          const refRadius = refEl ? parseFloat(getComputedStyle(refEl).borderTopLeftRadius) : 0;
+          if (refRadius > 0) s['border-radius'] = `${refRadius}px`;
+          const rowTop = ref ? ref.top : 12;
+          const rowH = ref ? ref.height : 50;
+          s['top'] = `${Math.round(rowTop)}px`;
+          s['box-sizing'] = 'border-box';
+          s['min-height'] = `${Math.round(rowH)}px`;
+          s['display'] = 'flex';
+          s['align-items'] = 'center';
+          s['justify-content'] = 'center';
+          s['padding'] = '6px 20px';
+          s['line-height'] = '1.25';
+        } else if (root.matches('.mp-notification')) {
+          s['box-shadow'] = `0 8px 22px rgba(0, 0, 0, ${pal.light ? 0.18 : 0.38})`;
+          s['border-width'] = '1px'; s['border-style'] = 'solid';
+        }
+        if (pal.glass) { s['backdrop-filter'] = 'blur(16px) saturate(115%)'; s['-webkit-backdrop-filter'] = 'blur(16px) saturate(115%)'; }
+        if (!r.hasBorder) { s['border-width'] = '1px'; s['border-style'] = 'solid'; }
+      } else if (role === 'card') {
+        const holdsField = (r.hasBorder || r.hasShadow) && el.querySelector(':scope > input:not([type="checkbox"]):not([type="radio"])');
+        s['background-color'] = holdsField ? pal.fieldBg : (r.hasBorder || r.hasShadow) ? pal.cardBg : (pal.glass ? 'transparent' : pal.cardBg);
+        s['background-image'] = 'none';
+        s['box-shadow'] = 'none';
+        if (r.hasBorder || r.hasShadow) { s['border-color'] = lineFor; if (!r.hasBorder) { s['border-width'] = '1px'; s['border-style'] = 'solid'; } }
+      } else if (role === 'accent' || role === 'danger') {
+        s['background-color'] = role === 'accent' ? pal.accent : DANGER_FILL;
+        s['background-image'] = 'none';
+        s['box-shadow'] = 'none';
+        if (r.hasBorder) s['border-color'] = pal.light ? 'rgba(0, 0, 0, 0.35)' : '#000000';
+      } else if (role === 'tone') {
+        const t = r.base;
+        s['background-color'] = `rgb(${Math.round(t.r)}, ${Math.round(t.g)}, ${Math.round(t.b)})`;
+        s['background-image'] = 'none';
+        s['box-shadow'] = 'none';
+        if (r.hasBorder) s['border-color'] = pal.light ? 'rgba(0, 0, 0, 0.35)' : '#000000';
+      } else if (role === 'clear') {
+        if (r.bgImage !== 'none') s['background-image'] = 'none';
+        if (r.bgColor && r.bgColor.a > 0) s['background-color'] = 'transparent';
+        if (r.hasShadow) s['box-shadow'] = 'none';
+        // A see-through text button gets no outline box (Copy, Paste, Clear
+        // furniture); table and row lines keep the theme's line color.
+        if (r.hasBorder) s['border-color'] = el.matches('button, [role="button"]') ? 'transparent' : lineFor;
+      } else if (role === 'art') {
+        // Keep the picture; drop a white/gray box behind a picture file.
+        // Color swatches (hoodie, joggers, hair…) are never cleared.
+        const isSwatch = r.inlineFill || /swatch/i.test(typeof el.className === 'string' ? el.className : '');
+        if (!isSwatch && /url\(/i.test(r.bgImage) && r.bgColor && r.bgColor.a > 0 && hslOf(r.bgColor).s < 0.35) s['background-color'] = 'transparent';
+        if (r.hasShadow && !isSwatch) s['box-shadow'] = 'none';
+      } else if (role === 'field') {
+        const wrap = el.parentElement;
+        const wrapRead = wrap && readOf.get(wrap);
+        const wrapped = wrap && wrap !== root && (wrapRead ? (wrapRead.hasBorder || wrapRead.hasShadow) : wrap.__mpSkinRole === 'card') &&
+          wrap.getBoundingClientRect().height - el.getBoundingClientRect().height < 18;
+        s['background-color'] = wrapped ? 'transparent' : pal.fieldBg;
+        s['background-image'] = 'none';
+        if (!wrapped) s['border-color'] = lineFor;
+        s['box-shadow'] = 'none';
+        s['outline'] = 'none';
+      } else if (role === 'cliptext') {
+        s['background-image'] = 'none';
+        s['background-color'] = 'transparent';
+      } else if (role === 'close') {
+        // The X is drawn as a small centered picture (a font's × sits low),
+        // so it is exactly in the middle of the button.
+        const xInk = encodeURIComponent('#FFFFFF');
+        Object.assign(s, {
+          'background-image': `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 2L10 10M10 2L2 10' stroke='${xInk}' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")`,
+          'background-repeat': 'no-repeat', 'background-position': 'center', 'background-size': '12px 12px',
+          'text-indent': '-9999px', 'overflow': 'hidden', 'font-size': '0',
+        });
+        Object.assign(s, {
+          'background-color': DANGER_FILL,   // every panel's X is red
+          'border-color': '#000000', 'border-width': '1px', 'border-style': 'solid',
+          'border-radius': '6px', 'box-shadow': 'none', 'outline': 'none',
+          'width': '28px', 'height': '28px', 'min-width': '28px', 'min-height': '28px', 'max-width': '28px', 'max-height': '28px',
+          'padding': '0', 'display': 'inline-flex', 'align-items': 'center', 'justify-content': 'center',
+          'line-height': '0'
+        });
+      }
+      // Words: a color that reads on whatever is behind them.
+      if (role === 'art' && hasOwnText(el) && r.base && r.base.a > 0.5) {
+        // Words printed on decorative art (holiday tiles): white or charcoal,
+        // whichever reads best on that art.
+        // The art's first real color (not its little white sparkles) is what
+        // the words sit on.
+        const under = (r.stops && r.stops.find((c) => { const t = hslOf(c); return c.a > 0.5 && t.s > 0.35 && t.l > 0.15 && t.l < 0.8; })) || r.base;
+        const ink = contrast(under, { r: 255, g: 255, b: 255 }) >= 3 ? '#FFFFFF' : inkOn(under);
+        s['color'] = ink;
+        s['-webkit-text-fill-color'] = ink;
+      }
+      if (role !== 'art') {
+        let ink;
+        const inTitle = titleBars.some((bar) => bar.contains(el));
+        if (inTitle && role !== 'close' && role !== 'field' && (role === 'accent' || role === 'clear' || role === 'cliptext')) ink = '#FFFFFF';
+        else if (role === 'accent') ink = pal.accentInk;
+        else if (role === 'danger' || role === 'tone') ink = inkOn(el.__mpSkinFill);
+        else if (role === 'close') ink = pal.text;
+        else {
+          const { fill: behind, role: behindRole } = OWN_FILL_ROLES.has(role) && el.__mpSkinFill
+            ? { fill: el.__mpSkinFill, role }
+            : backdropOf(el.parentElement || el);
+          const own = r.color;
+          const ownText = hasOwnText(el) ? (el.textContent || '').trim() : '';
+          const isArrow = /^[▶▸►›>▼▾⌄▲▴⌃◀◂‹<❯❮]$/.test(ownText) || /chevron|caret|arrow/i.test(typeof el.className === 'string' ? el.className : '');
+          const inButton = Boolean(el.closest('button, [role="button"]'));
+          const ownRed = own && hslOf(own).s > 0.3 && (hslOf(own).h < 15 || hslOf(own).h > 340);
+          if (!isSurfaceFill(behind)) {
+            ink = behindRole === 'accent' ? pal.accentInk : inkOn(behind);
+          } else if (isArrow) {
+            ink = pal.accent;                                // ▶ arrows: the accent color
+          } else if (inButton && !ownRed) {
+            // Button words: plain white/charcoal (Collectables, Refresh…);
+            // dimmed only on a disabled button.
+            ink = el.closest('button:disabled, [aria-disabled="true"]') ? pal.muted : pal.text;
+          } else if (pal.glass && !ownRed && own && hslOf(own).s > 0.3) {
+            ink = '#FFFFFF';                                 // Glass: words are white with the black glow (names too)
+          } else if (own && own.a > 0.6 && hslOf(own).s > 0.45 && contrast(own, pal.readBg) >= 3) {
+            ink = `rgb(${own.r}, ${own.g}, ${own.b})`;     // gold prices, red warnings… kept when readable
+          } else if (own && own.a > 0.6 && hslOf(own).s > 0.3) {
+            // A colored word that is too dark/light here (red "Clear
+            // furniture"…): same color, made readable.
+            const { h, s: sat } = hslOf(own);
+            ink = `hsl(${Math.round(h)}, ${Math.round(Math.min(sat, 0.85) * 100)}%, ${pal.light ? 36 : 70}%)`;
+          } else if (own && hslOf(own).s <= 0.45 && hslOf(own).l > 0.3 && hslOf(own).l < 0.72) {
+            ink = pal.muted;                                // the game's gray small print
+          } else {
+            ink = pal.text;
+          }
+        }
+        // Notifications: every word plain and fully readable.
+        if (isNotice && role !== 'accent' && role !== 'close' && !inTitle &&
+            !(el.closest('button, [role="button"]') && readOf.get(el.closest('button, [role="button"]'))?.role === 'accent')) ink = pal.text;
+        s['color'] = ink;
+        s['-webkit-text-fill-color'] = ink;
+        const darkInk = /^#2/.test(ink) || ink === pal.accentInk && pal.accentInk !== '#FFFFFF';
+        s['text-shadow'] = (pal.glass && !darkInk) ? pal.glow : 'none';
+      }
+      if (notice && role !== 'art') {
+        if (el === root) {
+          if (notice.fixed) {
+            s['background-color'] = notice.fixed;
+            s['backdrop-filter'] = 'none'; s['-webkit-backdrop-filter'] = 'none';
+          }
+          if (root.matches('.mp-toast')) s['box-shadow'] = `0 8px 22px rgba(0, 0, 0, ${pal.light ? 0.18 : 0.38})`;
+        } else if (titleBars.includes(el)) {
+          // A slim header in the card's own color (no accent), so the card
+          // is not twice its size.
+          s['background-color'] = 'transparent';
+          s['background-image'] = 'none';
+          s['border-bottom-color'] = 'transparent';
+          s['box-shadow'] = 'none';
+          s['padding'] = '6px 6px 0 12px';
+          s['min-height'] = '0';
+        } else if (role === 'accent' || role === 'card' || role === 'tone') {
+          // Buttons (View, Accept…): charcoal with an outline, not the accent.
+          s['background-color'] = notice.fixed ? '#242424' : pal.cardBg;
+          s['background-image'] = 'none';
+          s['border-color'] = notice.fixed ? '#000000' : lineFor;
+          if (!r.hasBorder) { s['border-width'] = '1px'; s['border-style'] = 'solid'; }
+        }
+        if (role === 'close') {
+          Object.assign(s, { 'width': '22px', 'height': '22px', 'min-width': '22px', 'min-height': '22px', 'max-width': '22px', 'max-height': '22px', 'background-size': '9px 9px', 'border-radius': '5px' });
+        } else if (s['color']) {
+          const onButton = ['accent', 'card', 'tone'].includes(role) || (el.closest('button, [role="button"]') && el.closest('button, [role="button"]') !== root && root.contains(el.closest('button, [role="button"]')));
+          const ink = onButton ? (notice.fixed ? '#FFFFFF' : pal.text) : notice.ink;
+          s['color'] = ink; s['-webkit-text-fill-color'] = ink;
+          s['text-shadow'] = (pal.glass && !notice.fixed && ink === '#FFFFFF') ? pal.glow : 'none';
+        }
+      }
+      // Headers pinned at the top of a scrolling list (Furniture / Clothing /
+      // Floors / Walls tabs) get a solid background, so the list scrolls
+      // cleanly underneath instead of showing words on words.
+      if (r.sticky && el !== root && (role === 'clear' || role === 'card')) {
+        if (pal.glass) {
+          s['background-color'] = 'rgba(58, 62, 68, 0.72)';
+          s['backdrop-filter'] = 'blur(16px) saturate(115%)';
+          s['-webkit-backdrop-filter'] = 'blur(16px) saturate(115%)';
+        } else {
+          s['background-color'] = pal.panelBg;
+        }
+        s['background-image'] = 'none';
+        if (r.zAuto) s['z-index'] = '2';
+      }
+      // Clean edges 1: an inner frame lying along the panel's own outline
+      // (Shop/Clothes main area, side columns) draws no second outline there,
+      // so there is never a doubled border or a corner curling under the title.
+      if ((role === 'card' || role === 'clear') && el !== root && rootInner) {
+        const near = ['top', 'right', 'bottom', 'left'].filter((side) => Math.abs(r.rect[side] - rootInner[side]) <= 8);
+        const touchesTitle = titleBottom !== null && Math.abs(r.rect.top - titleBottom) <= 8;
+        if (touchesTitle && !near.includes('top')) near.push('top');
+        if (near.length >= 2 && (r.hasBorder || s['border-width'])) {
+          const line = s['border-color'] || lineFor;
+          delete s['border-color'];
+          ['top', 'right', 'bottom', 'left'].forEach((side) => { s[`border-${side}-color`] = near.includes(side) ? 'transparent' : line; });
+          if (pal.glass && role === 'card') s['background-color'] = 'transparent';
+          const rad = (a, b) => (near.includes(a) || near.includes(b)) ? '0' : null;
+          const corners = { 'border-top-left-radius': rad('top', 'left'), 'border-top-right-radius': rad('top', 'right'), 'border-bottom-left-radius': rad('bottom', 'left'), 'border-bottom-right-radius': rad('bottom', 'right') };
+          for (const k in corners) if (corners[k] !== null) s[k] = corners[k];
+        }
+      }
+      // Clean edges 2: outlined cards stacked flush (category lists) get an
+      // even 6px gap, so outlines never double up or notch at the corners.
+      if ((role === 'card' || role === 'accent' || role === 'danger' || role === 'tone' || role === 'art') && (r.hasBorder || s['border-width'])) {
+        const prev = r.above;
+        if (prev && prev.rect.height > 0) {
+          const gapY = r.rect.top - prev.rect.bottom;
+          const overlapX = Math.min(r.rect.right, prev.rect.right) - Math.max(r.rect.left, prev.rect.left);
+          // Only list items: about the same width, and not big areas.
+          const sameWidth = Math.abs(r.rect.width - prev.rect.width) <= Math.max(r.rect.width, prev.rect.width) * 0.1;
+          if (sameWidth && r.rect.height < 140 && prev.rect.height < 140 &&
+              gapY > -3 && gapY < 2 && overlapX > Math.min(r.rect.width, prev.rect.width) * 0.6) {
+            s['margin-top'] = `${Math.round(r.marginTop + 6 - Math.max(0, gapY))}px`;
+          }
+        }
+      }
+      // Clean edges 3: a shape sitting in a corner follows that corner — the
+      // same rounding as the frame around it (minus its outline), or square
+      // where that corner is square. No rounded edge pokes into a corner.
+      if (el !== root && !el.matches('button, [role="button"], a, input, select, textarea') &&
+          ['card', 'accent', 'danger', 'tone', 'clear'].includes(role) && (r.frame.boxed || s['background-color'])) {
+        const box = r.rect;
+        const edgeOf = (side) => {
+          // nearest framing ancestor whose inner edge this side lies on
+          for (let a = el.parentElement; a && root.contains(a); a = a.parentElement) {
+            const f = (readOf.get(a) && readOf.get(a).frame) || frameOf(a);
+            if (a !== root && !f.boxed) continue;
+            const inner = side === 'top' ? f.rect.top + f.bw.top : side === 'bottom' ? f.rect.bottom - f.bw.bottom
+              : side === 'left' ? f.rect.left + f.bw.left : f.rect.right - f.bw.right;
+            if (Math.abs(box[side] - inner) <= 2) return { a, f };
+            if (a === root) return null;
+          }
+          return null;
+        };
+        const edges = { top: edgeOf('top'), right: edgeOf('right'), bottom: edgeOf('bottom'), left: edgeOf('left') };
+        for (const [v, h] of [['top', 'left'], ['top', 'right'], ['bottom', 'right'], ['bottom', 'left']]) {
+          const ev = edges[v], eh = edges[h];
+          if (!ev || !eh) continue;
+          const corner = `${v}-${h}`;
+          let want = 0;
+          if (ev.a === eh.a) want = Math.max(0, ev.f.rad[corner] - Math.max(ev.f.bw[v], ev.f.bw[h]));
+          if (Math.abs((r.frame.rad[corner] || 0) - want) > 0.5) s[`border-${corner}-radius`] = `${want}px`;
+        }
+      }
+      // Clean edges 4: one outline thickness all round (the game draws a
+      // thicker bottom edge on many buttons and cards).
+      if (role !== 'field' && role !== 'art' && r.hasBorder) {
+        const widths = ['top', 'right', 'bottom', 'left'].map((side) => r.frame.bw[side]).filter((w) => w > 0);
+        const thin = widths.length ? Math.min(...widths) : 0;
+        if (thin > 0) ['top', 'right', 'bottom', 'left'].forEach((side) => {
+          if (r.frame.bw[side] > thin + 0.25) s[`border-${side}-width`] = `${thin}px`;
+        });
+      }
+      // The line under a panel's title bar: 1px like every other line.
+      if (titleBars.includes(el) && r.frame.bw.bottom > 1) s['border-bottom-width'] = '1px';
+      // Two columns side by side (items | preview): one line in the middle of
+      // the gap instead of two close lines.
+      const hide = dividerHide.get(el);
+      if (hide) {
+        const line = s['border-color'] || lineFor;
+        if (s['border-color']) {
+          delete s['border-color'];
+          ['top', 'right', 'bottom', 'left'].forEach((side) => { if (!s[`border-${side}-color`]) s[`border-${side}-color`] = line; });
+        }
+        hide.forEach((side) => { s[`border-${side}-color`] = 'transparent'; });
+      }
+      const divider = dividerLine.get(el);
+      if (divider) {
+        s['background-image'] = `linear-gradient(${divider.color}, ${divider.color})`;
+        s['background-repeat'] = 'no-repeat';
+        s['background-size'] = `1px ${divider.h}px`;
+        s['background-position'] = `${divider.x}px ${divider.y}px`;
+      }
+      // Text buttons (Snap to grid, Set spawn, tabs, categories…) light up in
+      // the accent on hover. Their resting colors go through CSS variables so
+      // the hover rule can take over (an inline color would block it).
+      const hoverBtn = !notice && (role === 'clear' || role === 'card') && isHoverButton(el);
+      const inHoverBtn = !hoverBtn && el.parentElement && el.parentElement.closest('[data-mp-skin-hover]') &&
+        root.contains(el.parentElement.closest('[data-mp-skin-hover]'));
+      if (hoverBtn || inHoverBtn) {
+        if (hoverBtn) {
+          s['--mp-hbg'] = s['background-color'] || 'transparent';
+          delete s['background-color'];
+          // Outline: whatever it has at rest (none for see-through buttons),
+          // and the same clean outline on hover for every one (Copy = Paste).
+          s['--mp-hbc'] = s['border-color'] || (r.hasBorder ? lineFor : 'transparent');
+          delete s['border-color'];
+          ['top', 'right', 'bottom', 'left'].forEach((side) => delete s[`border-${side}-color`]);
+          if (!(r.frame.bw.top || r.frame.bw.left)) { s['border-width'] = '1px'; s['border-style'] = 'solid'; }
+          // Square buttons (Clear furniture, Copy) get the same rounding as
+          // the buttons next to them, so the hover shape matches.
+          if (!Object.values(r.frame.rad).some((v) => v > 0)) {
+            const sib = [...(el.parentElement ? el.parentElement.querySelectorAll('button') : [])]
+              .map((b) => parseFloat(getComputedStyle(b).borderTopLeftRadius) || 0).find((v) => v > 0);
+            s['border-radius'] = `${sib || 6}px`;
+          }
+          if (s['background-image'] === undefined && r.bgImage !== 'none') s['background-image'] = 'none';
+        }
+        if (s['color']) {
+          s['--mp-dink'] = s['color'];
+          delete s['color'];
+          delete s['-webkit-text-fill-color'];
+        }
+      }
+      for (const [attr, on] of [['data-mp-skin-hover', hoverBtn], ['data-mp-skin-ink', (hoverBtn || inHoverBtn) && Boolean(s['--mp-dink'])]]) {
+        if (on) { if (!el.hasAttribute(attr)) el.setAttribute(attr, ''); }
+        else if (el.hasAttribute(attr)) el.removeAttribute(attr);
+      }
+      if (s['border-color'] && r.thickSides.length && role === 'field') {
+        const line = s['border-color'];
+        delete s['border-color'];
+        ['top', 'right', 'bottom', 'left'].filter((side) => !r.thickSides.includes(side))
+          .forEach((side) => { s[`border-${side}-color`] = line; });
+      }
+      applySkin(el, s);
+      // ::before / ::after add-ons (count badges, gloss strips): restyled by
+      // the skin stylesheet through these marks.
+      for (const which of ['before', 'after']) {
+        const ps = r.pseudo.find((x) => x.which === which);
+        let mark = '';
+        if (ps && role !== 'art' && !/url\(/i.test(ps.bgImage)) {
+          const pstops = /gradient/i.test(ps.bgImage) ? colorsIn(ps.bgImage) : null;
+          const pbase = pstops && pstops.length ? averageColor(pstops) : ps.bgColor;
+          const kind = classifyFill(pbase, pstops);
+          // Shapes without words (online/offline dots, markers) keep the
+          // game's colors: online stays green, offline stays gray.
+          const hasWords = !/^(["'])\1$/.test(ps.content.trim());
+          if (hasWords && kind === 'card') mark = 'card';
+          else if (hasWords && kind === 'accent') mark = 'accent';
+          else if (kind === 'clear' && pstops) mark = 'clear';
+        }
+        const attr = `data-mp-skin-${which}`;
+        if (mark) { if (el.getAttribute(attr) !== mark) el.setAttribute(attr, mark); }
+        else if (el.hasAttribute(attr)) el.removeAttribute(attr);
+      }
+      if (role === 'close') { if (!el.hasAttribute('data-mp-skin-close')) el.setAttribute('data-mp-skin-close', ''); }
+      else if (el.hasAttribute('data-mp-skin-close')) el.removeAttribute('data-mp-skin-close');
+      el.__mpSkinRole = role;
+    }
+    // Remember each box as it now sits (after our gaps and corners).
+    const rb2 = root.getBoundingClientRect();
+    const rootGeo2 = `${Math.round(rb2.width / 2)}x${Math.round(rb2.height / 2)}`;
+    for (const r of reads) {
+      const q = r.el.getBoundingClientRect();
+      r.el.__mpSkinSig = elementSignature(r.el, pal, `${rootGeo2}:${Math.round(q.width / 2)}x${Math.round(q.height / 2)}`);
+    }
+  };
+
+  let skinObserver = null;
+  let skinQueued = false;
+  function skinAllPanels() {
+    skinQueued = false;
+    const pal = skinPalette();
+    document.querySelectorAll(SKIN_ROOT_SELECTOR).forEach((root) => {
+      if (!root.isConnected || root.closest('#mp-game-hub')) return;
+      // A whole holiday window (the Christmas calendar…) stays the game's own.
+      if (root.matches(HANDS_OFF_SELECTOR)) {
+        if (root.hasAttribute('data-mp-skin')) root.removeAttribute('data-mp-skin');
+        [root, ...root.querySelectorAll('*')].forEach((el) => { if (el.__mpSkinApplied) unskin(el); el.__mpSkinSig = null; });
+        return;
+      }
+      const rect = root.getBoundingClientRect();
+      if (!rect.width && !rect.height) return;
+      try { skinPanel(root, pal); } catch (err) { console.warn('[Hexed] panel skin:', err); }
+    });
+    openSkinRoots = Array.from(document.querySelectorAll(SKIN_ROOT_SELECTOR));
+    // Our own writes are not changes to react to.
+    if (skinObserver) skinObserver.takeRecords();
+  }
+  const queueSkin = () => {
+    if (skinQueued) return;
+    skinQueued = true;
+    // Before the next paint, so a panel never shows the game's colors first.
+    queueMicrotask(skinAllPanels);
+  };
+  // Cheap watching: walking avatars change styles every frame, so only
+  // panels opening/closing and changes inside an open panel count.
+  const SKIN_TRIGGER = '.catalog-modal, .hud-popup, #edit-bar, #edit-controls, dialog, .mp-overlay, .mp-dialog, .mp-toast, .mp-notifications, .mp-notification';
+  let openSkinRoots = [];
+  skinObserver = new MutationObserver((records) => {
+    if (skinQueued) return;
+    for (const rec of records) {
+      const t = rec.target;
+      if (rec.type === 'attributes') {
+        if (rec.attributeName === 'style') {
+          // Late pictures (thumbnails loading in) inside an open panel only.
+          if (openSkinRoots.length && openSkinRoots.some((root) => root.contains(t))) { queueSkin(); return; }
+          continue;
+        }
+        if (t.nodeType === 1 && t.matches(SKIN_TRIGGER)) { queueSkin(); return; }
+      } else {
+        for (const n of rec.addedNodes) {
+          if (n.nodeType === 1 && n.matches(SKIN_TRIGGER)) { queueSkin(); return; }
+        }
+      }
+      if (openSkinRoots.length && openSkinRoots.some((root) => root.contains(t))) { queueSkin(); return; }
+    }
+  });
+  // Panels zoom/slide in: measure again once that settles.
+  const settleSkin = (e) => {
+    const t = e.target;
+    if (t && t.nodeType === 1 && (t.matches(SKIN_TRIGGER) || openSkinRoots.some((root) => root === t || root.contains(t) || t.contains(root)))) queueSkin();
+  };
+  document.addEventListener('animationend', settleSkin, true);
+  document.addEventListener('transitionend', settleSkin, true);
+  window.addEventListener('resize', () => { if (openSkinRoots.length) queueSkin(); }, { passive: true });
+  skinObserver.observe(document.documentElement, {
+    childList: true, subtree: true, attributes: true,
+    attributeFilter: ['class', 'style', 'hidden', 'open', 'disabled', 'aria-pressed', 'aria-selected', 'aria-current', 'aria-expanded', 'data-active']
+  });
+
+  // Hover, focus, placeholders and scrollbars can't be inline, so they are a
+  // small stylesheet that follows the theme.
+  const SKIN_STYLE_ID = 'mp-panel-skin-style';
+  const writeSkinStyle = () => {
+    const pal = skinPalette();
+    const css = `
+      [data-mp-skin="root"] {
+        --mp-skin-card: ${pal.cardBg}; --mp-skin-text: ${pal.text}; --mp-skin-line: ${pal.innerLine};
+        --mp-skin-accent: ${pal.accent}; --mp-skin-accent-ink: ${pal.accentInk};
+      }
+      [data-mp-skin-before="card"]::before, [data-mp-skin-after="card"]::after {
+        background-color: var(--mp-skin-card) !important; background-image: none !important;
+        border-color: var(--mp-skin-line) !important; box-shadow: none !important;
+        color: var(--mp-skin-text) !important; -webkit-text-fill-color: var(--mp-skin-text) !important; text-shadow: none !important;
+      }
+      [data-mp-skin-before="accent"]::before, [data-mp-skin-after="accent"]::after {
+        background-color: var(--mp-skin-accent) !important; background-image: none !important; box-shadow: none !important;
+        color: var(--mp-skin-accent-ink) !important; -webkit-text-fill-color: var(--mp-skin-accent-ink) !important; text-shadow: none !important;
+      }
+      [data-mp-skin-before="clear"]::before, [data-mp-skin-after="clear"]::after {
+        background-image: none !important; background-color: transparent !important; box-shadow: none !important;
+      }
+      /* Text buttons: resting colors from variables, accent on hover. (The
+         :is(#mpz#mpz#mpz, *) part only raises priority over the game's own
+         hover colors; it matches every element.) */
+      [data-mp-skin-hover]:is(#mpz#mpz#mpz, *) {
+        background-color: var(--mp-hbg) !important; border-color: var(--mp-hbc, transparent) !important;
+        color: var(--mp-dink, ${pal.text}) !important; -webkit-text-fill-color: var(--mp-dink, ${pal.text}) !important;
+      }
+      [data-mp-skin-ink]:is(#mpz#mpz#mpz, *) {
+        color: var(--mp-dink) !important; -webkit-text-fill-color: var(--mp-dink) !important;
+      }
+      [data-mp-skin-hover]:not(:disabled):hover:is(#mpz#mpz#mpz, *) {
+        background-color: ${pal.accent} !important; background-image: none !important; filter: none !important;
+        border-color: ${pal.light ? 'rgba(0, 0, 0, 0.35)' : '#000000'} !important;
+        color: ${pal.accentInk} !important; -webkit-text-fill-color: ${pal.accentInk} !important; text-shadow: none !important;
+      }
+      /* Disabled (e.g. Paste before anything is copied): the same outline on
+         hover, no fill. */
+      [data-mp-skin-hover]:disabled:hover:is(#mpz#mpz#mpz, *) {
+        border-color: ${pal.light ? 'rgba(0, 0, 0, 0.35)' : '#000000'} !important;
+      }
+      [data-mp-skin-hover]:not(:disabled):hover [data-mp-skin-ink]:is(#mpz#mpz#mpz, *) {
+        color: ${pal.accentInk} !important; -webkit-text-fill-color: ${pal.accentInk} !important; text-shadow: none !important;
+      }
+      [data-mp-skin="root"] :is(button, [role="button"], a, summary, .shop-card):not(:disabled):not([data-mp-skin-hover]):hover {
+        filter: brightness(${pal.light ? 0.95 : 1.18}) !important;
+      }
+      /* Friends: the online (green) / offline (gray) dot keeps its color; its
+         ring matches the panel instead of a white ring. */
+      [data-mp-skin="root"] .mp-person-token::after { border-color: ${pal.glass ? 'rgba(0, 0, 0, 0.45)' : pal.light ? '#EFECE4' : '#242424'} !important; }
+      /* Community: the Nightclub picture fills its card edge to edge with
+         square corners, so the outline sits right on the picture. */
+      html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
+      html body .mp-community-card:is(#mpz#mpz#mpz, *) { border-radius: 0 !important; }
+      /* Community: the Club 1 / Club 2 / Club 3 buttons — the accent color at
+         all times, white words, clean outline. */
+      html body .mp-community-dialog .mp-club-options > button:is(#mpz#mpz#mpz, *),
+      html body .mp-community-dialog .mp-club-options > button:is(#mpz#mpz#mpz, *):hover,
+      html body .mp-community-dialog .mp-club-options > button:is(#mpz#mpz#mpz, *):disabled {
+        background: ${pal.accent} !important; background-image: none !important; opacity: 1 !important;
+        border: 1px solid #000000 !important; border-radius: 7px !important; box-shadow: none !important;
+        color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; text-shadow: none !important; filter: none !important;
+      }
+      html body .mp-community-dialog .mp-club-options > button:is(#mpz#mpz#mpz, *) * {
+        color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; text-shadow: none !important; opacity: 1 !important;
+      }
+      /* Nightclub drink menu: only the ticket under each drink (name, credits,
+         luv) changes — charcoal with rounded corners. The drinks, the clip on
+         the ticket and the rest of the menu stay the game's own. */
+      html body .club-drink-card .club-drink-ticket {
+        background: #242424 !important; border: 1px solid #000000 !important;
+        border-radius: 8px !important; box-shadow: none !important; color: #FFFFFF !important;
+      }
+      @media (hover: hover) {
+        html body .club-drink-card:not(:disabled):hover .club-drink-ticket { background: #303030 !important; box-shadow: none !important; }
+      }
+      html body .club-drink-card .club-drink-name, html body .club-drink-card .club-price { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+      html body .club-drink-card .club-glass-type { color: #B9B9B9 !important; -webkit-text-fill-color: #B9B9B9 !important; }
+      html body .club-drink-card .club-drink-values .club-luv { color: #FF9EC4 !important; -webkit-text-fill-color: #FF9EC4 !important; }
+      html body .club-drink-card .club-drink-values { border-top-color: #4A4A4A !important; }
+      /* Shop: the Furniture / Clothing / Floors / Walls tabs stay put and only
+         the category list under them scrolls, in its own area. */
+      #shop-panel .home-furnishings-category-rail:has(> .shop-section-tabs) {
+        display: flex !important; flex-direction: column !important; overflow: hidden !important;
+      }
+      #shop-panel .home-furnishings-category-rail > .shop-section-tabs {
+        position: static !important; flex: none !important; background: transparent !important;
+      }
+      #shop-panel .home-furnishings-category-rail:has(> .shop-section-tabs) > :not(.shop-section-tabs) {
+        flex: 1 1 auto !important; min-height: 0 !important; overflow-y: auto !important; overflow-x: hidden !important;
+        padding-right: 2px !important;
+      }
+      /* Clothes: a note in the item grid ("Choose multiple hats…") takes only
+         the room it needs, not a whole row of item height. */
+      :is(#shop-panel, #inventory-panel, #clothes-panel) .catalog-item-grid:has(> :is(p, .hat-stack-hint):first-child) { grid-template-rows: auto !important; }
+      :is(#shop-panel, #inventory-panel, #clothes-panel) .catalog-item-grid > :is(p, [class*="hint" i]) { grid-column: 1 / -1 !important; align-self: start !important; height: auto !important; }
+      /* Clothes: the category column keeps its full width in small windows,
+         so labels like "Expressions" and "Facial Hair" are never cut off. */
+      #clothes-panel .catalog-main-body:has(> .clothes-category-rail) {
+        grid-template-columns: 92px minmax(0, 1fr) !important;
+      }
+      #clothes-panel .clothes-category-rail .catalog-category-button small {
+        overflow: visible !important; text-overflow: clip !important; white-space: nowrap !important;
+      }
+      /* Anything inside an X button (its own icon or text) is replaced by the centered X. */
+      [data-mp-skin-close] > * { display: none !important; }
+      [data-mp-skin="root"] :focus { outline: none !important; }
+      [data-mp-skin="root"] :is(button, a, input, select, textarea, summary):focus-visible {
+        outline: 2px solid ${pal.accent} !important; outline-offset: 1px !important;
+      }
+      [data-mp-skin="root"] :is(input, textarea)::placeholder { color: ${pal.muted} !important; -webkit-text-fill-color: ${pal.muted} !important; opacity: 1 !important; }
+      /* Scrollbars in every panel: accent thumb on a clear track. */
+      [data-mp-skin="root"], [data-mp-skin="root"] * { scrollbar-color: ${pal.accent} transparent !important; }
+      html body [data-mp-skin="root"]::-webkit-scrollbar, html body [data-mp-skin="root"] *::-webkit-scrollbar { width: 9px !important; height: 9px !important; background: transparent !important; }
+      html body [data-mp-skin="root"]::-webkit-scrollbar-track, html body [data-mp-skin="root"] *::-webkit-scrollbar-track { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+      html body [data-mp-skin="root"]::-webkit-scrollbar-thumb, html body [data-mp-skin="root"] *::-webkit-scrollbar-thumb {
+        background: ${pal.accent} !important; background-clip: padding-box !important;
+        border: 2px solid transparent !important; border-radius: 8px !important; box-shadow: none !important; min-height: 24px !important;
+      }
+      html body [data-mp-skin="root"] *::-webkit-scrollbar-corner { background: transparent !important; }
+    `;
+    let style = document.getElementById(SKIN_STYLE_ID);
+    if (!style) {
+      style = document.createElement('style');
+      style.id = SKIN_STYLE_ID;
+      (document.head || document.documentElement).appendChild(style);
+    }
+    if (style.textContent !== css) style.textContent = css;
+  };
+  panelSkinReady = true;
+  writeSkinStyle();
+  skinAllPanels();
 
   window.addEventListener('resize', syncLevelCardPosition, { passive: true });
 
@@ -7856,6 +8922,37 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   // NATIVE HUD FIXES
   // --------------------------------------------------
 
+  const HUD_KEEPER_ID = 'mp-hud-always-on-rules';
+  const HUD_OPEN_ONLY = /mp-game-hub-open|bj-active/;
+  function collectAlwaysOnRules(rules) {
+    let css = '';
+    for (const rule of rules) {
+      if (rule instanceof CSSStyleRule) {
+        if (!HUD_OPEN_ONLY.test(rule.selectorText || '')) css += rule.cssText + '\n';
+      } else if (rule instanceof CSSMediaRule || (typeof CSSSupportsRule !== 'undefined' && rule instanceof CSSSupportsRule)) {
+        const inner = collectAlwaysOnRules(rule.cssRules);
+        if (inner) css += (rule instanceof CSSMediaRule ? `@media ${rule.conditionText || rule.media.mediaText}` : `@supports ${rule.conditionText}`) + ' {\n' + inner + '}\n';
+      }
+    }
+    return css;
+  }
+  function syncHudSheetKeeper(styleEl, sheet) {
+    let keeper = document.getElementById(HUD_KEEPER_ID);
+    if (!keeper || keeper.__mpSource !== sheet) {
+      let css = '';
+      try { css = collectAlwaysOnRules(sheet.cssRules); } catch (_) { return; }
+      if (!keeper) {
+        keeper = document.createElement('style');
+        keeper.id = HUD_KEEPER_ID;
+      }
+      keeper.textContent = css;
+      keeper.__mpSource = sheet;
+    }
+    if (keeper.previousElementSibling !== styleEl) styleEl.after(keeper);
+    // Only needed while the game's own sheet is switched off.
+    if (keeper.sheet) keeper.sheet.disabled = !sheet.disabled;
+  }
+
   function protectHudStylesheets() {
     const gameOpen = document.body?.classList.contains(GAME_OPEN_CLASS);
     const gameHudStyle = document.querySelector('#game-job-room-hud');
@@ -7870,6 +8967,13 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       sheet.disabled = gameOpen
         ? true
         : originalSheetStates.get(sheet);
+
+      // 6.1.15: that sheet also holds rules that apply all the time (number
+      // spacing, keeping Wealth shown in narrow windows, how the cards wrap).
+      // Switching the whole sheet off made the top cards shift when a game
+      // opened. A copy of just those always-on rules sits right after it (same
+      // place in the cascade) and is used while the sheet is off.
+      syncHudSheetKeeper(gameHudStyle, sheet);
     }
 
     const bartenderStyle = document.querySelector('#bartender-job-style');
