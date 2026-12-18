@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.43
+// @version      6.2.44
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11113,20 +11113,38 @@ function partAccess() {
   // Ask the backend. The userscript manager's own request is tried first: it
   // isn't stopped by ad/tracker blockers or browser privacy settings the way a
   // page request to Google can be. Plain fetch is the fallback.
+  // Step-by-step notes in the browser console (F12 > Console), so a player
+  // who never shows up can be traced. Nothing is shown on screen.
+  const log = (...a) => { try { console.info('[Hexed] Access:', ...a); } catch (_) {} };
+  const why = (e) => (e && (e.message || e.error || e.statusText || (e.status != null && 'HTTP ' + e.status))) || String(e);
   const viaManager = (url) => new Promise((resolve, reject) => {
     GM_xmlhttpRequest({
       method: 'GET', url, timeout: 20000, anonymous: true,
-      onload: (r) => { try { resolve(JSON.parse(r.responseText)); } catch (e) { reject(e); } },
-      onerror: reject, ontimeout: reject, onabort: reject
+      onload: (r) => {
+        try { resolve(JSON.parse(r.responseText)); }
+        catch (_) { reject(new Error('HTTP ' + r.status + ', not JSON: ' + String(r.responseText || '').slice(0, 80))); }
+      },
+      onerror: (e) => reject(new Error('manager error ' + why(e))),
+      ontimeout: () => reject(new Error('manager timeout')),
+      onabort: () => reject(new Error('manager aborted'))
     });
   });
+  // Ask the backend. The userscript manager's own request first (ad/tracker
+  // blockers don't stop it), then a plain fetch, then a fire-and-forget image
+  // request, which still reaches the backend (and gets logged) when the
+  // answer can't be read.
   const call = async (params) => {
     const url = ACCESS_URL + '?' + new URLSearchParams(params);
+    const errs = [];
     if (typeof GM_xmlhttpRequest === 'function') {
-      try { return await viaManager(url); } catch (_) { /* fall back to fetch */ }
-    }
-    const res = await fetch(url, { credentials: 'omit', cache: 'no-store' });
-    return res.json();
+      try { return await viaManager(url); } catch (e) { errs.push(why(e)); }
+    } else errs.push('no GM_xmlhttpRequest');
+    try {
+      const res = await fetch(url, { credentials: 'omit', cache: 'no-store' });
+      return await res.json();
+    } catch (e) { errs.push('fetch: ' + why(e)); }
+    try { new Image().src = url + '&beacon=1'; errs.push('sent beacon'); } catch (e) { errs.push('beacon: ' + why(e)); }
+    throw new Error(errs.join(' | '));
   };
   const REVOKED_STORE = 'hexed_access_revoked';
 
@@ -11212,7 +11230,14 @@ function partAccess() {
     return name && name !== 'Player' && loggedIn ? name : '';
   };
   const whenPlayer = (fn) => {
-    const tick = () => { const n = playerName(); if (n) fn(n); else setTimeout(tick, 700); };
+    let tries = 0;
+    const tick = async () => {
+      tries++;
+      const me = await fetchMe();
+      const name = me.name || playerName();
+      if (name) fn(name);
+      else { if (tries === 1) log('waiting for login'); setTimeout(tick, 2000); }
+    };
     tick();
   };
 
@@ -11226,20 +11251,30 @@ function partAccess() {
   let revokedNow = wasRevoked;
   // The game's own account ID, so a name change doesn't make a new player.
   // The game's own account (ID and name), so a name change doesn't make a new
-  // player and the name doesn't depend on which interface is showing.
+  // player. The ID is only used when the account's name matches the name the
+  // game shows on screen, so a wrong or shared ID can never merge two players.
   let account = null;
   const fetchMe = () => account ? Promise.resolve(account)
     : fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })
       .then((r) => r.json())
       .then((r) => {
-        const u = (r && (r.user || r)) || {};
+        const u = (r && r.user) || {};
         const id = String(u.id || u._id || u.userId || '');
         const name = String(u.name || u.username || '').trim();
-        if (id || name) account = { id, name };
-        return account || { id: '', name: '' };
+        if (!name) return { id: '', name: '' };
+        const shown = playerName();
+        if (!shown) return { id: '', name: '' };               // wait for the screen name
+        const same = shown.toLowerCase() === name.toLowerCase();
+        account = { id: same ? id : '', name: same ? name : shown };
+        log('account', account.name, account.id ? '(id ' + account.id + ')' : '(no id: account and screen names differ)');
+        return account;
       })
-      .catch(() => ({ id: '', name: '' }));
-  const check = (name) => fetchMe().then((me) => call({ action: 'check', user: me.name || name, id: me.id })).then((r) => {
+      .catch((e) => { log('account lookup failed:', why(e)); return { id: '', name: playerName() }; });
+  const check = (name) => fetchMe().then((me) => {
+    log('checking in as', me.name || name);
+    return call({ action: 'check', user: me.name || name, id: me.id });
+  }).then((r) => {
+    log('answer', JSON.stringify(r));
     const status = r && r.status;
     if (status === 'revoked') {
       store.set(REVOKED_STORE, '1');
@@ -11253,7 +11288,8 @@ function partAccess() {
       store.del(REVOKED_STORE);
       if (revokedNow) { revokedNow = false; if (card) card.remove(); startHexed(); }
     }
-  }).catch(() => { /* offline: keep whatever applied before */ });
+  }).catch((e) => { log('check-in failed:', why(e)); /* keep whatever applied before */ });
+  log('started', isOwner() ? '(owner browser: no check-ins)' : '', extraCopy ? '(extra copy)' : '');
   if (!isOwner()) whenPlayer((name) => {
     const loop = () => {
       if (isOwner()) return;              // the owner's own account never pings

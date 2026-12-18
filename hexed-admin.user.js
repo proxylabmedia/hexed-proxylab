@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.6
+// @version      1.0.7
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -60,13 +60,12 @@
     : fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })
       .then((r) => r.json())
       .then((r) => {
-        const u = (r && (r.user || r)) || {};
+        const u = (r && r.user) || {};
         mine = { id: String(u.id || u._id || u.userId || ''), name: String(u.name || u.username || '').trim().toLowerCase() };
         return mine;
       })
       .catch(() => ({ id: '', name: '' }));
-  const notMe = (u) => !mine ||
-    !((mine.id && u.id && u.id === mine.id) || (mine.name && String(u.user).toLowerCase() === mine.name));
+  const notMe = (u) => !mine || !mine.name || String(u.user).toLowerCase() !== mine.name;
 
   const el = (tag, css, text) => {
     const n = document.createElement(tag);
