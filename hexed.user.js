@@ -1,12 +1,15 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.41
+// @version      6.2.42
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
 // @match        https://www.miplanetgame.com/*
 // @grant        GM_registerMenuCommand
+// @grant        GM_xmlhttpRequest
+// @connect      script.google.com
+// @connect      script.googleusercontent.com
 // @run-at       document-end
 // @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
 // @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
@@ -11107,8 +11110,22 @@ function partAccess() {
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} },
     del: (k) => { try { localStorage.removeItem(k); } catch (_) {} }
   };
+  // Ask the backend. The userscript manager's own request is tried first: it
+  // isn't stopped by ad/tracker blockers or browser privacy settings the way a
+  // page request to Google can be. Plain fetch is the fallback.
+  const viaManager = (url) => new Promise((resolve, reject) => {
+    GM_xmlhttpRequest({
+      method: 'GET', url, timeout: 20000, anonymous: true,
+      onload: (r) => { try { resolve(JSON.parse(r.responseText)); } catch (e) { reject(e); } },
+      onerror: reject, ontimeout: reject, onabort: reject
+    });
+  });
   const call = async (params) => {
-    const res = await fetch(ACCESS_URL + '?' + new URLSearchParams(params), { credentials: 'omit', cache: 'no-store' });
+    const url = ACCESS_URL + '?' + new URLSearchParams(params);
+    if (typeof GM_xmlhttpRequest === 'function') {
+      try { return await viaManager(url); } catch (_) { /* fall back to fetch */ }
+    }
+    const res = await fetch(url, { credentials: 'omit', cache: 'no-store' });
     return res.json();
   };
   const REVOKED_STORE = 'hexed_access_revoked';
@@ -11206,13 +11223,21 @@ function partAccess() {
   else startHexed();
   let revokedNow = wasRevoked;
   // The game's own account ID, so a name change doesn't make a new player.
-  let playerId = '';
-  const fetchId = () => playerId ? Promise.resolve(playerId)
+  // The game's own account (ID and name), so a name change doesn't make a new
+  // player and the name doesn't depend on which interface is showing.
+  let account = null;
+  const fetchMe = () => account ? Promise.resolve(account)
     : fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })
       .then((r) => r.json())
-      .then((r) => { const u = (r && (r.user || r)) || {}; playerId = String(u.id || u._id || u.userId || ''); return playerId; })
-      .catch(() => '');
-  const check = (name) => fetchId().then((id) => call({ action: 'check', user: name, id })).then((r) => {
+      .then((r) => {
+        const u = (r && (r.user || r)) || {};
+        const id = String(u.id || u._id || u.userId || '');
+        const name = String(u.name || u.username || '').trim();
+        if (id || name) account = { id, name };
+        return account || { id: '', name: '' };
+      })
+      .catch(() => ({ id: '', name: '' }));
+  const check = (name) => fetchMe().then((me) => call({ action: 'check', user: me.name || name, id: me.id })).then((r) => {
     const status = r && r.status;
     if (status === 'revoked') {
       store.set(REVOKED_STORE, '1');

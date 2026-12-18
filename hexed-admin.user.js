@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.5
+// @version      1.0.6
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -9,6 +9,9 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_deleteValue
+// @grant        GM_xmlhttpRequest
+// @connect      script.google.com
+// @connect      script.googleusercontent.com
 // @run-at       document-idle
 // @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed-admin.user.js
 // @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed-admin.user.js
@@ -33,11 +36,37 @@
   // is the owner, so it never pings the backend for its own 24/7 account.
   const setOwner = (on) => { try { if (on) localStorage.setItem('hexed_owner', '1'); else localStorage.removeItem('hexed_owner'); } catch (_) {} };
 
+  const viaManager = (url) => new Promise((resolve, reject) => {
+    GM_xmlhttpRequest({
+      method: 'GET', url, timeout: 20000, anonymous: true,
+      onload: (r) => { try { resolve(JSON.parse(r.responseText)); } catch (e) { reject(e); } },
+      onerror: reject, ontimeout: reject, onabort: reject
+    });
+  });
   const call = async (params) => {
     if (!ACCESS_URL) throw new Error('Hexed Access isn’t set up yet.');
-    const res = await fetch(ACCESS_URL + '?' + new URLSearchParams(params), { credentials: 'omit', cache: 'no-store' });
+    const url = ACCESS_URL + '?' + new URLSearchParams(params);
+    if (typeof GM_xmlhttpRequest === 'function') {
+      try { return await viaManager(url); } catch (_) { /* fall back to fetch */ }
+    }
+    const res = await fetch(url, { credentials: 'omit', cache: 'no-store' });
     return res.json();
   };
+
+  // Your own account, read from the game itself (no name in this file), so
+  // your own row is left out of the lists.
+  let mine = null;
+  const loadMine = () => mine ? Promise.resolve(mine)
+    : fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })
+      .then((r) => r.json())
+      .then((r) => {
+        const u = (r && (r.user || r)) || {};
+        mine = { id: String(u.id || u._id || u.userId || ''), name: String(u.name || u.username || '').trim().toLowerCase() };
+        return mine;
+      })
+      .catch(() => ({ id: '', name: '' }));
+  const notMe = (u) => !mine ||
+    !((mine.id && u.id && u.id === mine.id) || (mine.name && String(u.user).toLowerCase() === mine.name));
 
   const el = (tag, css, text) => {
     const n = document.createElement(tag);
@@ -84,11 +113,11 @@
   const refreshCount = () => {
     const key = get(KEY, '');
     if (!key || !ACCESS_URL) return;
-    call({ action: 'list', key }).then((r) => {
+    loadMine().then(() => call({ action: 'list', key })).then((r) => {
       if (!r || !r.users) return;
       setOwner(true);
       const seen = +get(SEEN, 0);
-      newCount = r.users.filter((u) => (u.firstSeen || 0) > seen).length;
+      newCount = r.users.filter(notMe).filter((u) => (u.firstSeen || 0) > seen).length;
       const b = document.getElementById('hexed-admin-open');
       if (b) b.textContent = label();
     }).catch(() => {});
@@ -162,7 +191,8 @@
     if (!r || !r.users) { drop(KEY); askKey(body); return; }
     put(SEEN, Date.now());
     newCount = 0;
-    const users = r.users;
+    await loadMine();
+    const users = r.users.filter(notMe);
     body.replaceChildren();
     // Hexed checks in every 5 minutes while the game is open.
     const online = (u) => u.lastSeen && Date.now() - u.lastSeen < 7 * 60 * 1000;
