@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.31
+// @version      6.2.32
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11114,29 +11114,38 @@ function partAccess() {
   };
   const REVOKED_STORE = 'hexed_access_revoked';
 
-  // ---- Messages: a small charcoal card at the top middle ------------------
   let card = null;
-  function showCard(text, { seconds = 0 } = {}) {
+  const REVOKED_TEXT = 'Your privileges to Hexed have been revoked...';
+  // The revoked notice: centered, charcoal, red text, stays until closed.
+  function showRevoked() {
     if (card) card.remove();
     card = document.createElement('div');
-    card.setAttribute('role', 'status');
+    card.setAttribute('role', 'alertdialog');
+    card.setAttribute('aria-label', 'Hexed access revoked');
     card.setAttribute('data-hexed-access-card', '');
-    card.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483646;' +
-      'max-width:min(460px,calc(100vw - 24px));box-sizing:border-box;min-height:50px;display:flex;align-items:center;' +
-      'padding:8px 42px 8px 18px;background:#242424;color:#fff;border:1px solid #000;border-radius:8px;' +
-      'box-shadow:0 8px 22px rgba(0,0,0,.38);font:bold 14px/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
-    const t = document.createElement('span'); t.textContent = text;
+    card.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2147483646;' +
+      'width:min(480px,calc(100vw - 32px));box-sizing:border-box;padding:34px 40px 26px;text-align:center;' +
+      'background:#242424;border:1px solid #000;border-radius:14px;' +
+      'box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);' +
+      'font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:#E5484D';
+    const rule = 'display:block;width:44px;height:2px;margin:0 auto;border-radius:2px;background:#E5484D;opacity:.85';
+    const top = document.createElement('span'); top.style.cssText = rule + ';margin-bottom:20px';
+    const msg = document.createElement('div');
+    msg.textContent = REVOKED_TEXT;
+    msg.style.cssText = 'font-size:20px;line-height:1.4;font-weight:700;letter-spacing:.01em;color:#E5484D';
+    const bottom = document.createElement('span'); bottom.style.cssText = rule + ';margin-top:20px';
+    const sig = document.createElement('div');
+    sig.textContent = '- PrøxyLAB -';
+    sig.style.cssText = 'margin-top:14px;font-size:13px;font-weight:600;letter-spacing:.14em;color:#E5484D;opacity:.8';
     const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
-    x.style.cssText = 'position:absolute;top:50%;right:10px;transform:translateY(-50%);width:22px;height:22px;padding:0;' +
-      'border:1px solid #000;border-radius:5px;background:#3a3a3a;color:#fff;font:16px/1 Arial,sans-serif;cursor:pointer;' +
+    x.style.cssText = 'position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;border:1px solid #000;' +
+      'border-radius:7px;background:#3a3a3a;color:#fff;font:19px/1 Arial,sans-serif;cursor:pointer;' +
       'display:flex;align-items:center;justify-content:center';
     const mine = card;
     x.onclick = () => mine.remove();
-    card.append(t, x);
+    card.append(top, msg, bottom, sig, x);
     (document.body || document.documentElement).appendChild(card);
-    if (seconds) setTimeout(() => mine.remove(), seconds * 1000);
   }
-  const REVOKED_TEXT = 'Your privileges to Hexed have been revoked...';
 
   // ---- Who is playing --------------------------------------------------------
   const playerName = () => {
@@ -11153,7 +11162,7 @@ function partAccess() {
   // ---- Everyone: report, and stay off if revoked -------------------------------
   // Revoked before on this browser: stay off until the owner restores them.
   const wasRevoked = store.get(REVOKED_STORE) === '1';
-  if (wasRevoked) showCard(REVOKED_TEXT);
+  if (wasRevoked) showRevoked();
   else startHexed();
   let revokedNow = wasRevoked;
   // The game's own account ID, so a name change doesn't make a new player.
@@ -11169,7 +11178,7 @@ function partAccess() {
       store.set(REVOKED_STORE, '1');
       if (!revokedNow) {
         revokedNow = true;
-        showCard(REVOKED_TEXT);
+        showRevoked();
         // Hexed is already running in this tab: reload so it turns off now.
         setTimeout(() => location.reload(), 4000);
       }
