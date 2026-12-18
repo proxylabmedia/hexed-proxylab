@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.2
+// @version      1.0.3
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -145,8 +145,12 @@
     newCount = 0;
     const users = r.users;
     body.replaceChildren();
+    // Hexed checks in every 5 minutes while the game is open.
+    const online = (u) => u.lastSeen && Date.now() - u.lastSeen < 7 * 60 * 1000;
+    const active = users.filter((u) => u.status !== 'revoked');
     const groups = [
-      ['Using Hexed', users.filter((u) => u.status !== 'revoked'), 'Revoke', 'revoked', true],
+      ['Online now', active.filter(online), 'Revoke', 'revoked', true],
+      ['Everyone who has used Hexed', active, 'Revoke', 'revoked', true],
       ['Revoked', users.filter((u) => u.status === 'revoked'), 'Restore', 'approved', false]
     ];
     for (const [title, list, action, next, red] of groups) {
@@ -155,9 +159,15 @@
       list.sort((a, b) => (b.lastSeen || 0) - (a.lastSeen || 0)).forEach((u) => {
         const row = el('div', 'display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid rgba(128,128,128,.35);border-radius:8px;background:rgba(128,128,128,.12)');
         const info = el('div', 'flex:1;min-width:0');
+        const name = el('div', 'font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', u.user);
+        if (online(u) && u.status !== 'revoked') {
+          const dot = el('span', 'display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#3ccf5a;box-shadow:0 0 4px #3ccf5a;vertical-align:1px');
+          dot.title = 'Online now';
+          name.prepend(dot);
+        }
         info.append(
-          el('div', 'font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap', u.user),
-          el('div', 'font-size:11px;opacity:.75', `Last seen ${ago(u.lastSeen)} · first ${ago(u.firstSeen)}`)
+          name,
+          el('div', 'font-size:11px;opacity:.75', online(u) && u.status !== 'revoked' ? `Online now · first ${ago(u.firstSeen)}` : `Last seen ${ago(u.lastSeen)} · first ${ago(u.firstSeen)}`)
         );
         const b = gameButton(action, async () => {
           b.disabled = true;
