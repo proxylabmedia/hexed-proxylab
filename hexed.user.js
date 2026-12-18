@@ -29,6 +29,9 @@
  * separate scripts, because they use the game's own functions and variables.
  *
  * Turn OFF the four old separate scripts before turning this one on.
+ *
+ * Updates come from the @updateURL link above: every upload gets a higher
+ * @version, so Violentmonkey / Tampermonkey pick it up automatically.
  */
 (() => {
   'use strict';
