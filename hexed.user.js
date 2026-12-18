@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.13
+// @version      6.2.14
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6163,6 +6163,22 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     'display', 'align-items', 'justify-content', 'font-size', 'line-height', 'border-width', 'border-style'
   ];
   const DANGER_FILL = '#D9363E';
+  // The game's drink pictures (one strip, four drinks). Read from the game's
+  // own stylesheet so a renamed file keeps working.
+  let drinkSprite = '';
+  const DRINK_SPRITE = () => {
+    if (drinkSprite) return drinkSprite;
+    try {
+      const probe = document.createElement('span');
+      probe.className = 'club-drink-art';
+      probe.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:10px;height:10px';
+      document.body.appendChild(probe);
+      const img = getComputedStyle(probe).backgroundImage;
+      probe.remove();
+      if (/^url\(/i.test(img)) drinkSprite = img;
+    } catch (_) {}
+    return drinkSprite;
+  };
   // A rounded heart as a CSS image, in any color.
   const HEART_SVG = (fill) => `url("data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'><path fill='${fill}' d='M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6L12 21.4z'/></svg>`
@@ -6441,7 +6457,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         else if (/violet/i.test(text)) fixed = '#B08CEB';     // Violet Punch: violet
       }
       notice = { fixed, ink: fixed ? inkOn(hexToObj(fixed)) : pal.text };
-      const kind = /little luv/i.test(title) ? 'luv' : '';
+      const drinkFrame = !/drink/i.test(title) ? '' : /sunset/i.test(text) ? 'sunset' : /lagoon/i.test(text) ? 'lagoon'
+        : /strawberry/i.test(text) ? 'strawberry' : /violet/i.test(text) ? 'violet' : '';
+      const kind = /little luv/i.test(title) ? 'luv' : drinkFrame ? `drink-${drinkFrame}` : /friend request/i.test(title) ? 'friend' : '';
+      notice.accentAction = kind === 'friend';
       if ((root.getAttribute('data-mp-notice') || '') !== kind) {
         if (kind) root.setAttribute('data-mp-notice', kind); else root.removeAttribute('data-mp-notice');
       }
@@ -6708,10 +6727,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           s['padding'] = '6px 6px 0 12px';
           s['min-height'] = '0';
         } else if (role === 'accent' || role === 'card' || role === 'tone') {
-          // Buttons (View, Accept…): charcoal with an outline, not the accent.
-          s['background-color'] = notice.fixed ? '#242424' : pal.cardBg;
+          // Buttons (View…): charcoal with an outline. Friend request's
+          // "Accept request": the accent color.
+          const accentBtn = notice.accentAction && el.matches('button, [role="button"]');
+          s['background-color'] = accentBtn ? pal.accent : notice.fixed ? '#242424' : pal.cardBg;
           s['background-image'] = 'none';
-          s['border-color'] = notice.fixed ? '#000000' : lineFor;
+          s['border-color'] = accentBtn || notice.fixed ? '#000000' : lineFor;
           if (!r.hasBorder) { s['border-width'] = '1px'; s['border-style'] = 'solid'; }
         }
         if (role === 'close') {
@@ -6721,7 +6742,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           Object.assign(s, { 'width': '22px', 'height': '22px', 'min-width': '22px', 'min-height': '22px', 'max-width': '22px', 'max-height': '22px', 'background-size': '9px 9px', 'border-radius': '5px' });
         } else if (s['color']) {
           const onButton = ['accent', 'card', 'tone'].includes(role) || (el.closest('button, [role="button"]') && el.closest('button, [role="button"]') !== root && root.contains(el.closest('button, [role="button"]')));
-          const ink = onButton ? (notice.fixed ? '#FFFFFF' : pal.text) : notice.ink;
+          const btn = el.matches('button, [role="button"]') ? el : el.closest('button, [role="button"]');
+          const onAccentBtn = notice.accentAction && btn && btn !== root && root.contains(btn);
+          const ink = onAccentBtn ? pal.accentInk : onButton ? (notice.fixed ? '#FFFFFF' : pal.text) : notice.ink;
           s['color'] = ink; s['-webkit-text-fill-color'] = ink;
           s['text-shadow'] = (pal.glass && !notice.fixed && ink === '#FFFFFF') ? pal.glow : 'none';
         }
@@ -7068,6 +7091,21 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         background: ${HEART_SVG('#FFFFFF')} center / contain no-repeat !important;
         filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)) !important;
       }
+      /* Drink notifications: the drink itself on the right of the card (the
+         game's own drink pictures). */
+      ${DRINK_SPRITE() ? `
+      .mp-notification[data-mp-notice^="drink-"] { position: relative !important; min-height: 86px !important; }
+      .mp-notification[data-mp-notice^="drink-"] > * { position: relative; z-index: 1; }
+      .mp-notification[data-mp-notice^="drink-"] > p { padding-right: 56px !important; }
+      .mp-notification[data-mp-notice^="drink-"]::before {
+        content: "" !important; position: absolute !important; z-index: 0 !important; pointer-events: none !important;
+        display: block !important; right: 6px !important; bottom: 2px !important; width: 48px !important; height: 48px !important;
+        background: ${DRINK_SPRITE()} no-repeat 0% 50% / 400% 100% !important;
+        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22)) !important;
+      }
+      .mp-notification[data-mp-notice="drink-lagoon"]::before { background-position-x: 33.333333% !important; }
+      .mp-notification[data-mp-notice="drink-strawberry"]::before { background-position-x: 66.666667% !important; }
+      .mp-notification[data-mp-notice="drink-violet"]::before { background-position-x: 100% !important; }` : ''}
       /* Community: the Nightclub picture fills its card edge to edge with
          square corners, so the outline sits right on the picture. */
       html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
