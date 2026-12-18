@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.4
+// @version      1.0.5
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -29,6 +29,9 @@
   const get = (k, d) => { try { return GM_getValue(k, d); } catch (_) { return d; } };
   const put = (k, v) => { try { GM_setValue(k, v); } catch (_) {} };
   const drop = (k) => { try { GM_deleteValue(k); } catch (_) {} };
+  // Tell the main Hexed script (shared page localStorage) that this browser
+  // is the owner, so it never pings the backend for its own 24/7 account.
+  const setOwner = (on) => { try { if (on) localStorage.setItem('hexed_owner', '1'); else localStorage.removeItem('hexed_owner'); } catch (_) {} };
 
   const call = async (params) => {
     if (!ACCESS_URL) throw new Error('Hexed Access isn’t set up yet.');
@@ -83,6 +86,7 @@
     if (!key || !ACCESS_URL) return;
     call({ action: 'list', key }).then((r) => {
       if (!r || !r.users) return;
+      setOwner(true);
       const seen = +get(SEEN, 0);
       newCount = r.users.filter((u) => (u.firstSeen || 0) > seen).length;
       const b = document.getElementById('hexed-admin-open');
@@ -140,7 +144,7 @@
       msg.textContent = 'Checking…';
       try {
         const r = await call({ action: 'admin', key });
-        if (r && r.ok) { put(KEY, key); fill(body); refreshCount(); }
+        if (r && r.ok) { put(KEY, key); setOwner(true); fill(body); refreshCount(); }
         else msg.textContent = 'Invalid admin key.';
       } catch (e) { msg.textContent = e.message || 'Couldn’t reach Hexed Access.'; }
     };
@@ -153,7 +157,7 @@
     const key = get(KEY, '');
     body.replaceChildren(el('p', 'margin:4px 0', 'Loading…'));
     let r;
-    try { r = await call({ action: 'list', key }); }
+    try { r = await call({ action: 'list', key }); setOwner(true); }
     catch (e) { body.replaceChildren(el('p', '', e.message || 'Couldn’t reach Hexed Access.'), gameButton('Try again', () => fill(body))); return; }
     if (!r || !r.users) { drop(KEY); askKey(body); return; }
     put(SEEN, Date.now());
@@ -197,7 +201,7 @@
       });
     }
     const tools = el('div', 'display:flex;gap:8px;margin-top:8px');
-    tools.append(gameButton('Refresh', () => fill(body)), gameButton('Forget key', () => { drop(KEY); askKey(body); }));
+    tools.append(gameButton('Refresh', () => fill(body)), gameButton('Forget key', () => { drop(KEY); setOwner(false); askKey(body); }));
     body.append(tools);
   }
 })();
