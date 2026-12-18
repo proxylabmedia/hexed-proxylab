@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.38
+// @version      6.2.40
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11141,12 +11141,12 @@ function partAccess() {
           border:1px solid rgba(229,72,77,.45);animation:hxrPulse 2.4s ease-in-out infinite}
         .hxr-icon svg{width:33px;height:33px;filter:drop-shadow(0 0 6px rgba(229,72,77,.6))}
         .hxr-tag{font-size:12px;font-weight:800;letter-spacing:.34em;text-transform:uppercase;color:#E5484D;opacity:.75;margin-bottom:12px}
-        .hxr-msg{font-size:min(27px,4vw);line-height:1.34;font-weight:800;color:#E5484D;letter-spacing:.01em;
+        .hxr-msg{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;column-gap:.42ch;white-space:nowrap;font-size:min(27px,4vw);line-height:1.3;font-weight:800;color:#E5484D;letter-spacing:.01em;
           text-shadow:0 0 18px rgba(229,72,77,.35)}
+        .hxr-side{white-space:nowrap}
         .hxr-line{width:150px;height:1px;margin:24px auto 18px;
           background:linear-gradient(90deg,transparent,#E5484D 30%,#8B5CF6 70%,transparent)}
         .hxr-sig{font-size:17px;font-weight:700;letter-spacing:.16em;color:#E5484D}
-        .hxr-hexed{display:block;margin:1px auto;line-height:1.15}
         .hxr-brand{font-weight:900;background:linear-gradient(90deg,#F07818,#E07AA5,#8B5CF6,#6AA8E8,#F07818);
           background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
           -webkit-text-fill-color:transparent;animation:hxrShimmer 4s linear infinite;filter:drop-shadow(0 0 8px rgba(139,92,246,.35))}
@@ -11174,7 +11174,7 @@ function partAccess() {
         <div class="hxr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></div>
         <div class="hxr-tag">Access denied</div>
-        <div class="hxr-msg">Your privileges to <span class="hxr-brand hxr-hexed">Hexed</span> have been revoked.</div>
+        <div class="hxr-msg"><span class="hxr-side" style="text-align:right">Your privileges to</span><span class="hxr-brand">Hexed</span><span class="hxr-side" style="text-align:left">have been revoked.</span></div>
         <div class="hxr-line"></div>
         <div class="hxr-sig">- <span class="hxr-brand">PrøxyLAB</span> -</div>
       </div></div>`;
