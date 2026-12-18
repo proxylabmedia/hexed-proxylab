@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.47
+// @version      6.2.48
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11300,11 +11300,17 @@ function partAccess() {
 
   // ---- Who is playing --------------------------------------------------------
   const playerName = () => {
+    const loggedIn = document.body && !document.body.classList.contains('mp-locked');
+    if (!loggedIn) return '';
     const el = document.getElementById('hud-player-name');
     const name = el && el.textContent.trim();
-    const loggedIn = document.body && !document.body.classList.contains('mp-locked');
-    return name && name !== 'Player' && loggedIn ? name : '';
+    if (name && name !== 'Player') return name;
+    // Backup: the level card's label, "Open profile for NAME, level …".
+    const card = document.getElementById('player-hud-card');
+    const m = card && /^Open profile for (.+?), level \d/.exec(card.getAttribute('aria-label') || '');
+    return m ? m[1].trim() : '';
   };
+  const accessStartedAt = performance.now();
   const whenPlayer = (fn) => {
     let tries = 0;
     const tick = async () => {
@@ -11312,7 +11318,15 @@ function partAccess() {
       const me = await fetchMe();
       const name = me.name || playerName();
       if (name) fn(name);
-      else { if (tries === 1) log('waiting for login'); setTimeout(tick, 2000); }
+      else {
+        if (tries === 1) log('waiting for login');
+        if (tries % 15 === 0) {
+          const el = document.getElementById('hud-player-name');
+          log('still no name after', tries * 2, 's:', 'screen="' + (el ? el.textContent.trim() : 'none') + '"',
+            'locked=' + (document.body && document.body.classList.contains('mp-locked')));
+        }
+        setTimeout(tick, 2000);
+      }
     };
     tick();
   };
@@ -11344,7 +11358,15 @@ function partAccess() {
         const name = String(u.name || u.username || '').trim();
         if (!name) return { id: '', name: '' };
         const shown = playerName();
-        if (!shown) return { id: '', name: '' };               // wait for the screen name
+        if (!shown) {
+          // The name on screen isn't readable (yet). After 10 s of that, the
+          // account's own name is used (without the ID, which is only trusted
+          // when both names agree).
+          if (performance.now() - accessStartedAt < 10000) return { id: '', name: '' };
+          account = { id: '', name };
+          log('account', name, '(screen name not readable; using account name)');
+          return account;
+        }
         const same = shown.toLowerCase() === name.toLowerCase();
         account = { id: same ? id : '', name: same ? name : shown };
         log('account', account.name, account.id ? '(id ' + account.id + ')' : '(no id: account and screen names differ)');
