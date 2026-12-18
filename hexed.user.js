@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.1 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.10
+// @version      6.2.11
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6406,7 +6406,13 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           if (!content || content === 'none' || content === 'normal' || ps.display === 'none') return null;
           return { which, content, bgColor: parseCssColor(ps.backgroundColor), bgImage: ps.backgroundImage };
         }).filter(Boolean),
-        inlineFill: Boolean(el.style.backgroundColor || el.style.backgroundImage || el.style.getPropertyValue('background'))
+        // A color or picture the game set on the element itself (swatches).
+        // A plain "none" (the game clearing a box) doesn't count.
+        inlineFill: (() => {
+          const st = el.style;
+          const real = (v) => Boolean(v) && !/^(none|initial|transparent|rgba\(0,\s*0,\s*0,\s*0\))$/i.test(v.trim());
+          return real(st.backgroundColor) || real(st.backgroundImage) || real(st.getPropertyValue('background'));
+        })()
       };
     });
     // The panel's title bar ("Shop", "Clothes", "Pad events"…): white words.
