@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.33
+// @version      6.2.34
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11135,8 +11135,22 @@ function partAccess() {
     msg.style.cssText = 'white-space:nowrap;font-size:min(20px,3.4vw);line-height:1.4;font-weight:700;letter-spacing:.01em;color:#E5484D';
     const bottom = document.createElement('span'); bottom.style.cssText = rule + ';margin-top:20px';
     const sig = document.createElement('div');
-    sig.textContent = '- PrøxyLAB -';
-    sig.style.cssText = 'margin-top:14px;font-size:13px;font-weight:600;letter-spacing:.14em;color:#E5484D;opacity:.8';
+    // Same shimmering gradient as "PrøxyLAB" on the welcome panel.
+    if (!document.getElementById('hexed-revoked-style')) {
+      const st = document.createElement('style');
+      st.id = 'hexed-revoked-style';
+      st.textContent = '@keyframes hexedRevokedShimmer{to{background-position:200% center}}' +
+        '@media (prefers-reduced-motion: reduce){[data-hexed-brand]{animation:none!important}}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    sig.style.cssText = 'margin-top:14px;font-size:14px;font-weight:700;letter-spacing:.14em;color:#E5484D';
+    const brand = document.createElement('span');
+    brand.setAttribute('data-hexed-brand', '');
+    brand.textContent = 'PrøxyLAB';
+    brand.style.cssText = 'font-weight:900;background:linear-gradient(90deg,#F07818,#E07AA5,#8B5CF6,#6AA8E8,#F07818);' +
+      'background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;' +
+      '-webkit-text-fill-color:transparent;animation:hexedRevokedShimmer 4s linear infinite';
+    sig.append('- ', brand, ' -');
     const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
     x.style.cssText = 'position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;border:1px solid #000;' +
       'border-radius:7px;background:#3a3a3a;color:#fff;font:19px/1 Arial,sans-serif;cursor:pointer;' +
