@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.73
+// @version      6.2.74
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12554,18 +12554,35 @@ function partUpdateCheck() {
     return false;
   };
   // A clean charcoal card at the bottom centre, in the player's accent colour.
-  const accent = () => {
+  // The player's Hexed theme: background (charcoal / white / glass) and accent.
+  const themeOf = () => {
     const presets = { orange: '#F07818', red: '#E04848', blue: '#6AA8E8', green: '#2EA043', purple: '#8B5CF6', pink: '#E07AA5', amber: '#D98A1C', charcoal: '#5a5a5a' };
-    try {
-      const st = JSON.parse(localStorage.getItem('miplanet_theme_state_v2200') || '{}');
-      if (st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '')) return st.customHex;
-      return presets[st.presetKey] || '#F07818';
-    } catch (_) { return '#F07818'; }
+    let st = {};
+    try { st = JSON.parse(localStorage.getItem('miplanet_theme_state_v2200') || '{}'); } catch (_) {}
+    const acc = st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '') ? st.customHex : (presets[st.presetKey] || '#F07818');
+    const bg = st.backgroundMode === 'light' || st.backgroundMode === 'white' ? 'light' : st.backgroundMode === 'glass' ? 'glass' : 'charcoal';
+    return { acc, bg };
   };
-  const notice = (key, title, detail, button) => {
-    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (_) {}
+  // Shown only once the player is fully in the game: loading done, signed in,
+  // and no welcome screen up, steadily for a moment.
+  const whenInGame = (done) => {
+    let calm = 0;
+    const tick = () => {
+      const loading = document.querySelector('.mp-loading');
+      const name = document.getElementById('hud-player-name');
+      const welcomeUp = [...document.querySelectorAll('body > *')].some((e) => e.shadowRoot && e.shadowRoot.querySelector('.win .grid'));
+      const ready = document.body && !document.body.classList.contains('mp-locked') && (!loading || loading.hidden) &&
+        name && name.textContent.trim() && name.textContent.trim() !== 'Player' && !welcomeUp;
+      calm = ready ? calm + 1 : 0;
+      if (calm >= 3) done(); else setTimeout(tick, 700);
+    };
+    tick();
+  };
+  const notice = (key, title, detail, button, now) => {
+    try { if (sessionStorage.getItem(key)) return; } catch (_) {}
     const show = () => {
       if (!document.body) return setTimeout(show, 500);
+      try { sessionStorage.setItem(key, '1'); } catch (_) {}
       const host = document.createElement('div');
       host.setAttribute('data-html2canvas-ignore', 'true');
       const root = host.attachShadow({ mode: 'open' });
@@ -12590,6 +12607,12 @@ function partUpdateCheck() {
         .x { flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #8d8d8d;
           font: 18px/1 Arial, sans-serif; cursor: pointer; }
         .x:hover { background: #333; color: #fff; }
+        .card.light { background: #ffffff; color: #242424; box-shadow: 0 14px 36px rgba(0,0,0,.25); }
+        .card.light .d { color: #5a5a5a; }
+        .card.light .x { color: #777; } .card.light .x:hover { background: #ececec; color: #242424; }
+        .card.glass { background: rgba(28,28,30,.58); -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%);
+          box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 14px 36px rgba(0,0,0,.4); }
+        .card.glass .d { color: #d6d6d6; } .card.glass .x { color: #cfcfcf; } .card.glass .x:hover { background: rgba(255,255,255,.12); }
         @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
       </style>
       <div class="card" role="status">
@@ -12600,7 +12623,9 @@ function partUpdateCheck() {
         <button class="x" type="button" aria-label="Close" title="Close">×</button>
       </div>`;
       const card = root.querySelector('.card');
-      card.style.setProperty('--acc', accent());
+      const th = themeOf();
+      card.style.setProperty('--acc', th.acc);
+      if (th.bg !== 'charcoal') card.classList.add(th.bg);
       root.querySelector('.t').textContent = title;
       root.querySelector('.d').textContent = detail;
       root.querySelector('.x').onclick = () => host.remove();
@@ -12616,16 +12641,16 @@ function partUpdateCheck() {
       }
       document.body.appendChild(host);
     };
-    show();
+    if (now) show(); else whenInGame(show);
   };
   // See it any time: script menu > "Preview update notice" (nothing is installed).
   try {
     GM_registerMenuCommand('Preview update notice', () => {
       const v = RUNNING_VERSION || '6.2';
       const next = v.replace(/(\d+)$/, (n) => String(+n + 1));
-      notice('hexed_notice_preview_' + Date.now(), 'Update available', `Hexed ${next} is ready · you have ${v}`, {
+      notice('hexed_notice_preview_' + Date.now(), 'Update available', `Hexed ${next} is out now.`, {
         label: 'Update', onClick: () => {}
-      });
+      }, true);
     });
   } catch (_) {}
   if (extraCopy) {
@@ -12637,7 +12662,7 @@ function partUpdateCheck() {
     onload: (r) => {
       const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
       if (!m || !newer(m[1], RUNNING_VERSION)) return;
-      notice('hexed_notice_update_' + m[1], 'Update available', `Hexed ${m[1]} is ready · you have ${RUNNING_VERSION}`, {
+      notice('hexed_notice_update_' + m[1], 'Update available', `Hexed ${m[1]} is out now.`, {
         label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank')
       });
     }
