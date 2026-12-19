@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.79
+// @version      6.2.80
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11781,8 +11781,12 @@ function partCinema() {
   };
   let loaded = false;        // this pad's TV data has arrived from Firebase
   const setRaw = (data) => {
+    const first = !loaded;
     loaded = true;
     raw = data && typeof data === 'object' ? data : null;
+    // Videos don't outlast the owner's visit: one left over (a refresh, a
+    // closed tab) is cleared when the owner arrives.
+    if (first && room && room.mine && raw && raw.play) { delete raw.play; req('DELETE', playPath()).catch(() => {}); }
     current = validState(raw && raw.play);
     mount = validMount(raw && raw.mount);
     if (!mount) { popped = false; normalView = false; }
@@ -12573,6 +12577,8 @@ function partCinema() {
     ui.mount();
     const r = currentRoom();
     const changed = (r && r.key) !== (room && room.key);
+    // The owner leaving their pad ends the video there.
+    if (changed && room && room.mine) req('DELETE', `/cinema/rooms/${room.key}/play.json`).catch(() => {});
     room = r;
     if (changed) { log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); }
     else { current = validState(raw && raw.play); mount = validMount(raw && raw.mount); }
@@ -12596,6 +12602,11 @@ function partCinema() {
       writeMount(wall.defaultMount(), true, { off: true });
     }
   };
+  // Refreshing or closing the game ends the owner's video too.
+  window.addEventListener('pagehide', () => {
+    if (!room || !room.mine || !base || !current) return;
+    try { fetch(base + playPath(), { method: 'DELETE', keepalive: true }); } catch (_) {}
+  });
   checkRoom();
   setInterval(checkRoom, 1500);
   setInterval(() => { reconcile(); ownerAdvance(); remoteGuard(); ownerSetup(); ui.refresh(); wall.update(); }, 1000);
