@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.53
+// @version      6.2.54
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11538,6 +11538,11 @@ function partCinema() {
         `&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&start=${Math.floor(start)}&origin=${encodeURIComponent(location.origin)}` +
         (this.muted ? '&mute=1' : '');
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      // YouTube refuses players that don't say which site they're on (Error
+      // 153), and the game tells browsers not to say. Just for this frame,
+      // send the site name (miplanetgame.com, never the full address).
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
       f.title = 'YouTube video';
       f.setAttribute('frameborder', '0');
       f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;pointer-events:' + (controls ? 'auto' : 'none');
