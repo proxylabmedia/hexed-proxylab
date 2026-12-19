@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.72
+// @version      6.2.73
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12618,6 +12618,16 @@ function partUpdateCheck() {
     };
     show();
   };
+  // See it any time: script menu > "Preview update notice" (nothing is installed).
+  try {
+    GM_registerMenuCommand('Preview update notice', () => {
+      const v = RUNNING_VERSION || '6.2';
+      const next = v.replace(/(\d+)$/, (n) => String(+n + 1));
+      notice('hexed_notice_preview_' + Date.now(), 'Update available', `Hexed ${next} is ready · you have ${v}`, {
+        label: 'Update', onClick: () => {}
+      });
+    });
+  } catch (_) {}
   if (extraCopy) {
     notice('hexed_notice_two_copies', 'Two copies of Hexed are installed', 'Open Violentmonkey or Tampermonkey and remove the older one.');
   }
