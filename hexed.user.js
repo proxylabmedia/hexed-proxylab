@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.93
+// @version      6.2.94
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11576,45 +11576,38 @@ const LOOKS = { zombie: 'Zombie' };
 function partLookTags() {
   const LOOKS_OK = /^zombie$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
-  const GUN = '<svg viewBox="0 0 220 68" xmlns="http://www.w3.org/2000/svg"><defs>' +
-    '<linearGradient id="hxgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f66"/><stop offset=".45" stop-color="#3a3e44"/><stop offset="1" stop-color="#23262a"/></linearGradient>' +
-    '<linearGradient id="hxgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d40"/><stop offset="1" stop-color="#1c1d1f"/></linearGradient>' +
-    '<linearGradient id="hxgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4f55"/><stop offset="1" stop-color="#16181a"/></linearGradient></defs>' +
-    '<g stroke="#121315" stroke-width="1.1" stroke-linejoin="round">' +
-    // stock with butt pad and cheek rest
-    '<path d="M8 21 L54 24 L54 41 L16 50 Q9 51.5 8 47 Z" fill="url(#hxgP)"/><rect x="3.5" y="20" width="5" height="31" rx="1.6" fill="#141516"/>' +
-    '<path d="M18 24.5 L50 26.5 L50 29.5 L18 28 Z" fill="#2a2c2f" stroke="none"/>' +
-    // buffer tube into receiver
-    '<rect x="50" y="27" width="10" height="9" fill="url(#hxgM)"/>' +
-    // pistol grip (textured)
-    '<path d="M91 41 L104 41 L100.5 61 Q99.5 64.5 95.5 64 L88.5 62.5 Q86.5 61.5 87.5 58 Z" fill="url(#hxgP)"/>' +
-    '<path d="M92 46 L100 46 M91 50 L99 50 M90 54 L98 54 M89.5 58 L97 58" stroke="#0d0e0f" stroke-width=".6" fill="none"/>' +
-    // trigger guard + trigger
-    '<path d="M104 41 Q106 49 113 48 L115 41" fill="none" stroke="#1a1b1d" stroke-width="1.6"/><path d="M107.5 41 Q107 45 109 46" fill="none" stroke="#2b2d30" stroke-width="1.2"/>' +
-    // curved magazine with ribs
-    '<path d="M117 41 L133 41 Q134.5 53 140.5 63 L127 66.5 Q120 55 117 41 Z" fill="url(#hxgP)"/>' +
-    '<path d="M121 47 L134.5 46 M123 53 L136.8 52 M125.5 59 L139 58" stroke="#0f1011" stroke-width=".7" fill="none"/>' +
-    // lower + upper receiver
-    '<path d="M58 30 L136 30 L136 42 L84 42 Q80 42 79 45 L76 46 L58 42 Z" fill="url(#hxgM)"/>' +
-    '<rect x="58" y="19" width="78" height="12" rx="1.5" fill="url(#hxgM)"/>' +
-    // ejection port, charging handle, forward assist, magazine release
-    '<rect x="98" y="22.5" width="16" height="5" rx="1" fill="#16171a"/><rect x="58" y="21" width="7" height="3" fill="#2a2d31"/><circle cx="121" cy="27" r="2.2" fill="#2c2f33"/><circle cx="115" cy="36" r="1.4" fill="#1b1c1e"/>' +
-    // top rail with notches + rear sight
-    '<rect x="60" y="14.5" width="120" height="5" fill="#2d3035"/>' +
-    '<path d="M64 14.5 V19.5 M70 14.5 V19.5 M76 14.5 V19.5 M82 14.5 V19.5 M88 14.5 V19.5 M94 14.5 V19.5 M100 14.5 V19.5 M106 14.5 V19.5 M112 14.5 V19.5 M118 14.5 V19.5 M124 14.5 V19.5 M140 14.5 V19.5 M146 14.5 V19.5 M152 14.5 V19.5 M158 14.5 V19.5 M164 14.5 V19.5 M170 14.5 V19.5 M176 14.5 V19.5" stroke="#16181b" stroke-width=".8"/>' +
-    '<path d="M70 14.5 L72 8 L82 8 L84 14.5 Z" fill="#26292d"/><rect x="74.5" y="9.5" width="5" height="3" rx=".8" fill="#0f1012"/>' +
-    // handguard with vents and side rail
-    '<path d="M136 19.5 L182 19.5 L182 39 L136 39 Z" fill="url(#hxgM)"/>' +
-    '<path d="M140 31 H180" stroke="#1d1f22" stroke-width="1.2"/>' +
-    '<g fill="#141518" stroke="none"><rect x="141" y="23" width="7" height="4" rx="1.8"/><rect x="151" y="23" width="7" height="4" rx="1.8"/><rect x="161" y="23" width="7" height="4" rx="1.8"/><rect x="171" y="23" width="7" height="4" rx="1.8"/>' +
-    '<rect x="141" y="33" width="7" height="3.5" rx="1.6"/><rect x="151" y="33" width="7" height="3.5" rx="1.6"/><rect x="161" y="33" width="7" height="3.5" rx="1.6"/><rect x="171" y="33" width="7" height="3.5" rx="1.6"/></g>' +
-    // gas block + front sight, barrel, flash hider
-    '<rect x="182" y="24" width="6" height="10" fill="#2a2d31"/><path d="M183 24 L184.5 10 L187.5 10 L188 24 Z" fill="#23262a"/>' +
-    '<rect x="188" y="26.5" width="18" height="5" fill="url(#hxgB)"/><rect x="205" y="25" width="12.5" height="8" rx="1" fill="url(#hxgB)"/>' +
-    '<path d="M208 25 V28 M211 25 V28 M214 25 V28" stroke="#0b0c0d" stroke-width=".9"/>' +
+  const GUN = '<svg viewBox="0 0 240 50" xmlns="http://www.w3.org/2000/svg"><defs>' +
+    '<linearGradient id="hxgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".5" stop-color="#2f3135"/><stop offset="1" stop-color="#1d1e21"/></linearGradient>' +
+    '<linearGradient id="hxgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36383b"/><stop offset="1" stop-color="#18191b"/></linearGradient>' +
+    '<linearGradient id="hxgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3f43"/><stop offset="1" stop-color="#131416"/></linearGradient></defs>' +
+    '<g stroke="rgba(8,8,10,.88)" stroke-width=".85" stroke-linejoin="round">' +
+    // collapsible stock, butt pad, buffer tube
+    '<path d="M6 16 L44 18 L44 25 L36 25 L14 32 Q8 33 6 30 Z" fill="url(#hxgP)"/><rect x="3" y="15.5" width="3.4" height="17" rx="1" fill="#121314"/>' +
+    '<rect x="42" y="18.5" width="22" height="5.5" rx="1" fill="url(#hxgM)"/>' +
+    // pistol grip, trigger guard, trigger
+    '<path d="M92 28.5 L100 28.5 L97.5 42 Q97 44 94.5 43.6 L90 42.6 Q88.8 42 89.4 40 Z" fill="url(#hxgP)"/>' +
+    '<path d="M100 28.5 Q101.5 34 106 33.4 L107.5 28.5" fill="none" stroke="#1b1c1e" stroke-width="1"/><path d="M102.6 28.5 Q102.4 31 103.6 31.8" fill="none" stroke="#2c2e31" stroke-width=".8"/>' +
+    // magazine (slight curve)
+    '<path d="M112 29 L124 29 Q124.6 39 127.4 47 L117.6 48.6 Q114 39 112 29 Z" fill="url(#hxgP)"/>' +
+    // lower + upper receiver, magwell
+    '<path d="M62 21.5 L130 21.5 L130 29 L86 29 Q83.5 29 82.5 30.6 L62 28.5 Z" fill="url(#hxgM)"/>' +
+    '<rect x="62" y="13.5" width="70" height="8.5" rx="1" fill="url(#hxgM)"/>' +
+    '<rect x="96" y="15.5" width="13" height="3.5" rx=".6" fill="#141517"/><rect x="62.5" y="14.5" width="5" height="2" fill="#26282b"/><circle cx="118" cy="19" r="1.4" fill="#26292c"/>' +
+    // top rail + rear sight
+    '<rect x="64" y="10.3" width="114" height="3.4" fill="#26282c"/>' +
+    '<path d="M67 10.3V13.7M72 10.3V13.7M77 10.3V13.7M82 10.3V13.7M87 10.3V13.7M92 10.3V13.7M97 10.3V13.7M102 10.3V13.7M107 10.3V13.7M112 10.3V13.7M117 10.3V13.7M122 10.3V13.7M137 10.3V13.7M142 10.3V13.7M147 10.3V13.7M152 10.3V13.7M157 10.3V13.7M162 10.3V13.7M167 10.3V13.7M172 10.3V13.7" stroke="#141517" stroke-width=".6"/>' +
+    '<path d="M70 10.3 L71.5 6.2 L77.5 6.2 L79 10.3 Z" fill="#222428"/>' +
+    // slim handguard with slots
+    '<rect x="132" y="13.5" width="46" height="12.5" rx="1" fill="url(#hxgM)"/>' +
+    '<g fill="#131416" stroke="none"><rect x="136" y="16.5" width="6" height="2.4" rx="1.2"/><rect x="145" y="16.5" width="6" height="2.4" rx="1.2"/><rect x="154" y="16.5" width="6" height="2.4" rx="1.2"/><rect x="163" y="16.5" width="6" height="2.4" rx="1.2"/>' +
+    '<rect x="136" y="21" width="6" height="2.2" rx="1.1"/><rect x="145" y="21" width="6" height="2.2" rx="1.1"/><rect x="154" y="21" width="6" height="2.2" rx="1.1"/><rect x="163" y="21" width="6" height="2.2" rx="1.1"/></g>' +
+    // gas block + front sight, thin barrel, flash hider
+    '<rect x="178" y="16" width="5" height="6.5" fill="#25272b"/><path d="M178.6 16 L179.6 7 L182 7 L182.6 16 Z" fill="#1f2124"/>' +
+    '<rect x="183" y="17.6" width="34" height="3" fill="url(#hxgB)"/><rect x="216" y="16.4" width="11" height="5.4" rx=".6" fill="url(#hxgB)"/>' +
+    '<path d="M219 16.4V18.4M222 16.4V18.4M225 16.4V18.4" stroke="#0a0b0c" stroke-width=".6"/>' +
     '</g>' +
-    // highlights
-    '<g fill="none" stroke-linecap="round" stroke-width=".9" opacity=".55"><path d="M60 20.5 H134" stroke="#8a9098"/><path d="M138 20.8 H180" stroke="#7f858d"/><path d="M12 22.5 L52 25" stroke="#5b5f65"/><path d="M60 31.5 H134" stroke="#6d7279"/></g></svg>';
+    // soft highlights
+    '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 16.8 L43 18.7" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="45" y1="116" x2="51" y2="112"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
     '<path d="M51 112.1 L80 158.1 L74 161.9 L45 115.9 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
@@ -11704,7 +11697,7 @@ function partLooks() {
     /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
        (or over the back when facing away), with its sling across the body. */
     .hx-armed { isolation: isolate; }
-    .hx-armed > .hx-gun { position: absolute; left: 50%; top: 56%; width: 138%; aspect-ratio: 220 / 68; z-index: -1;
+    .hx-armed > .hx-gun { position: absolute; left: 50%; top: 56%; width: 124%; aspect-ratio: 240 / 50; z-index: -1;
       transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
     .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
     .hx-armed.hx-back > .hx-strap { z-index: 39; }
