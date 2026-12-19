@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.99
+// @version      6.2.100
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11582,7 +11582,7 @@ function partLookTags() {
     '<linearGradient id="hxgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3f43"/><stop offset="1" stop-color="#131416"/></linearGradient></defs>' +
     '<g stroke="rgba(8,8,10,.88)" stroke-width=".85" stroke-linejoin="round">' +
     // collapsible stock, butt pad, buffer tube
-    '<path d="M6 16 L44 18 L44 25 L36 25 L14 32 Q8 33 6 30 Z" fill="url(#hxgP)"/><rect x="3" y="15.5" width="3.4" height="17" rx="1" fill="#121314"/>' +
+    '<path d="M6 13.6 L44 16.6 L44 26.4 L36 26.6 L15 34.6 Q8 35.8 6 32.4 Z" fill="url(#hxgP)"/><rect x="2.6" y="13" width="3.8" height="22" rx="1.1" fill="#121314"/>' +
     '<rect x="42" y="18.5" width="22" height="5.5" rx="1" fill="url(#hxgM)"/>' +
     // pistol grip, trigger guard, trigger
     '<path d="M92 28.5 L100 28.5 L97.5 42 Q97 44 94.5 43.6 L90 42.6 Q88.8 42 89.4 40 Z" fill="url(#hxgP)"/>' +
@@ -11607,15 +11607,15 @@ function partLookTags() {
     '<path d="M219 16.4V18.4M222 16.4V18.4M225 16.4V18.4" stroke="#0a0b0c" stroke-width=".6"/>' +
     '</g>' +
     // soft highlights
-    '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 16.8 L43 18.7" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
+    '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 14.6 L43 17.4" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="45" y1="119" x2="51" y2="115"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
-    '<path d="M45.4 106.6 L80 158.1 L74 161.9 L39.6 110.4 Q41.6 107.2 45.4 106.6 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
-    '<path d="M39.9 110 Q42 107.4 45.2 106.9" stroke="#0a0a09" stroke-width="1.8" fill="none" opacity=".6"/>' +
-    '<path d="M45 108.6 L78.6 158.8 M41.4 110.8 L74.9 161" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
+    '<path d="M46.2 106 L80.7 157.5 L73.3 162.5 L38.8 111 Q41.4 106.8 46.2 106 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M39.2 110.5 Q41.6 106.9 45.9 106.3" stroke="#0a0a09" stroke-width="2" fill="none" opacity=".6"/>' +
+    '<path d="M45.3 107.6 L79.8 158.1 M39.7 111.4 L74.2 161.9" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
     '<path d="M43.2 109.7 L76.6 160.3" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
-    '<g transform="rotate(58 62.5 137)"><rect x="57.5" y="133.6" width="10" height="6.8" rx=".9" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
-    '<rect x="59.2" y="135.2" width="6.6" height="3.6" rx=".5" fill="none" stroke="#5f646b" stroke-width=".6"/></g></svg>';
+    '<g transform="rotate(56 61 135)"><rect x="55" y="130.6" width="12" height="8.8" rx="1" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
+    '<rect x="57" y="132.6" width="8" height="4.8" rx=".6" fill="none" stroke="#5f646b" stroke-width=".7"/></g></svg>';
   // Which frame of the game's 6 x 3 picture grid is showing (9-17 face away;
   // 7, 8, 16 and 17 are sitting). Seen from behind? Worked out from which frame of the game's 6 x 3
   // picture grid is showing (frames 9-17 face away).
