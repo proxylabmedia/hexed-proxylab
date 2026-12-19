@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.89
+// @version      6.2.90
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11656,6 +11656,18 @@ function partLooks() {
           // (walking, sitting, turning) has them in the same place.
           const cw = w / 6, ch = h / 3, cell = Math.max(4, cw / 34);
           const cloth = kind === 'top' || kind === 'bottom' || kind === 'outfit';
+          // A bite out of the side of one sleeve: found in each frame (the arm
+          // swings), at the outer edge of the arm halfway down.
+          const bites = [];
+          if (kind === 'top' || kind === 'outfit') {
+            for (let cell = 0; cell < 9; cell++) {
+              const cx0 = Math.floor((cell % 6) * cw), cy0 = Math.floor(Math.floor(cell / 6) * ch);
+              const yy = Math.floor(cy0 + ch * 0.565);
+              let ex = -1;
+              for (let xx = Math.floor(cx0 + cw * 0.85); xx > cx0 + cw * 0.5; xx--) if (px[(yy * w + xx) * 4 + 3] > 60) { ex = xx; break; }
+              bites[cell] = ex < 0 ? null : [ex - cx0, yy - cy0];
+            }
+          }
           for (let y = 0, i = 0; y < h; y++) {
             const ly = y % ch, v = ly / ch;
             for (let x = 0; x < w; x++, i += 4) {
@@ -11681,12 +11693,24 @@ function partLooks() {
                   const back = Math.floor(y / ch) * 6 + Math.floor(x / cw) >= 9;
                   if (back) {
                     if (kind === 'top' || kind === 'outfit') {
-                      const du = (u - 0.565) / 0.02, dv = (v - 0.6) / 0.014, rim = (noise(lx / 2.5, ly / 2.5, 17) - 0.5) * 0.7;
+                      const du = (u - 0.565) / 0.03, dv = (v - 0.6) / 0.021, rim = (noise(lx / 2.5, ly / 2.5, 17) - 0.5) * 0.7;
                       if (du * du + dv * dv < 1 + rim) { px[i + 3] = 0; continue; }
                     }
                   }
                   const legs = !back && (kind === 'bottom' || kind === 'outfit') && v > 0.76 && v < 0.89 && Math.abs(u - 0.5) > 0.025;
-                  const chest = !back && (kind === 'top' || kind === 'outfit') && v > 0.49 && v < 0.6 && Math.abs(u - 0.5) < 0.12;
+                  const chest = false;
+                  if (!back && (kind === 'top' || kind === 'outfit')) {
+                    const rim = (noise(lx / 2.5, ly / 2.5, 19) - 0.5) * 0.7;
+                    // A ragged hole in the middle of the stomach, a little left.
+                    const du = (u - 0.47) / 0.022, dv = (v - 0.605) / 0.016;
+                    if (du * du + dv * dv < 1 + rim) { px[i + 3] = 0; continue; }
+                    // The piece missing from the side of the sleeve.
+                    const bite = bites[Math.floor(y / ch) * 6 + Math.floor(x / cw)];
+                    if (bite) {
+                      const bx = (lx - bite[0]) / (cw * 0.022), by = (ly - bite[1]) / (ch * 0.03);
+                      if (bx * bx + by * by < 1 + rim) { px[i + 3] = 0; continue; }
+                    }
+                  }
                   if (legs || chest) {
                     const tear = noise(lx / (cell * 1.4), ly / (cell * 1.4), 11) * 0.7 + noise(lx / (cell * 0.5), ly / (cell * 0.5), 13) * 0.3;
                     if (tear > (legs ? 0.66 : 0.76)) { px[i + 3] = 0; continue; }
