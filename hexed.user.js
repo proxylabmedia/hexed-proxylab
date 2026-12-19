@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.56
+// @version      6.2.57
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11724,18 +11724,18 @@ function partCinema() {
 
   // ---- The screen on the wall (inside the room, so it scales with it) ---------------------------
   const WALL_CSS = `
-    /* A wall-mounted flat-screen TV: black bezel, a thin lighter rim with a
-       soft sheen on top, a tiny power light, and a shadow on the wall. */
+    /* A real wall-mounted flat-screen TV: a thin matte black bezel with a
+       hairline dark-grey edge, the picture set just inside it, and a soft
+       shadow on the wall behind. No glow, no shine. */
     #hexed-cinema-wall { position:absolute; z-index:10; box-sizing:border-box; transform-origin:50% 50%; cursor:pointer;
-      pointer-events:auto; overflow:visible; border-radius:var(--hc-r,6px); padding:var(--hc-bz,10px);
-      background:linear-gradient(180deg,#2b2b2d 0%,#111113 6%,#08080a 55%,#0d0d0f 100%);
-      box-shadow:0 0 0 1px #000, inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.18),
-        0 calc(var(--hc-bz,10px) * 1.4) calc(var(--hc-bz,10px) * 3.2) rgba(0,0,0,.55); }
-    #hexed-cinema-wall::after { content:''; position:absolute; left:50%; bottom:calc(var(--hc-bz,10px) * .35); width:calc(var(--hc-bz,10px) * .35);
-      height:calc(var(--hc-bz,10px) * .35); min-width:3px; min-height:3px; transform:translateX(-50%); border-radius:50%;
-      background:#ff3b30; box-shadow:0 0 4px #ff3b30; opacity:.85; }
-    #hexed-cinema-wall.hc-on::after { background:#35d07f; box-shadow:0 0 4px #35d07f; }
-    #hexed-cinema-wall .hc-frame { position:absolute; inset:var(--hc-bz,10px); overflow:hidden; border-radius:2px; background:#000;
+      pointer-events:auto; overflow:visible; border-radius:var(--hc-r,3px); padding:var(--hc-bz,6px);
+      background:#0b0b0c; border:1px solid #2b2b2e;
+      box-shadow:inset 0 0 0 1px #050506, 0 calc(var(--hc-bz,6px) * .8) calc(var(--hc-bz,6px) * 2.4) rgba(0,0,0,.38),
+        0 1px 2px rgba(0,0,0,.45); }
+    #hexed-cinema-wall::after { content:''; position:absolute; left:50%; bottom:calc(var(--hc-bz,6px) * .3); width:2px; height:2px;
+      transform:translateX(-50%); border-radius:50%; background:#3a3a3a; }
+    #hexed-cinema-wall.hc-on::after { background:#5b6b60; }
+    #hexed-cinema-wall .hc-frame { position:absolute; inset:var(--hc-bz,6px); overflow:hidden; border-radius:1px; background:#000;
       box-shadow:inset 0 0 0 1px #000; }
     #hexed-cinema-wall .hc-idle { position:absolute; inset:var(--hc-bz,10px); display:flex; align-items:center; justify-content:center; color:#777;
       font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
@@ -11764,26 +11764,43 @@ function partCinema() {
       const r = s.getBoundingClientRect();
       return { x: r.width / s.offsetWidth || 1, y: r.height / s.offsetHeight || 1 };
     };
-    // A starting spot: the middle of what you can see of the room.
-    const defaultMount = () => {
-      const s = scene(), k = scale();
-      const r = s ? s.getBoundingClientRect() : { left: 0, top: 0 };
-      const w = 420;
-      return { x: (innerWidth / 2 - r.left) / k.x - w / 2, y: (innerHeight * 0.38 - r.top) / k.y - (w * 9 / 16) / 2, w, skew: 30 };
+    // The TV is placed in room-picture coordinates (the game's 1920×1080 room,
+    // fitted into each player's window the way the game fits it), so it stays
+    // on the same spot of the wall at any window size.
+    const ROOM = { w: 1920, h: 1080, back: { x: 960, y: 209 }, right: { x: 1729, y: 653 }, left: { x: 191, y: 653 }, wall: 291 };
+    const roomRect = () => {
+      const s = scene(); const W = s ? s.offsetWidth : innerWidth, H = s ? s.offsetHeight : innerHeight;
+      const k = Math.min(W / ROOM.w, H / ROOM.h);
+      return { left: (W - ROOM.w * k) / 2, top: (H - ROOM.h * k) / 2, s: k };
     };
+    const bezelOf = (w) => Math.max(3, Math.round(w * 0.016));
+    const tvHeight = (w) => { const bz = bezelOf(w); return (w - 2 * bz) * 9 / 16 + 2 * bz; };
+    // A wall's fitted spot: the middle of that wall, centred between the floor
+    // and the top of the wall (just under its white cap line), parallel to both.
+    const fittedMount = (side) => {
+      const end = side === 'left' ? ROOM.left : ROOM.right;
+      const cx = (ROOM.back.x + end.x) / 2;
+      const floorY = (ROOM.back.y + end.y) / 2;                // the floor line under cx
+      const cy = floorY - ROOM.wall / 2;                       // halfway up the wall
+      const h = ROOM.wall * 0.72;
+      const w = h / tvHeight(1000) * 1000;                     // width giving that height
+      const skew = Math.round(Math.atan((end.y - ROOM.back.y) / Math.abs(end.x - ROOM.back.x)) * 1800 / Math.PI) / 10;
+      return { x: cx - w / 2, y: cy - h / 2, w, skew: side === 'left' ? -skew : skew };
+    };
+    const defaultMount = () => fittedMount('right');
     // Drag to move, corner dot to resize (owner, while placing it).
     let drag = null;
     el.addEventListener('pointerdown', (e) => {
       if (!setup || !mount) return;
       e.preventDefault(); e.stopPropagation();
-      const k = scale();
-      drag = { sx: e.clientX, sy: e.clientY, kx: k.x, ky: k.y, m: { ...mount }, resize: e.target.classList.contains('hc-size') };
+      const k = scale(), rr = roomRect();
+      drag = { sx: e.clientX, sy: e.clientY, kx: k.x * rr.s, ky: k.y * rr.s, m: { ...mount }, resize: e.target.classList.contains('hc-size') };
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', (e) => {
       if (!drag) return;
       const dx = (e.clientX - drag.sx) / drag.kx, dy = (e.clientY - drag.sy) / drag.ky;
-      const m = drag.resize ? { ...drag.m, w: Math.min(1400, Math.max(120, drag.m.w + dx * 2)), x: drag.m.x - dx } : { ...drag.m, x: drag.m.x + dx, y: drag.m.y + dy };
+      const m = drag.resize ? { ...drag.m, w: Math.min(1800, Math.max(80, drag.m.w + dx * 2)), x: drag.m.x - dx, y: drag.m.y - dx * 9 / 16 } : { ...drag.m, x: drag.m.x + dx, y: drag.m.y + dy };
       writeMount(m);
     });
     el.addEventListener('pointerup', () => { if (drag) { drag = null; writeMount(mount, true); } });
@@ -11810,30 +11827,30 @@ function partCinema() {
         const s = scene(), k = scale();
         const r = s ? s.getBoundingClientRect() : { left: 0, top: 0 };
         const w = Math.min(innerWidth * 0.72, innerHeight * 0.72 * 16 / 9);
-        const bzScreen = Math.max(5, Math.round(w * 0.028));
+        const bzScreen = Math.max(3, Math.round(w * 0.016));
         const h = (w - 2 * bzScreen) * 9 / 16 + 2 * bzScreen;      // 16:9 picture inside the bezel
         el.style.left = ((innerWidth - w) / 2 - r.left) / k.x + 'px';
         el.style.top = ((innerHeight - h) / 2 - r.top) / k.y + 'px';
         el.style.width = w / k.x + 'px'; el.style.height = h / k.y + 'px';
         el.style.transform = 'none';
       } else {
-        el.style.left = mount.x + 'px'; el.style.top = mount.y + 'px';
-        const bzWall = Math.max(5, Math.round(mount.w * 0.028));
-        el.style.width = mount.w + 'px'; el.style.height = Math.round((mount.w - 2 * bzWall) * 9 / 16 + 2 * bzWall) + 'px';
+        const rr = roomRect(), wPx = mount.w * rr.s;
+        el.style.left = rr.left + mount.x * rr.s + 'px'; el.style.top = rr.top + mount.y * rr.s + 'px';
+        el.style.width = wPx + 'px'; el.style.height = tvHeight(wPx) + 'px';
         el.style.transform = `skewY(${mount.skew}deg)`;
       }
       // Bezel and corners in proportion to the screen, on the wall and flat.
-      const bz = flat ? Math.max(5, Math.round(Math.min(innerWidth * 0.72, innerHeight * 0.72 * 16 / 9) * 0.028) / scale().x)
-        : Math.max(5, Math.round(mount.w * 0.028));
+      const bz = flat ? Math.max(3, Math.round(Math.min(innerWidth * 0.72, innerHeight * 0.72 * 16 / 9) * 0.016) / scale().x)
+        : bezelOf(mount.w * roomRect().s);
       el.style.setProperty('--hc-bz', bz + 'px');
-      el.style.setProperty('--hc-r', Math.max(4, Math.round(bz * 0.7)) + 'px');
+      el.style.setProperty('--hc-r', Math.max(2, Math.round(bz * 0.45)) + 'px');
       el.classList.toggle('hc-on', Boolean(current && current.playing));
       el.classList.toggle('hc-normal', flat);
       el.classList.toggle('hc-setup', setup);
       idle.hidden = Boolean(current);
       hint.textContent = setup ? 'Drag to move · corner dot to resize' : flat ? 'Click to put it back on the wall' : 'Click to watch normally';
     }
-    return { update, screen: () => (el.isConnected ? frame : null), defaultMount, isUp: () => el.isConnected };
+    return { update, screen: () => (el.isConnected ? frame : null), defaultMount, fittedMount, isUp: () => el.isConnected };
   })();
 
   // ---- The in-game panel (themed like Hexed's other panels) ------------------------------------------
@@ -11931,7 +11948,7 @@ function partCinema() {
           </div>
           <div class="wall-edit">
             <div class="row"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span></div>
-            <div class="row"><button class="preset" data-skew="-30">Left wall</button><button class="preset" data-skew="0">Flat</button><button class="preset" data-skew="30">Right wall</button><span style="flex:1"></span><button class="donebtn acc">Done</button></div>
+            <div class="row"><button class="preset" data-side="left">Left wall</button><button class="preset" data-side="flat">Flat</button><button class="preset" data-side="right">Right wall</button><span style="flex:1"></span><button class="donebtn acc">Done</button></div>
             <div class="note">Drag the screen in the room to move it; drag its corner dot to resize. Everyone in your pad sees it where you put it.</div>
           </div>
           <div class="msg"></div>
@@ -12060,7 +12077,13 @@ function partCinema() {
     $('.donebtn').onclick = () => { setup = false; if (mount) writeMount(mount, true); wall.update(); refresh(); };
     $('.unmountbtn').onclick = removeMount;
     skew.addEventListener('input', () => { if (mount) writeMount({ ...mount, skew: +skew.value }); });
-    root.querySelectorAll('.preset').forEach((b) => { b.onclick = () => { if (mount) writeMount({ ...mount, skew: +b.dataset.skew }, true); }; });
+    root.querySelectorAll('.preset').forEach((b) => {
+      b.onclick = () => {
+        if (!mount) return;
+        const side = b.dataset.side;
+        writeMount(side === 'flat' ? { ...mount, skew: 0 } : wall.fittedMount(side), true);
+      };
+    });
 
     const flash = (text) => { msg.textContent = text; clearTimeout(flashTimer); flashTimer = setTimeout(() => { msg.textContent = ''; }, 6000); };
 
