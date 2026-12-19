@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.52
+// @version      6.2.53
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11435,7 +11435,7 @@ function partAccess() {
  * controls it" is enforced by this script, so an edited copy could fake it.
  * ========================================================================== */
 // Firebase Realtime Database URL, e.g. https://your-project-default-rtdb.firebaseio.com
-const CINEMA_DB = '';
+const CINEMA_DB = 'https://hexed-cinema-default-rtdb.firebaseio.com';
 function partCinema() {
   if (document.documentElement.dataset.hexedCinema) return;
   document.documentElement.dataset.hexedCinema = '1';
@@ -11703,7 +11703,7 @@ function partCinema() {
       if (Math.abs(player.now() - exp) > 2) player.cmd('seekTo', [exp, true]);
     } else if (!st.playing) {
       if (player.state === 1 || player.state === 3) player.cmd('pauseVideo');
-      if (Math.abs(player.now() - exp) > 1) player.cmd('seekTo', [exp, true]);
+      if (Math.abs(player.now() - exp) > 0.5) player.cmd('seekTo', [exp, true]);
     }
   }
 
