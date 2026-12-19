@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.87
+// @version      6.2.88
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11638,6 +11638,30 @@ function partLooks() {
   };
   const isSkin = (r, g, b) => r > 70 && r - g >= 14 && r - g <= 100 && g - b >= 10 && g - b <= 95;
   const zombieSkin = (L) => [0.6 * L + 20, 0.72 * L + 30, 0.45 * L + 10];
+  // Where the rips go, in a frame's own coordinates (0-1 across and down).
+  const ripAt = (kind, u, v, lx, ly) => {
+    const edge = (noise(lx / 2.2, ly / 2.2, 21) - 0.5) * 0.004;       // ragged edges
+    if (kind === 'bottom' || kind === 'outfit') {
+      // Thin slashes across both thighs, and a small one on one shin.
+      const slashes = [
+        [0.455, 0.742, 0.026, 0.0032], [0.455, 0.756, 0.032, 0.0045], [0.455, 0.770, 0.022, 0.003],
+        [0.545, 0.748, 0.03, 0.004], [0.545, 0.763, 0.024, 0.0032],
+        [0.548, 0.862, 0.02, 0.0035]
+      ];
+      for (const [cu, cv, half, thick] of slashes) {
+        const du = Math.abs(u - cu);
+        if (du < half && Math.abs(v - cv) < thick * (1 - (du / half) ** 2) + edge) return true;
+      }
+    }
+    if (kind === 'top' || kind === 'outfit') {
+      // Frayed hem: jagged teeth along the bottom of the shirt.
+      const teeth = Math.abs(((u * 60) % 2) - 1) * 0.018 + (noise(lx / 3, 7, 23) - 0.5) * 0.01;
+      if (v > 0.656 + teeth && v < 0.7) return true;
+      // One small tear on the chest.
+      if (Math.abs(u - 0.545) < 0.016 && Math.abs(v - 0.545) < 0.006 + edge) return true;
+    }
+    return false;
+  };
   const zombify = (url, kind) => {
     const key = kind + '|' + url;
     if (zCache.has(key)) return zCache.get(key);
@@ -11673,16 +11697,9 @@ function partLooks() {
                 const n = noise(lx / (cell * 2.2), ly / (cell * 2.2), 3) * 0.65 + noise(lx / cell, ly / cell, 5) * 0.35;
                 const t = Math.max(0, Math.min(1, (n - 0.52) * 2.6)) * 0.62;
                 if (t > 0) { o[0] += (62 - o[0]) * t; o[1] += (48 - o[1]) * t; o[2] += (28 - o[2]) * t; }
-                // Torn holes: mostly down the legs of the pants (never at the
-                // crotch or the middle seam), a few on the chest and belly.
-                if (cloth) {
-                  const legs = (kind === 'bottom' || kind === 'outfit') && v > 0.76 && v < 0.89 && Math.abs(u - 0.5) > 0.025;
-                  const chest = (kind === 'top' || kind === 'outfit') && v > 0.49 && v < 0.6 && Math.abs(u - 0.5) < 0.12;
-                  if (legs || chest) {
-                    const tear = noise(lx / (cell * 1.4), ly / (cell * 1.4), 11) * 0.7 + noise(lx / (cell * 0.5), ly / (cell * 0.5), 13) * 0.3;
-                    if (tear > (legs ? 0.66 : 0.76)) { px[i + 3] = 0; continue; }
-                  }
-                }
+                // Rips, styled like distressed clothes: slashes across the
+                // thighs and a frayed, jagged shirt hem.
+                if (cloth && ripAt(kind, u, v, lx, ly)) { px[i + 3] = 0; continue; }
               }
               px[i] = o[0] < 0 ? 0 : o[0] > 255 ? 255 : o[0];
               px[i + 1] = o[1] < 0 ? 0 : o[1] > 255 ? 255 : o[1];
