@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.80
+// @version      6.2.81
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14,6 +14,8 @@
 // @connect      firebaseio.com
 // @connect      firebasedatabase.app
 // @connect      www.youtube.com
+// @connect      archive.org
+// @connect      vimeo.com
 // @run-at       document-end
 // @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
 // @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
@@ -11695,11 +11697,105 @@ function partCinema() {
     const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
   };
+  // ---- Other links: Vimeo, Internet Archive, Twitch, video files ------------------------
+  // What's on (v) is a YouTube id, or "vm:<id>[:<hash>]", "ia:<item>/<file>",
+  // "tw:<channel>", "twv:<video id>" or "url:<https link to a video file>".
+  const validV = (v) => typeof v === 'string' && v.length <= 500 &&
+    (/^[A-Za-z0-9_-]{11}$/.test(v) || /^(vm|ia|tw|twv|url):\S+$/.test(v));
+  const kindOf = (v) => { const m = /^(vm|ia|tw|twv|url):/.exec(String(v || '')); return m ? m[1] : 'yt'; };
+  const keyOfV = (v) => String(v).slice(String(v).indexOf(':') + 1);
+  const getJson = (url) => new Promise((resolve, reject) => {
+    const done = (t) => { try { resolve(JSON.parse(t)); } catch (e) { reject(e); } };
+    if (typeof GM_xmlhttpRequest === 'function') {
+      GM_xmlhttpRequest({ method: 'GET', url, timeout: 15000, anonymous: true, onload: (r) => (r.status >= 200 && r.status < 300 ? done(r.responseText) : reject(new Error('HTTP ' + r.status))), onerror: () => reject(new Error('network')), ontimeout: () => reject(new Error('timeout')) });
+    } else fetch(url, { credentials: 'omit' }).then((r) => (r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)))).then(done, reject);
+  });
+  const mediaUrl = (v) => {
+    const k = kindOf(v), rest = keyOfV(v);
+    if (k === 'url') return rest;
+    const i = rest.indexOf('/');
+    return 'https://archive.org/download/' + encodeURIComponent(rest.slice(0, i)) + '/' + rest.slice(i + 1).split('/').map(encodeURIComponent).join('/');
+  };
+  const fileName = (u) => { try { return decodeURIComponent(new URL(u).pathname.split('/').pop()).replace(/\.[a-z0-9]+$/i, ''); } catch (_) { return 'Video'; } };
+  // A title for anything that isn't YouTube (YouTube says its own).
+  const titleFor = async (v) => {
+    const k = kindOf(v), rest = keyOfV(v);
+    try {
+      if (k === 'vm') { const [id, h] = rest.split(':'); return String((await getJson('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent('https://vimeo.com/' + id + (h ? '/' + h : '')))).title || ''); }
+      if (k === 'ia') { const t = (await getJson('https://archive.org/metadata/' + encodeURIComponent(rest.split('/')[0]) + '/metadata/title')).result; return String(Array.isArray(t) ? t[0] : t || ''); }
+    } catch (_) {}
+    if (k === 'tw') return rest + ' (live)';
+    if (k === 'twv') return 'Twitch video';
+    if (k === 'ia') return rest.split('/')[0];
+    if (k === 'url') return fileName(rest);
+    return '';
+  };
+  // A pasted link -> { v, title }, { error }, or null (not a link we play).
+  const parseLink = async (text) => {
+    const s = String(text || '').trim();
+    const yt = videoIdOf(s);
+    if (yt) return { v: yt, title: '' };
+    let u; try { u = new URL(s); } catch (_) { return null; }
+    if (!/^https?:$/.test(u.protocol)) return null;
+    const host = u.hostname.replace(/^(www|m)\./, '');
+    if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+      const m = /\/(\d{5,12})(?:\/([0-9a-f]{6,20}))?\/?$/.exec(u.pathname.replace(/\/embed$/, ''));
+      if (!m) return { error: 'That link isn’t a video.' };
+      const h = m[2] || u.searchParams.get('h') || '';
+      const v = 'vm:' + m[1] + (/^[0-9a-f]{6,20}$/.test(h) ? ':' + h : '');
+      return { v, title: await titleFor(v) };
+    }
+    if (host === 'archive.org') {
+      const m = /^\/(?:details|embed|download)\/([^/?#]+)(?:\/(.+?))?\/?$/.exec(u.pathname);
+      if (!m) return { error: 'That link isn’t a video.' };
+      const item = decodeURIComponent(m[1]);
+      let file = m[2] ? decodeURIComponent(m[2]) : '';
+      let meta = null;
+      try { meta = await getJson('https://archive.org/metadata/' + encodeURIComponent(item)); } catch (_) {}
+      if (!meta || !Array.isArray(meta.files)) return { error: 'Couldn’t open that link. Try again.' };
+      const vids = meta.files.filter((f) => /\.(mp4|m4v|webm|ogv)$/i.test(f.name || ''));
+      if (!vids.some((f) => f.name === file)) {
+        const pick = vids.find((f) => /h\.264/i.test(f.format || '')) || vids.find((f) => /mpeg4/i.test(f.format || '')) ||
+          vids.find((f) => /\.mp4$/i.test(f.name)) || vids[0];
+        if (!pick) return { error: 'There’s no video on that page.' };
+        file = pick.name;
+      }
+      const t = meta.metadata && meta.metadata.title;
+      return { v: 'ia:' + item + '/' + file, title: String(Array.isArray(t) ? t[0] : t || item) };
+    }
+    if (host === 'twitch.tv') {
+      const vm = /^\/videos\/(\d+)/.exec(u.pathname);
+      if (vm) return { v: 'twv:' + vm[1], title: 'Twitch video' };
+      const cm = /^\/([A-Za-z0-9_]{3,25})\/?$/.exec(u.pathname);
+      if (cm) return { v: 'tw:' + cm[1].toLowerCase(), title: cm[1] + ' (live)' };
+      return { error: 'That link isn’t a video or a channel.' };
+    }
+    if (/\.(mp4|m4v|webm|ogv|mov)$/i.test(u.pathname)) {
+      if (u.protocol !== 'https:') return { error: 'That link has to start with https://' };
+      if (u.href.length > 480) return { error: 'That link is too long.' };
+      return { v: 'url:' + u.href, title: fileName(u.href) };
+    }
+    return null;
+  };
+  const hms = (t) => { t = Math.max(0, Math.floor(t)); return Math.floor(t / 3600) + 'h' + Math.floor((t % 3600) / 60) + 'm' + (t % 60) + 's'; };
+  const frameFor = (src, controls) => {
+    const f = document.createElement('iframe');
+    f.src = src;
+    f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    f.setAttribute('frameborder', '0');
+    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;pointer-events:' + (controls ? 'auto' : 'none');
+    return f;
+  };
+
   const player = {
     iframe: null, vid: '', time: 0, timeAt: 0, state: -1, duration: 0, title: '', muted: false,
     heard: false, error: 0, listenTimer: 0, controls: false, soundSet: false,
+    kind: 'yt', media: null, frame: null,
     now() { return this.time + (this.state === 1 ? (performance.now() - this.timeAt) / 1000 : 0); },
     cmd(func, args = []) {
+      if (this.kind !== 'yt') { this.extCmd(func, args); return; }
       try { this.iframe && this.iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (_) {}
     },
     load(host, vid, start, playing, controls) {
@@ -11707,6 +11803,8 @@ function partCinema() {
       this.vid = vid; this.time = start; this.timeAt = performance.now(); this.state = -1; this.heard = false;
       this.error = 0; this.duration = 0; this.title = ''; this.controls = Boolean(controls); this.soundSet = false;
       this.muted = prefs.muted;
+      this.kind = kindOf(vid);
+      if (this.kind !== 'yt') { this.extLoad(host, vid, start, playing, controls); return; }
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${vid}?enablejsapi=1&autoplay=${playing ? 1 : 0}&controls=${controls ? 1 : 0}&disablekb=${controls ? 0 : 1}` +
         `&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&start=${Math.floor(start)}&origin=${encodeURIComponent(location.origin)}` +
@@ -11732,12 +11830,139 @@ function partCinema() {
     },
     unload() {
       clearInterval(this.listenTimer);
+      if (this.media) { try { this.media.pause(); this.media.removeAttribute('src'); this.media.load(); } catch (_) {} }
       if (this.iframe) this.iframe.remove();
-      this.iframe = null; this.vid = ''; this.state = -1;
+      this.iframe = null; this.media = null; this.frame = null; this.vid = ''; this.state = -1;
+    },
+    // Everything that isn't YouTube plays in a box of its own; the box stands
+    // in for the YouTube frame, so the rest of Hexed treats them all alike.
+    extLoad(host, vid, start, playing, controls) {
+      const box = document.createElement('div');
+      box.style.cssText = 'position:absolute;inset:0;background:#000;pointer-events:' + (controls ? 'auto' : 'none');
+      host.appendChild(box);
+      this.iframe = box;
+      const k = this.kind;
+      titleFor(vid).then((t) => { if (this.vid === vid && t) { this.title = t; ui.refresh(); } });
+      if (k === 'ia' || k === 'url') {
+        const m = document.createElement('video');
+        m.preload = 'auto'; m.playsInline = true; m.muted = this.muted; m.volume = prefs.vol / 100;
+        m.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain';
+        const tick = () => { this.time = m.currentTime; this.timeAt = performance.now(); };
+        m.addEventListener('loadedmetadata', () => {
+          this.heard = true;
+          if (isFinite(m.duration)) this.duration = m.duration;
+          if (Math.abs(m.currentTime - start) > 1) m.currentTime = start;
+          tick(); if (this.state === -1) this.state = m.paused ? 2 : 1;
+        });
+        m.addEventListener('durationchange', () => { if (isFinite(m.duration) && m.duration > 0) this.duration = m.duration; });
+        m.addEventListener('timeupdate', tick);
+        m.addEventListener('seeked', tick);
+        m.addEventListener('playing', () => { tick(); this.state = 1; });
+        m.addEventListener('pause', () => { tick(); this.state = m.ended ? 0 : 2; });
+        m.addEventListener('waiting', () => { if (!m.paused) this.state = 3; });
+        m.addEventListener('ended', () => { tick(); this.state = 0; });
+        m.addEventListener('volumechange', () => { this.muted = m.muted; });
+        m.addEventListener('error', () => { this.error = 1; ui.refresh(); });
+        m.src = mediaUrl(vid) + (start > 0 ? '#t=' + Math.floor(start) : '');
+        box.appendChild(m);
+        this.media = m;
+        if (playing) m.play().catch(() => {});
+        return;
+      }
+      if (k === 'vm') {
+        const [id, h] = keyOfV(vid).split(':');
+        const f = frameFor(`https://player.vimeo.com/video/${id}?${h ? 'h=' + h + '&' : ''}autoplay=${playing ? 1 : 0}&muted=${this.muted ? 1 : 0}` +
+          `&controls=${controls ? 1 : 0}&title=0&byline=0&portrait=0&dnt=1&playsinline=1&autopause=0#t=${Math.floor(start)}s`, controls);
+        f.title = 'Video';
+        box.appendChild(f);
+        this.frame = f;
+        return;
+      }
+      // Twitch: no remote control, so pausing takes the picture down and
+      // playing puts it back (a saved video starts at the right second).
+      this.heard = true;
+      this.twShow(playing, start);
+    },
+    twShow(playing, at) {
+      const box = this.iframe;
+      if (!box) return;
+      box.replaceChildren();
+      this.frame = null;
+      this.state = playing ? 1 : 2; this.time = at; this.timeAt = performance.now();
+      if (!playing) return;
+      const key = keyOfV(this.vid), parent = encodeURIComponent(location.hostname);
+      const src = this.kind === 'twv'
+        ? `https://player.twitch.tv/?video=v${key}&time=${hms(at)}&parent=${parent}&autoplay=true&muted=${this.muted}`
+        : `https://player.twitch.tv/?channel=${encodeURIComponent(key)}&parent=${parent}&autoplay=true&muted=${this.muted}`;
+      const f = frameFor(src, false);
+      f.title = 'Twitch';
+      box.appendChild(f);
+      this.frame = f;
+    },
+    vmPost(method, value) {
+      try { this.frame && this.frame.contentWindow.postMessage(JSON.stringify(value === undefined ? { method } : { method, value }), 'https://player.vimeo.com'); } catch (_) {}
+    },
+    extCmd(func, args) {
+      const k = this.kind, a = args[0];
+      if (this.media) {
+        const m = this.media;
+        if (func === 'playVideo') m.play().catch(() => {});
+        else if (func === 'pauseVideo') m.pause();
+        else if (func === 'seekTo') { try { m.currentTime = a; } catch (_) {} this.time = a; this.timeAt = performance.now(); }
+        else if (func === 'setVolume') m.volume = Math.max(0, Math.min(1, a / 100));
+        else if (func === 'mute') m.muted = true;
+        else if (func === 'unMute') m.muted = false;
+        return;
+      }
+      if (k === 'vm') {
+        if (func === 'playVideo') this.vmPost('play');
+        else if (func === 'pauseVideo') this.vmPost('pause');
+        else if (func === 'seekTo') { this.vmPost('setCurrentTime', a); this.time = a; this.timeAt = performance.now(); }
+        else if (func === 'setVolume') this.vmPost('setVolume', Math.max(0, Math.min(1, a / 100)));
+        else if (func === 'mute') { this.vmPost('setMuted', true); this.muted = true; }
+        else if (func === 'unMute') { this.vmPost('setMuted', false); this.muted = false; }
+        return;
+      }
+      if (k === 'tw' || k === 'twv') {
+        if (func === 'playVideo' && this.state !== 1) this.twShow(true, this.now());
+        else if (func === 'pauseVideo' && this.state === 1) this.twShow(false, this.now());
+        else if (func === 'seekTo') {
+          if (k === 'twv' && this.state === 1 && Math.abs(a - this.now()) > 3) this.twShow(true, a);
+          else { this.time = a; this.timeAt = performance.now(); }
+        } else if ((func === 'mute' || func === 'unMute') && this.muted !== (func === 'mute')) {
+          this.muted = func === 'mute';
+          if (this.state === 1) this.twShow(true, this.now());
+        }
+      }
     }
   };
+  // Vimeo's player talks back the same way YouTube's does.
   window.addEventListener('message', (e) => {
-    if (!player.iframe || e.source !== player.iframe.contentWindow) return;
+    if (player.kind !== 'vm' || !player.frame || e.source !== player.frame.contentWindow) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+    if (!d || typeof d !== 'object') return;
+    const tick = (t) => { player.time = t; player.timeAt = performance.now(); };
+    if (d.event === 'ready') {
+      player.heard = true;
+      ['timeupdate', 'play', 'pause', 'ended', 'bufferstart', 'bufferend', 'error', 'seeked'].forEach((ev) => player.vmPost('addEventListener', ev));
+      player.vmPost('getDuration'); player.vmPost('getVideoTitle');
+      player.vmPost('setVolume', prefs.muted ? 0 : prefs.vol / 100);
+      if (player.state === -1) player.state = 2;
+      return;
+    }
+    if (d.method === 'getDuration' && typeof d.value === 'number') { player.duration = d.value; return; }
+    if (d.method === 'getVideoTitle' && d.value) { player.title = String(d.value); ui.refresh(); return; }
+    const data = d.data || {};
+    if (typeof data.seconds === 'number') tick(data.seconds);
+    if (typeof data.duration === 'number' && data.duration > 0) player.duration = data.duration;
+    if (d.event === 'play' || d.event === 'bufferend') player.state = 1;
+    else if (d.event === 'pause') player.state = 2;
+    else if (d.event === 'ended') player.state = 0;
+    else if (d.event === 'bufferstart') player.state = 3;
+    else if (d.event === 'error') { player.error = 1; ui.refresh(); }
+  });
+  window.addEventListener('message', (e) => {
+    if (player.kind !== 'yt' || !player.iframe || e.source !== player.iframe.contentWindow) return;
     let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
     if (!d || typeof d !== 'object') return;
     player.heard = true;
@@ -11770,7 +11995,7 @@ function partCinema() {
   const ownerOk = (o) => room && room.owner && String(o && o.owner || '').toLowerCase() === room.owner.toLowerCase();
   const validState = (st) => {
     if (!st || typeof st !== 'object' || !ownerOk(st)) return null;
-    if (typeof st.v !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(st.v)) return null;
+    if (!validV(st.v)) return null;
     if (typeof st.pos !== 'number' || typeof st.at !== 'number' || typeof st.playing !== 'boolean') return null;
     if (serverNow() - st.at > 12 * 3600 * 1000) return null;
     return st;
@@ -11880,12 +12105,12 @@ function partCinema() {
     const n = el && el.textContent.trim();
     return n && n !== 'Player' ? n : (room && room.mine ? room.owner : 'Someone');
   };
-  const validItem = (it) => it && typeof it === 'object' && typeof it.v === 'string' && /^[A-Za-z0-9_-]{11}$/.test(it.v) &&
+  const validItem = (it) => it && typeof it === 'object' && validV(it.v) &&
     typeof it.at === 'number' && typeof it.by === 'string';
   const queueList = () => Object.entries((raw && raw.queue) || {})
     .map(([id, it]) => ({ id, ...it })).filter(validItem).sort((a, b) => a.at - b.at);
   const queuePath = (id) => `/cinema/rooms/${room.key}/queue${id ? '/' + id : ''}.json`;
-  const titleOf = (v) => new Promise((resolve) => {
+  const titleOf = (v) => kindOf(v) !== 'yt' ? titleFor(v) : new Promise((resolve) => {
     const url = 'https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v);
     const done = (t) => { try { resolve(String(JSON.parse(t).title || '').slice(0, 140)); } catch (_) { resolve(''); } };
     if (typeof GM_xmlhttpRequest === 'function') GM_xmlhttpRequest({ method: 'GET', url, timeout: 10000, anonymous: true, onload: (r) => done(r.responseText), onerror: () => resolve(''), ontimeout: () => resolve('') });
@@ -11972,7 +12197,7 @@ function partCinema() {
     const host = !st ? null : mode() === 'wall' ? wall.screen() : (ui.isOpen() ? ui.screen() : null);
     if (!st || !host) { if (player.vid) player.unload(); return; }
     const exp = expected(st);
-    const controls = prefs.yt && host === ui.screen();
+    const controls = prefs.yt && host === ui.screen() && kindOf(st.v) === 'yt';
     if (player.vid !== st.v || !player.iframe || player.iframe.parentElement !== host || player.controls !== controls) {
       autoplayTries = 0; player.load(host, st.v, exp, st.playing, controls); return;
     }
@@ -12311,7 +12536,7 @@ function partCinema() {
             <input type="range" class="seek" min="0" max="100" step="1" value="0"><span class="time">0:00</span>
             <button class="nextbtn" title="Play the next video in the queue">⏭ Next</button>
           </div>
-          <div class="row"><input type="text" class="link" placeholder="Search or paste a YouTube link" spellcheck="false"><button class="go acc">Add</button></div>
+          <div class="row"><input type="text" class="link" placeholder="Search or paste a link" spellcheck="false"><button class="go acc">Add</button></div>
           <div class="results"></div>
           <div class="label qhead">Up next</div>
           <div class="queue"></div>
@@ -12442,6 +12667,15 @@ function partCinema() {
       if (!text) return;
       const v = videoIdOf(text);
       if (v) { addVideo(v, ''); return; }
+      if (/^https?:\/\//i.test(text)) {
+        results.replaceChildren(Object.assign(document.createElement('div'), { className: 'note', textContent: 'Loading…' }));
+        parseLink(text).then((r) => {
+          results.replaceChildren();
+          if (r && r.v) addVideo(r.v, r.title);
+          else flash((r && r.error) || 'That link can’t be played here.');
+        });
+        return;
+      }
       results.replaceChildren(Object.assign(document.createElement('div'), { className: 'note', textContent: 'Searching…' }));
       searchYouTube(text).then((items) => {
         results.replaceChildren();
@@ -12532,7 +12766,9 @@ function partCinema() {
       mute.textContent = prefs.muted || player.muted ? '🔇' : '🔊';
       if (root.activeElement !== vol) vol.value = String(prefs.vol);
       $('.ytbtn').classList.toggle('on', prefs.yt);
-      $('.ytbtn').hidden = onWall;
+      const isYt = !st || kindOf(st.v) === 'yt';
+      $('.ytbtn').hidden = onWall || !isYt;
+      $('.ccbtn').hidden = !isYt;
       $('.ccbtn').classList.toggle('on', prefs.cc);
       empty.textContent = player.error
         ? (player.error === 101 || player.error === 150 ? 'This video can’t be played outside YouTube.' : 'This video can’t be played.')

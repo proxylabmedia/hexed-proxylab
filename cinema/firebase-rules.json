@@ -1,0 +1,46 @@
+{
+  "rules": {
+    "cinema": {
+      "rooms": {
+        "$room": {
+          ".read": true,
+          "play": {
+            ".write": true,
+            ".validate": "!newData.exists() || newData.hasChildren(['v', 'owner', 'playing', 'pos', 'at'])",
+            "v": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val().matches(/^[A-Za-z0-9_-]{11}$/) || newData.val().beginsWith('vm:') || newData.val().beginsWith('ia:') || newData.val().beginsWith('tw:') || newData.val().beginsWith('twv:') || newData.val().beginsWith('url:https://'))" },
+            "owner": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "playing": { ".validate": "newData.isBoolean()" },
+            "pos": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 86400" },
+            "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+            "$other": { ".validate": false }
+          },
+          "mount": {
+            ".write": true,
+            ".validate": "!newData.exists() || newData.hasChildren(['x', 'y', 'w', 'skew', 'owner'])",
+            "x": { ".validate": "newData.isNumber() && newData.val() > -3000 && newData.val() < 5000" },
+            "y": { ".validate": "newData.isNumber() && newData.val() > -3000 && newData.val() < 5000" },
+            "w": { ".validate": "newData.isNumber() && newData.val() >= 60 && newData.val() <= 3000" },
+            "skew": { ".validate": "newData.isNumber() && newData.val() >= -60 && newData.val() <= 60" },
+            "owner": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "$other": { ".validate": false }
+          },
+          "queue": {
+            "$item": {
+              ".write": true,
+              ".validate": "!newData.exists() || (!data.exists() && newData.hasChildren(['v', 'title', 'by', 'at']))",
+              "v": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val().matches(/^[A-Za-z0-9_-]{11}$/) || newData.val().beginsWith('vm:') || newData.val().beginsWith('ia:') || newData.val().beginsWith('tw:') || newData.val().beginsWith('twv:') || newData.val().beginsWith('url:https://'))" },
+              "title": { ".validate": "newData.isString() && newData.val().length <= 150" },
+              "by": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+              "$other": { ".validate": false }
+            }
+          },
+          "$other": { ".validate": false }
+        }
+      }
+    },
+    "cinema_clock": {
+      "$c": { ".read": true, ".write": true, ".validate": "newData.isNumber() || !newData.exists()" }
+    }
+  }
+}
