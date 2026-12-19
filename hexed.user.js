@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.84
+// @version      6.2.85
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13078,11 +13078,13 @@ function partUpdateCheck() {
     };
     tick();
   };
+  // Shown on every load while it still applies (once per page).
+  const shownKeys = new Set();
   const notice = (key, title, detail, button, now) => {
-    try { if (sessionStorage.getItem(key)) return; } catch (_) {}
+    if (shownKeys.has(key)) return;
+    shownKeys.add(key);
     const show = () => {
       if (!document.body) return setTimeout(show, 500);
-      try { sessionStorage.setItem(key, '1'); } catch (_) {}
       const host = document.createElement('div');
       host.setAttribute('data-html2canvas-ignore', 'true');
       const root = host.attachShadow({ mode: 'open' });
@@ -13161,6 +13163,7 @@ function partUpdateCheck() {
     method: 'GET', url: INSTALL_URL + '?check=' + Date.now(), timeout: 20000, anonymous: true,
     onload: (r) => {
       const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
+      try { console.info('[Hexed] running', RUNNING_VERSION, '· newest', m ? m[1] : '?'); } catch (_) {}
       if (!m || !newer(m[1], RUNNING_VERSION)) return;
       notice('hexed_notice_update_' + m[1], 'Update available', `Hexed ${m[1]} is out now.`, {
         label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank')
