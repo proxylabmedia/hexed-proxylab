@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.103
+// @version      6.2.104
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11992,8 +11992,11 @@ function partLooks() {
   };
   const onPress = (e) => {
     if (menu && menu.contains(e.target)) return;
-    if (e.button > 0 || editing() || !onMe(e.clientX, e.clientY)) { if (e.type === 'pointerdown') close(); return; }
-    if (e.target.closest && e.target.closest('#ui, .mp-ui, #top-hud, #bottom-nav, #hexed-cinema, #hexed-cinema-wall')) return;
+    // Only a click that lands on the room itself (not a shop, panel, button
+    // or anything else drawn over your avatar).
+    const onRoom = e.target && e.target.closest && e.target.closest('#room-angle-scene') &&
+      !e.target.closest('#ui, .mp-ui, .catalog-modal, #top-hud, #bottom-nav, #hexed-cinema, #hexed-cinema-wall, button, a, input');
+    if (e.button > 0 || editing() || !onRoom || !onMe(e.clientX, e.clientY)) { if (e.type === 'pointerdown') close(); return; }
     e.preventDefault(); e.stopPropagation();           // don't walk there
     if (e.type !== 'pointerdown') return;
     if (menu) { close(); return; }
