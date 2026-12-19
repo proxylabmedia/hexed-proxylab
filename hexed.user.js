@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.67
+// @version      6.2.68
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11232,6 +11232,7 @@ function startHexed() {
     runInPage('Performance', partPerformance);
     runInPage('Game Hub', partGameHub);
     runInPage('Room Copier', partRoomCopier);
+    runInPage('Preview Guard', partPreviewGuard);
     runHere('Typing Dots', partTypingDots);
     runHere('Luv Hearts', partLuvHearts);
     runHere('Welcome', partWelcome);
@@ -11472,6 +11473,45 @@ function partAccess() {
     loop();
   });
 
+}
+
+/* ==========================================================================
+ * PREVIEW GUARD – saved-room pictures always show the plain room
+ * The game photographs the room (html2canvas) when a pad is saved. That copy
+ * must not include anything Hexed adds (the Cinema TV) or hides (Performance:
+ * Remove objects / Shines / Shadows). Every capture gets a clean copy; the
+ * player's own screen is not touched.
+ * ========================================================================== */
+function partPreviewGuard() {
+  if (window.__hexedPreviewGuard) return;
+  window.__hexedPreviewGuard = true;
+  const clean = (doc) => {
+    try {
+      const root = doc.documentElement;
+      [...root.classList].forEach((c) => { if (/^mp-perf-/.test(c)) root.classList.remove(c); });
+      doc.querySelectorAll('#hexed-cinema-wall, #hexed-cinema, #hexed-cinema-wall-style').forEach((n) => n.remove());
+    } catch (_) {}
+  };
+  const wrap = (fn) => {
+    if (typeof fn !== 'function' || fn.__hexedWrapped) return fn;
+    const wrapped = function (el, opts) {
+      const o = Object.assign({}, opts || {});
+      const theirs = o.onclone;
+      o.onclone = function (doc, clone) { clean(doc); if (typeof theirs === 'function') return theirs.apply(this, arguments); };
+      return fn.call(this, el, o);
+    };
+    wrapped.__hexedWrapped = true;
+    return wrapped;
+  };
+  // html2canvas may already be on the page, or arrive later.
+  let current = wrap(window.html2canvas);
+  try {
+    Object.defineProperty(window, 'html2canvas', {
+      configurable: true, enumerable: true,
+      get() { return current; },
+      set(v) { current = wrap(v); }
+    });
+  } catch (_) { if (window.html2canvas) window.html2canvas = current; }
 }
 
 /* ==========================================================================
@@ -11915,6 +11955,8 @@ function partCinema() {
   const wall = (() => {
     const el = document.createElement('div');
     el.id = 'hexed-cinema-wall';
+    // Never in the game's saved-room picture (the game skips anything marked so).
+    el.setAttribute('data-html2canvas-ignore', 'true');
     el.innerHTML = '<div class="hc-frame"></div><div class="hc-idle"><div class="hc-logo">Hexed</div><div class="hc-sub">Cinema</div></div>' +
       '<div class="hc-hint"></div><div class="hc-size" title="Drag to resize"></div>';
     const frame = el.querySelector('.hc-frame'), idle = el.querySelector('.hc-idle'), hint = el.querySelector('.hc-hint');
