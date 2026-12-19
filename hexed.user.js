@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.95
+// @version      6.2.96
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11576,7 +11576,7 @@ const LOOKS = { zombie: 'Zombie' };
 function partLookTags() {
   const LOOKS_OK = /^zombie$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
-  const GUN = '<svg viewBox="0 0 240 50" xmlns="http://www.w3.org/2000/svg"><defs>' +
+  const GUN = '<svg viewBox="0 0 240 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".5" stop-color="#2f3135"/><stop offset="1" stop-color="#1d1e21"/></linearGradient>' +
     '<linearGradient id="hxgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36383b"/><stop offset="1" stop-color="#18191b"/></linearGradient>' +
     '<linearGradient id="hxgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3f43"/><stop offset="1" stop-color="#131416"/></linearGradient></defs>' +
@@ -11704,7 +11704,7 @@ function partLooks() {
     /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
        (or over the back when facing away), with its sling across the body. */
     .hx-armed { isolation: isolate; }
-    .hx-armed > .hx-gun { position: absolute; left: 50%; top: 56%; width: 124%; aspect-ratio: 240 / 50; z-index: -1;
+    .hx-armed > .hx-gun { position: absolute; left: 50%; top: 56%; width: 130%; aspect-ratio: 240 / 55; z-index: -1;
       transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
     .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
     .hx-armed.hx-back > .hx-strap { z-index: 39; }
