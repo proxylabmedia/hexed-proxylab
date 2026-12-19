@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.65
+// @version      6.2.66
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12306,7 +12306,12 @@ function partCinema() {
       $('.unmute').hidden = !ui.needsUnmute;
       startBtn.disabled = !st || st.playing;
       pauseBtn.disabled = !st || !st.playing;
-      seek.disabled = !st;
+      // The seek bar only once the video has started (not for one that's
+      // just loaded and waiting at 0:00).
+      const started = Boolean(st && (st.playing || st.pos > 0.5));
+      seek.hidden = !started; time.hidden = !started;
+      pauseBtn.hidden = !started;
+      seek.disabled = !started;
       const q = queueList();
       nextBtn.disabled = !q.length;
       $('.qhead').textContent = q.length ? `Up next (${q.length})` : 'Up next';
