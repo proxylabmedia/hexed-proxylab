@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.70
+// @version      6.2.71
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12550,34 +12550,73 @@ function partUpdateCheck() {
     }
     return false;
   };
-  const notice = (key, text, button) => {
+  // A clean charcoal card at the bottom centre, in the player's accent colour.
+  const accent = () => {
+    const presets = { orange: '#F07818', red: '#E04848', blue: '#6AA8E8', green: '#2EA043', purple: '#8B5CF6', pink: '#E07AA5', amber: '#D98A1C', charcoal: '#5a5a5a' };
+    try {
+      const st = JSON.parse(localStorage.getItem('miplanet_theme_state_v2200') || '{}');
+      if (st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '')) return st.customHex;
+      return presets[st.presetKey] || '#F07818';
+    } catch (_) { return '#F07818'; }
+  };
+  const notice = (key, title, detail, button) => {
     try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (_) {}
     const show = () => {
       if (!document.body) return setTimeout(show, 500);
-      const box = document.createElement('div');
-      box.setAttribute('role', 'status');
-      box.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483645;display:flex;' +
-        'align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#242424;color:#fff;' +
-        'border:1px solid #000;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.45);' +
-        'font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
-      const t = document.createElement('span'); t.textContent = text;
-      box.append(t);
-      if (button) {
-        const b = document.createElement('button'); b.type = 'button'; b.textContent = button.label;
-        b.style.cssText = 'flex:none;padding:6px 12px;border:1px solid #000;border-radius:7px;background:#F07818;color:#fff;font:700 12px Arial,sans-serif;cursor:pointer';
-        b.onclick = button.onClick;
-        box.append(b);
+      const host = document.createElement('div');
+      host.setAttribute('data-html2canvas-ignore', 'true');
+      const root = host.attachShadow({ mode: 'open' });
+      root.innerHTML = `<style>
+        :host { all: initial; }
+        .card { position: fixed; left: 50%; bottom: 22px; z-index: 2147483645; display: flex; align-items: center; gap: 13px;
+          width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 12px 12px 12px 14px;
+          background: #242424; color: #fff; border: 1px solid #000; border-radius: 14px;
+          box-shadow: 0 0 0 1px #3a3a3a inset, 0 14px 36px rgba(0,0,0,.5);
+          font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+          transform: translateX(-50%); animation: up .38s cubic-bezier(.2,1.2,.4,1) both; }
+        @keyframes up { from { opacity: 0; transform: translate(-50%, 14px); } }
+        .icon { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+          background: color-mix(in srgb, var(--acc) 18%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 55%, #000); }
+        .icon svg { width: 18px; height: 18px; }
+        .text { min-width: 0; }
+        .t { font-size: 14px; font-weight: 800; line-height: 1.2; }
+        .d { margin-top: 3px; font-size: 12px; font-weight: 600; color: #b8b8b8; line-height: 1.3; }
+        .go { flex: none; margin-left: 4px; padding: 8px 14px; border: 1px solid #000; border-radius: 9px; cursor: pointer;
+          background: var(--acc); color: #fff; font: 800 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+        .go:hover { filter: brightness(1.1); }
+        .x { flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: #8d8d8d;
+          font: 18px/1 Arial, sans-serif; cursor: pointer; }
+        .x:hover { background: #333; color: #fff; }
+        @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
+      </style>
+      <div class="card" role="status">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--acc)">
+          <path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div>
+        <div class="text"><div class="t"></div><div class="d"></div></div>
+        ${button ? '<button class="go" type="button"></button>' : ''}
+        <button class="x" type="button" aria-label="Close" title="Close">×</button>
+      </div>`;
+      const card = root.querySelector('.card');
+      card.style.setProperty('--acc', accent());
+      root.querySelector('.t').textContent = title;
+      root.querySelector('.d').textContent = detail;
+      root.querySelector('.x').onclick = () => host.remove();
+      const go = root.querySelector('.go');
+      if (go) {
+        go.textContent = button.label;
+        go.onclick = () => {
+          button.onClick();
+          root.querySelector('.t').textContent = 'Install it, then reload the game';
+          root.querySelector('.d').textContent = 'Your script manager opened the update in a new tab.';
+          go.remove();
+        };
       }
-      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Close');
-      x.style.cssText = 'flex:none;width:24px;height:24px;padding:0;border:1px solid #000;border-radius:6px;background:#D9363E;color:#fff;font:16px/1 Arial,sans-serif;cursor:pointer';
-      x.onclick = () => box.remove();
-      box.append(x);
-      document.body.appendChild(box);
+      document.body.appendChild(host);
     };
     show();
   };
   if (extraCopy) {
-    notice('hexed_notice_two_copies', 'Two copies of Hexed are installed. Open Violentmonkey/Tampermonkey and remove the older one.');
+    notice('hexed_notice_two_copies', 'Two copies of Hexed are installed', 'Open Violentmonkey or Tampermonkey and remove the older one.');
   }
   if (!RUNNING_VERSION || typeof GM_xmlhttpRequest !== 'function') return;
   GM_xmlhttpRequest({
@@ -12585,7 +12624,7 @@ function partUpdateCheck() {
     onload: (r) => {
       const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
       if (!m || !newer(m[1], RUNNING_VERSION)) return;
-      notice('hexed_notice_update_' + m[1], `Hexed ${m[1]} is out (you have ${RUNNING_VERSION}).`, {
+      notice('hexed_notice_update_' + m[1], 'Update available', `Hexed ${m[1]} is ready · you have ${RUNNING_VERSION}`, {
         label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank')
       });
     }
