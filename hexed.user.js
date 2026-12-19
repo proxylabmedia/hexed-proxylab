@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.100
+// @version      6.2.101
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11609,13 +11609,16 @@ function partLookTags() {
     // soft highlights
     '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 14.6 L43 17.4" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
-    '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="45" y1="119" x2="51" y2="115"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
-    '<path d="M46.2 106 L80.7 157.5 L73.3 162.5 L38.8 111 Q41.4 106.8 46.2 106 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
-    '<path d="M39.2 110.5 Q41.6 106.9 45.9 106.3" stroke="#0a0a09" stroke-width="2" fill="none" opacity=".6"/>' +
-    '<path d="M45.3 107.6 L79.8 158.1 M39.7 111.4 L74.2 161.9" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
-    '<path d="M43.2 109.7 L76.6 160.3" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
-    '<g transform="rotate(56 61 135)"><rect x="55" y="130.6" width="12" height="8.8" rx="1" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
-    '<rect x="57" y="132.6" width="8" height="4.8" rx=".6" fill="none" stroke="#5f646b" stroke-width=".7"/></g></svg>';
+    '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="39.3" y1="111.7" x2="45.7" y2="105.3"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
+    // From the shoulder across the chest to the waist, ending straight down the
+    // side of the body, where it goes on behind the arm.
+    '<path d="M45.68 105.32 L80 139.64 L80 152.36 L39.32 111.68 Q41.4 106.6 45.68 105.32 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M39.7 111.2 Q41.7 107.1 45.4 105.8" stroke="#0a0a09" stroke-width="2" fill="none" opacity=".6"/>' +
+    '<path d="M44.9 106.1 L80 141.2 M40.1 110.9 L80 150.8" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
+    '<path d="M42.5 108.5 L80 146" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
+    '<path d="M76 135.64 L80 139.64 L80 152.36 L76 148.36 Z" fill="#0e0d0b" opacity=".38"/>' +
+    '<g transform="rotate(45 61.25 127.25)"><rect x="55.25" y="122.85" width="12" height="8.8" rx="1" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
+    '<rect x="57.25" y="124.85" width="8" height="4.8" rx=".6" fill="none" stroke="#5f646b" stroke-width=".7"/></g></svg>';
   // Which frame of the game's 6 x 3 picture grid is showing (9-17 face away;
   // 7, 8, 16 and 17 are sitting). Seen from behind? Worked out from which frame of the game's 6 x 3
   // picture grid is showing (frames 9-17 face away).
@@ -11636,7 +11639,7 @@ function partLookTags() {
     if (!visual) return;
     let gun = visual.querySelector(':scope > .hx-gun');
     if (!on) {
-      if (gun) { gun.remove(); const st = visual.querySelector(':scope > .hx-strap'); if (st) st.remove(); visual.classList.remove('hx-armed', 'hx-back'); }
+      if (gun) { gun.remove(); visual.querySelectorAll(':scope > .hx-strap').forEach((n) => n.remove()); visual.classList.remove('hx-armed', 'hx-back'); }
       return;
     }
     if (!gun) {
@@ -11711,9 +11714,9 @@ function partLooks() {
       transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
     .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
     .hx-armed.hx-back > .hx-strap { z-index: 39; transform: scaleX(-1); }
-    .hx-armed.hx-sit > .hx-strap { transform: translateY(5%); }
-    .hx-armed.hx-back.hx-sit > .hx-strap { transform: translateY(5%) scaleX(-1); }
-    .hx-armed.hx-back > .hx-gun { z-index: 40; left: 60%; transform: translate(-50%, -50%) scaleX(-1) rotate(60deg); }
+    .hx-armed.hx-sit > .hx-strap { transform-origin: 35% 47%; transform: translateY(5%) scale(.9); }
+    .hx-armed.hx-back.hx-sit > .hx-strap { transform-origin: 65% 47%; transform: translateY(5%) scaleX(-1) scale(.9); }
+    .hx-armed.hx-back > .hx-gun { z-index: 40; }
     .hx-armed > .hx-gun svg, .hx-armed > .hx-strap svg { display: block; width: 100%; height: 100%; }
     /* The picker. */
     #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
