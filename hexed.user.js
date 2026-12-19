@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.86
+// @version      6.2.87
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11627,7 +11627,7 @@ function partLooks() {
   (document.head || document.documentElement).appendChild(css);
 
   // ---- Zombie pictures: each avatar picture recoloured once, then reused ----
-  const ZPART = { sprite: 'skin', hair: 'hair', facialHair: 'hair', expression: 'hair', eyes: 'eyes', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'shoe' };
+  const ZPART = { sprite: 'skin', hair: 'hair', facialHair: 'hair', expression: 'hair', eyes: 'eyes', top: 'top', bottom: 'bottom', outfit: 'outfit', shoes: 'shoe' };
   const zCache = new Map();            // original url + kind -> Promise<blob url | ''>
   const hash2 = (x, y, sd) => { let h = (x * 374761393 + y * 668265263 + sd * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
   const noise = (x, y, sd) => {
@@ -11651,26 +11651,37 @@ function partLooks() {
           const g = c.getContext('2d', { willReadFrequently: true });
           g.drawImage(img, 0, 0);
           const im = g.getImageData(0, 0, w, h), px = im.data;
-          const cell = Math.max(6, w / 160);           // grime / tear size, relative to the picture
+          // The picture is the game's 6 x 3 grid of avatar frames. Grime and
+          // tears are placed by where they are inside a frame, so every frame
+          // (walking, sitting, turning) has them in the same place.
+          const cw = w / 6, ch = h / 3, cell = Math.max(4, cw / 34);
+          const cloth = kind === 'top' || kind === 'bottom' || kind === 'outfit';
           for (let y = 0, i = 0; y < h; y++) {
+            const ly = y % ch, v = ly / ch;
             for (let x = 0; x < w; x++, i += 4) {
+              const lx = x % cw, u = lx / cw;
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
               let o;
               if (kind === 'skin') o = zombieSkin(L);
               else if (kind === 'hair') { const v = L * 0.72 + 18; o = [v + 3, v, v - 2]; }
               else if (kind === 'eyes') { const v = Math.min(255, L * 1.45 + 30); o = [v * 0.96, v, v * 0.82]; }
-              else if (kind === 'cloth' && isSkin(r, gg, b)) o = zombieSkin(L);
+              else if (cloth && isSkin(r, gg, b)) o = zombieSkin(L);
               else {
                 // Dirty: a little duller and browner, with grime blotches.
                 o = [0.86 * r + 0.08 * gg + 0.02 * b + 3, 0.06 * r + 0.84 * gg + 0.02 * b + 2, 0.04 * r + 0.06 * gg + 0.74 * b];
-                const n = noise(x / (cell * 2.2), y / (cell * 2.2), 3) * 0.65 + noise(x / cell, y / cell, 5) * 0.35;
+                const n = noise(lx / (cell * 2.2), ly / (cell * 2.2), 3) * 0.65 + noise(lx / cell, ly / cell, 5) * 0.35;
                 const t = Math.max(0, Math.min(1, (n - 0.52) * 2.6)) * 0.62;
                 if (t > 0) { o[0] += (62 - o[0]) * t; o[1] += (48 - o[1]) * t; o[2] += (28 - o[2]) * t; }
-                // Torn holes in cloth (not shoes): the zombie skin shows through.
-                if (kind === 'cloth') {
-                  const tear = noise(x / (cell * 1.3), y / (cell * 1.3), 11) * 0.7 + noise(x / (cell * 0.45), y / (cell * 0.45), 13) * 0.3;
-                  if (tear > 0.74) { px[i + 3] = 0; continue; }
+                // Torn holes: mostly down the legs of the pants (never at the
+                // crotch or the middle seam), a few on the chest and belly.
+                if (cloth) {
+                  const legs = (kind === 'bottom' || kind === 'outfit') && v > 0.76 && v < 0.89 && Math.abs(u - 0.5) > 0.025;
+                  const chest = (kind === 'top' || kind === 'outfit') && v > 0.49 && v < 0.6 && Math.abs(u - 0.5) < 0.12;
+                  if (legs || chest) {
+                    const tear = noise(lx / (cell * 1.4), ly / (cell * 1.4), 11) * 0.7 + noise(lx / (cell * 0.5), ly / (cell * 0.5), 13) * 0.3;
+                    if (tear > (legs ? 0.66 : 0.76)) { px[i + 3] = 0; continue; }
+                  }
                 }
               }
               px[i] = o[0] < 0 ? 0 : o[0] > 255 ? 255 : o[0];
