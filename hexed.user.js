@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.57
+// @version      6.2.58
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11768,10 +11768,15 @@ function partCinema() {
     // fitted into each player's window the way the game fits it), so it stays
     // on the same spot of the wall at any window size.
     const ROOM = { w: 1920, h: 1080, back: { x: 960, y: 209 }, right: { x: 1729, y: 653 }, left: { x: 191, y: 653 }, wall: 291 };
+    // Exactly how the game fits the room picture (its getRenderedLayerRect):
+    // the floor picture, contained in the game area, centred.
     const roomRect = () => {
-      const s = scene(); const W = s ? s.offsetWidth : innerWidth, H = s ? s.offsetHeight : innerHeight;
-      const k = Math.min(W / ROOM.w, H / ROOM.h);
-      return { left: (W - ROOM.w * k) / 2, top: (H - ROOM.h * k) / 2, s: k };
+      const g = document.getElementById('game'), f = document.getElementById('floor');
+      const W = g && g.clientWidth || innerWidth, H = g && g.clientHeight || innerHeight;
+      const sw = f && f.naturalWidth || ROOM.w, sh = f && f.naturalHeight || ROOM.h;
+      const k = Math.min(W / sw, H / sh);
+      const rw = sw * k, rh = sh * k;
+      return { left: (W - rw) / 2, top: (H - rh) / 2, s: rw / ROOM.w };
     };
     const bezelOf = (w) => Math.max(3, Math.round(w * 0.016));
     const tvHeight = (w) => { const bz = bezelOf(w); return (w - 2 * bz) * 9 / 16 + 2 * bz; };
@@ -11782,7 +11787,7 @@ function partCinema() {
       const cx = (ROOM.back.x + end.x) / 2;
       const floorY = (ROOM.back.y + end.y) / 2;                // the floor line under cx
       const cy = floorY - ROOM.wall / 2;                       // halfway up the wall
-      const h = ROOM.wall * 0.72;
+      const h = ROOM.wall * 0.82;
       const w = h / tvHeight(1000) * 1000;                     // width giving that height
       const skew = Math.round(Math.atan((end.y - ROOM.back.y) / Math.abs(end.x - ROOM.back.x)) * 1800 / Math.PI) / 10;
       return { x: cx - w / 2, y: cy - h / 2, w, skew: side === 'left' ? -skew : skew };
