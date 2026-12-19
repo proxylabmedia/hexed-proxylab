@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.101
+// @version      6.2.102
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13342,7 +13342,9 @@ function partUpdateCheck() {
     shownKeys.add(key);
     const show = () => {
       if (!document.body) return setTimeout(show, 500);
+      if (now) document.querySelectorAll('.hexed-notice-host').forEach((n) => n.remove());   // one at a time
       const host = document.createElement('div');
+      host.className = 'hexed-notice-host';
       host.setAttribute('data-html2canvas-ignore', 'true');
       const root = host.attachShadow({ mode: 'open' });
       root.innerHTML = `<style>
@@ -13416,17 +13418,26 @@ function partUpdateCheck() {
     notice('hexed_notice_two_copies', 'Two copies of Hexed are installed', 'Open Violentmonkey or Tampermonkey and remove the older one.');
   }
   if (!RUNNING_VERSION || typeof GM_xmlhttpRequest !== 'function') return;
-  GM_xmlhttpRequest({
+  // Ask GitHub for the newest version. On load, only an update is shown;
+  // from the menu ("Check for updates") there's always an answer.
+  const check = (asked) => GM_xmlhttpRequest({
     method: 'GET', url: INSTALL_URL + '?check=' + Date.now(), timeout: 20000, anonymous: true,
     onload: (r) => {
       const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
       try { console.info('[Hexed] running', RUNNING_VERSION, '· newest', m ? m[1] : '?'); } catch (_) {}
-      if (!m || !newer(m[1], RUNNING_VERSION)) return;
-      notice('hexed_notice_update_' + m[1], 'Update available', `Hexed ${m[1]} is out now.`, {
-        label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank')
-      });
-    }
+      if (m && newer(m[1], RUNNING_VERSION)) {
+        notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), 'Update available', `Hexed ${m[1]} is out now.`, {
+          label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank')
+        }, asked);
+      } else if (asked) {
+        notice('hexed_notice_current_' + Date.now(), m ? 'Hexed is up to date' : 'Couldn’t check for updates',
+          m ? `You have the newest version, ${RUNNING_VERSION}.` : 'GitHub didn’t answer. Try again in a minute.', null, true);
+      }
+    },
+    onerror: () => { if (asked) notice('hexed_notice_current_' + Date.now(), 'Couldn’t check for updates', 'GitHub didn’t answer. Try again in a minute.', null, true); }
   });
+  try { GM_registerMenuCommand('Check for updates', () => check(true)); } catch (_) {}
+  check(false);
 }
 runHere('Update check', partUpdateCheck);
 
