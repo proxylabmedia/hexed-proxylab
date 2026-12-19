@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.61
+// @version      6.2.64
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11672,6 +11672,19 @@ function partCinema() {
     clearTimeout(mountTimer);
     mountTimer = setTimeout(() => req('PUT', mountPath(), next).catch((e) => ui.flash('Couldn’t save the screen: ' + e.message)), now ? 0 : 350);
   };
+  // The TV's power: on puts it on the wall (showing "Hexed Cinema") for
+  // everyone in the pad and opens the remote; off stops the video and takes
+  // the TV down for everyone.
+  const powerOn = () => {
+    if (!room || !room.mine) return;
+    normalView = false; setup = false;
+    writeMount(wall.defaultMount(), true);
+    ui.show();
+  };
+  const powerOff = () => {
+    if (!room || !room.mine) return;
+    stopShared(); removeMount(); ui.close();
+  };
   const removeMount = () => {
     if (!room || !room.mine) return;
     const next = { ...(raw || {}) }; delete next.mount; setup = false; setRaw(next);
@@ -11746,8 +11759,22 @@ function partCinema() {
     #hexed-cinema-wall.hc-on::after { background:#5b6b60; }
     #hexed-cinema-wall .hc-frame { position:absolute; inset:var(--hc-bz,6px); overflow:hidden; border-radius:1px; background:#000;
       box-shadow:inset 0 0 0 1px #000; }
-    #hexed-cinema-wall .hc-idle { position:absolute; inset:var(--hc-bz,10px); display:flex; align-items:center; justify-content:center; color:#777;
-      font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    /* Idle screen: "Hexed Cinema" in the welcome window's style. */
+    #hexed-cinema-wall .hc-idle { position:absolute; inset:var(--hc-bz,10px); display:flex; flex-direction:column; align-items:center;
+      justify-content:center; gap:.12em; background:radial-gradient(120% 90% at 50% 40%, #17121f 0%, #07060a 70%, #000 100%);
+      font-size:var(--hc-fs,28px); overflow:hidden; }
+    #hexed-cinema-wall .hc-logo { font-family:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+      font-size:1.9em; font-weight:700; line-height:1; letter-spacing:.06em;
+      background:linear-gradient(100deg,#b98cff 0%,#e9dcff 38%,#ffffff 50%,#e9dcff 62%,#9a6cf0 100%); background-size:250% 100%;
+      -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+      filter:drop-shadow(0 0 .35em rgba(139,92,246,.5)); animation:hcSweep 5s ease-in-out infinite; }
+    #hexed-cinema-wall .hc-sub { font:900 .62em/1 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.42em; padding-left:.42em;
+      text-transform:uppercase; background:linear-gradient(90deg,#F07818,#E07AA5,#8B5CF6,#6AA8E8,#F07818); background-size:200% auto;
+      -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent;
+      animation:hcShimmer 4s linear infinite; }
+    @keyframes hcSweep { 0%,100% { background-position:100% 0 } 50% { background-position:0 0 } }
+    @keyframes hcShimmer { to { background-position:200% center } }
+    @media (prefers-reduced-motion: reduce) { #hexed-cinema-wall .hc-logo, #hexed-cinema-wall .hc-sub { animation:none } }
     #hexed-cinema-wall .hc-hint { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); padding:4px 9px; border-radius:6px;
       background:rgba(0,0,0,.7); color:#fff; font:600 11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; white-space:nowrap;
       opacity:0; transition:opacity .15s; pointer-events:none; }
@@ -11758,12 +11785,14 @@ function partCinema() {
       background:var(--hc-acc,#F07818); border:2px solid #000; cursor:nwse-resize; }
     #hexed-cinema-wall.hc-setup .hc-size { display:block; }
     #hexed-cinema-wall [hidden] { display:none !important; }
-    #hexed-cinema-wall.hc-normal { z-index:2100000000; }
+    #hexed-cinema-wall.hc-normal { z-index:2100000000; cursor:grab; }
+    #hexed-cinema-wall.hc-normal .hc-size { display:block; }
   `;
   const wall = (() => {
     const el = document.createElement('div');
     el.id = 'hexed-cinema-wall';
-    el.innerHTML = '<div class="hc-frame"></div><div class="hc-idle">Screen</div><div class="hc-hint"></div><div class="hc-size" title="Drag to resize"></div>';
+    el.innerHTML = '<div class="hc-frame"></div><div class="hc-idle"><div class="hc-logo">Hexed</div><div class="hc-sub">Cinema</div></div>' +
+      '<div class="hc-hint"></div><div class="hc-size" title="Drag to resize"></div>';
     const frame = el.querySelector('.hc-frame'), idle = el.querySelector('.hc-idle'), hint = el.querySelector('.hc-hint');
     const style = document.createElement('style'); style.id = 'hexed-cinema-wall-style'; style.textContent = WALL_CSS;
     const scene = () => document.getElementById('room-angle-scene');
@@ -11801,10 +11830,36 @@ function partCinema() {
       const skew = Math.round(Math.atan((end.y - ROOM.back.y) / Math.abs(end.x - ROOM.back.x)) * 1800 / Math.PI) / 10;
       return { x: cx - w / 2, y: cy - h / 2, w, skew: side === 'left' ? -skew : skew };
     };
-    const defaultMount = () => fittedMount('right');
+    // The TV's home spot (set by PrøxyLAB in his pad): right wall, or the same
+    // spot mirrored on the left wall.
+    const HOME = { x: 1082, y: 135, w: 474 };
+    const homeMount = (side) => side === 'left'
+      ? { x: ROOM.w - HOME.x - HOME.w, y: HOME.y, w: HOME.w, skew: -fittedMount('right').skew }
+      : { x: HOME.x, y: HOME.y, w: HOME.w, skew: fittedMount('right').skew };
+    const defaultMount = () => homeMount('right');
+    // This player's flat screen (in window pixels), kept on screen.
+    const flatBox = () => {
+      const hud = document.getElementById('top-hud');
+      const hb = hud ? hud.getBoundingClientRect().bottom : 70;
+      const d = { w: Math.round(Math.min(520, innerWidth * 0.38)), x: 0, y: 0 };
+      d.x = innerWidth - d.w - 24; d.y = Math.max(hb + 110, innerHeight * 0.26);
+      const f = Object.assign(d, prefs.flat || {});
+      f.w = Math.max(200, Math.min(f.w, innerWidth - 16));
+      const h = f.w * 9 / 16;
+      f.x = Math.max(8, Math.min(f.x, innerWidth - f.w - 8));
+      f.y = Math.max(8, Math.min(f.y, innerHeight - h - 8));
+      return f;
+    };
     // Drag to move, corner dot to resize (owner, while placing it).
     let drag = null;
+    let flatDrag = null, justDragged = false, clickTimer = 0;
     el.addEventListener('pointerdown', (e) => {
+      if (!setup && normalView && mount) {
+        e.preventDefault(); e.stopPropagation();
+        flatDrag = { sx: e.clientX, sy: e.clientY, f: { ...flatBox() }, resize: e.target.classList.contains('hc-size'), moved: false };
+        el.setPointerCapture(e.pointerId);
+        return;
+      }
       if (!setup || !mount) return;
       e.preventDefault(); e.stopPropagation();
       const k = scale(), rr = roomRect();
@@ -11812,22 +11867,42 @@ function partCinema() {
       el.setPointerCapture(e.pointerId);
     });
     el.addEventListener('pointermove', (e) => {
+      if (flatDrag) {
+        const dx = e.clientX - flatDrag.sx, dy = e.clientY - flatDrag.sy;
+        if (!flatDrag.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+        flatDrag.moved = true;
+        prefs.flat = flatDrag.resize ? { ...flatDrag.f, w: flatDrag.f.w + dx } : { ...flatDrag.f, x: flatDrag.f.x + dx, y: flatDrag.f.y + dy };
+        update();
+        return;
+      }
       if (!drag) return;
       const dx = (e.clientX - drag.sx) / drag.kx, dy = (e.clientY - drag.sy) / drag.ky;
       const m = drag.resize ? { ...drag.m, w: Math.min(1800, Math.max(80, drag.m.w + dx * 2)), x: drag.m.x - dx, y: drag.m.y - dx * 9 / 16 } : { ...drag.m, x: drag.m.x + dx, y: drag.m.y + dy };
       writeMount(m);
     });
-    el.addEventListener('pointerup', () => { if (drag) { drag = null; writeMount(mount, true); } });
+    el.addEventListener('pointerup', () => {
+      if (flatDrag) { justDragged = flatDrag.moved; flatDrag = null; if (justDragged) { prefs.flat = flatBox(); savePrefs(); } return; }
+      if (drag) { drag = null; writeMount(mount, true); }
+    });
     // Click: watch it normally on your own screen.
     el.addEventListener('click', (e) => {
       if (setup) return;
       e.stopPropagation();
+      if (justDragged) { justDragged = false; return; }   // that was a move, not a click
+      if (room && room.mine) {
+        // The pad owner: a click plays/pauses for everyone (after a moment, so
+        // a double-click opens the remote instead).
+        clearTimeout(clickTimer);
+        clickTimer = setTimeout(() => { if (current) write({ ...current, playing: !current.playing, pos: expected(current) }); }, 260);
+        return;
+      }
       normalView = !normalView;
       update(); ui.refresh();
     });
+    el.addEventListener('dblclick', (e) => { if (setup) return; e.stopPropagation(); clearTimeout(clickTimer); ui.show(); });
     ['pointerdown', 'mousedown', 'touchstart'].forEach((t) => el.addEventListener(t, (e) => { if (!setup) e.stopPropagation(); }));
     function update() {
-      const show = Boolean(mount && room && ((current && mode() === 'wall') || (setup && room.mine)));
+      const show = Boolean(mount && room && (mode() === 'wall' || (setup && room.mine)));
       if (!show) { if (el.isConnected) el.remove(); return; }
       if (!style.isConnected) (document.head || document.documentElement).appendChild(style);
       const host = layer();
@@ -11836,16 +11911,16 @@ function partCinema() {
       el.style.setProperty('--hc-acc', theme().acc);
       const flat = normalView && !setup;
       if (flat) {
-        // Flat and centred on this player's screen, in front of everything in
-        // the room. Same screen (the video doesn't reload), so it's instant.
+        // Flat, facing this player, where they put it (small and clear of the
+        // game's buttons by default). Same screen, so the video doesn't reload.
         const s = scene(), k = scale();
         const r = s ? s.getBoundingClientRect() : { left: 0, top: 0 };
-        const w = Math.min(innerWidth * 0.72, innerHeight * 0.72 * 16 / 9);
-        const bzScreen = Math.max(3, Math.round(w * 0.016));
-        const h = (w - 2 * bzScreen) * 9 / 16 + 2 * bzScreen;      // 16:9 picture inside the bezel
-        el.style.left = ((innerWidth - w) / 2 - r.left) / k.x + 'px';
-        el.style.top = ((innerHeight - h) / 2 - r.top) / k.y + 'px';
-        el.style.width = w / k.x + 'px'; el.style.height = h / k.y + 'px';
+        const f = flatBox();
+        const bzScreen = bezelOf(f.w);
+        const h = (f.w - 2 * bzScreen) * 9 / 16 + 2 * bzScreen;  // 16:9 picture inside the bezel
+        el.style.left = (f.x - r.left) / k.x + 'px';
+        el.style.top = (f.y - r.top) / k.y + 'px';
+        el.style.width = f.w / k.x + 'px'; el.style.height = h / k.y + 'px';
         el.style.transform = 'none';
       } else {
         const rr = roomRect(), wPx = mount.w * rr.s;
@@ -11854,17 +11929,20 @@ function partCinema() {
         el.style.transform = `skewY(${mount.skew}deg)`;
       }
       // Bezel and corners in proportion to the screen, on the wall and flat.
-      const bz = flat ? Math.max(3, Math.round(Math.min(innerWidth * 0.72, innerHeight * 0.72 * 16 / 9) * 0.016) / scale().x)
+      const bz = flat ? bezelOf(flatBox().w) / scale().x
         : bezelOf(mount.w * roomRect().s);
       el.style.setProperty('--hc-bz', bz + 'px');
       el.style.setProperty('--hc-r', Math.max(2, Math.round(bz * 0.45)) + 'px');
+      el.style.setProperty('--hc-fs', Math.max(9, Math.round((flat ? flatBox().w / scale().x : mount.w * roomRect().s) * 0.085)) + 'px');
       el.classList.toggle('hc-on', Boolean(current && current.playing));
       el.classList.toggle('hc-normal', flat);
       el.classList.toggle('hc-setup', setup);
       idle.hidden = Boolean(current);
-      hint.textContent = setup ? 'Drag to move · corner dot to resize' : flat ? 'Click to put it back on the wall' : 'Click to watch normally';
+      hint.textContent = setup ? 'Drag to move · corner dot to resize'
+        : room && room.mine ? (flat ? 'Drag to move · dot to resize · ' : '') + 'Click: play/pause · Double-click: remote'
+        : (flat ? 'Drag to move · dot to resize · Click: back on the wall' : 'Click: watch normally · Double-click: sound & subtitles');
     }
-    return { update, screen: () => (el.isConnected ? frame : null), defaultMount, fittedMount, isUp: () => el.isConnected };
+    return { update, screen: () => (el.isConnected ? frame : null), defaultMount, fittedMount: homeMount, isUp: () => el.isConnected };
   })();
 
   // ---- The in-game panel (themed like Hexed's other panels) ------------------------------------------
@@ -11880,7 +11958,7 @@ function partCinema() {
     .win.glass, .pill.glass { -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%); }
     [hidden] { display: none !important; }
     header { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 14px; cursor: move; user-select: none; touch-action: none;
-      background: var(--acc); color: #fff; border-bottom: 1px solid var(--line); }
+      background: #1b1b1b; color: #fff; border-bottom: 1px solid var(--line); }
     .title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       text-shadow: 0 1px 2px rgba(0,0,0,.35); }
     button { font: 700 12px/1 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--btntext); cursor: pointer;
@@ -11889,7 +11967,7 @@ function partCinema() {
     button:disabled { opacity: .45; cursor: default; }
     button.acc { background: var(--acc); color: #fff; }
     button.on { background: var(--acc); color: #fff; }
-    header button { width: 28px; height: 28px; padding: 0; font-size: 14px; background: rgba(0,0,0,.22); color: #fff; border-color: rgba(0,0,0,.55); }
+    header button { width: 28px; height: 28px; padding: 0; font-size: 14px; background: #3a3a3a; color: #fff; border-color: #000; }
     header button.wallbtn { width: auto; padding: 0 9px; font-size: 12px; }
     header button.x { background: #D9363E; border-color: #000; font-size: 17px; }
     .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
@@ -11897,7 +11975,8 @@ function partCinema() {
       padding: 18px; color: #9a9a9a; font-size: 13px; line-height: 1.45; }
     .unmute { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; }
     .ctl { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
-    .label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin-top: 2px; }
+    .label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin-top: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .row { display: flex; align-items: center; gap: 6px; }
     input[type=text] { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--inner);
       color: var(--text); font: 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; outline: none; }
@@ -11932,9 +12011,9 @@ function partCinema() {
     const root = host.attachShadow({ mode: 'open' });
     root.innerHTML = `<style>${CSS}</style>
       <div class="pill" hidden><span class="dot"></span><span class="pill-text">Watch together</span></div>
-      <div class="win" hidden role="dialog" aria-label="Watch together">
+      <div class="win" hidden role="dialog" aria-label="TV Remote">
         <header>
-          <span class="title">Watch together</span>
+          <span class="title">TV Remote</span>
           <button class="wallbtn" hidden>Back to wall</button>
           <button class="minbtn" title="Minimise" aria-label="Minimise">–</button>
           <button class="x" title="Close" aria-label="Close">×</button>
@@ -11948,7 +12027,7 @@ function partCinema() {
           <button class="ytbtn" title="Turn on YouTube's own controls for you: pick 1080p, 720p and more from its ⚙ gear (and captions)">⚙ Quality</button>
         </div>
         <div class="ctl" hidden>
-          <div class="label">Now playing</div>
+          <div class="label nowlbl">Now playing</div>
           <div class="row"><input type="text" class="link" placeholder="Search YouTube or paste a link" spellcheck="false"><button class="go acc">Go</button></div>
           <div class="results"></div>
           <div class="row">
@@ -11960,7 +12039,7 @@ function partCinema() {
           <div class="label">Screen</div>
           <div class="row wall-off"><button class="mountbtn">📌 Put on wall</button><span class="note">Mount it in your pad, like a theater.</span></div>
           <div class="wall-on">
-            <div class="row"><button class="placebtn">Move / resize</button><button class="unmountbtn">Remove from wall</button></div>
+            <div class="row"><button class="placebtn">Move / resize</button><button class="unmountbtn">Turn TV off</button></div>
           </div>
           <div class="wall-edit">
             <div class="row"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span></div>
@@ -11977,17 +12056,19 @@ function partCinema() {
     const skew = $('.skew'), deg = $('.deg');
     let open = false, closedFor = '', seeking = false, flashTimer = 0;
 
+    // Always charcoal, whatever theme the player uses; their accent colour
+    // only on the main buttons and sliders.
     const paint = () => {
       const t = theme();
-      [win, pill].forEach((n) => { n.style.setProperty('--acc', t.acc); n.classList.toggle('glass', t.bg === 'glass'); n.classList.toggle('light', t.bg === 'light'); });
+      [win, pill].forEach((n) => { n.style.setProperty('--acc', t.acc); n.classList.remove('glass', 'light'); });
     };
+    // Pops up in the middle of the screen; drag the header to move it.
     const placeWin = () => {
-      const saved = store.get('hexed_cinema_pos');
-      const w = Math.min(saved && saved.w || 480, innerWidth - 16);
+      const w = Math.min(480, innerWidth - 16);
       win.style.width = w + 'px';
-      const x = saved ? Math.min(Math.max(8, saved.x), innerWidth - w - 8) : Math.max(8, innerWidth - w - 24);
-      const y = saved ? Math.min(Math.max(8, saved.y), innerHeight - 60) : 90;
-      win.style.left = x + 'px'; win.style.top = y + 'px';
+      win.style.left = Math.round((innerWidth - w) / 2) + 'px';
+      win.style.top = '0px';
+      requestAnimationFrame(() => { win.style.top = Math.max(8, Math.round((innerHeight - win.offsetHeight) / 2)) + 'px'; });
     };
     const placePill = () => {
       const hud = document.getElementById('top-hud');
@@ -12030,9 +12111,13 @@ function partCinema() {
     // stops the video: it keeps playing (on the wall, and for everyone else).
     const toggleFromCredits = (e) => {
       const card = e.target.closest && e.target.closest('.credits-card');
-      if (!card) return;
-      if (open) { hide(); return; }
-      if (room && (room.mine || current)) show();
+      if (!card || !room) return;
+      if (room.mine) {
+        // The pad owner: Credits is the TV's power button.
+        if (mount) powerOff(); else powerOn();
+        return;
+      }
+      if (open) hide(); else if (mount || current) show();
     };
     document.addEventListener('click', toggleFromCredits, true);
     const creditsStyle = document.createElement('style');
@@ -12095,13 +12180,19 @@ function partCinema() {
     $('.mountbtn').onclick = () => { setup = true; popped = false; writeMount(mount || wall.defaultMount(), true); refresh(); };
     $('.placebtn').onclick = () => { setup = true; popped = false; normalView = false; reconcile(); wall.update(); refresh(); };
     $('.donebtn').onclick = () => { setup = false; if (mount) writeMount(mount, true); wall.update(); refresh(); };
-    $('.unmountbtn').onclick = removeMount;
+    $('.unmountbtn').onclick = powerOff;
     skew.addEventListener('input', () => { if (mount) writeMount({ ...mount, skew: +skew.value }); });
     root.querySelectorAll('.preset').forEach((b) => {
       b.onclick = () => {
         if (!mount) return;
         const side = b.dataset.side;
-        writeMount(side === 'flat' ? { ...mount, skew: 0 } : wall.fittedMount(side), true);
+        if (side === 'flat') { writeMount({ ...mount, skew: 0 }, true); return; }
+        // Same size and height, mirrored onto the other wall if it isn't there yet.
+        const onLeft = mount.skew < 0 || (mount.skew === 0 && mount.x + mount.w / 2 < 960);
+        const angle = Math.abs(mount.skew) || Math.abs(wall.fittedMount('right').skew);
+        const want = side === 'left';
+        const x = onLeft === want ? mount.x : 1920 - mount.x - mount.w;
+        writeMount({ ...mount, x, skew: want ? -angle : angle }, true);
       };
     });
 
@@ -12138,7 +12229,8 @@ function partCinema() {
       $('.ccbtn').classList.toggle('on', prefs.cc);
       $('.ccbtn').textContent = prefs.cc ? 'CC on' : 'CC';
       $('.ytbtn').hidden = onWall;
-      titleEl.textContent = st ? (player.title || 'Watch together') : 'Watch together';
+      titleEl.textContent = 'TV Remote';
+      $('.nowlbl').textContent = st && player.title ? 'Now playing · ' + player.title : 'Now playing';
       empty.textContent = player.error
         ? (player.error === 101 || player.error === 150 ? 'This video can’t be played outside YouTube. Try another link.' : 'This video can’t be played. Try another link.')
         : st ? '' : (r.mine ? 'Paste a YouTube link below to watch with everyone in your pad.' : 'Nothing is playing in this pad.');
@@ -12162,8 +12254,8 @@ function partCinema() {
 
     const mount_ = () => { if (!host.isConnected) (document.body || document.documentElement).appendChild(host); };
     mount_();
-    addEventListener('resize', () => { if (open) placeWin(); placePill(); wall.update(); });
-    return { refresh, flash, show, mount: mount_, needsUnmute: false, isOpen: () => open, screen: () => screen };
+    addEventListener('resize', () => { placePill(); wall.update(); });
+    return { refresh, flash, show, close: () => { if (open) hide(); }, mount: mount_, needsUnmute: false, isOpen: () => open, screen: () => screen };
   })();
 
   // ---- Start -------------------------------------------------------------------------------
