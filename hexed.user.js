@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.97
+// @version      6.2.98
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11609,14 +11609,15 @@ function partLookTags() {
     // soft highlights
     '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 16.8 L43 18.7" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
-    '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="45" y1="116" x2="51" y2="112"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
-    '<path d="M42.6 97.4 Q47.6 103.6 51 112.1 L80 158.1 L74 161.9 L45 115.9 Q42 108.4 36.8 100.8 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
-    '<path d="M42.6 97.4 Q40 99 36.8 100.8" stroke="#0a0a09" stroke-width="1.6" fill="none" opacity=".55"/>' +
-    '<path d="M41.8 99 Q46.4 104.6 50 113.4 L78.6 158.8 M37.9 101.4 Q42.4 108.6 46.1 115.6 L74.9 161" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
-    '<path d="M47.5 114.6 L76.6 160.3" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
+    '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="45" y1="119" x2="51" y2="115"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
+    '<path d="M36 106.6 Q46.4 107.6 51 115.1 L80 158.1 L74 161.9 L45 118.9 Q41.6 113.4 33.6 112.6 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M36 106.6 Q34.4 109.6 33.6 112.6" stroke="#0a0a09" stroke-width="1.6" fill="none" opacity=".55"/>' +
+    '<path d="M36.4 107.8 Q45.6 108.8 50 116.4 L78.6 158.8 M34.2 111.4 Q41 112.4 46.1 118.6 L74.9 161" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
+    '<path d="M48 117 L76.6 160.3" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
     '<g transform="rotate(58 62.5 137)"><rect x="57.5" y="133.6" width="10" height="6.8" rx=".9" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
     '<rect x="59.2" y="135.2" width="6.6" height="3.6" rx=".5" fill="none" stroke="#5f646b" stroke-width=".6"/></g></svg>';
-  // Seen from behind? Worked out from which frame of the game's 6 x 3
+  // Which frame of the game's 6 x 3 picture grid is showing (9-17 face away;
+  // 7, 8, 16 and 17 are sitting). Seen from behind? Worked out from which frame of the game's 6 x 3
   // picture grid is showing (frames 9-17 face away).
   const facingAway = (visual) => {
     // The game draws walking avatars from --walk-* values when it can.
@@ -11625,11 +11626,11 @@ function partLookTags() {
     const size = pixi ? visual.style.getPropertyValue('--walk-sheet') : sp && sp.style.backgroundSize;
     const pos = pixi ? visual.style.getPropertyValue('--walk-frame') : sp && sp.style.backgroundPosition;
     const sz = String(size).match(/-?[\d.]+/g), ps = String(pos).match(/-?[\d.]+/g);
-    if (!sz || !ps || sz.length < 2 || ps.length < 2) return false;
+    if (!sz || !ps || sz.length < 2 || ps.length < 2) return -1;
     const sw = +sz[0], sh = +sz[1], bx = +ps[0], by = +ps[1];
-    if (!(sw > 0 && sh > 0)) return false;
+    if (!(sw > 0 && sh > 0)) return -1;
     const row = Math.round(-by / (sh / 3)), col = Math.floor((visual.offsetWidth / 2 - bx) / (sw / 6));
-    return row * 6 + col >= 9;
+    return row * 6 + col;
   };
   const arm = (visual, on) => {
     if (!visual) return;
@@ -11670,8 +11671,9 @@ function partLookTags() {
   // the zombie's face marks hide.
   setInterval(() => {
     document.querySelectorAll('.hx-armed, :is(#player.hx-look-zombie, #player.hx-tat) #player-visual, .mp-remote:is(.hx-look-zombie, .hx-tat) [data-mp-part="player-visual"]').forEach((v) => {
-      const away = facingAway(v);
+      const f = facingAway(v), away = f >= 9, sit = f === 7 || f === 8 || f === 16 || f === 17;
       if (v.classList.contains('hx-back') !== away) v.classList.toggle('hx-back', away);
+      if (v.classList.contains('hx-sit') !== sit) v.classList.toggle('hx-sit', sit);
     });
   }, 150);
 }
@@ -11709,6 +11711,7 @@ function partLooks() {
       transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
     .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
     .hx-armed.hx-back > .hx-strap { z-index: 39; }
+    .hx-armed.hx-sit > .hx-strap { transform: translateY(5%); }
     .hx-armed.hx-back > .hx-gun { z-index: 40; left: 50%; top: 56%; }
     .hx-armed > .hx-gun svg, .hx-armed > .hx-strap svg { display: block; width: 100%; height: 100%; }
     /* The picker. */
