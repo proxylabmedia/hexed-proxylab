@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.75
+// @version      6.2.76
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12532,9 +12532,20 @@ function partCinema() {
     else { current = validState(raw && raw.play); mount = validMount(raw && raw.mount); }
     wall.update(); ui.refresh();
   };
+  // Rule: the TV needs a TV Remote in the pad. If the owner's pad has
+  // furniture but no remote for a few seconds (it was put away), the TV goes.
+  let remoteMiss = 0, remoteRoom = null;
+  const remoteGuard = () => {
+    if (!room || !room.mine || !mount) { remoteMiss = 0; return; }
+    if (remoteRoom !== room.key) { remoteRoom = room.key; remoteMiss = 0; }
+    const layerEl = document.getElementById('furniture-layer');
+    if (!layerEl || !layerEl.querySelector('.furniture')) { remoteMiss = 0; return; }   // still loading
+    if (layerEl.querySelector('.furniture.everyday-tv-remote')) { remoteMiss = 0; return; }
+    if (++remoteMiss >= 3) { remoteMiss = 0; log('no TV Remote in the pad: TV off'); powerOff(); }
+  };
   checkRoom();
   setInterval(checkRoom, 1500);
-  setInterval(() => { reconcile(); ownerAdvance(); ui.refresh(); wall.update(); }, 1000);
+  setInterval(() => { reconcile(); ownerAdvance(); remoteGuard(); ui.refresh(); wall.update(); }, 1000);
   log('ready');
 }
 
