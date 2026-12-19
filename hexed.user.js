@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.77
+// @version      6.2.78
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11833,9 +11833,12 @@ function partCinema() {
     req('DELETE', playPath()).catch((e) => ui.flash('Couldn’t stop it: ' + e.message));
   };
   let mountTimer = 0;
-  const writeMount = (m, now) => {
-    if (!room || !room.mine) return;
-    const next = { x: Math.round(m.x), y: Math.round(m.y), w: Math.round(m.w), skew: Math.round(m.skew * 10) / 10, owner: room.owner };
+  // The screen's spot stays saved when the TV is off: its owner field is then
+  // "~" + the owner, which no game treats as a TV that's on.
+  const writeMount = (m, now, opts = {}) => {
+    if (!room || (!room.mine && !opts.anyone)) return;
+    const who = opts.off ? ('~' + room.owner).slice(0, 40) : room.owner;
+    const next = { x: Math.round(m.x), y: Math.round(m.y), w: Math.round(m.w), skew: Math.round(m.skew * 10) / 10, owner: who };
     setRaw({ ...(raw || {}), mount: next });
     clearTimeout(mountTimer);
     mountTimer = setTimeout(() => req('PUT', mountPath(), next).catch((e) => ui.flash('Couldn’t save the screen: ' + e.message)), now ? 0 : 350);
@@ -11844,10 +11847,17 @@ function partCinema() {
   // the wall (showing "Hexed Cinema") for everyone in the pad and opens the
   // remote; off stops the video and takes the TV down for everyone.
   const hasRemote = () => Boolean(document.querySelector('#furniture-layer .furniture.everyday-tv-remote'));
+  // The owner's saved spot for the screen (kept while the TV is off).
+  const savedSpot = () => {
+    const m = raw && raw.mount;
+    return m && typeof m === 'object' && ['x', 'y', 'w', 'skew'].every((k) => typeof m[k] === 'number' && isFinite(m[k])) ? m : null;
+  };
+  // Anyone in the pad can turn the TV on with a TV Remote: it goes up where the
+  // owner last had it (or the default spot).
   const powerOn = () => {
-    if (!room || !room.mine) return;
+    if (!room) return;
     normalView = false; setup = false;
-    writeMount(wall.defaultMount(), true);
+    writeMount(savedSpot() || wall.defaultMount(), true, { anyone: true });
     ui.show();
   };
   const powerOff = () => {
@@ -11881,7 +11891,7 @@ function partCinema() {
     if (q.length >= 25) return 'The queue is full.';
     // The owner, with nothing on: straight onto the TV (paused until Start).
     if (room.mine && !current) {
-      if (!mount) writeMount(wall.defaultMount(), true);
+      if (!mount) writeMount(savedSpot() || wall.defaultMount(), true);
       normalView = false;
       write({ v, playing: false, pos: 0 });
       return '';
@@ -11903,7 +11913,7 @@ function partCinema() {
   const playItem = (it, playing) => {
     if (!room || !room.mine || !it) return;
     unqueue(it.id);
-    if (!mount) writeMount(wall.defaultMount(), true);
+    if (!mount) writeMount(savedSpot() || wall.defaultMount(), true);
     write({ v: it.v, playing, pos: 0 });
   };
   const playNext = (playing) => playItem(queueList()[0], playing);
@@ -11924,7 +11934,10 @@ function partCinema() {
   };
   const removeMount = () => {
     if (!room || !room.mine) return;
-    const next = { ...(raw || {}) }; delete next.mount; setup = false; setRaw(next);
+    setup = false;
+    const spot = savedSpot();
+    if (spot) { writeMount(spot, true, { off: true }); return; }    // off, but keep where it goes
+    const next = { ...(raw || {}) }; delete next.mount; setRaw(next);
     req('DELETE', mountPath()).catch((e) => ui.flash('Couldn’t remove it: ' + e.message));
   };
 
@@ -12374,9 +12387,7 @@ function partCinema() {
       e.preventDefault(); e.stopPropagation();          // pick up the remote, don't walk there
       if (e.type !== 'pointerdown') return;
       if (open) { hide(); return; }
-      if (room.mine) { if (!mount) powerOn(); else show(); return; }
-      if (mount || current) show();
-      else flash('The TV is off.');
+      if (!mount) powerOn(); else show();
     };
     ['pointerdown', 'mousedown', 'click'].forEach((t) => document.addEventListener(t, onRemote, true));
 
