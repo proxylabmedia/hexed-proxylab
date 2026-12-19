@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.85
+// @version      6.2.86
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11603,19 +11603,18 @@ function partLooks() {
   let mine = LOOKS[localStorage.getItem(KEY)] ? localStorage.getItem(KEY) : '';
   const VIS = (look) => `:is(#player.hx-look-${look} #player-visual, .mp-remote.hx-look-${look} [data-mp-part="player-visual"])`;
   const EYES = (look) => `:is(#player.hx-look-${look} #player-eyes, .mp-remote.hx-look-${look} [data-mp-part="player-eyes"])`;
+  const PARTS = (look, parts) => ':is(' + parts.map((x) => `#player.hx-look-${look} #player-${x}, .mp-remote.hx-look-${look} [data-mp-part="player-${x}"]`).join(', ') + ')';
   const css = document.createElement('style');
   css.id = 'hexed-looks-style';
   css.textContent = `
-    /* Zombie: grey-green rotting skin (clothes keep their colours), cracks and
-       a stitched scar on the face, glowing dead eyes, a slow lurch. */
-    ${VIS('zombie')} { transform-origin: 50% 100%; animation: hxLurch 2.8s ease-in-out infinite; }
-    :is(#player.hx-look-zombie #player-sprite, .mp-remote.hx-look-zombie [data-mp-part="player-sprite"]) {
-      filter: sepia(.55) hue-rotate(48deg) saturate(1.05) brightness(.8) contrast(1.08); }
-    ${EYES('zombie')} { filter: grayscale(1) brightness(2.4) drop-shadow(0 0 2px #d8ff6a); }
+    /* Zombie: grey-green rotting skin, dead grey hair, pale dead eyes, dirty
+       torn clothes, cracks and a stitched scar on the face, a slow lurch. */
+    ${VIS('zombie')} { transform-origin: 50% 100%; }
+    /* Skin, hair, eyes and clothes use zombie copies of their pictures (made
+       once by Hexed), so walking and sitting cost nothing extra. */
+    ${PARTS('zombie', ['sprite', 'hair', 'facialHair', 'expression', 'eyes', 'top', 'bottom', 'outfit', 'shoes'])}[data-hx-z] { background-image: var(--hx-zimg) !important; }
     ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
       background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g></svg>") center / 100% 100% no-repeat; }
-    @keyframes hxLurch { 0%, 100% { rotate: -7deg; translate: -2px 0; } 45% { rotate: 3deg; translate: 2px -1px; } 60% { rotate: 2deg; translate: 2px 0; } }
-    @media (prefers-reduced-motion: reduce) { ${VIS('zombie')} { animation: none; } }
     /* The picker. */
     #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
       background: #242424; border: 1px solid #000; box-shadow: 0 0 0 1px #3a3a3a inset, 0 12px 30px rgba(0,0,0,.5);
@@ -11626,6 +11625,110 @@ function partLooks() {
     #hexed-look-menu button.emo { font-size: 17px; padding: 4px 10px; }
   `;
   (document.head || document.documentElement).appendChild(css);
+
+  // ---- Zombie pictures: each avatar picture recoloured once, then reused ----
+  const ZPART = { sprite: 'skin', hair: 'hair', facialHair: 'hair', expression: 'hair', eyes: 'eyes', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'shoe' };
+  const zCache = new Map();            // original url + kind -> Promise<blob url | ''>
+  const hash2 = (x, y, sd) => { let h = (x * 374761393 + y * 668265263 + sd * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+  const noise = (x, y, sd) => {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = hash2(xi, yi, sd), b = hash2(xi + 1, yi, sd), c = hash2(xi, yi + 1, sd), d = hash2(xi + 1, yi + 1, sd);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  };
+  const isSkin = (r, g, b) => r > 70 && r - g >= 14 && r - g <= 100 && g - b >= 10 && g - b <= 95;
+  const zombieSkin = (L) => [0.6 * L + 20, 0.72 * L + 30, 0.45 * L + 10];
+  const zombify = (url, kind) => {
+    const key = kind + '|' + url;
+    if (zCache.has(key)) return zCache.get(key);
+    const job = new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h || w * h > 16e6) { resolve(''); return; }
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(img, 0, 0);
+          const im = g.getImageData(0, 0, w, h), px = im.data;
+          const cell = Math.max(6, w / 160);           // grime / tear size, relative to the picture
+          for (let y = 0, i = 0; y < h; y++) {
+            for (let x = 0; x < w; x++, i += 4) {
+              if (px[i + 3] === 0) continue;
+              const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
+              let o;
+              if (kind === 'skin') o = zombieSkin(L);
+              else if (kind === 'hair') { const v = L * 0.72 + 18; o = [v + 3, v, v - 2]; }
+              else if (kind === 'eyes') { const v = Math.min(255, L * 1.45 + 30); o = [v * 0.96, v, v * 0.82]; }
+              else if (kind === 'cloth' && isSkin(r, gg, b)) o = zombieSkin(L);
+              else {
+                // Dirty: a little duller and browner, with grime blotches.
+                o = [0.86 * r + 0.08 * gg + 0.02 * b + 3, 0.06 * r + 0.84 * gg + 0.02 * b + 2, 0.04 * r + 0.06 * gg + 0.74 * b];
+                const n = noise(x / (cell * 2.2), y / (cell * 2.2), 3) * 0.65 + noise(x / cell, y / cell, 5) * 0.35;
+                const t = Math.max(0, Math.min(1, (n - 0.52) * 2.6)) * 0.62;
+                if (t > 0) { o[0] += (62 - o[0]) * t; o[1] += (48 - o[1]) * t; o[2] += (28 - o[2]) * t; }
+                // Torn holes in cloth (not shoes): the zombie skin shows through.
+                if (kind === 'cloth') {
+                  const tear = noise(x / (cell * 1.3), y / (cell * 1.3), 11) * 0.7 + noise(x / (cell * 0.45), y / (cell * 0.45), 13) * 0.3;
+                  if (tear > 0.74) { px[i + 3] = 0; continue; }
+                }
+              }
+              px[i] = o[0] < 0 ? 0 : o[0] > 255 ? 255 : o[0];
+              px[i + 1] = o[1] < 0 ? 0 : o[1] > 255 ? 255 : o[1];
+              px[i + 2] = o[2] < 0 ? 0 : o[2] > 255 ? 255 : o[2];
+            }
+          }
+          g.putImageData(im, 0, 0);
+          c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
+        } catch (e) { console.warn('[Hexed] Looks: picture', e.message); resolve(''); }
+      };
+      img.onerror = () => resolve('');
+      img.src = url;
+    });
+    zCache.set(key, job);
+    return job;
+  };
+  const urlOf = (bg) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(bg || ''); return m ? m[1] : ''; };
+  const dressZombies = () => {
+    document.querySelectorAll('#player.hx-look-zombie, #furniture-layer .mp-remote.hx-look-zombie').forEach((av) => {
+      const layers = av.id === 'player'
+        ? [...document.querySelectorAll('#player-visual > [id^="player-"]')].map((l) => [l, l.id.slice(7)])
+        : [...av.querySelectorAll('[data-mp-part="player-visual"] > [data-mp-part^="player-"]')].map((l) => [l, l.dataset.mpPart.slice(7)]);
+      layers.forEach(([l, part]) => {
+        const kind = ZPART[part];
+        if (!kind) return;
+        const src = urlOf(l.style.backgroundImage);
+        if (!src) { if (l.hasAttribute('data-hx-z')) l.removeAttribute('data-hx-z'); return; }
+        if (l.dataset.hxSrc === src) return;
+        l.dataset.hxSrc = src;
+        l.removeAttribute('data-hx-z');
+        zombify(new URL(src, location.href).href, kind).then((out) => {
+          if (!out || l.dataset.hxSrc !== src) return;
+          l.style.setProperty('--hx-zimg', `url("${out}")`);
+          l.setAttribute('data-hx-z', '');
+        });
+      });
+    });
+  };
+  setInterval(dressZombies, 600);
+  // The lurch: a few set poses a second, not a smooth animation, so a zombie
+  // costs no more to draw than anyone else (even while walking).
+  const LURCH = [[-7, -2, 0], [-4, -1, -0.4], [-0.5, 0.5, -0.8], [2.5, 1.6, -1], [3, 2, -0.6], [2, 2, 0], [-2.5, 0, 0]];
+  const lurching = new Set();
+  let lurchStep = 0;
+  const lurch = () => {
+    if (document.hidden) return;
+    lurchStep = (lurchStep + 1) % LURCH.length;
+    const now = new Set(document.querySelectorAll('#player.hx-look-zombie #player-visual, #furniture-layer .mp-remote.hx-look-zombie [data-mp-part="player-visual"]'));
+    lurching.forEach((v) => { if (!now.has(v)) { v.style.removeProperty('rotate'); v.style.removeProperty('translate'); lurching.delete(v); } });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    now.forEach((v, i) => {
+      const [r, x, y] = LURCH[(lurchStep + i) % LURCH.length];
+      v.style.rotate = r + 'deg'; v.style.translate = x + 'px ' + y + 'px';
+      lurching.add(v);
+    });
+  };
+  setInterval(lurch, 400);
 
   const req = (method, path, body) => new Promise((resolve, reject) => {
     const url = base + path, data = body === undefined ? undefined : JSON.stringify(body);
