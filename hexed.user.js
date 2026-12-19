@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.49
+// @version      6.2.50
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -10,6 +10,7 @@
 // @grant        GM_xmlhttpRequest
 // @connect      script.google.com
 // @connect      script.googleusercontent.com
+// @connect      raw.githubusercontent.com
 // @run-at       document-end
 // @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
 // @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
@@ -11387,7 +11388,7 @@ function partAccess() {
   const check = (name) => fetchMe().then((me) => {
     log('checking in as', me.name || name);
     if (revokedNow && !answered) setTimeout(() => { if (revokedNow && !answered) revealRevoked(); }, 12000);
-    return call({ action: 'check', user: me.name || name, id: me.id });
+    return call({ action: 'check', user: me.name || name, id: me.id, v: RUNNING_VERSION });
   }).then((r) => {
     log('answer', JSON.stringify(r));
     const status = r && r.status;
@@ -11420,6 +11421,64 @@ function partAccess() {
   });
 
 }
+
+// ---- Staying up to date ------------------------------------------------------
+// On every game load Hexed asks GitHub for the newest version. If this copy is
+// older (the manager didn't update it, or the tab predates the update), a small
+// notice offers a one-click update. A second installed copy is pointed out too.
+const INSTALL_URL = 'https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js';
+const RUNNING_VERSION = (() => { try { return GM_info.script.version || ''; } catch (_) { return ''; } })();
+function partUpdateCheck() {
+  const newer = (a, b) => {
+    const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) {
+      const d = (x[i] || 0) - (y[i] || 0);
+      if (d) return d > 0;
+    }
+    return false;
+  };
+  const notice = (key, text, button) => {
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (_) {}
+    const show = () => {
+      if (!document.body) return setTimeout(show, 500);
+      const box = document.createElement('div');
+      box.setAttribute('role', 'status');
+      box.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:2147483645;display:flex;' +
+        'align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:10px 12px 10px 16px;background:#242424;color:#fff;' +
+        'border:1px solid #000;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.45);' +
+        'font:600 13px/1.35 system-ui,-apple-system,"Segoe UI",Arial,sans-serif';
+      const t = document.createElement('span'); t.textContent = text;
+      box.append(t);
+      if (button) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = button.label;
+        b.style.cssText = 'flex:none;padding:6px 12px;border:1px solid #000;border-radius:7px;background:#F07818;color:#fff;font:700 12px Arial,sans-serif;cursor:pointer';
+        b.onclick = button.onClick;
+        box.append(b);
+      }
+      const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Close');
+      x.style.cssText = 'flex:none;width:24px;height:24px;padding:0;border:1px solid #000;border-radius:6px;background:#D9363E;color:#fff;font:16px/1 Arial,sans-serif;cursor:pointer';
+      x.onclick = () => box.remove();
+      box.append(x);
+      document.body.appendChild(box);
+    };
+    show();
+  };
+  if (extraCopy) {
+    notice('hexed_notice_two_copies', 'Two copies of Hexed are installed. Open Violentmonkey/Tampermonkey and remove the older one.');
+  }
+  if (!RUNNING_VERSION || typeof GM_xmlhttpRequest !== 'function') return;
+  GM_xmlhttpRequest({
+    method: 'GET', url: INSTALL_URL + '?check=' + Date.now(), timeout: 20000, anonymous: true,
+    onload: (r) => {
+      const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
+      if (!m || !newer(m[1], RUNNING_VERSION)) return;
+      notice('hexed_notice_update_' + m[1], `Hexed ${m[1]} is out (you have ${RUNNING_VERSION}).`, {
+        label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank')
+      });
+    }
+  });
+}
+runHere('Update check', partUpdateCheck);
 
 if (ACCESS_URL) runHere('Access', partAccess); else startHexed();
 })();
