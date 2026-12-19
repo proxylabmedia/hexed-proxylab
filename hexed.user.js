@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.54
+// @version      6.2.56
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11586,6 +11586,7 @@ function partCinema() {
   let es = null, pollTimer = 0, streamErrors = 0;
   let popped = false;        // this player took the wall screen off to watch normally
   let setup = false;         // the owner is placing the screen on the wall
+  let normalView = false;    // this player is viewing the wall screen flat, centred (their choice only)
   const mode = () => (mount && !popped ? 'wall' : 'float');
 
   const expected = (st) => st.playing ? st.pos + Math.max(0, serverNow() - st.at) / 1000 : st.pos;
@@ -11605,7 +11606,7 @@ function partCinema() {
     raw = data && typeof data === 'object' ? data : null;
     current = validState(raw && raw.play);
     mount = validMount(raw && raw.mount);
-    if (!mount) popped = false;
+    if (!mount) { popped = false; normalView = false; }
     reconcile(); ui.refresh(); wall.update();
   };
   const applyEvent = (path, data, merge) => {
@@ -11622,7 +11623,7 @@ function partCinema() {
   const unsubscribe = () => { if (es) { es.close(); es = null; } clearInterval(pollTimer); pollTimer = 0; streamErrors = 0; };
   const subscribe = () => {
     unsubscribe();
-    raw = null; current = null; mount = null; popped = false; setup = false;
+    raw = null; current = null; mount = null; popped = false; setup = false; normalView = false;
     if (!room || !base) { reconcile(); ui.refresh(); wall.update(); return; }
     const path = `/cinema/rooms/${room.key}.json`;
     const startPolling = () => {
@@ -11723,11 +11724,20 @@ function partCinema() {
 
   // ---- The screen on the wall (inside the room, so it scales with it) ---------------------------
   const WALL_CSS = `
-    #hexed-cinema-wall { position:absolute; z-index:10; background:#000; border:3px solid #0b0b0b; border-radius:4px;
-      box-shadow:0 0 0 1px rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.45); transform-origin:50% 50%; cursor:pointer;
-      pointer-events:auto; box-sizing:border-box; overflow:visible; }
-    #hexed-cinema-wall .hc-frame { position:absolute; inset:0; overflow:hidden; border-radius:1px; background:#000; }
-    #hexed-cinema-wall .hc-idle { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#777;
+    /* A wall-mounted flat-screen TV: black bezel, a thin lighter rim with a
+       soft sheen on top, a tiny power light, and a shadow on the wall. */
+    #hexed-cinema-wall { position:absolute; z-index:10; box-sizing:border-box; transform-origin:50% 50%; cursor:pointer;
+      pointer-events:auto; overflow:visible; border-radius:var(--hc-r,6px); padding:var(--hc-bz,10px);
+      background:linear-gradient(180deg,#2b2b2d 0%,#111113 6%,#08080a 55%,#0d0d0f 100%);
+      box-shadow:0 0 0 1px #000, inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1px 0 rgba(255,255,255,.18),
+        0 calc(var(--hc-bz,10px) * 1.4) calc(var(--hc-bz,10px) * 3.2) rgba(0,0,0,.55); }
+    #hexed-cinema-wall::after { content:''; position:absolute; left:50%; bottom:calc(var(--hc-bz,10px) * .35); width:calc(var(--hc-bz,10px) * .35);
+      height:calc(var(--hc-bz,10px) * .35); min-width:3px; min-height:3px; transform:translateX(-50%); border-radius:50%;
+      background:#ff3b30; box-shadow:0 0 4px #ff3b30; opacity:.85; }
+    #hexed-cinema-wall.hc-on::after { background:#35d07f; box-shadow:0 0 4px #35d07f; }
+    #hexed-cinema-wall .hc-frame { position:absolute; inset:var(--hc-bz,10px); overflow:hidden; border-radius:2px; background:#000;
+      box-shadow:inset 0 0 0 1px #000; }
+    #hexed-cinema-wall .hc-idle { position:absolute; inset:var(--hc-bz,10px); display:flex; align-items:center; justify-content:center; color:#777;
       font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
     #hexed-cinema-wall .hc-hint { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); padding:4px 9px; border-radius:6px;
       background:rgba(0,0,0,.7); color:#fff; font:600 11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; white-space:nowrap;
@@ -11739,6 +11749,7 @@ function partCinema() {
       background:var(--hc-acc,#F07818); border:2px solid #000; cursor:nwse-resize; }
     #hexed-cinema-wall.hc-setup .hc-size { display:block; }
     #hexed-cinema-wall [hidden] { display:none !important; }
+    #hexed-cinema-wall.hc-normal { z-index:2100000000; }
   `;
   const wall = (() => {
     const el = document.createElement('div');
@@ -11758,7 +11769,7 @@ function partCinema() {
       const s = scene(), k = scale();
       const r = s ? s.getBoundingClientRect() : { left: 0, top: 0 };
       const w = 420;
-      return { x: (innerWidth / 2 - r.left) / k.x - w / 2, y: (innerHeight * 0.38 - r.top) / k.y - (w * 9 / 16) / 2, w, skew: 0 };
+      return { x: (innerWidth / 2 - r.left) / k.x - w / 2, y: (innerHeight * 0.38 - r.top) / k.y - (w * 9 / 16) / 2, w, skew: 30 };
     };
     // Drag to move, corner dot to resize (owner, while placing it).
     let drag = null;
@@ -11780,7 +11791,8 @@ function partCinema() {
     el.addEventListener('click', (e) => {
       if (setup) return;
       e.stopPropagation();
-      if (current) { popped = true; ui.show(); reconcile(); ui.refresh(); update(); }
+      normalView = !normalView;
+      update(); ui.refresh();
     });
     ['pointerdown', 'mousedown', 'touchstart'].forEach((t) => el.addEventListener(t, (e) => { if (!setup) e.stopPropagation(); }));
     function update() {
@@ -11791,12 +11803,35 @@ function partCinema() {
       if (!host) return;
       if (el.parentElement !== host) host.prepend(el);
       el.style.setProperty('--hc-acc', theme().acc);
-      el.style.left = mount.x + 'px'; el.style.top = mount.y + 'px';
-      el.style.width = mount.w + 'px'; el.style.height = Math.round(mount.w * 9 / 16) + 'px';
-      el.style.transform = `skewY(${mount.skew}deg)`;
+      const flat = normalView && !setup;
+      if (flat) {
+        // Flat and centred on this player's screen, in front of everything in
+        // the room. Same screen (the video doesn't reload), so it's instant.
+        const s = scene(), k = scale();
+        const r = s ? s.getBoundingClientRect() : { left: 0, top: 0 };
+        const w = Math.min(innerWidth * 0.72, innerHeight * 0.72 * 16 / 9);
+        const bzScreen = Math.max(5, Math.round(w * 0.028));
+        const h = (w - 2 * bzScreen) * 9 / 16 + 2 * bzScreen;      // 16:9 picture inside the bezel
+        el.style.left = ((innerWidth - w) / 2 - r.left) / k.x + 'px';
+        el.style.top = ((innerHeight - h) / 2 - r.top) / k.y + 'px';
+        el.style.width = w / k.x + 'px'; el.style.height = h / k.y + 'px';
+        el.style.transform = 'none';
+      } else {
+        el.style.left = mount.x + 'px'; el.style.top = mount.y + 'px';
+        const bzWall = Math.max(5, Math.round(mount.w * 0.028));
+        el.style.width = mount.w + 'px'; el.style.height = Math.round((mount.w - 2 * bzWall) * 9 / 16 + 2 * bzWall) + 'px';
+        el.style.transform = `skewY(${mount.skew}deg)`;
+      }
+      // Bezel and corners in proportion to the screen, on the wall and flat.
+      const bz = flat ? Math.max(5, Math.round(Math.min(innerWidth * 0.72, innerHeight * 0.72 * 16 / 9) * 0.028) / scale().x)
+        : Math.max(5, Math.round(mount.w * 0.028));
+      el.style.setProperty('--hc-bz', bz + 'px');
+      el.style.setProperty('--hc-r', Math.max(4, Math.round(bz * 0.7)) + 'px');
+      el.classList.toggle('hc-on', Boolean(current && current.playing));
+      el.classList.toggle('hc-normal', flat);
       el.classList.toggle('hc-setup', setup);
       idle.hidden = Boolean(current);
-      hint.textContent = setup ? 'Drag to move · corner dot to resize' : 'Click to watch normally';
+      hint.textContent = setup ? 'Drag to move · corner dot to resize' : flat ? 'Click to put it back on the wall' : 'Click to watch normally';
     }
     return { update, screen: () => (el.isConnected ? frame : null), defaultMount, isUp: () => el.isConnected };
   })();
@@ -11896,7 +11931,7 @@ function partCinema() {
           </div>
           <div class="wall-edit">
             <div class="row"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span></div>
-            <div class="row"><button class="preset" data-skew="-26.6">Left wall</button><button class="preset" data-skew="0">Flat</button><button class="preset" data-skew="26.6">Right wall</button><span style="flex:1"></span><button class="donebtn acc">Done</button></div>
+            <div class="row"><button class="preset" data-skew="-30">Left wall</button><button class="preset" data-skew="0">Flat</button><button class="preset" data-skew="30">Right wall</button><span style="flex:1"></span><button class="donebtn acc">Done</button></div>
             <div class="note">Drag the screen in the room to move it; drag its corner dot to resize. Everyone in your pad sees it where you put it.</div>
           </div>
           <div class="msg"></div>
@@ -11953,10 +11988,22 @@ function partCinema() {
     $('.x').onclick = hide;
     $('.minbtn').onclick = () => win.classList.toggle('min');
     $('.wallbtn').onclick = () => {
-      if (mode() === 'wall') { popped = true; reconcile(); wall.update(); refresh(); return; }   // watch normally
-      popped = false; reconcile(); wall.update(); refresh();                                     // back to the wall
+      if (mode() === 'wall') { normalView = !normalView; wall.update(); refresh(); return; }   // flat view <-> wall
+      popped = false; reconcile(); wall.update(); refresh();
     };
     pill.onclick = () => show();
+    // The Credits card (top bar) opens and closes this menu. Closing it never
+    // stops the video: it keeps playing (on the wall, and for everyone else).
+    const toggleFromCredits = (e) => {
+      const card = e.target.closest && e.target.closest('.credits-card');
+      if (!card) return;
+      if (open) { hide(); return; }
+      if (room && (room.mine || current)) show();
+    };
+    document.addEventListener('click', toggleFromCredits, true);
+    const creditsStyle = document.createElement('style');
+    creditsStyle.textContent = '#currency-hud .credits-card { cursor: pointer; }';
+    (document.head || document.documentElement).appendChild(creditsStyle);
     const vol = $('.vol'), volv = $('.volv');
     vol.value = String(prefs.vol);
     mute.onclick = () => { prefs.muted = !prefs.muted; player.muted = prefs.muted; player.cmd(prefs.muted ? 'mute' : 'unMute'); ui.needsUnmute = false; savePrefs(); refresh(); };
@@ -11970,7 +12017,13 @@ function partCinema() {
 
     // Owner: what's playing.
     const results = $('.results');
-    const playId = (v) => { $('.link').value = ''; results.replaceChildren(); write({ v, playing: true, pos: 0 }); };
+    const playId = (v) => {
+      $('.link').value = ''; results.replaceChildren();
+      // First video in this pad: the screen goes up on the wall by default.
+      if (!mount) writeMount(wall.defaultMount(), true);
+      normalView = false;
+      write({ v, playing: true, pos: 0 });
+    };
     const startLink = () => {
       const text = $('.link').value.trim();
       if (!text) return;
@@ -12003,7 +12056,7 @@ function partCinema() {
 
     // Owner: the screen on the wall.
     $('.mountbtn').onclick = () => { setup = true; popped = false; writeMount(mount || wall.defaultMount(), true); refresh(); };
-    $('.placebtn').onclick = () => { setup = true; popped = false; reconcile(); wall.update(); refresh(); };
+    $('.placebtn').onclick = () => { setup = true; popped = false; normalView = false; reconcile(); wall.update(); refresh(); };
     $('.donebtn').onclick = () => { setup = false; if (mount) writeMount(mount, true); wall.update(); refresh(); };
     $('.unmountbtn').onclick = removeMount;
     skew.addEventListener('input', () => { if (mount) writeMount({ ...mount, skew: +skew.value }); });
@@ -12016,7 +12069,7 @@ function partCinema() {
       const key = st ? st.v + '@' + st.at : 'idle';
       // Pill: something plays here and this player has no view of it, or it's
       // your own pad (to put something on).
-      const showPill = !open && r && (st || r.mine);
+      const showPill = false;   // the Credits card opens the menu instead
       pill.hidden = !showPill;
       if (showPill) {
         paint(); placePill();
@@ -12033,7 +12086,7 @@ function partCinema() {
       win.classList.toggle('remote', onWall);
       ctl.hidden = !r.mine;
       $('.wallbtn').hidden = !(mount && st);
-      $('.wallbtn').textContent = onWall ? 'Watch normally' : 'Back to wall';
+      $('.wallbtn').textContent = onWall && !normalView ? 'Watch normally' : 'Back to wall';
       $('.viewer').hidden = !st;
       mute.textContent = prefs.muted || player.muted ? '🔇' : '🔊';
       if (document.activeElement !== host || root.activeElement !== vol) vol.value = String(prefs.vol);
@@ -12063,7 +12116,7 @@ function partCinema() {
 
     const mount_ = () => { if (!host.isConnected) (document.body || document.documentElement).appendChild(host); };
     mount_();
-    addEventListener('resize', () => { if (open) placeWin(); placePill(); });
+    addEventListener('resize', () => { if (open) placeWin(); placePill(); wall.update(); });
     return { refresh, flash, show, mount: mount_, needsUnmute: false, isOpen: () => open, screen: () => screen };
   })();
 
