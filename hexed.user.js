@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.94
+// @version      6.2.95
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11648,6 +11648,8 @@ function partLookTags() {
     const look = fx && LOOKS_OK.test(fx.look || '') ? fx.look : '';
     if (el.classList.contains('hx-look-zombie') !== (look === 'zombie')) el.classList.toggle('hx-look-zombie', look === 'zombie');
     arm(visual, Boolean(fx && fx.gun === true));
+    const tat = Boolean(fx && fx.tat === true);
+    if (el.classList.contains('hx-tat') !== tat) el.classList.toggle('hx-tat', tat);
   };
   const tick = () => {
     let want = null;
@@ -11666,7 +11668,7 @@ function partLookTags() {
   // Turning around: the gun goes over the back (or behind the body), and
   // the zombie's face marks hide.
   setInterval(() => {
-    document.querySelectorAll('.hx-armed, #player.hx-look-zombie #player-visual, .mp-remote.hx-look-zombie [data-mp-part="player-visual"]').forEach((v) => {
+    document.querySelectorAll('.hx-armed, :is(#player.hx-look-zombie, #player.hx-tat) #player-visual, .mp-remote:is(.hx-look-zombie, .hx-tat) [data-mp-part="player-visual"]').forEach((v) => {
       const away = facingAway(v);
       if (v.classList.contains('hx-back') !== away) v.classList.toggle('hx-back', away);
     });
@@ -11678,6 +11680,7 @@ function partLooks() {
   const KEY = 'hexed_look';
   let mine = LOOKS[localStorage.getItem(KEY)] ? localStorage.getItem(KEY) : '';
   let gunOn = localStorage.getItem('hexed_gun') === '1';
+  let tatOn = localStorage.getItem('hexed_tat') === '1';
   const VIS = (look) => `:is(#player.hx-look-${look} #player-visual, .mp-remote.hx-look-${look} [data-mp-part="player-visual"])`;
   const EYES = (look) => `:is(#player.hx-look-${look} #player-eyes, .mp-remote.hx-look-${look} [data-mp-part="player-eyes"])`;
   const PARTS = (look, parts) => ':is(' + parts.map((x) => `#player.hx-look-${look} #player-${x}, .mp-remote.hx-look-${look} [data-mp-part="player-${x}"]`).join(', ') + ')';
@@ -11691,7 +11694,11 @@ function partLooks() {
        once by Hexed), so walking and sitting cost nothing extra. */
     ${PARTS('zombie', ['sprite', 'hair', 'facialHair', 'expression', 'eyes', 'top', 'bottom', 'outfit', 'shoes'])}[data-hx-z] { background-image: var(--hx-zimg) !important; }
     ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
-      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g><g stroke='%232b333c' stroke-opacity='.82' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(-1.6 -1.6) rotate(-5 22.5 66.5) translate(22.5 66.5) scale(.93) translate(-22.5 -66.5)'><ellipse cx='22.5' cy='66.5' rx='4.9' ry='4.2' stroke-width='1.6'/><path d='M18.1 72.3 L22.5 60.1 L26.9 72.3' stroke-width='1.6'/><path d='M16.7 67.6 L28.3 67.6' stroke-width='1.4'/></g></svg>") center / 100% 100% no-repeat; }
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g></svg>") center / 100% 100% no-repeat; }
+    /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
+    :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"])::before { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%;
+      pointer-events: none; z-index: 31; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><g stroke='%232b333c' stroke-opacity='.82' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(-3.4 -3.4) rotate(-5 22.5 66.5) translate(22.5 66.5) scale(.93) translate(-22.5 -66.5)'><ellipse cx='22.5' cy='66.5' rx='4.9' ry='4.2' stroke-width='1.6'/><path d='M18.1 72.3 L22.5 60.1 L26.9 72.3' stroke-width='1.6'/><path d='M16.7 67.6 L28.3 67.6' stroke-width='1.4'/></g></svg>") center / 100% 100% no-repeat; }
+    :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"]).hx-back::before { display: none; }
     /* Face marks don't show from behind. */
     ${VIS('zombie')}.hx-back::after { display: none; }
     /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
@@ -11893,7 +11900,8 @@ function partLooks() {
     const body = { name: m.name.slice(0, 40) };
     if (mine) body.look = mine;
     if (gunOn) body.gun = true;
-    (mine || gunOn ? req('PUT', path, body) : req('DELETE', path))
+    if (tatOn) body.tat = true;
+    (mine || gunOn || tatOn ? req('PUT', path, body) : req('DELETE', path))
       .catch((e) => console.warn('[Hexed] Looks:', e.message));
   };
 
@@ -11903,12 +11911,12 @@ function partLooks() {
     const ids = {}, names = {};
     Object.entries(fx || {}).forEach(([k, v]) => {
       if (!v) return;
-      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true };
-      if (!e.look && !e.gun) return;
+      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true, tat: v.tat === true };
+      if (!e.look && !e.gun && !e.tat) return;
       if (k.indexOf('id_') === 0) ids[k.slice(3)] = e;
       if (v.name) names[String(v.name).trim().toLowerCase()] = e;
     });
-    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn }, ids, names });
+    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn, tat: tatOn }, ids, names });
   };
   const listen = () => {
     try {
@@ -11937,8 +11945,9 @@ function partLooks() {
   const pick = (what) => {
     if (what === 'zombie') mine = mine === 'zombie' ? '' : 'zombie';
     else if (what === 'gun') gunOn = !gunOn;
-    else { mine = ''; gunOn = false; }
-    try { localStorage.setItem(KEY, mine); localStorage.setItem('hexed_gun', gunOn ? '1' : '0'); } catch (_) {}
+    else if (what === 'tat') tatOn = !tatOn;
+    else { mine = ''; gunOn = false; tatOn = false; }
+    try { localStorage.setItem(KEY, mine); localStorage.setItem('hexed_gun', gunOn ? '1' : '0'); localStorage.setItem('hexed_tat', tatOn ? '1' : '0'); } catch (_) {}
     show(); publish(); close();
   };
   const openMenu = (x, y) => {
@@ -11953,7 +11962,7 @@ function partLooks() {
       acc = st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '') ? st.customHex : (presets[st.presetKey] || acc);
     } catch (_) {}
     menu.style.setProperty('--hx-acc', acc);
-    [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['', 'Normal', !mine && !gunOn]].forEach(([what, label, on]) => {
+    [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn], ['', 'Normal', !mine && !gunOn && !tatOn]].forEach(([what, label, on]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
       if (on) b.classList.add('on');
@@ -11988,7 +11997,7 @@ function partLooks() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
   show();
-  if (mine || gunOn) publish();
+  if (mine || gunOn || tatOn) publish();
   listen();
 }
 
