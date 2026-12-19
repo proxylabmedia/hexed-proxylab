@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.78
+// @version      6.2.79
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11779,7 +11779,9 @@ function partCinema() {
     if (!m || typeof m !== 'object' || !ownerOk(m)) return null;
     return ['x', 'y', 'w', 'skew'].every((k) => typeof m[k] === 'number' && isFinite(m[k])) ? m : null;
   };
+  let loaded = false;        // this pad's TV data has arrived from Firebase
   const setRaw = (data) => {
+    loaded = true;
     raw = data && typeof data === 'object' ? data : null;
     current = validState(raw && raw.play);
     mount = validMount(raw && raw.mount);
@@ -11800,7 +11802,7 @@ function partCinema() {
   const unsubscribe = () => { if (es) { es.close(); es = null; } clearInterval(pollTimer); pollTimer = 0; streamErrors = 0; };
   const subscribe = () => {
     unsubscribe();
-    raw = null; current = null; mount = null; popped = false; setup = false; normalView = false;
+    raw = null; current = null; mount = null; popped = false; setup = false; normalView = false; loaded = false;
     if (!room || !base) { reconcile(); ui.refresh(); wall.update(); return; }
     const path = `/cinema/rooms/${room.key}.json`;
     const startPolling = () => {
@@ -11850,7 +11852,8 @@ function partCinema() {
   // The owner's saved spot for the screen (kept while the TV is off).
   const savedSpot = () => {
     const m = raw && raw.mount;
-    return m && typeof m === 'object' && ['x', 'y', 'w', 'skew'].every((k) => typeof m[k] === 'number' && isFinite(m[k])) ? m : null;
+    const o = String(m && m.owner || '').toLowerCase().replace(/^~/, '');
+    return m && typeof m === 'object' && room && o === String(room.owner || '').toLowerCase() && ['x', 'y', 'w', 'skew'].every((k) => typeof m[k] === 'number' && isFinite(m[k])) ? m : null;
   };
   // Anyone in the pad can turn the TV on with a TV Remote: it goes up where the
   // owner last had it (or the default spot).
@@ -12380,6 +12383,22 @@ function partCinema() {
       const r = el.getBoundingClientRect();
       return r.width > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
     });
+    // A small note by the remote (the remote panel isn't open).
+    let tipEl = null, tipTimer = 0;
+    const tip = (text, x, y) => {
+      if (!tipEl) {
+        tipEl = document.createElement('div');
+        tipEl.setAttribute('data-html2canvas-ignore', 'true');
+        tipEl.style.cssText = 'position:fixed;z-index:2147483600;transform:translate(-50%,-130%);padding:7px 11px;border-radius:9px;' +
+          'background:#242424;color:#fff;border:1px solid #000;box-shadow:0 0 0 1px #3a3a3a inset,0 8px 22px rgba(0,0,0,.45);' +
+          'font:700 12px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;white-space:nowrap;pointer-events:none;transition:opacity .2s;';
+      }
+      tipEl.textContent = text;
+      tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px'; tipEl.style.opacity = '1';
+      document.body.appendChild(tipEl);
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => { tipEl.style.opacity = '0'; setTimeout(() => tipEl.remove(), 250); }, 2200);
+    };
     const onRemote = (e) => {
       if (!room || editing() || e.button > 0) return;
       if (e.target.closest && e.target.closest('#hexed-cinema, #hexed-cinema-wall, #ui, .mp-ui, #top-hud, #bottom-nav')) return;
@@ -12387,7 +12406,11 @@ function partCinema() {
       e.preventDefault(); e.stopPropagation();          // pick up the remote, don't walk there
       if (e.type !== 'pointerdown') return;
       if (open) { hide(); return; }
-      if (!mount) powerOn(); else show();
+      if (mount) { show(); return; }
+      // A pad's TV works only if its owner has Hexed: their game saves the
+      // TV's spot for the pad (see ownerSetup), so no spot = no Hexed.
+      if (room.mine || savedSpot()) powerOn();
+      else tip(loaded ? 'This pad’s owner doesn’t have Hexed.' : 'One moment…', e.clientX, e.clientY);
     };
     ['pointerdown', 'mousedown', 'click'].forEach((t) => document.addEventListener(t, onRemote, true));
 
@@ -12566,9 +12589,16 @@ function partCinema() {
     if (!document.getElementById('furniture-layer') || hasRemote()) { remoteMiss = 0; return; }
     if (++remoteMiss >= 5) { remoteMiss = 0; log('no TV Remote in the pad: TV off'); powerOff(); }
   };
+  // The owner's game marks their pad as a Hexed pad by saving the TV's spot
+  // (with the TV off), so guests can use the remotes there.
+  const ownerSetup = () => {
+    if (room && room.mine && loaded && !savedSpot() && document.getElementById('furniture-layer')) {
+      writeMount(wall.defaultMount(), true, { off: true });
+    }
+  };
   checkRoom();
   setInterval(checkRoom, 1500);
-  setInterval(() => { reconcile(); ownerAdvance(); remoteGuard(); ui.refresh(); wall.update(); }, 1000);
+  setInterval(() => { reconcile(); ownerAdvance(); remoteGuard(); ownerSetup(); ui.refresh(); wall.update(); }, 1000);
   log('ready');
 }
 
