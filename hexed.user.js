@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.109
+// @version      6.2.110
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11728,9 +11728,10 @@ function partLooks() {
     #hexed-look-menu.light { background: #ffffff; border-color: #cfcfcf; box-shadow: 0 12px 30px rgba(0,0,0,.22); }
     #hexed-look-menu.light button { background: #ececec; color: #242424; border-color: #c4c4c4; }
     #hexed-look-menu.light button.on { background: var(--hx-acc, #F07818); color: #fff; border-color: #000; }
-    #hexed-look-menu.glass { background: rgba(28,28,30,.58); -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%);
-      border-color: rgba(0,0,0,.6); box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 12px 30px rgba(0,0,0,.4); }
-    #hexed-look-menu.glass button { background: rgba(255,255,255,.12); border-color: rgba(0,0,0,.55); }
+    /* Glass: the same clear frost as Hexed's other Glass panels. */
+    #hexed-look-menu.glass { background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%);
+      border-color: #000; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+    #hexed-look-menu.glass button { background: rgba(255,255,255,.16); border-color: #000; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.75); }
     #hexed-look-menu.glass button.on { background: var(--hx-acc, #F07818); }
     #hexed-look-menu button.emo { font-size: 17px; padding: 4px 10px; }
   `;
