@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.71
+// @version      6.2.72
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -10915,18 +10915,21 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
    * game has finished loading. Can be opened any time from the script menu.
    * ==================================================================== */
   function partWelcome() {
-    // Follows the script's real @version, so every real update shows it again.
-    let VERSION = '';
-    try { VERSION = (GM_info && GM_info.script && GM_info.script.version) || ''; } catch (_) {}
-    if (!VERSION) VERSION = document.documentElement.dataset.hexedRunning || '6.0';
-    const SEEN_KEY = 'hexed_welcome_seen_' + VERSION;   // a new version shows it again
+    // Shown only the very first time someone uses Hexed (in this browser).
+    // Anyone who saw it under an earlier version (hexed_welcome_seen_<version>)
+    // counts as having seen it.
+    const SEEN_KEY = 'hexed_welcome_seen';
     const LOCK_SECONDS = 30;
 
     // Open it yourself any time: userscript manager menu > "Show Hexed welcome screen".
     try { GM_registerMenuCommand('Show Hexed welcome screen', () => showWelcome()); } catch (_) {}
 
     let seen = true;
-    try { seen = !!localStorage.getItem(SEEN_KEY); } catch (_) {}
+    try {
+      seen = Boolean(localStorage.getItem(SEEN_KEY)) ||
+        Object.keys(localStorage).some((k) => k.indexOf('hexed_welcome_seen_') === 0);
+      if (seen && !localStorage.getItem(SEEN_KEY)) localStorage.setItem(SEEN_KEY, new Date().toISOString());
+    } catch (_) {}
     if (!seen) whenGameLoaded(() => showWelcome());
 
     // Wait until the player is in: the loading screen is gone and the sign-in /
