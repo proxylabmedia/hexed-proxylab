@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.74
+// @version      6.2.75
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12137,14 +12137,13 @@ function partCinema() {
       if (room && room.mine) {
         // The pad owner: a click plays/pauses for everyone (after a moment, so
         // a double-click opens the remote instead).
-        clearTimeout(clickTimer);
-        clickTimer = setTimeout(() => { if (current) write({ ...current, playing: !current.playing, pos: expected(current) }); }, 260);
+        if (current) write({ ...current, playing: !current.playing, pos: expected(current) });
         return;
       }
       normalView = !normalView;
       update(); ui.refresh();
     });
-    el.addEventListener('dblclick', (e) => { if (setup) return; e.stopPropagation(); clearTimeout(clickTimer); ui.show(); });
+    el.addEventListener('dblclick', (e) => { e.stopPropagation(); });
     ['pointerdown', 'mousedown', 'touchstart'].forEach((t) => el.addEventListener(t, (e) => { if (!setup) e.stopPropagation(); }));
     function update() {
       const show = Boolean(mount && room && (mode() === 'wall' || (setup && room.mine)));
@@ -12183,9 +12182,10 @@ function partCinema() {
       el.classList.toggle('hc-normal', flat);
       el.classList.toggle('hc-setup', setup);
       idle.hidden = Boolean(current);
-      hint.textContent = setup ? 'Drag to move · corner dot to resize'
-        : room && room.mine ? (flat ? 'Drag to move · dot to resize · ' : '') + 'Click: play/pause · Double-click: remote'
-        : (flat ? 'Drag to move · dot to resize · Click: back on the wall' : 'Click: watch normally · Double-click: sound & subtitles');
+      // On hover: only "Click to pause/play", for the pad owner (whose click
+      // does that). While moving the TV, how to move it.
+      hint.textContent = setup ? 'Drag to move · corner dot to resize' : room && room.mine && current ? 'Click to pause/play' : '';
+      hint.hidden = !hint.textContent;
     }
     return { update, screen: () => (el.isConnected ? frame : null), defaultMount, fittedMount: homeMount, isUp: () => el.isConnected };
   })();
@@ -12199,7 +12199,7 @@ function partCinema() {
     .light { --surface:#ffffff; --inner:#f1f1f1; --text:#242424; --sub:#5a5a5a; --btn:#e8e8e8; --btntext:#242424; }
     .win { position: fixed; z-index: 2147483000; width: 480px; min-width: 300px; max-width: calc(100vw - 16px);
       background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
-      box-shadow: 0 18px 50px rgba(0,0,0,.5); resize: horizontal; display: flex; flex-direction: column; }
+      box-shadow: 0 18px 50px rgba(0,0,0,.5); display: flex; flex-direction: column; }
     .win.glass, .pill.glass { -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%); }
     [hidden] { display: none !important; }
     header { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 14px; cursor: move; user-select: none; touch-action: none;
@@ -12292,7 +12292,7 @@ function partCinema() {
           <div class="row owner-only tvrow">
             <span class="label" style="margin:0">TV</span>
             <button class="placebtn">Move / resize</button><button class="preset" data-side="left">Left wall</button><button class="preset" data-side="right">Right wall</button>
-            <span style="flex:1"></span><button class="offbtn" title="Turn the TV off for everyone">⏻ Off</button>
+            <span style="flex:1"></span><button class="offbtn acc" title="Turn the TV off for everyone">⏻ Off</button>
           </div>
           <div class="row wall-edit"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span><button class="donebtn acc">Done</button></div>
           <div class="msg"></div>
