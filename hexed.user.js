@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.76
+// @version      6.2.77
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11843,6 +11843,7 @@ function partCinema() {
   // The TV's power (the TV Remote item, or ⏻ Off in the remote): on puts it on
   // the wall (showing "Hexed Cinema") for everyone in the pad and opens the
   // remote; off stops the video and takes the TV down for everyone.
+  const hasRemote = () => Boolean(document.querySelector('#furniture-layer .furniture.everyday-tv-remote'));
   const powerOn = () => {
     if (!room || !room.mine) return;
     normalView = false; setup = false;
@@ -12021,7 +12022,7 @@ function partCinema() {
     #hexed-cinema-wall .hc-hint { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); padding:4px 9px; border-radius:6px;
       background:rgba(0,0,0,.7); color:#fff; font:600 11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; white-space:nowrap;
       opacity:0; transition:opacity .15s; pointer-events:none; }
-    #hexed-cinema-wall:hover .hc-hint { opacity:1; }
+    #hexed-cinema-wall:hover .hc-hint, #hexed-cinema-wall.hc-hov .hc-hint { opacity:1; }
     #hexed-cinema-wall.hc-setup { cursor:move; outline:2px dashed var(--hc-acc,#F07818); outline-offset:3px; }
     #hexed-cinema-wall.hc-setup .hc-hint { opacity:1; }
     #hexed-cinema-wall .hc-size { display:none; position:absolute; right:-9px; bottom:-9px; width:18px; height:18px; border-radius:50%;
@@ -12145,8 +12146,19 @@ function partCinema() {
     });
     el.addEventListener('dblclick', (e) => { e.stopPropagation(); });
     ['pointerdown', 'mousedown', 'touchstart'].forEach((t) => el.addEventListener(t, (e) => { if (!setup) e.stopPropagation(); }));
+    // Hover, even when a game layer sits over the TV: check what's under the pointer.
+    let hovRaf = 0;
+    document.addEventListener('pointermove', (e) => {
+      if (hovRaf || !el.isConnected) return;
+      hovRaf = requestAnimationFrame(() => {
+        hovRaf = 0;
+        const over = document.elementsFromPoint(e.clientX, e.clientY).some((n) => n === el || el.contains(n));
+        el.classList.toggle('hc-hov', over);
+      });
+    }, { passive: true, capture: true });
+    el.addEventListener('pointerleave', () => el.classList.remove('hc-hov'));
     function update() {
-      const show = Boolean(mount && room && (mode() === 'wall' || (setup && room.mine)));
+      const show = Boolean(mount && room && hasRemote() && (mode() === 'wall' || (setup && room.mine)));
       if (!show) { if (el.isConnected) el.remove(); return; }
       if (!style.isConnected) (document.head || document.documentElement).appendChild(style);
       const host = layer();
@@ -12184,7 +12196,7 @@ function partCinema() {
       idle.hidden = Boolean(current);
       // On hover: only "Click to pause/play", for the pad owner (whose click
       // does that). While moving the TV, how to move it.
-      hint.textContent = setup ? 'Drag to move · corner dot to resize' : room && room.mine && current ? 'Click to pause/play' : '';
+      hint.textContent = setup ? 'Drag to move · corner dot to resize' : room && room.mine ? 'click to pause/play' : '';
       hint.hidden = !hint.textContent;
     }
     return { update, screen: () => (el.isConnected ? frame : null), defaultMount, fittedMount: homeMount, isUp: () => el.isConnected };
@@ -12534,14 +12546,14 @@ function partCinema() {
   };
   // Rule: the TV needs a TV Remote in the pad. If the owner's pad has
   // furniture but no remote for a few seconds (it was put away), the TV goes.
+  // Everyone: no remote in the room, no TV on the wall. The owner's game also
+  // turns it off for good after a few seconds without one.
   let remoteMiss = 0, remoteRoom = null;
   const remoteGuard = () => {
     if (!room || !room.mine || !mount) { remoteMiss = 0; return; }
     if (remoteRoom !== room.key) { remoteRoom = room.key; remoteMiss = 0; }
-    const layerEl = document.getElementById('furniture-layer');
-    if (!layerEl || !layerEl.querySelector('.furniture')) { remoteMiss = 0; return; }   // still loading
-    if (layerEl.querySelector('.furniture.everyday-tv-remote')) { remoteMiss = 0; return; }
-    if (++remoteMiss >= 3) { remoteMiss = 0; log('no TV Remote in the pad: TV off'); powerOff(); }
+    if (!document.getElementById('furniture-layer') || hasRemote()) { remoteMiss = 0; return; }
+    if (++remoteMiss >= 5) { remoteMiss = 0; log('no TV Remote in the pad: TV off'); powerOff(); }
   };
   checkRoom();
   setInterval(checkRoom, 1500);
