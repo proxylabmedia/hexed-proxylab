@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.110
+// @version      6.2.111
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -5960,7 +5960,24 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     scheduleWhisperFrame();
   };
 
-  const handleMutations = (mutations) => {
+  // Hexed's own pieces (the cinema TV and remote, the gun and its strap,
+  // the looks picker, notices) are never page changes to restyle for.
+  const HEXED_OWN = '#hexed-cinema-wall, #hexed-cinema, #hexed-look-menu, .hx-gun, .hx-strap, .hexed-notice-host';
+  const isHexedOwn = (m) => {
+    const t = m.target;
+    if (!(t instanceof Element)) return Boolean(t && t.parentElement && t.parentElement.closest(HEXED_OWN));
+    if (t.closest(HEXED_OWN)) return true;
+    if (m.type === 'childList') {
+      const nodes = [...m.addedNodes, ...m.removedNodes];
+      return nodes.length > 0 && nodes.every((n) => n.nodeType === 1 && n.matches(HEXED_OWN));
+    }
+    // The looks' classes on avatars (facing, seated, armed, zombie, tat).
+    return m.type === 'attributes' && m.attributeName === 'class' &&
+      (t.matches('#player-visual, [data-mp-part="player-visual"]') || (t.matches('#player, .mp-remote') && /\bhx-/.test(t.className)));
+  };
+  const handleMutations = (allMutations) => {
+    const mutations = allMutations.filter((m) => !isHexedOwn(m));
+    if (!mutations.length) return;
     if (performance.now() - uiCacheAt > 2000) refreshUiCache();
     // Keep the exclusion marks in step with the page right away (this runs
     // before the next paint, so excluded game UI never flashes themed).
@@ -11656,6 +11673,28 @@ function partLookTags() {
     const tat = Boolean(fx && fx.tat === true);
     if (el.classList.contains('hx-tat') !== tat) el.classList.toggle('hx-tat', tat);
   };
+  // Facing: the gun goes over the back (or behind the body), the face marks
+  // hide from behind, and the strap sits lower when seated. Worked out the
+  // moment the game changes the avatar's frame, not on a timer.
+  const face = (v) => {
+    if (!v || !v.isConnected) return;
+    const f = facingAway(v), away = f >= 9, sit = f === 7 || f === 8 || f === 16 || f === 17;
+    if (v.classList.contains('hx-back') !== away) v.classList.toggle('hx-back', away);
+    if (v.classList.contains('hx-sit') !== sit) v.classList.toggle('hx-sit', sit);
+  };
+  const watched = new WeakSet();
+  const frameWatch = new MutationObserver((recs) => {
+    const seen = new Set();
+    recs.forEach((r) => { const v = r.target.closest && r.target.closest('#player-visual, [data-mp-part="player-visual"]'); if (v) seen.add(v); });
+    seen.forEach(face);
+  });
+  const watchFrames = (visual) => {
+    if (!visual || watched.has(visual)) return;
+    watched.add(visual);
+    frameWatch.observe(visual, { attributes: true, attributeFilter: ['style'] });
+    const sp = visual.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+    if (sp) frameWatch.observe(sp, { attributes: true, attributeFilter: ['style'] });
+  };
   const tick = () => {
     let want = null;
     try { want = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
@@ -11667,18 +11706,26 @@ function partLookTags() {
       const d = el._playerData || {};
       set(el, ids[String(d.id || '')] || names[String(d.name || '').trim().toLowerCase()] || null, el.querySelector('[data-mp-part="player-visual"]'));
     });
+    document.querySelectorAll('.hx-armed, :is(#player.hx-look-zombie, #player.hx-tat) #player-visual, .mp-remote:is(.hx-look-zombie, .hx-tat) [data-mp-part="player-visual"]').forEach((v) => { watchFrames(v); face(v); });
+    // Tell the zombie pictures part (in Hexed's own sandbox) to dress them now.
+    document.dispatchEvent(new CustomEvent('hexed-looks-applied'));
   };
-  setInterval(tick, 700);
+  // Right away when a look changes or a player comes into the room; a slow
+  // timer only as a backstop.
+  let queued = false;
+  const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
+  new MutationObserver(soon).observe(document.documentElement, { attributes: true, attributeFilter: ['data-hexed-looks'] });
+  const watchRoom = () => {
+    const layer = document.getElementById('furniture-layer');
+    if (!layer || layer.dataset.hxLookWatch) return;
+    layer.dataset.hxLookWatch = '1';
+    new MutationObserver((recs) => {
+      if (recs.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1 && (n.classList.contains('mp-remote') || n.id === 'player')))) soon();
+    }).observe(layer, { childList: true });
+  };
+  setInterval(() => { watchRoom(); tick(); }, 2000);
+  watchRoom();
   tick();
-  // Turning around: the gun goes over the back (or behind the body), and
-  // the zombie's face marks hide.
-  setInterval(() => {
-    document.querySelectorAll('.hx-armed, :is(#player.hx-look-zombie, #player.hx-tat) #player-visual, .mp-remote:is(.hx-look-zombie, .hx-tat) [data-mp-part="player-visual"]').forEach((v) => {
-      const f = facingAway(v), away = f >= 9, sit = f === 7 || f === 8 || f === 16 || f === 17;
-      if (v.classList.contains('hx-back') !== away) v.classList.toggle('hx-back', away);
-      if (v.classList.contains('hx-sit') !== sit) v.classList.toggle('hx-sit', sit);
-    });
-  }, 150);
 }
 function partLooks() {
   if (!CINEMA_DB) return;
@@ -11863,7 +11910,8 @@ function partLooks() {
       });
     });
   };
-  setInterval(dressZombies, 600);
+  setInterval(dressZombies, 1500);
+  document.addEventListener('hexed-looks-applied', () => dressZombies());
   // The lurch: a few set poses a second, not a smooth animation, so a zombie
   // costs no more to draw than anyone else (even while walking).
   const LURCH = [[-7, -2, 0], [-4, -1, -0.4], [-0.5, 0.5, -0.8], [2.5, 1.6, -1], [3, 2, -0.6], [2, 2, 0], [-2.5, 0, 0]];
@@ -11993,13 +12041,93 @@ function partLooks() {
   };
   const editing = () => document.body.classList.contains('room-editing') || document.body.classList.contains('mp-locked') ||
     Boolean(document.querySelector('#ui.editing'));
-  // Your avatar's body (the middle of the picture, not the empty space around it).
+  // Your avatar, to the pixel: only a click on a pixel your head, torso or
+  // arms actually draw (hair, hats and clothes count), never the empty space
+  // around you, the gaps under your arms, or your legs. Each picture is read
+  // once into a small canvas so the check is instant.
+  const hitPics = new Map();
+  const hitPic = (url) => {
+    let e = hitPics.get(url);
+    if (e) return e;
+    e = { ready: false };
+    hitPics.set(url, e);
+    if (hitPics.size > 40) hitPics.delete(hitPics.keys().next().value);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+        Object.assign(e, { g, w: c.width, h: c.height, ready: true });
+      } catch (_) {}
+    };
+    img.src = url;
+    return e;
+  };
+  const HIT_PARTS = ['sprite', 'top', 'outfit', 'hair', 'facialHair', 'hat', 'mask', 'glasses', 'neck'];
+  const hitLayers = () => {
+    const v = document.getElementById('player-visual');
+    return v ? HIT_PARTS.map((part) => document.getElementById('player-' + part)).filter(Boolean) : [];
+  };
+  // Read the pictures ahead of time (pants and shoes too: they tell legs from hands).
+  setInterval(() => {
+    [...hitLayers(), document.getElementById('player-bottom'), document.getElementById('player-shoes')].forEach((l) => {
+      const u = l && ((l.hasAttribute('data-hx-z') && l.dataset.hxSrc) || urlOf(getComputedStyle(l).backgroundImage));
+      if (u) hitPic(new URL(u, location.href).href);
+    });
+  }, 1500);
   const onMe = (x, y) => {
     const v = document.getElementById('player-visual');
     if (!v) return false;
+    // Measure without the zombie lurch, then turn the click back the same way.
+    const rot = v.style.rotate, tr = v.style.translate;
+    if (rot || tr) { v.style.rotate = ''; v.style.translate = ''; }
     const r = v.getBoundingClientRect();
-    if (!r.width) return false;
-    return x >= r.left + r.width * 0.18 && x <= r.right - r.width * 0.18 && y >= r.top + r.height * 0.08 && y <= r.bottom - r.height * 0.04;
+    if (rot || tr) { v.style.rotate = rot; v.style.translate = tr; }
+    if (!r.width || !v.offsetWidth || !v.offsetHeight) return false;
+    // The game draws avatars a little narrower and taller than their box.
+    const kx = r.width / v.offsetWidth, ky = r.height / v.offsetHeight;
+    let px = x, py = y;
+    const ang = parseFloat(rot) || 0;
+    if (ang) {
+      const ox = r.left + r.width / 2, oy = r.bottom, a = -ang * Math.PI / 180, dx = px - ox, dy = py - oy;
+      px = ox + dx * Math.cos(a) - dy * Math.sin(a); py = oy + dx * Math.sin(a) + dy * Math.cos(a);
+    }
+    const t = String(tr || '').match(/-?[\d.]+/g);
+    if (t) { px -= +t[0] * kx; py -= +(t[1] || 0) * ky; }
+    const lx = (px - r.left) / kx, ly = (py - r.top) / ky;
+    const hu = lx / v.offsetWidth - 0.5, hv = ly / v.offsetHeight;
+    if (lx < 0 || ly < 0 || lx > v.offsetWidth || hv > 0.8) return false;
+    let anyReady = false;
+    // Is this layer's picture solid at the click?
+    const solid = (l) => {
+      if (!l) return false;
+      const cs = getComputedStyle(l);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+      // Zombie pictures have rips; judge by the original picture.
+      const u = (l.hasAttribute('data-hx-z') && l.dataset.hxSrc) || urlOf(cs.backgroundImage);
+      if (!u) return false;
+      const pic = hitPic(new URL(u, location.href).href);
+      if (!pic.ready) return false;
+      anyReady = true;
+      const sz = String(cs.backgroundSize).match(/-?[\d.]+/g), ps = String(cs.backgroundPosition).match(/-?[\d.]+/g);
+      if (!sz || !ps) return false;
+      const sw = +sz[0], sh = +(sz[1] || sz[0]);
+      const ix = Math.floor((lx - l.offsetLeft - +ps[0]) / sw * pic.w), iy = Math.floor((ly - l.offsetTop - +(ps[1] || 0)) / sh * pic.h);
+      if (ix < 0 || iy < 0 || ix >= pic.w || iy >= pic.h) return false;
+      try { return pic.g.getImageData(ix, iy, 1, 1).data[3] > 60; } catch (_) { return false; }
+    };
+    if (hv > 0.72) {
+      // Low down only the hands count: bare skin, not under pants or shoes.
+      const part = (n) => document.getElementById('player-' + n);
+      // (Some tops draw the hands themselves, past the sleeve.)
+      if (Math.abs(hu) > 0.1 && (solid(part('sprite')) || solid(part('top'))) && !solid(part('bottom')) && !solid(part('shoes'))) return true;
+      if (anyReady) return false;
+    } else {
+      for (const l of hitLayers()) if (solid(l)) return true;
+    }
+    // Pictures not read yet (just after loading): the middle of the body only.
+    if (!anyReady) { const u = lx / v.offsetWidth, w = ly / v.offsetHeight; return u > 0.32 && u < 0.68 && w > 0.12 && w < 0.7; }
+    return false;
   };
   const onPress = (e) => {
     if (menu && menu.contains(e.target)) return;
@@ -12856,20 +12984,31 @@ function partCinema() {
       if (hovRaf || !el.isConnected) return;
       hovRaf = requestAnimationFrame(() => {
         hovRaf = 0;
-        const over = document.elementsFromPoint(e.clientX, e.clientY).some((n) => n === el || el.contains(n));
+        // Outside the TV's box: nothing to look up.
+        const b = el.getBoundingClientRect();
+        const inBox = e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
+        const over = inBox && document.elementsFromPoint(e.clientX, e.clientY).some((n) => n === el || el.contains(n));
         el.classList.toggle('hc-hov', over);
       });
     }, { passive: true, capture: true });
     el.addEventListener('pointerleave', () => el.classList.remove('hc-hov'));
+    let lastSig = '';
     function update() {
       const show = Boolean(mount && room && hasRemote() && (mode() === 'wall' || (setup && room.mine)));
-      if (!show) { if (el.isConnected) el.remove(); return; }
+      if (!show) { if (el.isConnected) el.remove(); lastSig = ''; return; }
       if (!style.isConnected) (document.head || document.documentElement).appendChild(style);
       const host = layer();
       if (!host) return;
       if (el.parentElement !== host) host.prepend(el);
-      el.style.setProperty('--hc-acc', theme().acc);
       const flat = normalView && !setup;
+      // Nothing changed since last time (same spot, size, view and state):
+      // leave the TV alone.
+      const sr = scene() ? scene().getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
+      const sig = [JSON.stringify(mount), flat, setup, flat ? JSON.stringify(flatBox()) : '', Boolean(current), Boolean(current && current.playing),
+        room && room.mine, theme().acc, sr.left, sr.top, sr.width, sr.height, innerWidth, innerHeight].join('|');
+      if (sig === lastSig) return;
+      lastSig = sig;
+      el.style.setProperty('--hc-acc', theme().acc);
       if (flat) {
         // Flat, facing this player, where they put it (small and clear of the
         // game's buttons by default). Same screen, so the video doesn't reload.
@@ -12897,11 +13036,13 @@ function partCinema() {
       el.classList.toggle('hc-on', Boolean(current && current.playing));
       el.classList.toggle('hc-normal', flat);
       el.classList.toggle('hc-setup', setup);
-      idle.hidden = Boolean(current);
+      // (Written only when they change: every write counts as a page change.)
+      if (idle.hidden !== Boolean(current)) idle.hidden = Boolean(current);
       // On hover: only "Click to pause/play", for the pad owner (whose click
       // does that). While moving the TV, how to move it.
-      hint.textContent = setup ? 'Drag to move · corner dot to resize' : room && room.mine ? 'click to pause/play' : '';
-      hint.hidden = !hint.textContent;
+      const hintText = setup ? 'Drag to move · corner dot to resize' : room && room.mine ? 'click to pause/play' : '';
+      if (hint.textContent !== hintText) hint.textContent = hintText;
+      if (hint.hidden !== !hintText) hint.hidden = !hintText;
     }
     return { update, screen: () => (el.isConnected ? frame : null), defaultMount, fittedMount: homeMount, isUp: () => el.isConnected };
   })();
