@@ -45,6 +45,17 @@ sync) and, for searching, one switch in your existing Google Script.
             "owner": { ".validate": "newData.isString() && newData.val().length <= 40" },
             "$other": { ".validate": false }
           },
+          "queue": {
+            "$item": {
+              ".write": true,
+              ".validate": "!newData.exists() || (!data.exists() && newData.hasChildren(['v', 'title', 'by', 'at']))",
+              "v": { ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{11}$/)" },
+              "title": { ".validate": "newData.isString() && newData.val().length <= 150" },
+              "by": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+              "$other": { ".validate": false }
+            }
+          },
           "$other": { ".validate": false }
         }
       }

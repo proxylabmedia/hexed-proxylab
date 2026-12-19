@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.64
+// @version      6.2.65
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13,6 +13,7 @@
 // @connect      raw.githubusercontent.com
 // @connect      firebaseio.com
 // @connect      firebasedatabase.app
+// @connect      www.youtube.com
 // @run-at       document-end
 // @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
 // @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
@@ -11685,6 +11686,74 @@ function partCinema() {
     if (!room || !room.mine) return;
     stopShared(); removeMount(); ui.close();
   };
+  // ---- The queue ---------------------------------------------------------------------------
+  // cinema/rooms/<pad>/queue/<id>: { v, title, by, at }. Anyone in the pad can
+  // add; the owner (and whoever added a video) can take it out. The owner's
+  // game plays them in order.
+  const myName = () => {
+    const el = document.getElementById('hud-player-name');
+    const n = el && el.textContent.trim();
+    return n && n !== 'Player' ? n : (room && room.mine ? room.owner : 'Someone');
+  };
+  const validItem = (it) => it && typeof it === 'object' && typeof it.v === 'string' && /^[A-Za-z0-9_-]{11}$/.test(it.v) &&
+    typeof it.at === 'number' && typeof it.by === 'string';
+  const queueList = () => Object.entries((raw && raw.queue) || {})
+    .map(([id, it]) => ({ id, ...it })).filter(validItem).sort((a, b) => a.at - b.at);
+  const queuePath = (id) => `/cinema/rooms/${room.key}/queue${id ? '/' + id : ''}.json`;
+  const titleOf = (v) => new Promise((resolve) => {
+    const url = 'https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v);
+    const done = (t) => { try { resolve(String(JSON.parse(t).title || '').slice(0, 140)); } catch (_) { resolve(''); } };
+    if (typeof GM_xmlhttpRequest === 'function') GM_xmlhttpRequest({ method: 'GET', url, timeout: 10000, anonymous: true, onload: (r) => done(r.responseText), onerror: () => resolve(''), ontimeout: () => resolve('') });
+    else fetch(url).then((r) => r.text()).then(done, () => resolve(''));
+  });
+  const enqueue = async (v, title) => {
+    if (!room) return 'Go to a pad first.';
+    const q = queueList(), me = myName();
+    if (!room.mine && q.filter((i) => i.by.toLowerCase() === me.toLowerCase()).length >= 3) return 'You already have 3 videos in the queue.';
+    if (q.length >= 25) return 'The queue is full.';
+    // The owner, with nothing on: straight onto the TV (paused until Start).
+    if (room.mine && !current) {
+      if (!mount) writeMount(wall.defaultMount(), true);
+      normalView = false;
+      write({ v, playing: false, pos: 0 });
+      return '';
+    }
+    const t = (title || await titleOf(v) || '').slice(0, 140);
+    const item = { v, title: t, by: me.slice(0, 40), at: { '.sv': 'timestamp' } };
+    try {
+      const r = await req('POST', queuePath(), item);
+      if (r && r.name) { setRaw({ ...(raw || {}), queue: { ...((raw && raw.queue) || {}), [r.name]: { ...item, at: serverNow() } } }); }
+      return 'Added to the queue.';
+    } catch (e) { return 'Couldn’t add it: ' + e.message; }
+  };
+  const unqueue = (id) => {
+    if (!room) return;
+    const q = { ...((raw && raw.queue) || {}) }; delete q[id];
+    setRaw({ ...(raw || {}), queue: q });
+    req('DELETE', queuePath(id)).catch(() => {});
+  };
+  const playItem = (it, playing) => {
+    if (!room || !room.mine || !it) return;
+    unqueue(it.id);
+    if (!mount) writeMount(wall.defaultMount(), true);
+    write({ v: it.v, playing, pos: 0 });
+  };
+  const playNext = (playing) => playItem(queueList()[0], playing);
+  // Finished videos stay finished (YouTube can say "ended" a moment before our
+  // clock does; pressing play then would start it over).
+  let finishedKey = '';
+  const keyOf = (st) => st ? st.v + '@' + st.at : '';
+  let advancing = '';
+  const ownerAdvance = () => {
+    if (!room || !room.mine) return;
+    const st = current, q = queueList();
+    if (!st) { if (q.length && mount && advancing !== 'idle:' + q[0].id) { advancing = 'idle:' + q[0].id; playItem(q[0], false); } return; }
+    const done = finishedKey === keyOf(st) || (st.playing && player.duration && expected(st) >= player.duration - 0.6);
+    if (!done || !st.playing || advancing === keyOf(st)) return;
+    advancing = keyOf(st);
+    if (q.length) playItem(q[0], true);                                   // next in the queue
+    else write({ ...st, playing: false, pos: player.duration || expected(st) });   // stop at the end
+  };
   const removeMount = () => {
     if (!room || !room.mine) return;
     const next = { ...(raw || {}) }; delete next.mount; setup = false; setRaw(next);
@@ -11720,7 +11789,8 @@ function partCinema() {
       autoplayTries = 0; player.load(host, st.v, exp, st.playing, controls); return;
     }
     if (!player.heard || player.error) return;
-    const ended = player.duration && exp >= player.duration - 0.5;
+    if (player.state === 0 && st.playing) finishedKey = keyOf(st);
+    const ended = finishedKey === keyOf(st) || (player.duration && exp >= player.duration - 0.5);
     if (st.playing && !ended) {
       if (player.state !== 1 && player.state !== 3) {
         player.cmd('playVideo');
@@ -11998,6 +12068,14 @@ function partCinema() {
     .res img { width: 96px; height: 54px; object-fit: cover; border-radius: 5px; flex: none; background: #000; }
     .res .rt { font-size: 12px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
     .res .rc { font-size: 11px; color: var(--sub); font-weight: 600; margin-top: 2px; white-space: normal; }
+    .np { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .np .label { flex: none; margin: 0; }
+    .nptitle { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .queue { display: flex; flex-direction: column; gap: 4px; max-height: 170px; overflow: auto; }
+    .qi { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--inner); border-radius: 8px; }
+    .qi .qt { flex: 1; min-width: 0; }
+    .qi .rt { -webkit-line-clamp: 1; }
+    .qi button { padding: 5px 8px; }
     .min .screen, .min .ctl, .min .viewer { display: none; }
     .remote .screen { display: none; }
     .pill { position: fixed; z-index: 2147483000; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
@@ -12019,66 +12097,53 @@ function partCinema() {
           <button class="x" title="Close" aria-label="Close">×</button>
         </header>
         <div class="screen"><div class="empty"></div><button class="unmute acc" hidden>🔊 Tap to unmute</button></div>
-        <div class="viewer" hidden>
-          <button class="mute" title="Mute / unmute" aria-label="Mute or unmute">🔊</button>
-          <input type="range" class="vol" min="0" max="100" step="1" aria-label="Volume"><span class="volv"></span>
-          <span style="flex:1"></span>
-          <button class="ccbtn" title="Subtitles (YouTube captions, when the video has them)">CC</button>
-          <button class="ytbtn" title="Turn on YouTube's own controls for you: pick 1080p, 720p and more from its ⚙ gear (and captions)">⚙ Quality</button>
-        </div>
-        <div class="ctl" hidden>
-          <div class="label nowlbl">Now playing</div>
-          <div class="row"><input type="text" class="link" placeholder="Search YouTube or paste a link" spellcheck="false"><button class="go acc">Go</button></div>
-          <div class="results"></div>
-          <div class="row">
-            <button class="startbtn acc" title="Start playing for everyone">▶ Start</button><button class="pausebtn" title="Pause for everyone">⏸ Pause</button>
-            <button class="back" title="Back 10 seconds">−10</button><button class="fwd" title="Forward 10 seconds">+10</button>
+        <div class="ctl">
+          <div class="np"><span class="label">Now playing</span><span class="nptitle">Nothing yet</span></div>
+          <div class="row owner-only">
+            <button class="startbtn acc" title="Start for everyone">▶</button><button class="pausebtn" title="Pause for everyone">❚❚</button>
             <input type="range" class="seek" min="0" max="100" step="1" value="0"><span class="time">0:00</span>
-            <button class="stop">Stop</button>
+            <button class="nextbtn" title="Play the next video in the queue">⏭ Next</button>
           </div>
-          <div class="label">Screen</div>
-          <div class="row wall-off"><button class="mountbtn">📌 Put on wall</button><span class="note">Mount it in your pad, like a theater.</span></div>
-          <div class="wall-on">
-            <div class="row"><button class="placebtn">Move / resize</button><button class="unmountbtn">Turn TV off</button></div>
+          <div class="row"><input type="text" class="link" placeholder="Search or paste a YouTube link" spellcheck="false"><button class="go acc">Add</button></div>
+          <div class="results"></div>
+          <div class="label qhead">Up next</div>
+          <div class="queue"></div>
+          <div class="row">
+            <button class="mute" title="Mute / unmute" aria-label="Mute or unmute">🔊</button>
+            <input type="range" class="vol" min="0" max="100" step="1" aria-label="Volume">
+            <button class="ccbtn" title="Subtitles (when the video has them)">CC</button>
+            <button class="ytbtn" title="YouTube's own controls for you: pick 1080p, 720p… from its ⚙ gear">⚙ Quality</button>
           </div>
-          <div class="wall-edit">
-            <div class="row"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span></div>
-            <div class="row"><button class="preset" data-side="left">Left wall</button><button class="preset" data-side="flat">Flat</button><button class="preset" data-side="right">Right wall</button><span style="flex:1"></span><button class="donebtn acc">Done</button></div>
-            <div class="note">Drag the screen in the room to move it; drag its corner dot to resize. Everyone in your pad sees it where you put it.</div>
+          <div class="row owner-only tvrow">
+            <span class="label" style="margin:0">TV</span>
+            <button class="placebtn">Move / resize</button><button class="preset" data-side="left">Left wall</button><button class="preset" data-side="right">Right wall</button>
+            <span style="flex:1"></span><button class="offbtn" title="Turn the TV off for everyone">⏻ Off</button>
           </div>
+          <div class="row wall-edit"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span><button class="donebtn acc">Done</button></div>
           <div class="msg"></div>
         </div>
       </div>`;
     const $ = (s) => root.querySelector(s);
-    const win = $('.win'), pill = $('.pill'), screen = $('.screen'), empty = $('.empty'), ctl = $('.ctl');
-    const seek = $('.seek'), time = $('.time'), msg = $('.msg'), titleEl = $('.title'), mute = $('.mute');
-    const startBtn = $('.startbtn'), pauseBtn = $('.pausebtn');
-    const skew = $('.skew'), deg = $('.deg');
+    const win = $('.win'), pill = $('.pill'), screen = $('.screen'), empty = $('.empty');
+    const seek = $('.seek'), time = $('.time'), msg = $('.msg'), mute = $('.mute');
+    const startBtn = $('.startbtn'), pauseBtn = $('.pausebtn'), nextBtn = $('.nextbtn');
+    const skew = $('.skew'), deg = $('.deg'), results = $('.results'), queueEl = $('.queue');
     let open = false, closedFor = '', seeking = false, flashTimer = 0;
 
-    // Always charcoal, whatever theme the player uses; their accent colour
-    // only on the main buttons and sliders.
+    // Always charcoal; the player's accent colour only on the main buttons.
     const paint = () => {
       const t = theme();
       [win, pill].forEach((n) => { n.style.setProperty('--acc', t.acc); n.classList.remove('glass', 'light'); });
     };
     // Pops up in the middle of the screen; drag the header to move it.
     const placeWin = () => {
-      const w = Math.min(480, innerWidth - 16);
+      const w = Math.min(440, innerWidth - 16);
       win.style.width = w + 'px';
       win.style.left = Math.round((innerWidth - w) / 2) + 'px';
       win.style.top = '0px';
       requestAnimationFrame(() => { win.style.top = Math.max(8, Math.round((innerHeight - win.offsetHeight) / 2)) + 'px'; });
     };
-    const placePill = () => {
-      const hud = document.getElementById('top-hud');
-      const r = hud && hud.getBoundingClientRect();
-      pill.style.top = Math.round((r && r.height ? r.bottom : 64) + 10) + 'px';
-    };
-    const savePos = () => {
-      const r = win.getBoundingClientRect();
-      store.set('hexed_cinema_pos', { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width) });
-    };
+    const placePill = () => {};
     $('header').addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
       const r = win.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
@@ -12086,10 +12151,9 @@ function partCinema() {
         win.style.left = Math.min(Math.max(0, ev.clientX - dx), innerWidth - 60) + 'px';
         win.style.top = Math.min(Math.max(0, ev.clientY - dy), innerHeight - 40) + 'px';
       };
-      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); savePos(); };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); };
       addEventListener('pointermove', move); addEventListener('pointerup', up);
     });
-    new ResizeObserver(() => { if (open) savePos(); }).observe(win);
     // Typing in the panel isn't game input (walking, chat shortcuts).
     ['keydown', 'keyup', 'keypress'].forEach((t) => win.addEventListener(t, (e) => e.stopPropagation()));
 
@@ -12098,6 +12162,7 @@ function partCinema() {
       open = false; win.hidden = true; win.classList.remove('min');
       closedFor = current ? current.v + '@' + current.at : 'idle';
       if (popped) { popped = false; wall.update(); }
+      if (setup) { setup = false; if (mount) writeMount(mount, true); wall.update(); }
       reconcile(); refresh();
     };
     $('.x').onclick = hide;
@@ -12106,24 +12171,20 @@ function partCinema() {
       if (mode() === 'wall') { normalView = !normalView; wall.update(); refresh(); return; }   // flat view <-> wall
       popped = false; reconcile(); wall.update(); refresh();
     };
-    pill.onclick = () => show();
-    // The Credits card (top bar) opens and closes this menu. Closing it never
-    // stops the video: it keeps playing (on the wall, and for everyone else).
+    // Credits: the owner's TV power button; for others it opens this remote.
     const toggleFromCredits = (e) => {
       const card = e.target.closest && e.target.closest('.credits-card');
       if (!card || !room) return;
-      if (room.mine) {
-        // The pad owner: Credits is the TV's power button.
-        if (mount) powerOff(); else powerOn();
-        return;
-      }
+      if (room.mine) { if (mount) powerOff(); else powerOn(); return; }
       if (open) hide(); else if (mount || current) show();
     };
     document.addEventListener('click', toggleFromCredits, true);
     const creditsStyle = document.createElement('style');
     creditsStyle.textContent = '#currency-hud .credits-card { cursor: pointer; }';
     (document.head || document.documentElement).appendChild(creditsStyle);
-    const vol = $('.vol'), volv = $('.volv');
+
+    // Each player's own sound, subtitles and picture.
+    const vol = $('.vol');
     vol.value = String(prefs.vol);
     mute.onclick = () => { prefs.muted = !prefs.muted; player.muted = prefs.muted; player.cmd(prefs.muted ? 'mute' : 'unMute'); ui.needsUnmute = false; savePrefs(); refresh(); };
     vol.addEventListener('input', () => {
@@ -12135,22 +12196,17 @@ function partCinema() {
     $('.ccbtn').onclick = () => { prefs.cc = !prefs.cc; savePrefs(); applyCaptions(); refresh(); };
     $('.unmute').onclick = () => { prefs.muted = false; player.cmd('unMute'); player.cmd('playVideo'); player.muted = false; ui.needsUnmute = false; savePrefs(); refresh(); };
 
-    // Owner: what's playing.
-    const results = $('.results');
-    const playId = (v) => {
+    // Adding a video: anyone. It goes in the queue (the owner's first one,
+    // with nothing on, loads straight onto the TV, paused).
+    const addVideo = (v, title) => {
       $('.link').value = ''; results.replaceChildren();
-      // First video in this pad: the screen goes up on the wall by default.
-      if (!mount) writeMount(wall.defaultMount(), true);
-      normalView = false;
-      // Loaded and paused at the start: it begins for everyone when you press Play.
-      write({ v, playing: false, pos: 0 });
+      enqueue(v, title).then((r) => { if (r) flash(r); });
     };
-    const startLink = () => {
+    const searchOrAdd = () => {
       const text = $('.link').value.trim();
       if (!text) return;
       const v = videoIdOf(text);
-      if (v) { playId(v); return; }
-      // Not a link: search.
+      if (v) { addVideo(v, ''); return; }
       results.replaceChildren(Object.assign(document.createElement('div'), { className: 'note', textContent: 'Searching…' }));
       searchYouTube(text).then((items) => {
         results.replaceChildren();
@@ -12161,36 +12217,33 @@ function partCinema() {
           const txt = document.createElement('div');
           txt.append(Object.assign(document.createElement('div'), { className: 'rt', textContent: it.title }), Object.assign(document.createElement('div'), { className: 'rc', textContent: it.channel }));
           b.append(img, txt);
-          b.onclick = () => playId(it.id);
+          b.onclick = () => addVideo(it.id, it.title);
           results.append(b);
         });
       }, (e) => { results.replaceChildren(); flash(e.message); });
     };
-    $('.go').onclick = startLink;
-    $('.link').addEventListener('keydown', (e) => { if (e.key === 'Enter') startLink(); });
+    $('.go').onclick = searchOrAdd;
+    $('.link').addEventListener('keydown', (e) => { if (e.key === 'Enter') searchOrAdd(); });
+
+    // Owner: playback.
     startBtn.onclick = () => { if (current && !current.playing) write({ ...current, playing: true, pos: expected(current) }); };
     pauseBtn.onclick = () => { if (current && current.playing) write({ ...current, playing: false, pos: expected(current) }); };
-    $('.back').onclick = () => { if (current) write({ ...current, pos: Math.max(0, expected(current) - 10) }); };
-    $('.fwd').onclick = () => { if (current) write({ ...current, pos: expected(current) + 10 }); };
-    $('.stop').onclick = stopShared;
+    nextBtn.onclick = () => playNext(true);
     seek.addEventListener('input', () => { seeking = true; time.textContent = fmt(+seek.value) + ' / ' + fmt(player.duration); });
     seek.addEventListener('change', () => { seeking = false; if (current) write({ ...current, pos: +seek.value }); });
 
-    // Owner: the screen on the wall.
-    $('.mountbtn').onclick = () => { setup = true; popped = false; writeMount(mount || wall.defaultMount(), true); refresh(); };
-    $('.placebtn').onclick = () => { setup = true; popped = false; normalView = false; reconcile(); wall.update(); refresh(); };
+    // Owner: the TV.
+    $('.placebtn').onclick = () => { setup = !setup; popped = false; normalView = false; if (!setup && mount) writeMount(mount, true); reconcile(); wall.update(); refresh(); };
     $('.donebtn').onclick = () => { setup = false; if (mount) writeMount(mount, true); wall.update(); refresh(); };
-    $('.unmountbtn').onclick = powerOff;
+    $('.offbtn').onclick = powerOff;
     skew.addEventListener('input', () => { if (mount) writeMount({ ...mount, skew: +skew.value }); });
     root.querySelectorAll('.preset').forEach((b) => {
       b.onclick = () => {
         if (!mount) return;
-        const side = b.dataset.side;
-        if (side === 'flat') { writeMount({ ...mount, skew: 0 }, true); return; }
         // Same size and height, mirrored onto the other wall if it isn't there yet.
         const onLeft = mount.skew < 0 || (mount.skew === 0 && mount.x + mount.w / 2 < 960);
         const angle = Math.abs(mount.skew) || Math.abs(wall.fittedMount('right').skew);
-        const want = side === 'left';
+        const want = b.dataset.side === 'left';
         const x = onLeft === want ? mount.x : 1920 - mount.x - mount.w;
         writeMount({ ...mount, x, skew: want ? -angle : angle }, true);
       };
@@ -12198,57 +12251,76 @@ function partCinema() {
 
     const flash = (text) => { msg.textContent = text; clearTimeout(flashTimer); flashTimer = setTimeout(() => { msg.textContent = ''; }, 6000); };
 
+    let queueSig = '';
+    const drawQueue = (q, mine) => {
+      const me = myName().toLowerCase();
+      const sig = JSON.stringify([q.map((i) => i.id), mine, me]);
+      if (sig === queueSig) return;
+      queueSig = sig;
+      queueEl.replaceChildren();
+      if (!q.length) { queueEl.append(Object.assign(document.createElement('div'), { className: 'note', textContent: 'Nothing queued. Add a video above.' })); return; }
+      q.forEach((it, i) => {
+        const row = document.createElement('div'); row.className = 'qi';
+        const t = document.createElement('div'); t.className = 'qt';
+        t.append(Object.assign(document.createElement('div'), { className: 'rt', textContent: (i + 1) + '. ' + (it.title || it.v) }),
+          Object.assign(document.createElement('div'), { className: 'rc', textContent: 'added by ' + it.by }));
+        row.append(t);
+        if (mine) {
+          const p = document.createElement('button'); p.textContent = '▶'; p.title = 'Play now'; p.className = 'acc';
+          p.onclick = () => playItem(it, true);
+          row.append(p);
+        }
+        if (mine || String(it.by).toLowerCase() === me) {
+          const x = document.createElement('button'); x.textContent = '✕'; x.title = 'Remove from the queue';
+          x.onclick = () => unqueue(it.id);
+          row.append(x);
+        }
+        queueEl.append(row);
+      });
+    };
+
     function refresh() {
       const st = current, r = room, onWall = mode() === 'wall';
       const key = st ? st.v + '@' + st.at : 'idle';
-      // Pill: something plays here and this player has no view of it, or it's
-      // your own pad (to put something on).
-      const showPill = false;   // the Credits card opens the menu instead
-      pill.hidden = !showPill;
-      if (showPill) {
-        paint(); placePill();
-        $('.pill-text').textContent = r.mine ? (st ? 'Watch together · Remote' : 'Watch together')
-          : onWall ? 'On the wall · Sound & quality' : (st.playing ? 'Watching together · Open' : 'Paused · Open');
-      }
-      // Something new plays and there's no wall screen: open for viewers.
+      pill.hidden = true;
+      // No TV on the wall and something new plays: open for viewers.
       if (!open && st && st.playing && !onWall && closedFor !== key && closedFor.split('@')[0] !== st.v) show();
       if (!open) return;
       if (!r) { hide(); return; }
-      if (!st && !r.mine) { hide(); return; }
+      if (!st && !mount && !r.mine) { hide(); return; }
       paint();
-      // On the wall, the owner's panel is just the remote.
       win.classList.toggle('remote', onWall);
-      ctl.hidden = !r.mine;
+      root.querySelectorAll('.owner-only').forEach((n) => { n.hidden = !r.mine; });
       $('.wallbtn').hidden = !(mount && st);
       $('.wallbtn').textContent = onWall && !normalView ? 'Watch normally' : 'Back to wall';
-      $('.viewer').hidden = !st;
+      $('.nptitle').textContent = st ? (player.title || 'Loading…') + (st.playing ? '' : ' (paused)') : 'Nothing yet';
       mute.textContent = prefs.muted || player.muted ? '🔇' : '🔊';
-      if (document.activeElement !== host || root.activeElement !== vol) vol.value = String(prefs.vol);
-      volv.textContent = prefs.muted ? '0' : String(prefs.vol);
+      if (root.activeElement !== vol) vol.value = String(prefs.vol);
       $('.ytbtn').classList.toggle('on', prefs.yt);
-      $('.ccbtn').classList.toggle('on', prefs.cc);
-      $('.ccbtn').textContent = prefs.cc ? 'CC on' : 'CC';
       $('.ytbtn').hidden = onWall;
-      titleEl.textContent = 'TV Remote';
-      $('.nowlbl').textContent = st && player.title ? 'Now playing · ' + player.title : 'Now playing';
+      $('.ccbtn').classList.toggle('on', prefs.cc);
       empty.textContent = player.error
-        ? (player.error === 101 || player.error === 150 ? 'This video can’t be played outside YouTube. Try another link.' : 'This video can’t be played. Try another link.')
-        : st ? '' : (r.mine ? 'Paste a YouTube link below to watch with everyone in your pad.' : 'Nothing is playing in this pad.');
+        ? (player.error === 101 || player.error === 150 ? 'This video can’t be played outside YouTube.' : 'This video can’t be played.')
+        : st ? '' : 'Nothing is playing.';
       empty.hidden = Boolean(st && !player.error && player.vid);
       $('.unmute').hidden = !ui.needsUnmute;
-      [$('.back'), $('.fwd'), $('.stop'), seek].forEach((b) => { b.disabled = !st; });
       startBtn.disabled = !st || st.playing;
       pauseBtn.disabled = !st || !st.playing;
+      seek.disabled = !st;
+      const q = queueList();
+      nextBtn.disabled = !q.length;
+      $('.qhead').textContent = q.length ? `Up next (${q.length})` : 'Up next';
+      drawQueue(q, r.mine);
       if (!seeking) {
         const t = st ? expected(st) : 0;
         seek.max = String(Math.max(1, Math.floor(player.duration || t + 1)));
         seek.value = String(Math.floor(t));
         time.textContent = fmt(t) + (player.duration ? ' / ' + fmt(player.duration) : '');
       }
-      $('.wall-off').hidden = Boolean(mount);
-      $('.wall-on').hidden = !mount || setup;
-      $('.wall-edit').hidden = !mount || !setup;
-      if (mount && document.activeElement !== skew && root.activeElement !== skew) { skew.value = String(mount.skew); }
+      $('.tvrow').hidden = !r.mine || !mount;
+      $('.placebtn').textContent = setup ? 'Done moving' : 'Move / resize';
+      $('.wall-edit').hidden = !r.mine || !mount || !setup;
+      if (mount && root.activeElement !== skew) skew.value = String(mount.skew);
       if (mount) deg.textContent = (Math.round(mount.skew * 10) / 10) + '°';
     }
 
@@ -12272,7 +12344,7 @@ function partCinema() {
   };
   checkRoom();
   setInterval(checkRoom, 1500);
-  setInterval(() => { reconcile(); ui.refresh(); wall.update(); }, 1000);
+  setInterval(() => { reconcile(); ownerAdvance(); ui.refresh(); wall.update(); }, 1000);
   log('ready');
 }
 
