@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.69
+// @version      6.2.70
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -10493,6 +10493,59 @@ function partTypingDots() {
   };
   const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
+  // ----- What the game's server says about pasted items --------------------
+  // Each placed item needs a server confirmation before Save. After a paste,
+  // the replies are counted and any refusal is shown with the server's own
+  // reason (and logged in the console), so a failed Save can be explained.
+  const watch = { active: false, ids: new Set(), ok: 0, failed: [], saveError: '' };
+  const note = (...a) => { try { console.info('[Hexed] Room Copier:', ...a); } catch {} };
+  const reasonOf = (j, status) => (j && (j.error || j.message || j.reason)) || ('HTTP ' + status);
+  if (!window.__mpRoomCopierFetch) {
+    window.__mpRoomCopierFetch = true;
+    const origFetch = window.fetch;
+    window.fetch = function (input, init) {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      const p = origFetch.apply(this, arguments);
+      if (watch.active && /\/api\/(room\/placement|save)(\?|$)/.test(url)) {
+        p.then((res) => {
+          let body = {};
+          try { body = JSON.parse((init && init.body) || '{}'); } catch {}
+          res.clone().json().catch(() => ({})).then((j) => {
+            if (/placement/.test(url)) {
+              const item = body.item || {};
+              if (!watch.ids.has(item.id)) return;
+              if (res.ok && j && j.receipt) watch.ok++;
+              else { watch.failed.push({ type: item.type, reason: reasonOf(j, res.status) }); note('not confirmed:', item.type, res.status, reasonOf(j, res.status)); }
+              showProgress();
+            } else if (!res.ok) {
+              watch.saveError = reasonOf(j, res.status);
+              note('save refused:', res.status, watch.saveError, '| confirmed', watch.ok, 'of', watch.ids.size, 'pasted items');
+              showProgress(true);
+            }
+          });
+        }, () => {});
+      }
+      return p;
+    };
+  }
+  let progressTimer = 0;
+  function showProgress(afterSave) {
+    clearTimeout(progressTimer);
+    progressTimer = setTimeout(() => {
+      const total = watch.ids.size;
+      if (!total) return;
+      let text = 'Confirming pasted items with the game: ' + watch.ok + ' of ' + total + '.';
+      if (watch.failed.length) {
+        const reasons = {};
+        for (const f of watch.failed) (reasons[f.reason] = reasons[f.reason] || []).push(f.type);
+        text += '\n\nNot confirmed (' + watch.failed.length + '):\n' +
+          Object.entries(reasons).map(([r, ts]) => '• ' + r + '\n' + listItems(ts)).join('\n');
+      } else if (watch.ok >= total) text += ' All done: press SAVE.';
+      if (afterSave && watch.saveError) text += '\n\nSave refused: ' + watch.saveError;
+      say2(text, Boolean(watch.failed.length || (afterSave && watch.saveError)));
+    }, afterSave ? 50 : 400);
+  }
+
   // ----- copied from the game's private code (unchanged) -----
   function savedFurnitureOffset(type) {
  const item = HOME_COLLECTION[type];
@@ -10731,6 +10784,8 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     // so each pasted item "finishes a drag" where it already is. Its surface
     // snapping is paused for that moment so nothing moves; items sitting on
     // other items get theirs through the item underneath, as in the game.
+    Object.assign(watch, { active: true, ids: new Set(list.map(i => i.id)), ok: 0, failed: [], saveError: '' });
+    note('pasted', list.length, 'items; asking the game to confirm them');
     try {
       if (typeof finishFurnitureDrag === 'function' && typeof draggingFurniture !== 'undefined') {
         const pasted = new Set(list.map(i => i.id));
