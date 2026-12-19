@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.92
+// @version      6.2.93
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11576,22 +11576,52 @@ const LOOKS = { zombie: 'Zombie' };
 function partLookTags() {
   const LOOKS_OK = /^zombie$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
-  const GUN = '<svg viewBox="0 0 220 68" xmlns="http://www.w3.org/2000/svg"><g stroke="#0c0d0f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' +
-    '<path d="M6 20 L52 23 L52 43 L14 54 Q4 56 4 46 Z" fill="#2b2d31"/>' +
-    '<path d="M92 40 L106 40 L101 63 Q100 66 96 66 L88 64 Z" fill="#25272b"/>' +
-    '<path d="M116 40 L134 40 Q136 54 142 64 L126 67 Q119 55 116 40 Z" fill="#2f3237"/>' +
-    '<rect x="50" y="18" width="84" height="25" rx="4" fill="#3c4047"/>' +
-    '<rect x="60" y="12" width="62" height="7" rx="2" fill="#2a2c30"/><path d="M70 12 L74 5 L84 5 L86 12 Z" fill="#2a2c30"/>' +
-    '<rect x="132" y="20" width="50" height="19" rx="3" fill="#4a4f57"/>' +
-    '<rect x="180" y="26" width="28" height="7" rx="2" fill="#1f2124"/><rect x="203" y="23" width="14" height="13" rx="2" fill="#2a2c30"/>' +
-    '<path d="M174 20 L176 9 L181 9 L182 20 Z" fill="#2a2c30"/></g>' +
-    '<g fill="#171819"><rect x="140" y="26" width="5" height="8" rx="1.5"/><rect x="150" y="26" width="5" height="8" rx="1.5"/><rect x="160" y="26" width="5" height="8" rx="1.5"/><rect x="170" y="26" width="5" height="8" rx="1.5"/></g>' +
-    '<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M56 23 L128 23" stroke="#5d626b"/><path d="M136 24 L178 24" stroke="#646a73"/><path d="M10 27 L46 29" stroke="#44474e"/></g>' +
-    '<circle cx="108" cy="30" r="2.6" fill="#1a1b1d"/></svg>';
-  const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
-    '<path d="M51 112.1 L80 158.1 L74 161.9 L45 115.9 Z" fill="#3a3024" stroke="#0f0d0a" stroke-width="1.2" stroke-linejoin="round"/>' +
-    '<path d="M48 114 L77 160" stroke="#6b5a43" stroke-width=".8" stroke-dasharray="2 2" fill="none"/>' +
-    '<rect x="58.5" y="133.5" width="8" height="7" rx="1.2" transform="rotate(58 62.5 137)" fill="#8b8f96" stroke="#1a1b1d" stroke-width="1"/></svg>';
+  const GUN = '<svg viewBox="0 0 220 68" xmlns="http://www.w3.org/2000/svg"><defs>' +
+    '<linearGradient id="hxgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5f66"/><stop offset=".45" stop-color="#3a3e44"/><stop offset="1" stop-color="#23262a"/></linearGradient>' +
+    '<linearGradient id="hxgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3d40"/><stop offset="1" stop-color="#1c1d1f"/></linearGradient>' +
+    '<linearGradient id="hxgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4f55"/><stop offset="1" stop-color="#16181a"/></linearGradient></defs>' +
+    '<g stroke="#121315" stroke-width="1.1" stroke-linejoin="round">' +
+    // stock with butt pad and cheek rest
+    '<path d="M8 21 L54 24 L54 41 L16 50 Q9 51.5 8 47 Z" fill="url(#hxgP)"/><rect x="3.5" y="20" width="5" height="31" rx="1.6" fill="#141516"/>' +
+    '<path d="M18 24.5 L50 26.5 L50 29.5 L18 28 Z" fill="#2a2c2f" stroke="none"/>' +
+    // buffer tube into receiver
+    '<rect x="50" y="27" width="10" height="9" fill="url(#hxgM)"/>' +
+    // pistol grip (textured)
+    '<path d="M91 41 L104 41 L100.5 61 Q99.5 64.5 95.5 64 L88.5 62.5 Q86.5 61.5 87.5 58 Z" fill="url(#hxgP)"/>' +
+    '<path d="M92 46 L100 46 M91 50 L99 50 M90 54 L98 54 M89.5 58 L97 58" stroke="#0d0e0f" stroke-width=".6" fill="none"/>' +
+    // trigger guard + trigger
+    '<path d="M104 41 Q106 49 113 48 L115 41" fill="none" stroke="#1a1b1d" stroke-width="1.6"/><path d="M107.5 41 Q107 45 109 46" fill="none" stroke="#2b2d30" stroke-width="1.2"/>' +
+    // curved magazine with ribs
+    '<path d="M117 41 L133 41 Q134.5 53 140.5 63 L127 66.5 Q120 55 117 41 Z" fill="url(#hxgP)"/>' +
+    '<path d="M121 47 L134.5 46 M123 53 L136.8 52 M125.5 59 L139 58" stroke="#0f1011" stroke-width=".7" fill="none"/>' +
+    // lower + upper receiver
+    '<path d="M58 30 L136 30 L136 42 L84 42 Q80 42 79 45 L76 46 L58 42 Z" fill="url(#hxgM)"/>' +
+    '<rect x="58" y="19" width="78" height="12" rx="1.5" fill="url(#hxgM)"/>' +
+    // ejection port, charging handle, forward assist, magazine release
+    '<rect x="98" y="22.5" width="16" height="5" rx="1" fill="#16171a"/><rect x="58" y="21" width="7" height="3" fill="#2a2d31"/><circle cx="121" cy="27" r="2.2" fill="#2c2f33"/><circle cx="115" cy="36" r="1.4" fill="#1b1c1e"/>' +
+    // top rail with notches + rear sight
+    '<rect x="60" y="14.5" width="120" height="5" fill="#2d3035"/>' +
+    '<path d="M64 14.5 V19.5 M70 14.5 V19.5 M76 14.5 V19.5 M82 14.5 V19.5 M88 14.5 V19.5 M94 14.5 V19.5 M100 14.5 V19.5 M106 14.5 V19.5 M112 14.5 V19.5 M118 14.5 V19.5 M124 14.5 V19.5 M140 14.5 V19.5 M146 14.5 V19.5 M152 14.5 V19.5 M158 14.5 V19.5 M164 14.5 V19.5 M170 14.5 V19.5 M176 14.5 V19.5" stroke="#16181b" stroke-width=".8"/>' +
+    '<path d="M70 14.5 L72 8 L82 8 L84 14.5 Z" fill="#26292d"/><rect x="74.5" y="9.5" width="5" height="3" rx=".8" fill="#0f1012"/>' +
+    // handguard with vents and side rail
+    '<path d="M136 19.5 L182 19.5 L182 39 L136 39 Z" fill="url(#hxgM)"/>' +
+    '<path d="M140 31 H180" stroke="#1d1f22" stroke-width="1.2"/>' +
+    '<g fill="#141518" stroke="none"><rect x="141" y="23" width="7" height="4" rx="1.8"/><rect x="151" y="23" width="7" height="4" rx="1.8"/><rect x="161" y="23" width="7" height="4" rx="1.8"/><rect x="171" y="23" width="7" height="4" rx="1.8"/>' +
+    '<rect x="141" y="33" width="7" height="3.5" rx="1.6"/><rect x="151" y="33" width="7" height="3.5" rx="1.6"/><rect x="161" y="33" width="7" height="3.5" rx="1.6"/><rect x="171" y="33" width="7" height="3.5" rx="1.6"/></g>' +
+    // gas block + front sight, barrel, flash hider
+    '<rect x="182" y="24" width="6" height="10" fill="#2a2d31"/><path d="M183 24 L184.5 10 L187.5 10 L188 24 Z" fill="#23262a"/>' +
+    '<rect x="188" y="26.5" width="18" height="5" fill="url(#hxgB)"/><rect x="205" y="25" width="12.5" height="8" rx="1" fill="url(#hxgB)"/>' +
+    '<path d="M208 25 V28 M211 25 V28 M214 25 V28" stroke="#0b0c0d" stroke-width=".9"/>' +
+    '</g>' +
+    // highlights
+    '<g fill="none" stroke-linecap="round" stroke-width=".9" opacity=".55"><path d="M60 20.5 H134" stroke="#8a9098"/><path d="M138 20.8 H180" stroke="#7f858d"/><path d="M12 22.5 L52 25" stroke="#5b5f65"/><path d="M60 31.5 H134" stroke="#6d7279"/></g></svg>';
+  const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
+    '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="45" y1="116" x2="51" y2="112"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
+    '<path d="M51 112.1 L80 158.1 L74 161.9 L45 115.9 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M50 113.4 L78.6 158.8 M46.1 115.6 L74.9 161" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
+    '<path d="M47.5 114.6 L76.6 160.3" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
+    '<g transform="rotate(58 62.5 137)"><rect x="57.5" y="133.6" width="10" height="6.8" rx=".9" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
+    '<rect x="59.2" y="135.2" width="6.6" height="3.6" rx=".5" fill="none" stroke="#5f646b" stroke-width=".6"/></g></svg>';
   // Seen from behind? Worked out from which frame of the game's 6 x 3
   // picture grid is showing (frames 9-17 face away).
   const facingAway = (visual) => {
@@ -11668,7 +11698,7 @@ function partLooks() {
        once by Hexed), so walking and sitting cost nothing extra. */
     ${PARTS('zombie', ['sprite', 'hair', 'facialHair', 'expression', 'eyes', 'top', 'bottom', 'outfit', 'shoes'])}[data-hx-z] { background-image: var(--hx-zimg) !important; }
     ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
-      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M13 78 L31 91'/><path d='M16 76 L14 84 M22 80 L19 88 M28 84 L25 92'/></g><g stroke='%232b333c' stroke-opacity='.82' fill='none' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='22.5' cy='66.5' rx='4.9' ry='4.2' stroke-width='1.6'/><path d='M18.1 72.3 L22.5 60.1 L26.9 72.3' stroke-width='1.6'/><path d='M16.7 67.6 L28.3 67.6' stroke-width='1.4'/></g></svg>") center / 100% 100% no-repeat; }
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g><g stroke='%232b333c' stroke-opacity='.82' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(-1.6 -1.6) rotate(-5 22.5 66.5) translate(22.5 66.5) scale(.93) translate(-22.5 -66.5)'><ellipse cx='22.5' cy='66.5' rx='4.9' ry='4.2' stroke-width='1.6'/><path d='M18.1 72.3 L22.5 60.1 L26.9 72.3' stroke-width='1.6'/><path d='M16.7 67.6 L28.3 67.6' stroke-width='1.4'/></g></svg>") center / 100% 100% no-repeat; }
     /* Face marks don't show from behind. */
     ${VIS('zombie')}.hx-back::after { display: none; }
     /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
