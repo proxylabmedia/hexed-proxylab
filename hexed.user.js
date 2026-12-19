@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.102
+// @version      6.2.103
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11609,16 +11609,16 @@ function partLookTags() {
     // soft highlights
     '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 14.6 L43 17.4" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
-    '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="39.3" y1="111.7" x2="45.7" y2="105.3"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
-    // From the shoulder across the chest to the waist, ending straight down the
-    // side of the body, where it goes on behind the arm.
-    '<path d="M45.68 105.32 L80 139.64 L80 152.36 L39.32 111.68 Q41.4 106.6 45.68 105.32 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
-    '<path d="M39.7 111.2 Q41.7 107.1 45.4 105.8" stroke="#0a0a09" stroke-width="2" fill="none" opacity=".6"/>' +
-    '<path d="M44.9 106.1 L80 141.2 M40.1 110.9 L80 150.8" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
-    '<path d="M42.5 108.5 L80 146" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
-    '<path d="M76 135.64 L80 139.64 L80 152.36 L76 148.36 Z" fill="#0e0d0b" opacity=".38"/>' +
-    '<g transform="rotate(45 61.25 127.25)"><rect x="55.25" y="122.85" width="12" height="8.8" rx="1" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
-    '<rect x="57.25" y="124.85" width="8" height="4.8" rx=".6" fill="none" stroke="#5f646b" stroke-width=".7"/></g></svg>';
+    '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="38.9" y1="111.2" x2="46.1" y2="105.8"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
+    // From the shoulder steeply across the chest, down to hand height, ending
+    // straight down the side of the body, where it goes on behind the arm.
+    '<path d="M46.09 105.78 L80 150.54 L80 165.46 L38.91 111.22 Q41.2 106.8 46.09 105.78 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M39.3 110.8 Q41.5 107.2 45.7 106.2" stroke="#0a0a09" stroke-width="2" fill="none" opacity=".6"/>' +
+    '<path d="M45.2 106.45 L80 152.4 M39.8 110.55 L80 163.6" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
+    '<path d="M42.5 108.5 L80 158" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
+    '<path d="M76 145.26 L80 150.54 L80 165.46 L76 160.18 Z" fill="#0e0d0b" opacity=".38"/>' +
+    '<g transform="rotate(52.85 61.25 133.25)"><rect x="55.25" y="128.85" width="12" height="8.8" rx="1" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
+    '<rect x="57.25" y="130.85" width="8" height="4.8" rx=".6" fill="none" stroke="#5f646b" stroke-width=".7"/></g></svg>';
   // Which frame of the game's 6 x 3 picture grid is showing (9-17 face away;
   // 7, 8, 16 and 17 are sitting). Seen from behind? Worked out from which frame of the game's 6 x 3
   // picture grid is showing (frames 9-17 face away).
@@ -11713,9 +11713,8 @@ function partLooks() {
     .hx-armed > .hx-gun { position: absolute; left: 40%; top: 58%; width: 130%; aspect-ratio: 240 / 55; z-index: -1;
       transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
     .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-    .hx-armed.hx-back > .hx-strap { z-index: 39; transform: scaleX(-1); }
+    .hx-armed.hx-back > .hx-strap { z-index: 39; }
     .hx-armed.hx-sit > .hx-strap { transform-origin: 35% 47%; transform: translateY(5%) scale(.9); }
-    .hx-armed.hx-back.hx-sit > .hx-strap { transform-origin: 65% 47%; transform: translateY(5%) scaleX(-1) scale(.9); }
     .hx-armed.hx-back > .hx-gun { z-index: 40; }
     .hx-armed > .hx-gun svg, .hx-armed > .hx-strap svg { display: block; width: 100%; height: 100%; }
     /* The picker. */
