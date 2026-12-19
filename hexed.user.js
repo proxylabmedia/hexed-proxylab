@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.58
+// @version      6.2.61
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11506,8 +11506,14 @@ function partCinema() {
   };
 
   // Each player's own sound and picture choices (saved on this device).
-  const prefs = Object.assign({ vol: 80, muted: false, yt: false }, store.get('hexed_cinema_prefs') || {});
+  const prefs = Object.assign({ vol: 80, muted: false, yt: false, cc: false }, store.get('hexed_cinema_prefs') || {});
+  const ccLang = String(navigator.language || 'en').slice(0, 2).toLowerCase();
   const savePrefs = () => store.set('hexed_cinema_prefs', prefs);
+
+  const applyCaptions = () => {
+    if (prefs.cc) { player.cmd('loadModule', ['captions']); player.cmd('setOption', ['captions', 'track', { languageCode: ccLang }]); }
+    else player.cmd('unloadModule', ['captions']);
+  };
 
   // ---- YouTube ------------------------------------------------------------------------
   const videoIdOf = (text) => {
@@ -11536,7 +11542,9 @@ function partCinema() {
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${vid}?enablejsapi=1&autoplay=${playing ? 1 : 0}&controls=${controls ? 1 : 0}&disablekb=${controls ? 0 : 1}` +
         `&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&start=${Math.floor(start)}&origin=${encodeURIComponent(location.origin)}` +
-        (this.muted ? '&mute=1' : '');
+        (this.muted ? '&mute=1' : '') +
+        // Subtitles are each player's choice, off unless they turn them on.
+        `&cc_load_policy=${prefs.cc ? 1 : 0}&cc_lang_pref=${ccLang}`;
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       // YouTube refuses players that don't say which site they're on (Error
       // 153), and the game tells browsers not to say. Just for this frame,
@@ -11569,6 +11577,7 @@ function partCinema() {
       player.soundSet = true;
       player.cmd('setVolume', [prefs.vol]);
       player.cmd(prefs.muted ? 'mute' : 'unMute');
+      applyCaptions();
     }
     if (d.event === 'onError') { player.error = Number(d.info) || 1; ui.refresh(); return; }
     const info = d.info || {};
@@ -11786,8 +11795,8 @@ function partCinema() {
       const end = side === 'left' ? ROOM.left : ROOM.right;
       const cx = (ROOM.back.x + end.x) / 2;
       const floorY = (ROOM.back.y + end.y) / 2;                // the floor line under cx
-      const cy = floorY - ROOM.wall / 2;                       // halfway up the wall
-      const h = ROOM.wall * 0.82;
+      const cy = floorY - ROOM.wall / 2 - 8;                   // halfway up the wall, a touch higher
+      const h = ROOM.wall * 0.88;
       const w = h / tvHeight(1000) * 1000;                     // width giving that height
       const skew = Math.round(Math.atan((end.y - ROOM.back.y) / Math.abs(end.x - ROOM.back.x)) * 1800 / Math.PI) / 10;
       return { x: cx - w / 2, y: cy - h / 2, w, skew: side === 'left' ? -skew : skew };
@@ -11935,6 +11944,7 @@ function partCinema() {
           <button class="mute" title="Mute / unmute" aria-label="Mute or unmute">🔊</button>
           <input type="range" class="vol" min="0" max="100" step="1" aria-label="Volume"><span class="volv"></span>
           <span style="flex:1"></span>
+          <button class="ccbtn" title="Subtitles (YouTube captions, when the video has them)">CC</button>
           <button class="ytbtn" title="Turn on YouTube's own controls for you: pick 1080p, 720p and more from its ⚙ gear (and captions)">⚙ Quality</button>
         </div>
         <div class="ctl" hidden>
@@ -11942,7 +11952,8 @@ function partCinema() {
           <div class="row"><input type="text" class="link" placeholder="Search YouTube or paste a link" spellcheck="false"><button class="go acc">Go</button></div>
           <div class="results"></div>
           <div class="row">
-            <button class="back" title="Back 10 seconds">−10</button><button class="pp acc">Pause</button><button class="fwd" title="Forward 10 seconds">+10</button>
+            <button class="startbtn acc" title="Start playing for everyone">▶ Start</button><button class="pausebtn" title="Pause for everyone">⏸ Pause</button>
+            <button class="back" title="Back 10 seconds">−10</button><button class="fwd" title="Forward 10 seconds">+10</button>
             <input type="range" class="seek" min="0" max="100" step="1" value="0"><span class="time">0:00</span>
             <button class="stop">Stop</button>
           </div>
@@ -11961,7 +11972,8 @@ function partCinema() {
       </div>`;
     const $ = (s) => root.querySelector(s);
     const win = $('.win'), pill = $('.pill'), screen = $('.screen'), empty = $('.empty'), ctl = $('.ctl');
-    const seek = $('.seek'), time = $('.time'), msg = $('.msg'), titleEl = $('.title'), pp = $('.pp'), mute = $('.mute');
+    const seek = $('.seek'), time = $('.time'), msg = $('.msg'), titleEl = $('.title'), mute = $('.mute');
+    const startBtn = $('.startbtn'), pauseBtn = $('.pausebtn');
     const skew = $('.skew'), deg = $('.deg');
     let open = false, closedFor = '', seeking = false, flashTimer = 0;
 
@@ -12035,6 +12047,7 @@ function partCinema() {
       savePrefs(); refresh();
     });
     $('.ytbtn').onclick = () => { prefs.yt = !prefs.yt; savePrefs(); reconcile(); refresh(); };
+    $('.ccbtn').onclick = () => { prefs.cc = !prefs.cc; savePrefs(); applyCaptions(); refresh(); };
     $('.unmute').onclick = () => { prefs.muted = false; player.cmd('unMute'); player.cmd('playVideo'); player.muted = false; ui.needsUnmute = false; savePrefs(); refresh(); };
 
     // Owner: what's playing.
@@ -12044,7 +12057,8 @@ function partCinema() {
       // First video in this pad: the screen goes up on the wall by default.
       if (!mount) writeMount(wall.defaultMount(), true);
       normalView = false;
-      write({ v, playing: true, pos: 0 });
+      // Loaded and paused at the start: it begins for everyone when you press Play.
+      write({ v, playing: false, pos: 0 });
     };
     const startLink = () => {
       const text = $('.link').value.trim();
@@ -12069,7 +12083,8 @@ function partCinema() {
     };
     $('.go').onclick = startLink;
     $('.link').addEventListener('keydown', (e) => { if (e.key === 'Enter') startLink(); });
-    pp.onclick = () => { if (current) write({ ...current, playing: !current.playing, pos: expected(current) }); };
+    startBtn.onclick = () => { if (current && !current.playing) write({ ...current, playing: true, pos: expected(current) }); };
+    pauseBtn.onclick = () => { if (current && current.playing) write({ ...current, playing: false, pos: expected(current) }); };
     $('.back').onclick = () => { if (current) write({ ...current, pos: Math.max(0, expected(current) - 10) }); };
     $('.fwd').onclick = () => { if (current) write({ ...current, pos: expected(current) + 10 }); };
     $('.stop').onclick = stopShared;
@@ -12120,6 +12135,8 @@ function partCinema() {
       if (document.activeElement !== host || root.activeElement !== vol) vol.value = String(prefs.vol);
       volv.textContent = prefs.muted ? '0' : String(prefs.vol);
       $('.ytbtn').classList.toggle('on', prefs.yt);
+      $('.ccbtn').classList.toggle('on', prefs.cc);
+      $('.ccbtn').textContent = prefs.cc ? 'CC on' : 'CC';
       $('.ytbtn').hidden = onWall;
       titleEl.textContent = st ? (player.title || 'Watch together') : 'Watch together';
       empty.textContent = player.error
@@ -12127,8 +12144,9 @@ function partCinema() {
         : st ? '' : (r.mine ? 'Paste a YouTube link below to watch with everyone in your pad.' : 'Nothing is playing in this pad.');
       empty.hidden = Boolean(st && !player.error && player.vid);
       $('.unmute').hidden = !ui.needsUnmute;
-      pp.textContent = st && st.playing ? 'Pause' : 'Play';
-      [pp, $('.back'), $('.fwd'), $('.stop'), seek].forEach((b) => { b.disabled = !st; });
+      [$('.back'), $('.fwd'), $('.stop'), seek].forEach((b) => { b.disabled = !st; });
+      startBtn.disabled = !st || st.playing;
+      pauseBtn.disabled = !st || !st.playing;
       if (!seeking) {
         const t = st ? expected(st) : 0;
         seek.max = String(Math.max(1, Math.floor(player.duration || t + 1)));
