@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.68
+// @version      6.2.69
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -10724,6 +10724,27 @@ function adjustStarterSurfacePositions(items, nodes, spanWidth, spanHeight, savi
     }
     try { window.MiPlanetRoomColours?.sync(); } catch {}
     try { window.refreshMiPlanetVisibleInventory?.(); } catch {}
+    // The game confirms every placed item with its server (a receipt per item,
+    // asked for when you drop it by hand); Save is refused for items without
+    // one. Pasted items ask for theirs the same way.
+    // The game only asks for a receipt when a drag ends (finishFurnitureDrag),
+    // so each pasted item "finishes a drag" where it already is. Its surface
+    // snapping is paused for that moment so nothing moves; items sitting on
+    // other items get theirs through the item underneath, as in the game.
+    try {
+      if (typeof finishFurnitureDrag === 'function' && typeof draggingFurniture !== 'undefined') {
+        const pasted = new Set(list.map(i => i.id));
+        for (const it of list) {
+          if (it.parent && pasted.has(it.parent)) continue;
+          const n = document.getElementById(it.id);
+          if (!n) continue;
+          const snap = n.dataset.placeOnSurface;
+          if (snap !== undefined) delete n.dataset.placeOnSurface;
+          try { draggingFurniture = n; finishFurnitureDrag(); }
+          finally { if (snap !== undefined) n.dataset.placeOnSurface = snap; if (draggingFurniture === n) draggingFurniture = null; }
+        }
+      }
+    } catch {}
 
     let text = 'Pasted ' + plural(list.length, 'item') + (mode === 'add' ? ' (added to what was here)' : '') + '.';
     if (notOwned) text += ' Skipped ' + notOwned + ' not in your inventory.';
