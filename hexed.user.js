@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.98
+// @version      6.2.99
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11610,10 +11610,10 @@ function partLookTags() {
     '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 16.8 L43 18.7" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="45" y1="119" x2="51" y2="115"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
-    '<path d="M36 106.6 Q46.4 107.6 51 115.1 L80 158.1 L74 161.9 L45 118.9 Q41.6 113.4 33.6 112.6 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
-    '<path d="M36 106.6 Q34.4 109.6 33.6 112.6" stroke="#0a0a09" stroke-width="1.6" fill="none" opacity=".55"/>' +
-    '<path d="M36.4 107.8 Q45.6 108.8 50 116.4 L78.6 158.8 M34.2 111.4 Q41 112.4 46.1 118.6 L74.9 161" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
-    '<path d="M48 117 L76.6 160.3" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
+    '<path d="M45.4 106.6 L80 158.1 L74 161.9 L39.6 110.4 Q41.6 107.2 45.4 106.6 Z" fill="url(#hxgS)" stroke="#0e0e0c" stroke-width=".8" stroke-linejoin="round"/>' +
+    '<path d="M39.9 110 Q42 107.4 45.2 106.9" stroke="#0a0a09" stroke-width="1.8" fill="none" opacity=".6"/>' +
+    '<path d="M45 108.6 L78.6 158.8 M41.4 110.8 L74.9 161" stroke="#5b584b" stroke-width=".45" stroke-dasharray="1.4 1.1" fill="none"/>' +
+    '<path d="M43.2 109.7 L76.6 160.3" stroke="#1d1c18" stroke-width=".5" fill="none" opacity=".7"/>' +
     '<g transform="rotate(58 62.5 137)"><rect x="57.5" y="133.6" width="10" height="6.8" rx=".9" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
     '<rect x="59.2" y="135.2" width="6.6" height="3.6" rx=".5" fill="none" stroke="#5f646b" stroke-width=".6"/></g></svg>';
   // Which frame of the game's 6 x 3 picture grid is showing (9-17 face away;
@@ -11710,9 +11710,10 @@ function partLooks() {
     .hx-armed > .hx-gun { position: absolute; left: 40%; top: 58%; width: 130%; aspect-ratio: 240 / 55; z-index: -1;
       transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
     .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-    .hx-armed.hx-back > .hx-strap { z-index: 39; }
+    .hx-armed.hx-back > .hx-strap { z-index: 39; transform: scaleX(-1); }
     .hx-armed.hx-sit > .hx-strap { transform: translateY(5%); }
-    .hx-armed.hx-back > .hx-gun { z-index: 40; left: 50%; top: 56%; }
+    .hx-armed.hx-back.hx-sit > .hx-strap { transform: translateY(5%) scaleX(-1); }
+    .hx-armed.hx-back > .hx-gun { z-index: 40; left: 60%; transform: translate(-50%, -50%) scaleX(-1) rotate(60deg); }
     .hx-armed > .hx-gun svg, .hx-armed > .hx-strap svg { display: block; width: 100%; height: 100%; }
     /* The picker. */
     #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
