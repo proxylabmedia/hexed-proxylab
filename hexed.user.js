@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.83
+// @version      6.2.84
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11613,7 +11613,7 @@ function partLooks() {
       filter: sepia(.55) hue-rotate(48deg) saturate(1.05) brightness(.8) contrast(1.08); }
     ${EYES('zombie')} { filter: grayscale(1) brightness(2.4) drop-shadow(0 0 2px #d8ff6a); }
     ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
-      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g><g stroke='%23223014' stroke-opacity='.55' stroke-width='2.2'><path d='M20 63 Q30 69 41 64'/><path d='M58 64 Q69 69 79 63'/></g></svg>") center / 100% 100% no-repeat; }
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g></svg>") center / 100% 100% no-repeat; }
     @keyframes hxLurch { 0%, 100% { rotate: -7deg; translate: -2px 0; } 45% { rotate: 3deg; translate: 2px -1px; } 60% { rotate: 2deg; translate: 2px 0; } }
     @media (prefers-reduced-motion: reduce) { ${VIS('zombie')} { animation: none; } }
     /* The picker. */
