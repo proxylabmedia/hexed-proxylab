@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.50
+// @version      6.2.52
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11,6 +11,8 @@
 // @connect      script.google.com
 // @connect      script.googleusercontent.com
 // @connect      raw.githubusercontent.com
+// @connect      firebaseio.com
+// @connect      firebasedatabase.app
 // @run-at       document-end
 // @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
 // @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
@@ -11184,6 +11186,7 @@ function startHexed() {
     runHere('Typing Dots', partTypingDots);
     runHere('Luv Hearts', partLuvHearts);
     runHere('Welcome', partWelcome);
+    runHere('Cinema', partCinema);
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(startPageParts, 0), { once: true });
@@ -11420,6 +11423,661 @@ function partAccess() {
     loop();
   });
 
+}
+
+/* ==========================================================================
+ * CINEMA – watch YouTube together in a pad
+ * The pad's owner gets a "Watch together" button there: paste a YouTube link,
+ * then play, pause, skip or stop. Everyone with Hexed in that pad sees it in a
+ * floating window (move, resize, minimise, mute), in sync, late arrivals too.
+ * Sync goes through a Firebase Realtime Database (cinema/CINEMA-SETUP.md); only
+ * the video, play/pause, position and a timestamp are shared. "Only the owner
+ * controls it" is enforced by this script, so an edited copy could fake it.
+ * ========================================================================== */
+// Firebase Realtime Database URL, e.g. https://your-project-default-rtdb.firebaseio.com
+const CINEMA_DB = '';
+function partCinema() {
+  if (document.documentElement.dataset.hexedCinema) return;
+  document.documentElement.dataset.hexedCinema = '1';
+  const DB = CINEMA_DB;
+
+  const log = (...a) => { try { console.info('[Hexed] Cinema:', ...a); } catch (_) {} };
+  const store = {
+    get: (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+  };
+
+  // ---- Network -------------------------------------------------------------------
+  const base = DB.replace(/\/+$/, '');
+  const req = (method, path, body) => new Promise((resolve, reject) => {
+    const url = base + path;
+    const data = body === undefined ? undefined : JSON.stringify(body);
+    const done = (status, text) => {
+      if (status >= 200 && status < 300) { try { resolve(text ? JSON.parse(text) : null); } catch (_) { resolve(null); } }
+      else reject(new Error('HTTP ' + status + ' ' + String(text || '').slice(0, 120)));
+    };
+    if (typeof GM_xmlhttpRequest === 'function') {
+      GM_xmlhttpRequest({
+        method, url, data, timeout: 15000, anonymous: true, headers: { 'Content-Type': 'application/json' },
+        onload: (r) => done(r.status, r.responseText),
+        onerror: () => reject(new Error('network error')),
+        ontimeout: () => reject(new Error('timeout'))
+      });
+    } else {
+      fetch(url, { method, body: data, headers: { 'Content-Type': 'application/json' }, cache: 'no-store' })
+        .then(async (r) => done(r.status, await r.text()), reject);
+    }
+  });
+
+  // One clock for everyone, so a video is at the same second on every screen.
+  let clockOffset = 0;
+  const serverNow = () => Date.now() + clockOffset;
+  const syncClock = async () => {
+    const id = Math.random().toString(36).slice(2, 12);
+    let best = null;
+    for (let i = 0; i < 3; i++) {
+      const t0 = Date.now();
+      try {
+        const ts = await req('PUT', `/cinema_clock/${id}.json`, { '.sv': 'timestamp' });
+        const t1 = Date.now();
+        if (typeof ts === 'number' && (!best || t1 - t0 < best.rtt)) best = { rtt: t1 - t0, off: ts - (t0 + t1) / 2 };
+      } catch (e) { log('clock:', e.message); }
+    }
+    req('DELETE', `/cinema_clock/${id}.json`).catch(() => {});
+    if (best) clockOffset = best.off;
+  };
+
+  // ---- Where am I -------------------------------------------------------------------
+  // The room panel reads "Current pad: NAME, owned by OWNER"; its properties
+  // button says "View my properties" in your own pad.
+  const hash = (s) => {
+    let a = 0x811c9dc5, b = 0x9747b28c;
+    for (const ch of s) { const c = ch.codePointAt(0); a = Math.imul(a ^ c, 16777619); b = Math.imul(b ^ c, 2246822507); }
+    return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+  };
+  const currentRoom = () => {
+    const panel = document.getElementById('current-room-panel');
+    if (!panel || panel.hidden || document.body.classList.contains('mp-locked')) return null;
+    const m = /^Current pad: (.*?)(?:, owned by (.+))?$/.exec(panel.getAttribute('aria-label') || '');
+    if (!m) return null;
+    const title = m[1].trim(), owner = (m[2] || '').trim();
+    const mine = Boolean(panel.querySelector('[aria-label*="View my properties"]'));
+    return { title, owner, mine, key: hash((owner + '|' + title).toLowerCase()) };
+  };
+
+  // Each player's own sound and picture choices (saved on this device).
+  const prefs = Object.assign({ vol: 80, muted: false, yt: false }, store.get('hexed_cinema_prefs') || {});
+  const savePrefs = () => store.set('hexed_cinema_prefs', prefs);
+
+  // ---- YouTube ------------------------------------------------------------------------
+  const videoIdOf = (text) => {
+    const s = String(text || '').trim();
+    const m = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/.exec(s) ||
+      /^([A-Za-z0-9_-]{11})$/.exec(s);
+    return m ? m[1] : '';
+  };
+  const fmt = (t) => {
+    t = Math.max(0, Math.floor(t || 0));
+    const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
+  };
+  const player = {
+    iframe: null, vid: '', time: 0, timeAt: 0, state: -1, duration: 0, title: '', muted: false,
+    heard: false, error: 0, listenTimer: 0, controls: false, soundSet: false,
+    now() { return this.time + (this.state === 1 ? (performance.now() - this.timeAt) / 1000 : 0); },
+    cmd(func, args = []) {
+      try { this.iframe && this.iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (_) {}
+    },
+    load(host, vid, start, playing, controls) {
+      this.unload();
+      this.vid = vid; this.time = start; this.timeAt = performance.now(); this.state = -1; this.heard = false;
+      this.error = 0; this.duration = 0; this.title = ''; this.controls = Boolean(controls); this.soundSet = false;
+      this.muted = prefs.muted;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${vid}?enablejsapi=1&autoplay=${playing ? 1 : 0}&controls=${controls ? 1 : 0}&disablekb=${controls ? 0 : 1}` +
+        `&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&start=${Math.floor(start)}&origin=${encodeURIComponent(location.origin)}` +
+        (this.muted ? '&mute=1' : '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.title = 'YouTube video';
+      f.setAttribute('frameborder', '0');
+      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;pointer-events:' + (controls ? 'auto' : 'none');
+      host.appendChild(f);
+      this.iframe = f;
+      let tries = 0;
+      this.listenTimer = setInterval(() => {
+        if (this.heard || ++tries > 60) { clearInterval(this.listenTimer); return; }
+        try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'hexed-cinema', channel: 'widget' }), '*'); } catch (_) {}
+      }, 250);
+    },
+    unload() {
+      clearInterval(this.listenTimer);
+      if (this.iframe) this.iframe.remove();
+      this.iframe = null; this.vid = ''; this.state = -1;
+    }
+  };
+  window.addEventListener('message', (e) => {
+    if (!player.iframe || e.source !== player.iframe.contentWindow) return;
+    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (_) { return; }
+    if (!d || typeof d !== 'object') return;
+    player.heard = true;
+    if (!player.soundSet) {
+      player.soundSet = true;
+      player.cmd('setVolume', [prefs.vol]);
+      player.cmd(prefs.muted ? 'mute' : 'unMute');
+    }
+    if (d.event === 'onError') { player.error = Number(d.info) || 1; ui.refresh(); return; }
+    const info = d.info || {};
+    if (typeof info.currentTime === 'number') { player.time = info.currentTime; player.timeAt = performance.now(); }
+    if (typeof info.playerState === 'number') player.state = info.playerState;
+    if (typeof info.duration === 'number' && info.duration > 0) player.duration = info.duration;
+    if (typeof info.muted === 'boolean') player.muted = info.muted;
+    if (info.videoData && info.videoData.title) player.title = info.videoData.title;
+  });
+
+  // ---- Shared state for this pad -------------------------------------------------------
+  // cinema/rooms/<pad>/play:  { v, owner, playing, pos, at }   what's on
+  // cinema/rooms/<pad>/mount: { x, y, w, skew, owner }        the screen on the wall
+  let room = null, raw = null, current = null, mount = null;
+  let es = null, pollTimer = 0, streamErrors = 0;
+  let popped = false;        // this player took the wall screen off to watch normally
+  let setup = false;         // the owner is placing the screen on the wall
+  const mode = () => (mount && !popped ? 'wall' : 'float');
+
+  const expected = (st) => st.playing ? st.pos + Math.max(0, serverNow() - st.at) / 1000 : st.pos;
+  const ownerOk = (o) => room && room.owner && String(o && o.owner || '').toLowerCase() === room.owner.toLowerCase();
+  const validState = (st) => {
+    if (!st || typeof st !== 'object' || !ownerOk(st)) return null;
+    if (typeof st.v !== 'string' || !/^[A-Za-z0-9_-]{11}$/.test(st.v)) return null;
+    if (typeof st.pos !== 'number' || typeof st.at !== 'number' || typeof st.playing !== 'boolean') return null;
+    if (serverNow() - st.at > 12 * 3600 * 1000) return null;
+    return st;
+  };
+  const validMount = (m) => {
+    if (!m || typeof m !== 'object' || !ownerOk(m)) return null;
+    return ['x', 'y', 'w', 'skew'].every((k) => typeof m[k] === 'number' && isFinite(m[k])) ? m : null;
+  };
+  const setRaw = (data) => {
+    raw = data && typeof data === 'object' ? data : null;
+    current = validState(raw && raw.play);
+    mount = validMount(raw && raw.mount);
+    if (!mount) popped = false;
+    reconcile(); ui.refresh(); wall.update();
+  };
+  const applyEvent = (path, data, merge) => {
+    const parts = String(path || '/').split('/').filter(Boolean);
+    if (!parts.length) { setRaw(merge && raw && data ? { ...raw, ...data } : data); return; }
+    const next = JSON.parse(JSON.stringify(raw || {}));
+    let o = next;
+    for (let i = 0; i < parts.length - 1; i++) { if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
+    const last = parts[parts.length - 1];
+    if (data === null) delete o[last];
+    else o[last] = merge && o[last] && typeof o[last] === 'object' && typeof data === 'object' ? { ...o[last], ...data } : data;
+    setRaw(next);
+  };
+  const unsubscribe = () => { if (es) { es.close(); es = null; } clearInterval(pollTimer); pollTimer = 0; streamErrors = 0; };
+  const subscribe = () => {
+    unsubscribe();
+    raw = null; current = null; mount = null; popped = false; setup = false;
+    if (!room || !base) { reconcile(); ui.refresh(); wall.update(); return; }
+    const path = `/cinema/rooms/${room.key}.json`;
+    const startPolling = () => {
+      if (pollTimer) return;
+      log('live connection unavailable; checking every 3 s instead');
+      const poll = () => req('GET', path).then((d) => setRaw(d)).catch((e) => log('poll:', e.message));
+      poll(); pollTimer = setInterval(poll, 3000);
+    };
+    try {
+      es = new EventSource(base + path);
+      const on = (merge) => (ev) => { try { const { path: p, data } = JSON.parse(ev.data); streamErrors = 0; applyEvent(p, data, merge); } catch (_) {} };
+      es.addEventListener('put', on(false));
+      es.addEventListener('patch', on(true));
+      es.addEventListener('cancel', () => { es.close(); es = null; startPolling(); });
+      es.onerror = () => { if (++streamErrors > 4 && es) { es.close(); es = null; startPolling(); } };
+    } catch (e) { startPolling(); }
+  };
+
+  const playPath = () => `/cinema/rooms/${room.key}/play.json`;
+  const mountPath = () => `/cinema/rooms/${room.key}/mount.json`;
+  const write = (st) => {
+    if (!room || !room.mine) return;
+    const next = { v: st.v, owner: room.owner, playing: st.playing, pos: Math.max(0, Math.round(st.pos * 10) / 10) };
+    setRaw({ ...(raw || {}), play: { ...next, at: serverNow() } });       // at once here; others via Firebase
+    req('PUT', playPath(), { ...next, at: { '.sv': 'timestamp' } }).catch((e) => ui.flash('Couldn’t send that: ' + e.message));
+  };
+  const stopShared = () => {
+    if (!room || !room.mine) return;
+    const next = { ...(raw || {}) }; delete next.play; setRaw(next);
+    req('DELETE', playPath()).catch((e) => ui.flash('Couldn’t stop it: ' + e.message));
+  };
+  let mountTimer = 0;
+  const writeMount = (m, now) => {
+    if (!room || !room.mine) return;
+    const next = { x: Math.round(m.x), y: Math.round(m.y), w: Math.round(m.w), skew: Math.round(m.skew * 10) / 10, owner: room.owner };
+    setRaw({ ...(raw || {}), mount: next });
+    clearTimeout(mountTimer);
+    mountTimer = setTimeout(() => req('PUT', mountPath(), next).catch((e) => ui.flash('Couldn’t save the screen: ' + e.message)), now ? 0 : 350);
+  };
+  const removeMount = () => {
+    if (!room || !room.mine) return;
+    const next = { ...(raw || {}) }; delete next.mount; setup = false; setRaw(next);
+    req('DELETE', mountPath()).catch((e) => ui.flash('Couldn’t remove it: ' + e.message));
+  };
+
+  // YouTube search goes through the owner's Google Script (the key stays there).
+  const decodeHtml = (t) => { const x = document.createElement('textarea'); x.innerHTML = String(t || ''); return x.value; };
+  const searchYouTube = (q) => new Promise((resolve, reject) => {
+    if (!ACCESS_URL) { reject(new Error('Search isn’t set up yet. Paste a YouTube link instead.')); return; }
+    const url = ACCESS_URL + '?' + new URLSearchParams({ action: 'yt', q });
+    const handle = (text) => {
+      try {
+        const r = JSON.parse(text);
+        if (r && r.items) resolve(r.items.map((i) => ({ ...i, title: decodeHtml(i.title), channel: decodeHtml(i.channel) })));
+        else reject(new Error(r && r.error === 'search not set up' ? 'Search isn’t switched on in your Google Script yet.' : 'Search didn’t work. Try again.'));
+      } catch (_) { reject(new Error('Search didn’t work. Try again.')); }
+    };
+    if (typeof GM_xmlhttpRequest === 'function') {
+      GM_xmlhttpRequest({ method: 'GET', url, timeout: 20000, anonymous: true, onload: (r) => handle(r.responseText), onerror: () => reject(new Error('Couldn’t reach search.')), ontimeout: () => reject(new Error('Search timed out.')) });
+    } else fetch(url, { credentials: 'omit' }).then((r) => r.text()).then(handle, () => reject(new Error('Couldn’t reach search.')));
+  });
+
+  // ---- Keeping the player in step --------------------------------------------------------
+  let autoplayTries = 0;
+  function reconcile() {
+    const st = current;
+    const host = !st ? null : mode() === 'wall' ? wall.screen() : (ui.isOpen() ? ui.screen() : null);
+    if (!st || !host) { if (player.vid) player.unload(); return; }
+    const exp = expected(st);
+    const controls = prefs.yt && host === ui.screen();
+    if (player.vid !== st.v || !player.iframe || player.iframe.parentElement !== host || player.controls !== controls) {
+      autoplayTries = 0; player.load(host, st.v, exp, st.playing, controls); return;
+    }
+    if (!player.heard || player.error) return;
+    const ended = player.duration && exp >= player.duration - 0.5;
+    if (st.playing && !ended) {
+      if (player.state !== 1 && player.state !== 3) {
+        player.cmd('playVideo');
+        // Still not playing: the browser wants a click before sound, so start
+        // muted and offer "Tap to unmute".
+        if (++autoplayTries === 4 && !player.muted) { player.cmd('mute'); player.muted = true; prefs.muted = true; ui.needsUnmute = true; }
+      } else autoplayTries = 0;
+      if (Math.abs(player.now() - exp) > 2) player.cmd('seekTo', [exp, true]);
+    } else if (!st.playing) {
+      if (player.state === 1 || player.state === 3) player.cmd('pauseVideo');
+      if (Math.abs(player.now() - exp) > 1) player.cmd('seekTo', [exp, true]);
+    }
+  }
+
+  // ---- Look: follows Hexed's theme (background and accent) -----------------------------------
+  const theme = () => {
+    const presets = { orange: '#F07818', red: '#E04848', blue: '#6AA8E8', green: '#2EA043', purple: '#8B5CF6', pink: '#E07AA5', amber: '#D98A1C', charcoal: '#3a3a3a' };
+    const st = store.get('miplanet_theme_state_v2200') || {};
+    const acc = st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '') ? st.customHex : (presets[st.presetKey] || '#F07818');
+    const bg = st.backgroundMode === 'light' || st.backgroundMode === 'white' ? 'light' : st.backgroundMode === 'glass' ? 'glass' : 'charcoal';
+    return { acc, bg };
+  };
+
+  // ---- The screen on the wall (inside the room, so it scales with it) ---------------------------
+  const WALL_CSS = `
+    #hexed-cinema-wall { position:absolute; z-index:10; background:#000; border:3px solid #0b0b0b; border-radius:4px;
+      box-shadow:0 0 0 1px rgba(255,255,255,.06), 0 10px 30px rgba(0,0,0,.45); transform-origin:50% 50%; cursor:pointer;
+      pointer-events:auto; box-sizing:border-box; overflow:visible; }
+    #hexed-cinema-wall .hc-frame { position:absolute; inset:0; overflow:hidden; border-radius:1px; background:#000; }
+    #hexed-cinema-wall .hc-idle { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#777;
+      font:700 14px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+    #hexed-cinema-wall .hc-hint { position:absolute; left:50%; bottom:8px; transform:translateX(-50%); padding:4px 9px; border-radius:6px;
+      background:rgba(0,0,0,.7); color:#fff; font:600 11px system-ui,-apple-system,"Segoe UI",Arial,sans-serif; white-space:nowrap;
+      opacity:0; transition:opacity .15s; pointer-events:none; }
+    #hexed-cinema-wall:hover .hc-hint { opacity:1; }
+    #hexed-cinema-wall.hc-setup { cursor:move; outline:2px dashed var(--hc-acc,#F07818); outline-offset:3px; }
+    #hexed-cinema-wall.hc-setup .hc-hint { opacity:1; }
+    #hexed-cinema-wall .hc-size { display:none; position:absolute; right:-9px; bottom:-9px; width:18px; height:18px; border-radius:50%;
+      background:var(--hc-acc,#F07818); border:2px solid #000; cursor:nwse-resize; }
+    #hexed-cinema-wall.hc-setup .hc-size { display:block; }
+    #hexed-cinema-wall [hidden] { display:none !important; }
+  `;
+  const wall = (() => {
+    const el = document.createElement('div');
+    el.id = 'hexed-cinema-wall';
+    el.innerHTML = '<div class="hc-frame"></div><div class="hc-idle">Screen</div><div class="hc-hint"></div><div class="hc-size" title="Drag to resize"></div>';
+    const frame = el.querySelector('.hc-frame'), idle = el.querySelector('.hc-idle'), hint = el.querySelector('.hc-hint');
+    const style = document.createElement('style'); style.id = 'hexed-cinema-wall-style'; style.textContent = WALL_CSS;
+    const scene = () => document.getElementById('room-angle-scene');
+    const layer = () => document.getElementById('furniture-layer') || scene();
+    const scale = () => {
+      const s = scene(); if (!s || !s.offsetWidth) return { x: 1, y: 1 };
+      const r = s.getBoundingClientRect();
+      return { x: r.width / s.offsetWidth || 1, y: r.height / s.offsetHeight || 1 };
+    };
+    // A starting spot: the middle of what you can see of the room.
+    const defaultMount = () => {
+      const s = scene(), k = scale();
+      const r = s ? s.getBoundingClientRect() : { left: 0, top: 0 };
+      const w = 420;
+      return { x: (innerWidth / 2 - r.left) / k.x - w / 2, y: (innerHeight * 0.38 - r.top) / k.y - (w * 9 / 16) / 2, w, skew: 0 };
+    };
+    // Drag to move, corner dot to resize (owner, while placing it).
+    let drag = null;
+    el.addEventListener('pointerdown', (e) => {
+      if (!setup || !mount) return;
+      e.preventDefault(); e.stopPropagation();
+      const k = scale();
+      drag = { sx: e.clientX, sy: e.clientY, kx: k.x, ky: k.y, m: { ...mount }, resize: e.target.classList.contains('hc-size') };
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = (e.clientX - drag.sx) / drag.kx, dy = (e.clientY - drag.sy) / drag.ky;
+      const m = drag.resize ? { ...drag.m, w: Math.min(1400, Math.max(120, drag.m.w + dx * 2)), x: drag.m.x - dx } : { ...drag.m, x: drag.m.x + dx, y: drag.m.y + dy };
+      writeMount(m);
+    });
+    el.addEventListener('pointerup', () => { if (drag) { drag = null; writeMount(mount, true); } });
+    // Click: watch it normally on your own screen.
+    el.addEventListener('click', (e) => {
+      if (setup) return;
+      e.stopPropagation();
+      if (current) { popped = true; ui.show(); reconcile(); ui.refresh(); update(); }
+    });
+    ['pointerdown', 'mousedown', 'touchstart'].forEach((t) => el.addEventListener(t, (e) => { if (!setup) e.stopPropagation(); }));
+    function update() {
+      const show = Boolean(mount && room && ((current && mode() === 'wall') || (setup && room.mine)));
+      if (!show) { if (el.isConnected) el.remove(); return; }
+      if (!style.isConnected) (document.head || document.documentElement).appendChild(style);
+      const host = layer();
+      if (!host) return;
+      if (el.parentElement !== host) host.prepend(el);
+      el.style.setProperty('--hc-acc', theme().acc);
+      el.style.left = mount.x + 'px'; el.style.top = mount.y + 'px';
+      el.style.width = mount.w + 'px'; el.style.height = Math.round(mount.w * 9 / 16) + 'px';
+      el.style.transform = `skewY(${mount.skew}deg)`;
+      el.classList.toggle('hc-setup', setup);
+      idle.hidden = Boolean(current);
+      hint.textContent = setup ? 'Drag to move · corner dot to resize' : 'Click to watch normally';
+    }
+    return { update, screen: () => (el.isConnected ? frame : null), defaultMount, isUp: () => el.isConnected };
+  })();
+
+  // ---- The in-game panel (themed like Hexed's other panels) ------------------------------------------
+  const CSS = `
+    :host { all: initial; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+    .win, .pill { --surface:#242424; --inner:#1b1b1b; --text:#fff; --sub:#bdbdbd; --btn:#3a3a3a; --btntext:#fff; --line:#000; }
+    .glass { --surface:rgba(28,28,30,.58); --inner:rgba(0,0,0,.28); --btn:rgba(255,255,255,.14); }
+    .light { --surface:#ffffff; --inner:#f1f1f1; --text:#242424; --sub:#5a5a5a; --btn:#e8e8e8; --btntext:#242424; }
+    .win { position: fixed; z-index: 2147483000; width: 480px; min-width: 300px; max-width: calc(100vw - 16px);
+      background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,.5); resize: horizontal; display: flex; flex-direction: column; }
+    .win.glass, .pill.glass { -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%); }
+    [hidden] { display: none !important; }
+    header { display: flex; align-items: center; gap: 6px; padding: 8px 8px 8px 14px; cursor: move; user-select: none; touch-action: none;
+      background: var(--acc); color: #fff; border-bottom: 1px solid var(--line); }
+    .title { flex: 1; min-width: 0; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+    button { font: 700 12px/1 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: var(--btntext); cursor: pointer;
+      border: 1px solid var(--line); border-radius: 7px; background: var(--btn); padding: 7px 10px; white-space: nowrap; }
+    button:hover:not(:disabled) { filter: brightness(1.12); }
+    button:disabled { opacity: .45; cursor: default; }
+    button.acc { background: var(--acc); color: #fff; }
+    button.on { background: var(--acc); color: #fff; }
+    header button { width: 28px; height: 28px; padding: 0; font-size: 14px; background: rgba(0,0,0,.22); color: #fff; border-color: rgba(0,0,0,.55); }
+    header button.wallbtn { width: auto; padding: 0 9px; font-size: 12px; }
+    header button.x { background: #D9363E; border-color: #000; font-size: 17px; }
+    .screen { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 18px; color: #9a9a9a; font-size: 13px; line-height: 1.45; }
+    .unmute { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; }
+    .ctl { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px 12px; }
+    .label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--sub); margin-top: 2px; }
+    .row { display: flex; align-items: center; gap: 6px; }
+    input[type=text] { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--inner);
+      color: var(--text); font: 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; outline: none; }
+    input[type=text]:focus { border-color: var(--acc); }
+    input[type=range] { flex: 1; min-width: 60px; accent-color: var(--acc); }
+    .time, .deg { font-size: 11px; color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .deg { min-width: 38px; text-align: right; }
+    .note { font-size: 11px; color: var(--sub); line-height: 1.4; }
+    .msg { font-size: 11px; color: #E5484D; }
+    .msg:empty { display: none; }
+    .viewer { display: flex; align-items: center; gap: 7px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+    .viewer .vol { max-width: 150px; }
+    .volv { font-size: 11px; color: var(--sub); min-width: 26px; font-variant-numeric: tabular-nums; }
+    .results { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+    .results:empty { display: none; }
+    .res { display: flex; gap: 9px; align-items: center; padding: 5px; border: 1px solid transparent; border-radius: 8px; cursor: pointer; text-align: left;
+      background: var(--inner); color: var(--text); font: inherit; width: 100%; }
+    .res:hover { border-color: var(--acc); filter: none; }
+    .res img { width: 96px; height: 54px; object-fit: cover; border-radius: 5px; flex: none; background: #000; }
+    .res .rt { font-size: 12px; font-weight: 700; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; }
+    .res .rc { font-size: 11px; color: var(--sub); font-weight: 600; margin-top: 2px; white-space: normal; }
+    .min .screen, .min .ctl, .min .viewer { display: none; }
+    .remote .screen { display: none; }
+    .pill { position: fixed; z-index: 2147483000; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,.4); font: 700 12px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 8px var(--acc); flex: none; }
+  `;
+  const ui = (() => {
+    const host = document.createElement('div');
+    host.id = 'hexed-cinema';
+    const root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>${CSS}</style>
+      <div class="pill" hidden><span class="dot"></span><span class="pill-text">Watch together</span></div>
+      <div class="win" hidden role="dialog" aria-label="Watch together">
+        <header>
+          <span class="title">Watch together</span>
+          <button class="wallbtn" hidden>Back to wall</button>
+          <button class="minbtn" title="Minimise" aria-label="Minimise">–</button>
+          <button class="x" title="Close" aria-label="Close">×</button>
+        </header>
+        <div class="screen"><div class="empty"></div><button class="unmute acc" hidden>🔊 Tap to unmute</button></div>
+        <div class="viewer" hidden>
+          <button class="mute" title="Mute / unmute" aria-label="Mute or unmute">🔊</button>
+          <input type="range" class="vol" min="0" max="100" step="1" aria-label="Volume"><span class="volv"></span>
+          <span style="flex:1"></span>
+          <button class="ytbtn" title="Turn on YouTube's own controls for you: pick 1080p, 720p and more from its ⚙ gear (and captions)">⚙ Quality</button>
+        </div>
+        <div class="ctl" hidden>
+          <div class="label">Now playing</div>
+          <div class="row"><input type="text" class="link" placeholder="Search YouTube or paste a link" spellcheck="false"><button class="go acc">Go</button></div>
+          <div class="results"></div>
+          <div class="row">
+            <button class="back" title="Back 10 seconds">−10</button><button class="pp acc">Pause</button><button class="fwd" title="Forward 10 seconds">+10</button>
+            <input type="range" class="seek" min="0" max="100" step="1" value="0"><span class="time">0:00</span>
+            <button class="stop">Stop</button>
+          </div>
+          <div class="label">Screen</div>
+          <div class="row wall-off"><button class="mountbtn">📌 Put on wall</button><span class="note">Mount it in your pad, like a theater.</span></div>
+          <div class="wall-on">
+            <div class="row"><button class="placebtn">Move / resize</button><button class="unmountbtn">Remove from wall</button></div>
+          </div>
+          <div class="wall-edit">
+            <div class="row"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span></div>
+            <div class="row"><button class="preset" data-skew="-26.6">Left wall</button><button class="preset" data-skew="0">Flat</button><button class="preset" data-skew="26.6">Right wall</button><span style="flex:1"></span><button class="donebtn acc">Done</button></div>
+            <div class="note">Drag the screen in the room to move it; drag its corner dot to resize. Everyone in your pad sees it where you put it.</div>
+          </div>
+          <div class="msg"></div>
+        </div>
+      </div>`;
+    const $ = (s) => root.querySelector(s);
+    const win = $('.win'), pill = $('.pill'), screen = $('.screen'), empty = $('.empty'), ctl = $('.ctl');
+    const seek = $('.seek'), time = $('.time'), msg = $('.msg'), titleEl = $('.title'), pp = $('.pp'), mute = $('.mute');
+    const skew = $('.skew'), deg = $('.deg');
+    let open = false, closedFor = '', seeking = false, flashTimer = 0;
+
+    const paint = () => {
+      const t = theme();
+      [win, pill].forEach((n) => { n.style.setProperty('--acc', t.acc); n.classList.toggle('glass', t.bg === 'glass'); n.classList.toggle('light', t.bg === 'light'); });
+    };
+    const placeWin = () => {
+      const saved = store.get('hexed_cinema_pos');
+      const w = Math.min(saved && saved.w || 480, innerWidth - 16);
+      win.style.width = w + 'px';
+      const x = saved ? Math.min(Math.max(8, saved.x), innerWidth - w - 8) : Math.max(8, innerWidth - w - 24);
+      const y = saved ? Math.min(Math.max(8, saved.y), innerHeight - 60) : 90;
+      win.style.left = x + 'px'; win.style.top = y + 'px';
+    };
+    const placePill = () => {
+      const hud = document.getElementById('top-hud');
+      const r = hud && hud.getBoundingClientRect();
+      pill.style.top = Math.round((r && r.height ? r.bottom : 64) + 10) + 'px';
+    };
+    const savePos = () => {
+      const r = win.getBoundingClientRect();
+      store.set('hexed_cinema_pos', { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width) });
+    };
+    $('header').addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      const r = win.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+      const move = (ev) => {
+        win.style.left = Math.min(Math.max(0, ev.clientX - dx), innerWidth - 60) + 'px';
+        win.style.top = Math.min(Math.max(0, ev.clientY - dy), innerHeight - 40) + 'px';
+      };
+      const up = () => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); savePos(); };
+      addEventListener('pointermove', move); addEventListener('pointerup', up);
+    });
+    new ResizeObserver(() => { if (open) savePos(); }).observe(win);
+    // Typing in the panel isn't game input (walking, chat shortcuts).
+    ['keydown', 'keyup', 'keypress'].forEach((t) => win.addEventListener(t, (e) => e.stopPropagation()));
+
+    const show = () => { open = true; closedFor = ''; paint(); win.hidden = false; placeWin(); reconcile(); refresh(); };
+    const hide = () => {
+      open = false; win.hidden = true; win.classList.remove('min');
+      closedFor = current ? current.v + '@' + current.at : 'idle';
+      if (popped) { popped = false; wall.update(); }
+      reconcile(); refresh();
+    };
+    $('.x').onclick = hide;
+    $('.minbtn').onclick = () => win.classList.toggle('min');
+    $('.wallbtn').onclick = () => {
+      if (mode() === 'wall') { popped = true; reconcile(); wall.update(); refresh(); return; }   // watch normally
+      popped = false; reconcile(); wall.update(); refresh();                                     // back to the wall
+    };
+    pill.onclick = () => show();
+    const vol = $('.vol'), volv = $('.volv');
+    vol.value = String(prefs.vol);
+    mute.onclick = () => { prefs.muted = !prefs.muted; player.muted = prefs.muted; player.cmd(prefs.muted ? 'mute' : 'unMute'); ui.needsUnmute = false; savePrefs(); refresh(); };
+    vol.addEventListener('input', () => {
+      prefs.vol = +vol.value; player.cmd('setVolume', [prefs.vol]);
+      if (prefs.muted && prefs.vol > 0) { prefs.muted = false; player.muted = false; player.cmd('unMute'); }
+      savePrefs(); refresh();
+    });
+    $('.ytbtn').onclick = () => { prefs.yt = !prefs.yt; savePrefs(); reconcile(); refresh(); };
+    $('.unmute').onclick = () => { prefs.muted = false; player.cmd('unMute'); player.cmd('playVideo'); player.muted = false; ui.needsUnmute = false; savePrefs(); refresh(); };
+
+    // Owner: what's playing.
+    const results = $('.results');
+    const playId = (v) => { $('.link').value = ''; results.replaceChildren(); write({ v, playing: true, pos: 0 }); };
+    const startLink = () => {
+      const text = $('.link').value.trim();
+      if (!text) return;
+      const v = videoIdOf(text);
+      if (v) { playId(v); return; }
+      // Not a link: search.
+      results.replaceChildren(Object.assign(document.createElement('div'), { className: 'note', textContent: 'Searching…' }));
+      searchYouTube(text).then((items) => {
+        results.replaceChildren();
+        if (!items.length) { results.append(Object.assign(document.createElement('div'), { className: 'note', textContent: 'No videos found.' })); return; }
+        items.forEach((it) => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'res';
+          const img = document.createElement('img'); img.src = it.thumb || `https://i.ytimg.com/vi/${it.id}/mqdefault.jpg`; img.alt = '';
+          const txt = document.createElement('div');
+          txt.append(Object.assign(document.createElement('div'), { className: 'rt', textContent: it.title }), Object.assign(document.createElement('div'), { className: 'rc', textContent: it.channel }));
+          b.append(img, txt);
+          b.onclick = () => playId(it.id);
+          results.append(b);
+        });
+      }, (e) => { results.replaceChildren(); flash(e.message); });
+    };
+    $('.go').onclick = startLink;
+    $('.link').addEventListener('keydown', (e) => { if (e.key === 'Enter') startLink(); });
+    pp.onclick = () => { if (current) write({ ...current, playing: !current.playing, pos: expected(current) }); };
+    $('.back').onclick = () => { if (current) write({ ...current, pos: Math.max(0, expected(current) - 10) }); };
+    $('.fwd').onclick = () => { if (current) write({ ...current, pos: expected(current) + 10 }); };
+    $('.stop').onclick = stopShared;
+    seek.addEventListener('input', () => { seeking = true; time.textContent = fmt(+seek.value) + ' / ' + fmt(player.duration); });
+    seek.addEventListener('change', () => { seeking = false; if (current) write({ ...current, pos: +seek.value }); });
+
+    // Owner: the screen on the wall.
+    $('.mountbtn').onclick = () => { setup = true; popped = false; writeMount(mount || wall.defaultMount(), true); refresh(); };
+    $('.placebtn').onclick = () => { setup = true; popped = false; reconcile(); wall.update(); refresh(); };
+    $('.donebtn').onclick = () => { setup = false; if (mount) writeMount(mount, true); wall.update(); refresh(); };
+    $('.unmountbtn').onclick = removeMount;
+    skew.addEventListener('input', () => { if (mount) writeMount({ ...mount, skew: +skew.value }); });
+    root.querySelectorAll('.preset').forEach((b) => { b.onclick = () => { if (mount) writeMount({ ...mount, skew: +b.dataset.skew }, true); }; });
+
+    const flash = (text) => { msg.textContent = text; clearTimeout(flashTimer); flashTimer = setTimeout(() => { msg.textContent = ''; }, 6000); };
+
+    function refresh() {
+      const st = current, r = room, onWall = mode() === 'wall';
+      const key = st ? st.v + '@' + st.at : 'idle';
+      // Pill: something plays here and this player has no view of it, or it's
+      // your own pad (to put something on).
+      const showPill = !open && r && (st || r.mine);
+      pill.hidden = !showPill;
+      if (showPill) {
+        paint(); placePill();
+        $('.pill-text').textContent = r.mine ? (st ? 'Watch together · Remote' : 'Watch together')
+          : onWall ? 'On the wall · Sound & quality' : (st.playing ? 'Watching together · Open' : 'Paused · Open');
+      }
+      // Something new plays and there's no wall screen: open for viewers.
+      if (!open && st && st.playing && !onWall && closedFor !== key && closedFor.split('@')[0] !== st.v) show();
+      if (!open) return;
+      if (!r) { hide(); return; }
+      if (!st && !r.mine) { hide(); return; }
+      paint();
+      // On the wall, the owner's panel is just the remote.
+      win.classList.toggle('remote', onWall);
+      ctl.hidden = !r.mine;
+      $('.wallbtn').hidden = !(mount && st);
+      $('.wallbtn').textContent = onWall ? 'Watch normally' : 'Back to wall';
+      $('.viewer').hidden = !st;
+      mute.textContent = prefs.muted || player.muted ? '🔇' : '🔊';
+      if (document.activeElement !== host || root.activeElement !== vol) vol.value = String(prefs.vol);
+      volv.textContent = prefs.muted ? '0' : String(prefs.vol);
+      $('.ytbtn').classList.toggle('on', prefs.yt);
+      $('.ytbtn').hidden = onWall;
+      titleEl.textContent = st ? (player.title || 'Watch together') : 'Watch together';
+      empty.textContent = player.error
+        ? (player.error === 101 || player.error === 150 ? 'This video can’t be played outside YouTube. Try another link.' : 'This video can’t be played. Try another link.')
+        : st ? '' : (r.mine ? 'Paste a YouTube link below to watch with everyone in your pad.' : 'Nothing is playing in this pad.');
+      empty.hidden = Boolean(st && !player.error && player.vid);
+      $('.unmute').hidden = !ui.needsUnmute;
+      pp.textContent = st && st.playing ? 'Pause' : 'Play';
+      [pp, $('.back'), $('.fwd'), $('.stop'), seek].forEach((b) => { b.disabled = !st; });
+      if (!seeking) {
+        const t = st ? expected(st) : 0;
+        seek.max = String(Math.max(1, Math.floor(player.duration || t + 1)));
+        seek.value = String(Math.floor(t));
+        time.textContent = fmt(t) + (player.duration ? ' / ' + fmt(player.duration) : '');
+      }
+      $('.wall-off').hidden = Boolean(mount);
+      $('.wall-on').hidden = !mount || setup;
+      $('.wall-edit').hidden = !mount || !setup;
+      if (mount && document.activeElement !== skew && root.activeElement !== skew) { skew.value = String(mount.skew); }
+      if (mount) deg.textContent = (Math.round(mount.skew * 10) / 10) + '°';
+    }
+
+    const mount_ = () => { if (!host.isConnected) (document.body || document.documentElement).appendChild(host); };
+    mount_();
+    addEventListener('resize', () => { if (open) placeWin(); placePill(); });
+    return { refresh, flash, show, mount: mount_, needsUnmute: false, isOpen: () => open, screen: () => screen };
+  })();
+
+  // ---- Start -------------------------------------------------------------------------------
+  if (!base) { log('not set up yet (no Firebase link)'); return; }
+  syncClock().then(() => setInterval(syncClock, 10 * 60 * 1000));
+  const checkRoom = () => {
+    ui.mount();
+    const r = currentRoom();
+    const changed = (r && r.key) !== (room && room.key);
+    room = r;
+    if (changed) { log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); }
+    else { current = validState(raw && raw.play); mount = validMount(raw && raw.mount); }
+    wall.update(); ui.refresh();
+  };
+  checkRoom();
+  setInterval(checkRoom, 1500);
+  setInterval(() => { reconcile(); ui.refresh(); wall.update(); }, 1000);
+  log('ready');
 }
 
 // ---- Staying up to date ------------------------------------------------------

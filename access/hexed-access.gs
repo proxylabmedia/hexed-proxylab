@@ -95,6 +95,27 @@ function handle_(p) {
     }
   }
 
+  // Hexed Cinema: YouTube search. Needs the "YouTube Data API v3" service
+  // added in this Apps Script project (Services, +). Results are cached for
+  // 6 hours so repeated searches don't use up the daily allowance.
+  if (action === 'yt') {
+    const q = String(p.q || '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 80);
+    if (!q) return { error: 'missing q' };
+    const cache = CacheService.getScriptCache();
+    const ck = 'yt:' + q.toLowerCase();
+    const hit = cache.get(ck);
+    if (hit) return JSON.parse(hit);
+    if (typeof YouTube === 'undefined') return { error: 'search not set up' };
+    const r = YouTube.Search.list('snippet', { q: q, maxResults: 12, type: 'video', videoEmbeddable: 'true', safeSearch: 'moderate' });
+    const items = (r.items || []).filter(function (i) { return i.id && i.id.videoId; }).map(function (i) {
+      const th = i.snippet.thumbnails || {};
+      return { id: i.id.videoId, title: i.snippet.title, channel: i.snippet.channelTitle, thumb: (th.medium || th.default || {}).url || '' };
+    });
+    const out = { items: items };
+    cache.put(ck, JSON.stringify(out), 21600);
+    return out;
+  }
+
   if (!isAdmin_(p.key)) return { error: 'invalid key' };
 
   if (action === 'admin') return { ok: true };
