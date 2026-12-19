@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.90
+// @version      6.2.91
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11574,10 +11574,57 @@ const LOOKS = { zombie: 'Zombie' };
 // In the page: put each avatar's look on it (the game keeps each avatar's
 // player on the element itself), and size the 😈 to the head.
 function partLookTags() {
-  const LOOK_CLASSES = ['hx-look-zombie'];
-  const set = (el, look, visual) => {
-    const want = look ? 'hx-look-' + look : '';
-    LOOK_CLASSES.forEach((c) => { if (el.classList.contains(c) !== (c === want)) el.classList.toggle(c, c === want); });
+  const LOOKS_OK = /^zombie$/;
+  // The gun (muzzle to the right; turned to hang down the back) and its sling.
+  const GUN = '<svg viewBox="0 0 220 68" xmlns="http://www.w3.org/2000/svg"><g stroke="#0c0d0f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">' +
+    '<path d="M6 20 L52 23 L52 43 L14 54 Q4 56 4 46 Z" fill="#2b2d31"/>' +
+    '<path d="M92 40 L106 40 L101 63 Q100 66 96 66 L88 64 Z" fill="#25272b"/>' +
+    '<path d="M116 40 L134 40 Q136 54 142 64 L126 67 Q119 55 116 40 Z" fill="#2f3237"/>' +
+    '<rect x="50" y="18" width="84" height="25" rx="4" fill="#3c4047"/>' +
+    '<rect x="60" y="12" width="62" height="7" rx="2" fill="#2a2c30"/><path d="M70 12 L74 5 L84 5 L86 12 Z" fill="#2a2c30"/>' +
+    '<rect x="132" y="20" width="50" height="19" rx="3" fill="#4a4f57"/>' +
+    '<rect x="180" y="26" width="28" height="7" rx="2" fill="#1f2124"/><rect x="203" y="23" width="14" height="13" rx="2" fill="#2a2c30"/>' +
+    '<path d="M174 20 L176 9 L181 9 L182 20 Z" fill="#2a2c30"/></g>' +
+    '<g fill="#171819"><rect x="140" y="26" width="5" height="8" rx="1.5"/><rect x="150" y="26" width="5" height="8" rx="1.5"/><rect x="160" y="26" width="5" height="8" rx="1.5"/><rect x="170" y="26" width="5" height="8" rx="1.5"/></g>' +
+    '<g fill="none" stroke-linecap="round" stroke-width="2"><path d="M56 23 L128 23" stroke="#5d626b"/><path d="M136 24 L178 24" stroke="#646a73"/><path d="M10 27 L46 29" stroke="#44474e"/></g>' +
+    '<circle cx="108" cy="30" r="2.6" fill="#1a1b1d"/></svg>';
+  const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">' +
+    '<path d="M51 112.1 L80 158.1 L74 161.9 L45 115.9 Z" fill="#3a3024" stroke="#0f0d0a" stroke-width="1.2" stroke-linejoin="round"/>' +
+    '<path d="M48 114 L77 160" stroke="#6b5a43" stroke-width=".8" stroke-dasharray="2 2" fill="none"/>' +
+    '<rect x="58.5" y="133.5" width="8" height="7" rx="1.2" transform="rotate(58 62.5 137)" fill="#8b8f96" stroke="#1a1b1d" stroke-width="1"/></svg>';
+  // Seen from behind? Worked out from which frame of the game's 6 x 3
+  // picture grid is showing (frames 9-17 face away).
+  const facingAway = (visual) => {
+    // The game draws walking avatars from --walk-* values when it can.
+    const sp = visual.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+    const pixi = visual.hasAttribute('data-pixi-frame') && visual.style.getPropertyValue('--walk-frame');
+    const size = pixi ? visual.style.getPropertyValue('--walk-sheet') : sp && sp.style.backgroundSize;
+    const pos = pixi ? visual.style.getPropertyValue('--walk-frame') : sp && sp.style.backgroundPosition;
+    const sz = String(size).match(/-?[\d.]+/g), ps = String(pos).match(/-?[\d.]+/g);
+    if (!sz || !ps || sz.length < 2 || ps.length < 2) return false;
+    const sw = +sz[0], sh = +sz[1], bx = +ps[0], by = +ps[1];
+    if (!(sw > 0 && sh > 0)) return false;
+    const row = Math.round(-by / (sh / 3)), col = Math.floor((visual.offsetWidth / 2 - bx) / (sw / 6));
+    return row * 6 + col >= 9;
+  };
+  const arm = (visual, on) => {
+    if (!visual) return;
+    let gun = visual.querySelector(':scope > .hx-gun');
+    if (!on) {
+      if (gun) { gun.remove(); const st = visual.querySelector(':scope > .hx-strap'); if (st) st.remove(); visual.classList.remove('hx-armed', 'hx-back'); }
+      return;
+    }
+    if (!gun) {
+      gun = document.createElement('div'); gun.className = 'hx-gun'; gun.innerHTML = GUN;
+      const strap = document.createElement('div'); strap.className = 'hx-strap'; strap.innerHTML = STRAP;
+      visual.append(gun, strap);
+      visual.classList.add('hx-armed');
+    }
+  };
+  const set = (el, fx, visual) => {
+    const look = fx && LOOKS_OK.test(fx.look || '') ? fx.look : '';
+    if (el.classList.contains('hx-look-zombie') !== (look === 'zombie')) el.classList.toggle('hx-look-zombie', look === 'zombie');
+    arm(visual, Boolean(fx && fx.gun === true));
   };
   const tick = () => {
     let want = null;
@@ -11585,22 +11632,29 @@ function partLookTags() {
     want = want || {};
     const ids = want.ids || {}, names = want.names || {};
     const me = document.getElementById('player');
-    if (me) set(me, want.self || '', document.getElementById('player-visual'));
+    if (me) set(me, want.self || {}, document.getElementById('player-visual'));
     document.querySelectorAll('#furniture-layer .mp-remote').forEach((el) => {
       const d = el._playerData || {};
-      const look = ids[String(d.id || '')] || names[String(d.name || '').trim().toLowerCase()] || '';
-      set(el, LOOKS_OK.test(look) ? look : '', el.querySelector('[data-mp-part="player-visual"]'));
+      set(el, ids[String(d.id || '')] || names[String(d.name || '').trim().toLowerCase()] || null, el.querySelector('[data-mp-part="player-visual"]'));
     });
   };
-  const LOOKS_OK = /^zombie$/;
   setInterval(tick, 700);
   tick();
+  // Turning around: the gun goes over the back (or behind the body), and
+  // the zombie's face marks hide.
+  setInterval(() => {
+    document.querySelectorAll('.hx-armed, #player.hx-look-zombie #player-visual, .mp-remote.hx-look-zombie [data-mp-part="player-visual"]').forEach((v) => {
+      const away = facingAway(v);
+      if (v.classList.contains('hx-back') !== away) v.classList.toggle('hx-back', away);
+    });
+  }, 150);
 }
 function partLooks() {
   if (!CINEMA_DB) return;
   const base = CINEMA_DB.replace(/\/+$/, '');
   const KEY = 'hexed_look';
   let mine = LOOKS[localStorage.getItem(KEY)] ? localStorage.getItem(KEY) : '';
+  let gunOn = localStorage.getItem('hexed_gun') === '1';
   const VIS = (look) => `:is(#player.hx-look-${look} #player-visual, .mp-remote.hx-look-${look} [data-mp-part="player-visual"])`;
   const EYES = (look) => `:is(#player.hx-look-${look} #player-eyes, .mp-remote.hx-look-${look} [data-mp-part="player-eyes"])`;
   const PARTS = (look, parts) => ':is(' + parts.map((x) => `#player.hx-look-${look} #player-${x}, .mp-remote.hx-look-${look} [data-mp-part="player-${x}"]`).join(', ') + ')';
@@ -11614,7 +11668,18 @@ function partLooks() {
        once by Hexed), so walking and sitting cost nothing extra. */
     ${PARTS('zombie', ['sprite', 'hair', 'facialHair', 'expression', 'eyes', 'top', 'bottom', 'outfit', 'shoes'])}[data-hx-z] { background-image: var(--hx-zimg) !important; }
     ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
-      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g></svg>") center / 100% 100% no-repeat; }
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M13 78 L31 91'/><path d='M16 76 L14 84 M22 80 L19 88 M28 84 L25 92'/></g><g stroke='%230d0d0d' stroke-opacity='.95' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='22.5' cy='69' r='5.4' stroke-width='1.7'/><path d='M17.6 76.6 L22.5 60.6 L27.4 76.6' stroke-width='1.7'/><path d='M16 70.4 L29.4 70.4' stroke-width='1.5'/></g></svg>") center / 100% 100% no-repeat; }
+    /* Face marks don't show from behind. */
+    ${VIS('zombie')}.hx-back::after { display: none; }
+    /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
+       (or over the back when facing away), with its sling across the body. */
+    .hx-armed { isolation: isolate; }
+    .hx-armed > .hx-gun { position: absolute; left: 50%; top: 56%; width: 138%; aspect-ratio: 220 / 68; z-index: -1;
+      transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
+    .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+    .hx-armed.hx-back > .hx-strap { z-index: 39; }
+    .hx-armed.hx-back > .hx-gun { z-index: 40; }
+    .hx-armed > .hx-gun svg, .hx-armed > .hx-strap svg { display: block; width: 100%; height: 100%; }
     /* The picker. */
     #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
       background: #242424; border: 1px solid #000; box-shadow: 0 0 0 1px #3a3a3a inset, 0 12px 30px rgba(0,0,0,.5);
@@ -11698,16 +11763,14 @@ function partLooks() {
                     }
                   }
                   const legs = !back && (kind === 'bottom' || kind === 'outfit') && v > 0.76 && v < 0.89 && Math.abs(u - 0.5) > 0.025;
-                  const chest = false;
+                  const chest = !back && (kind === 'top' || kind === 'outfit') && v > 0.49 && v < 0.6 && Math.abs(u - 0.5) < 0.12;
                   if (!back && (kind === 'top' || kind === 'outfit')) {
-                    const rim = (noise(lx / 2.5, ly / 2.5, 19) - 0.5) * 0.7;
-                    // A ragged hole in the middle of the stomach, a little left.
-                    const du = (u - 0.47) / 0.022, dv = (v - 0.605) / 0.016;
-                    if (du * du + dv * dv < 1 + rim) { px[i + 3] = 0; continue; }
-                    // The piece missing from the side of the sleeve.
+                    // A rip in the sleeve, halfway down the arm (set in from
+                    // the edge, so the arm shows through).
                     const bite = bites[Math.floor(y / ch) * 6 + Math.floor(x / cw)];
                     if (bite) {
-                      const bx = (lx - bite[0]) / (cw * 0.022), by = (ly - bite[1]) / (ch * 0.03);
+                      const rim = (noise(lx / 2.5, ly / 2.5, 19) - 0.5) * 0.7;
+                      const bx = (lx - (bite[0] - cw * 0.032)) / (cw * 0.015), by = (ly - bite[1]) / (ch * 0.024);
                       if (bx * bx + by * by < 1 + rim) { px[i + 3] = 0; continue; }
                     }
                   }
@@ -11804,7 +11867,10 @@ function partLooks() {
     const m = await whoAmI();
     if (!m) { setTimeout(publish, 1500); return; }
     const path = `/fx/${keyFor(m)}.json`;
-    (mine ? req('PUT', path, { look: mine, name: m.name.slice(0, 40) }) : req('DELETE', path))
+    const body = { name: m.name.slice(0, 40) };
+    if (mine) body.look = mine;
+    if (gunOn) body.gun = true;
+    (mine || gunOn ? req('PUT', path, body) : req('DELETE', path))
       .catch((e) => console.warn('[Hexed] Looks:', e.message));
   };
 
@@ -11813,11 +11879,13 @@ function partLooks() {
   const show = () => {
     const ids = {}, names = {};
     Object.entries(fx || {}).forEach(([k, v]) => {
-      if (!v || !LOOKS[v.look]) return;
-      if (k.indexOf('id_') === 0) ids[k.slice(3)] = v.look;
-      if (v.name) names[String(v.name).trim().toLowerCase()] = v.look;
+      if (!v) return;
+      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true };
+      if (!e.look && !e.gun) return;
+      if (k.indexOf('id_') === 0) ids[k.slice(3)] = e;
+      if (v.name) names[String(v.name).trim().toLowerCase()] = e;
     });
-    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: mine, ids, names });
+    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn }, ids, names });
   };
   const listen = () => {
     try {
@@ -11843,9 +11911,11 @@ function partLooks() {
   // Click yourself: the picker.
   let menu = null;
   const close = () => { if (menu) { menu.remove(); menu = null; } };
-  const pick = (look) => {
-    mine = look;
-    try { localStorage.setItem(KEY, look); } catch (_) {}
+  const pick = (what) => {
+    if (what === 'zombie') mine = mine === 'zombie' ? '' : 'zombie';
+    else if (what === 'gun') gunOn = !gunOn;
+    else { mine = ''; gunOn = false; }
+    try { localStorage.setItem(KEY, mine); localStorage.setItem('hexed_gun', gunOn ? '1' : '0'); } catch (_) {}
     show(); publish(); close();
   };
   const openMenu = (x, y) => {
@@ -11860,11 +11930,11 @@ function partLooks() {
       acc = st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '') ? st.customHex : (presets[st.presetKey] || acc);
     } catch (_) {}
     menu.style.setProperty('--hx-acc', acc);
-    [['zombie', 'Zombie'], ['', 'Normal']].forEach(([look, label]) => {
+    [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['', 'Normal', !mine && !gunOn]].forEach(([what, label, on]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
-      if (look === mine) b.classList.add('on');
-      b.onclick = (e) => { e.stopPropagation(); pick(look); };
+      if (on) b.classList.add('on');
+      b.onclick = (e) => { e.stopPropagation(); pick(what); };
       menu.appendChild(b);
     });
     menu.style.left = Math.max(150, Math.min(innerWidth - 150, x)) + 'px';
@@ -11895,7 +11965,7 @@ function partLooks() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
   show();
-  if (mine) publish();
+  if (mine || gunOn) publish();
   listen();
 }
 

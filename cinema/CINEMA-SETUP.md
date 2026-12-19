@@ -64,8 +64,9 @@ sync) and, for searching, one switch in your existing Google Script.
       ".read": true,
       "$p": {
         ".write": true,
-        ".validate": "!newData.exists() || newData.hasChildren(['look', 'name'])",
-        "look": { ".validate": "newData.isString() && (newData.val() == 'crack' || newData.val() == 'zombie' || newData.val() == 'devil')" },
+        ".validate": "!newData.exists() || newData.hasChildren(['name'])",
+        "look": { ".validate": "newData.isString() && newData.val() == 'zombie'" },
+        "gun": { ".validate": "newData.isBoolean()" },
         "name": { ".validate": "newData.isString() && newData.val().length <= 40" },
         "$other": { ".validate": false }
       }
