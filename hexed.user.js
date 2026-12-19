@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.81
+// @version      6.2.82
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11318,6 +11318,8 @@ function startHexed() {
     runHere('Luv Hearts', partLuvHearts);
     runHere('Welcome', partWelcome);
     runHere('Cinema', partCinema);
+    runInPage('Look Tags', partLookTags);
+    runHere('Looks', partLooks);
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => setTimeout(startPageParts, 0), { once: true });
@@ -11563,6 +11565,204 @@ function partAccess() {
  * Remove objects / Shines / Shadows). Every capture gets a clean copy; the
  * player's own screen is not touched.
  * ========================================================================== */
+// ==========================================================================
+// Looks: click your own avatar to pick Crackhead, Zombie or a 😈 head (or
+// Normal). Every other Hexed player sees it on your avatar.
+// Firebase: fx/<player>: { look, name }   (there while a look is on)
+// ==========================================================================
+const LOOKS = { crack: 'Crackhead', zombie: 'Zombie', devil: '😈' };
+// In the page: put each avatar's look on it (the game keeps each avatar's
+// player on the element itself), and size the 😈 to the head.
+function partLookTags() {
+  const LOOK_CLASSES = ['hx-look-crack', 'hx-look-zombie', 'hx-look-devil'];
+  const set = (el, look, visual) => {
+    const want = look ? 'hx-look-' + look : '';
+    LOOK_CLASSES.forEach((c) => { if (el.classList.contains(c) !== (c === want)) el.classList.toggle(c, c === want); });
+    if (look === 'devil' && visual) {
+      const w = visual.offsetWidth;
+      if (w && visual.dataset.hxW !== String(w)) { visual.dataset.hxW = String(w); visual.style.setProperty('--hx-head', Math.round(w * 0.74) + 'px'); }
+    }
+  };
+  const tick = () => {
+    let want = null;
+    try { want = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
+    want = want || {};
+    const ids = want.ids || {}, names = want.names || {};
+    const me = document.getElementById('player');
+    if (me) set(me, want.self || '', document.getElementById('player-visual'));
+    document.querySelectorAll('#furniture-layer .mp-remote').forEach((el) => {
+      const d = el._playerData || {};
+      const look = ids[String(d.id || '')] || names[String(d.name || '').trim().toLowerCase()] || '';
+      set(el, LOOKS_OK.test(look) ? look : '', el.querySelector('[data-mp-part="player-visual"]'));
+    });
+  };
+  const LOOKS_OK = /^(crack|zombie|devil)$/;
+  setInterval(tick, 700);
+  tick();
+}
+function partLooks() {
+  if (!CINEMA_DB) return;
+  const base = CINEMA_DB.replace(/\/+$/, '');
+  const KEY = 'hexed_look';
+  let mine = LOOKS[localStorage.getItem(KEY)] ? localStorage.getItem(KEY) : '';
+  const VIS = (look) => `:is(#player.hx-look-${look} #player-visual, .mp-remote.hx-look-${look} [data-mp-part="player-visual"])`;
+  const EYES = (look) => `:is(#player.hx-look-${look} #player-eyes, .mp-remote.hx-look-${look} [data-mp-part="player-eyes"])`;
+  const css = document.createElement('style');
+  css.id = 'hexed-looks-style';
+  css.textContent = `
+    /* Crackhead: pale, twitchy, swaying, bloodshot. */
+    ${VIS('crack')} { transform-origin: 50% 100%;
+      animation: hxTwitch .22s steps(2, end) infinite, hxSway 2.6s ease-in-out infinite; }
+    :is(#player.hx-look-crack #player-sprite, .mp-remote.hx-look-crack [data-mp-part="player-sprite"]) { filter: sepia(.5) saturate(.45) brightness(.98) contrast(1.12) hue-rotate(-8deg); }
+    ${EYES('crack')} { filter: sepia(1) saturate(9) hue-rotate(-45deg) brightness(.95) contrast(1.15); }
+    @keyframes hxTwitch { 0% { translate: 2px 0; } 25% { translate: -2.5px 1px; } 50% { translate: 1px -1.5px; } 75% { translate: -2px .5px; } 100% { translate: 2px 1px; } }
+    @keyframes hxSway { 0%, 100% { rotate: -6deg; scale: 1 .98; } 30% { rotate: 2deg; scale: 1 1; } 50% { rotate: 6deg; scale: 1 .98; } 80% { rotate: -1deg; scale: 1 1; } }
+    /* Zombie: grey-green rot, a slow lurch, glowing dead eyes. */
+    ${VIS('zombie')} { transform-origin: 50% 100%; filter: sepia(.55) hue-rotate(48deg) saturate(1.05) brightness(.8) contrast(1.08);
+      animation: hxLurch 2.8s ease-in-out infinite; }
+    ${EYES('zombie')} { filter: grayscale(1) brightness(2.4) drop-shadow(0 0 2px #d8ff6a); }
+    @keyframes hxLurch { 0%, 100% { rotate: -7deg; translate: -2px 0; } 45% { rotate: 3deg; translate: 2px -1px; } 60% { rotate: 2deg; translate: 2px 0; } }
+    /* 😈 head. */
+    ${VIS('devil')}::after { content: '😈'; position: absolute; left: 50%; top: 31%; transform: translate(-50%, -50%);
+      font: var(--hx-head, 88px)/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; pointer-events: none; z-index: 30; }
+    @media (prefers-reduced-motion: reduce) { ${VIS('crack')}, ${VIS('zombie')} { animation: none; } }
+    /* The picker. */
+    #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
+      background: #242424; border: 1px solid #000; box-shadow: 0 0 0 1px #3a3a3a inset, 0 12px 30px rgba(0,0,0,.5);
+      transform: translate(-50%, calc(-100% - 10px)); font: 800 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+    #hexed-look-menu button { padding: 7px 11px; border-radius: 8px; border: 1px solid #000; background: #363636; color: #fff; cursor: pointer; font: inherit; white-space: nowrap; }
+    #hexed-look-menu button:hover { filter: brightness(1.18); }
+    #hexed-look-menu button.on { background: var(--hx-acc, #F07818); }
+    #hexed-look-menu button.emo { font-size: 17px; padding: 4px 10px; }
+  `;
+  (document.head || document.documentElement).appendChild(css);
+
+  const req = (method, path, body) => new Promise((resolve, reject) => {
+    const url = base + path, data = body === undefined ? undefined : JSON.stringify(body);
+    if (typeof GM_xmlhttpRequest === 'function') {
+      GM_xmlhttpRequest({ method, url, data, timeout: 15000, headers: { 'Content-Type': 'application/json' },
+        onload: (r) => (r.status >= 200 && r.status < 300 ? resolve(r.responseText) : reject(new Error('HTTP ' + r.status))),
+        onerror: () => reject(new Error('network')), ontimeout: () => reject(new Error('timeout')) });
+    } else fetch(url, { method, body: data }).then((r) => (r.ok ? resolve(r.text()) : reject(new Error('HTTP ' + r.status))), reject);
+  });
+
+  // Who am I: the game's account (ID, when its name matches the one on screen).
+  let me = null;
+  const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n : ''; };
+  const keyFor = (m) => m.id ? 'id_' + String(m.id).replace(/[.#$\[\]\/]/g, '_') : 'n_' + m.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  const whoAmI = async () => {
+    if (me) return me;
+    const name = myName();
+    if (!name) return null;
+    let id = '';
+    try {
+      const r = await (await fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' })).json();
+      const u = (r && r.user) || {};
+      if (String(u.name || u.username || '').trim().toLowerCase() === name.toLowerCase()) id = String(u.id || u._id || u.userId || '');
+    } catch (_) {}
+    me = { id, name };
+    return me;
+  };
+  const publish = async () => {
+    const m = await whoAmI();
+    if (!m) { setTimeout(publish, 1500); return; }
+    const path = `/fx/${keyFor(m)}.json`;
+    (mine ? req('PUT', path, { look: mine, name: m.name.slice(0, 40) }) : req('DELETE', path))
+      .catch((e) => console.warn('[Hexed] Looks:', e.message));
+  };
+
+  // Everyone's looks, live from Firebase, handed to the page part.
+  let fx = {};
+  const show = () => {
+    const ids = {}, names = {};
+    Object.entries(fx || {}).forEach(([k, v]) => {
+      if (!v || !LOOKS[v.look]) return;
+      if (k.indexOf('id_') === 0) ids[k.slice(3)] = v.look;
+      if (v.name) names[String(v.name).trim().toLowerCase()] = v.look;
+    });
+    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: mine, ids, names });
+  };
+  const listen = () => {
+    try {
+      const es = new EventSource(base + '/fx.json');
+      const apply = (merge) => (ev) => {
+        try {
+          const { path, data } = JSON.parse(ev.data);
+          const parts = String(path || '/').split('/').filter(Boolean);
+          if (!parts.length) fx = merge ? { ...fx, ...(data || {}) } : (data || {});
+          else if (data === null && parts.length === 1) delete fx[parts[0]];
+          else if (parts.length === 1) fx[parts[0]] = merge ? { ...(fx[parts[0]] || {}), ...data } : data;
+          else fx[parts[0]] = { ...(fx[parts[0]] || {}), [parts[1]]: data };
+          show();
+        } catch (_) {}
+      };
+      es.addEventListener('put', apply(false));
+      es.addEventListener('patch', apply(true));
+    } catch (_) {
+      setInterval(() => req('GET', '/fx.json').then((t) => { fx = JSON.parse(t) || {}; show(); }).catch(() => {}), 10000);
+    }
+  };
+
+  // Click yourself: the picker.
+  let menu = null;
+  const close = () => { if (menu) { menu.remove(); menu = null; } };
+  const pick = (look) => {
+    mine = look;
+    try { localStorage.setItem(KEY, look); } catch (_) {}
+    show(); publish(); close();
+  };
+  const openMenu = (x, y) => {
+    close();
+    menu = document.createElement('div');
+    menu.id = 'hexed-look-menu';
+    menu.setAttribute('data-html2canvas-ignore', 'true');
+    let acc = '#F07818';
+    try {
+      const st = JSON.parse(localStorage.getItem('miplanet_theme_state_v2200') || '{}');
+      const presets = { orange: '#F07818', red: '#E04848', blue: '#6AA8E8', green: '#2EA043', purple: '#8B5CF6', pink: '#E07AA5', amber: '#D98A1C', charcoal: '#5a5a5a' };
+      acc = st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '') ? st.customHex : (presets[st.presetKey] || acc);
+    } catch (_) {}
+    menu.style.setProperty('--hx-acc', acc);
+    [['crack', 'Crackhead'], ['zombie', 'Zombie'], ['devil', '😈'], ['', 'Normal']].forEach(([look, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = label;
+      if (look === 'devil') b.className = 'emo';
+      if (look === mine) b.classList.add('on');
+      b.onclick = (e) => { e.stopPropagation(); pick(look); };
+      menu.appendChild(b);
+    });
+    menu.style.left = Math.max(150, Math.min(innerWidth - 150, x)) + 'px';
+    menu.style.top = Math.max(70, y) + 'px';
+    document.body.appendChild(menu);
+  };
+  const editing = () => document.body.classList.contains('room-editing') || document.body.classList.contains('mp-locked') ||
+    Boolean(document.querySelector('#ui.editing'));
+  // Your avatar's body (the middle of the picture, not the empty space around it).
+  const onMe = (x, y) => {
+    const v = document.getElementById('player-visual');
+    if (!v) return false;
+    const r = v.getBoundingClientRect();
+    if (!r.width) return false;
+    return x >= r.left + r.width * 0.18 && x <= r.right - r.width * 0.18 && y >= r.top + r.height * 0.08 && y <= r.bottom - r.height * 0.04;
+  };
+  const onPress = (e) => {
+    if (menu && menu.contains(e.target)) return;
+    if (e.button > 0 || editing() || !onMe(e.clientX, e.clientY)) { if (e.type === 'pointerdown') close(); return; }
+    if (e.target.closest && e.target.closest('#ui, .mp-ui, #top-hud, #bottom-nav, #hexed-cinema, #hexed-cinema-wall')) return;
+    e.preventDefault(); e.stopPropagation();           // don't walk there
+    if (e.type !== 'pointerdown') return;
+    if (menu) { close(); return; }
+    const r = document.getElementById('player-visual').getBoundingClientRect();
+    openMenu(r.left + r.width / 2, r.top + r.height * 0.08);
+  };
+  ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onPress, true));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+
+  show();
+  if (mine) publish();
+  listen();
+}
+
 function partPreviewGuard() {
   if (window.__hexedPreviewGuard) return;
   window.__hexedPreviewGuard = true;

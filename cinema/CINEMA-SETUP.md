@@ -60,6 +60,16 @@ sync) and, for searching, one switch in your existing Google Script.
         }
       }
     },
+    "fx": {
+      ".read": true,
+      "$p": {
+        ".write": true,
+        ".validate": "!newData.exists() || newData.hasChildren(['look', 'name'])",
+        "look": { ".validate": "newData.isString() && (newData.val() == 'crack' || newData.val() == 'zombie' || newData.val() == 'devil')" },
+        "name": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "$other": { ".validate": false }
+      }
+    },
     "cinema_clock": {
       "$c": { ".read": true, ".write": true, ".validate": "newData.isNumber() || !newData.exists()" }
     }
