@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.82
+// @version      6.2.83
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11566,22 +11566,18 @@ function partAccess() {
  * player's own screen is not touched.
  * ========================================================================== */
 // ==========================================================================
-// Looks: click your own avatar to pick Crackhead, Zombie or a 😈 head (or
+// Looks: click your own avatar to pick Zombie (or
 // Normal). Every other Hexed player sees it on your avatar.
 // Firebase: fx/<player>: { look, name }   (there while a look is on)
 // ==========================================================================
-const LOOKS = { crack: 'Crackhead', zombie: 'Zombie', devil: '😈' };
+const LOOKS = { zombie: 'Zombie' };
 // In the page: put each avatar's look on it (the game keeps each avatar's
 // player on the element itself), and size the 😈 to the head.
 function partLookTags() {
-  const LOOK_CLASSES = ['hx-look-crack', 'hx-look-zombie', 'hx-look-devil'];
+  const LOOK_CLASSES = ['hx-look-zombie'];
   const set = (el, look, visual) => {
     const want = look ? 'hx-look-' + look : '';
     LOOK_CLASSES.forEach((c) => { if (el.classList.contains(c) !== (c === want)) el.classList.toggle(c, c === want); });
-    if (look === 'devil' && visual) {
-      const w = visual.offsetWidth;
-      if (w && visual.dataset.hxW !== String(w)) { visual.dataset.hxW = String(w); visual.style.setProperty('--hx-head', Math.round(w * 0.74) + 'px'); }
-    }
   };
   const tick = () => {
     let want = null;
@@ -11596,7 +11592,7 @@ function partLookTags() {
       set(el, LOOKS_OK.test(look) ? look : '', el.querySelector('[data-mp-part="player-visual"]'));
     });
   };
-  const LOOKS_OK = /^(crack|zombie|devil)$/;
+  const LOOKS_OK = /^zombie$/;
   setInterval(tick, 700);
   tick();
 }
@@ -11610,22 +11606,16 @@ function partLooks() {
   const css = document.createElement('style');
   css.id = 'hexed-looks-style';
   css.textContent = `
-    /* Crackhead: pale, twitchy, swaying, bloodshot. */
-    ${VIS('crack')} { transform-origin: 50% 100%;
-      animation: hxTwitch .22s steps(2, end) infinite, hxSway 2.6s ease-in-out infinite; }
-    :is(#player.hx-look-crack #player-sprite, .mp-remote.hx-look-crack [data-mp-part="player-sprite"]) { filter: sepia(.5) saturate(.45) brightness(.98) contrast(1.12) hue-rotate(-8deg); }
-    ${EYES('crack')} { filter: sepia(1) saturate(9) hue-rotate(-45deg) brightness(.95) contrast(1.15); }
-    @keyframes hxTwitch { 0% { translate: 2px 0; } 25% { translate: -2.5px 1px; } 50% { translate: 1px -1.5px; } 75% { translate: -2px .5px; } 100% { translate: 2px 1px; } }
-    @keyframes hxSway { 0%, 100% { rotate: -6deg; scale: 1 .98; } 30% { rotate: 2deg; scale: 1 1; } 50% { rotate: 6deg; scale: 1 .98; } 80% { rotate: -1deg; scale: 1 1; } }
-    /* Zombie: grey-green rot, a slow lurch, glowing dead eyes. */
-    ${VIS('zombie')} { transform-origin: 50% 100%; filter: sepia(.55) hue-rotate(48deg) saturate(1.05) brightness(.8) contrast(1.08);
-      animation: hxLurch 2.8s ease-in-out infinite; }
+    /* Zombie: grey-green rotting skin (clothes keep their colours), cracks and
+       a stitched scar on the face, glowing dead eyes, a slow lurch. */
+    ${VIS('zombie')} { transform-origin: 50% 100%; animation: hxLurch 2.8s ease-in-out infinite; }
+    :is(#player.hx-look-zombie #player-sprite, .mp-remote.hx-look-zombie [data-mp-part="player-sprite"]) {
+      filter: sepia(.55) hue-rotate(48deg) saturate(1.05) brightness(.8) contrast(1.08); }
     ${EYES('zombie')} { filter: grayscale(1) brightness(2.4) drop-shadow(0 0 2px #d8ff6a); }
+    ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14 72 L34 86'/><path d='M18 70 L16 79 M24 74 L21 83 M30 78 L27 87'/></g><g stroke='%23223014' stroke-opacity='.55' stroke-width='2.2'><path d='M20 63 Q30 69 41 64'/><path d='M58 64 Q69 69 79 63'/></g></svg>") center / 100% 100% no-repeat; }
     @keyframes hxLurch { 0%, 100% { rotate: -7deg; translate: -2px 0; } 45% { rotate: 3deg; translate: 2px -1px; } 60% { rotate: 2deg; translate: 2px 0; } }
-    /* 😈 head. */
-    ${VIS('devil')}::after { content: '😈'; position: absolute; left: 50%; top: 31%; transform: translate(-50%, -50%);
-      font: var(--hx-head, 88px)/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; pointer-events: none; z-index: 30; }
-    @media (prefers-reduced-motion: reduce) { ${VIS('crack')}, ${VIS('zombie')} { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { ${VIS('zombie')} { animation: none; } }
     /* The picker. */
     #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
       background: #242424; border: 1px solid #000; box-shadow: 0 0 0 1px #3a3a3a inset, 0 12px 30px rgba(0,0,0,.5);
@@ -11723,10 +11713,9 @@ function partLooks() {
       acc = st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '') ? st.customHex : (presets[st.presetKey] || acc);
     } catch (_) {}
     menu.style.setProperty('--hx-acc', acc);
-    [['crack', 'Crackhead'], ['zombie', 'Zombie'], ['devil', '😈'], ['', 'Normal']].forEach(([look, label]) => {
+    [['zombie', 'Zombie'], ['', 'Normal']].forEach(([look, label]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
-      if (look === 'devil') b.className = 'emo';
       if (look === mine) b.classList.add('on');
       b.onclick = (e) => { e.stopPropagation(); pick(look); };
       menu.appendChild(b);
