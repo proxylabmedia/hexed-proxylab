@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.66
+// @version      6.2.67
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -10305,10 +10305,44 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     wasHubOpen = isOpen;
   }
 
-  const hubStyleObserver = new MutationObserver(scheduleSyncPage);
+  const hubStyleObserver = new MutationObserver(() => syncNow());
+  // Run now, and drop the change notices our own repositioning just made (so
+  // the two watchers never set each other off).
+  // The hub's next floating spot, kept ready in a style rule: the moment the
+  // game shows the hub it is already floating there (it used to appear at its
+  // normal size for a frame, then jump). Hexed's own placement then takes over.
+  const prefit = document.createElement('style');
+  prefit.id = 'tm-hub-prefit';
+  (document.head || document.documentElement).appendChild(prefit);
+  let prefitKey = '';
+  function updatePrefit(box) {
+    if (!box || !(box.width > 0) || !(box.height > 0)) return;
+    const key = [box.left, box.top, box.width, box.height].map(Math.round).join(',');
+    if (key === prefitKey) return;
+    prefitKey = key;
+    const [l, t, w, h] = key.split(',');
+    prefit.textContent = `${SELECTOR}:not([hidden]){position:fixed!important;left:${l}px!important;top:${t}px!important;` +
+      `right:auto!important;bottom:auto!important;width:${w}px!important;height:${h}px!important;max-width:none!important;` +
+      `max-height:none!important;overflow:hidden!important;box-sizing:border-box!important;border-radius:10px!important;z-index:2147483640!important}`;
+  }
+  updatePrefit(getDefaultBox());
+  window.addEventListener('resize', () => {
+    const h = document.querySelector(SELECTOR), st = h && hubStateMap.get(h);
+    updatePrefit(st && st.savedBox && st.savedBox.width >= 300 ? st.savedBox : getDefaultBox());
+  }, { passive: true });
+  function syncNow() {
+    rafScheduled = false; lastSyncAt = performance.now();
+    syncPage();
+    try { observer.takeRecords(); } catch (_) {}
+    hubStyleObserver.takeRecords();
+  }
   let hubStyleWatched = null;
   function syncPage() {
     rafScheduled = false;
+    {
+      const h = document.querySelector(SELECTOR), st = h && hubStateMap.get(h);
+      if (st && st.savedBox && st.savedBox.width >= 300) updatePrefit(st.savedBox);
+    }
 
     const hubEl = document.querySelector(SELECTOR);
     if (hubEl !== hubStyleWatched) {
@@ -10334,7 +10368,21 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (wait) setTimeout(run, wait); else run();
   }
 
-  const observer = new MutationObserver(scheduleSyncPage);
+  // Changes to the hub itself (it opening or closing, or the page marking a
+  // game as open) are handled at once, before the screen is drawn, so the hub
+  // never shows at its normal size first. Everything else waits for the next
+  // 250 ms mark.
+  const touchesHub = (rec) => {
+    const t = rec.target;
+    if (t === document.body && rec.attributeName === 'class') return true;
+    if (t.nodeType === 1 && (t.id === 'mp-game-hub' || (t.closest && t.closest(SELECTOR)))) return true;
+    for (const n of rec.addedNodes) if (n.nodeType === 1 && (n.id === 'mp-game-hub' || (n.querySelector && n.querySelector(SELECTOR)))) return true;
+    return false;
+  };
+  const observer = new MutationObserver((records) => {
+    if (records.some(touchesHub)) { syncNow(); return; }
+    scheduleSyncPage();
+  });
 
   // Not inline styles page-wide: every walking avatar rewrites its style every
   // frame, so in a full room that was thousands of notices a second. Styles
@@ -11673,9 +11721,9 @@ function partCinema() {
     clearTimeout(mountTimer);
     mountTimer = setTimeout(() => req('PUT', mountPath(), next).catch((e) => ui.flash('Couldn’t save the screen: ' + e.message)), now ? 0 : 350);
   };
-  // The TV's power: on puts it on the wall (showing "Hexed Cinema") for
-  // everyone in the pad and opens the remote; off stops the video and takes
-  // the TV down for everyone.
+  // The TV's power (the TV Remote item, or ⏻ Off in the remote): on puts it on
+  // the wall (showing "Hexed Cinema") for everyone in the pad and opens the
+  // remote; off stops the video and takes the TV down for everyone.
   const powerOn = () => {
     if (!room || !room.mine) return;
     normalView = false; setup = false;
@@ -11791,6 +11839,15 @@ function partCinema() {
     if (!player.heard || player.error) return;
     if (player.state === 0 && st.playing) finishedKey = keyOf(st);
     const ended = finishedKey === keyOf(st) || (player.duration && exp >= player.duration - 0.5);
+    if (ended && st.playing) {
+      // Over: hold it on its last frame (after a refresh YouTube would start it again).
+      finishedKey = keyOf(st);
+      if (player.state === 1 || player.state === 3) {
+        player.cmd('pauseVideo');
+        if (player.duration) player.cmd('seekTo', [Math.max(0, player.duration - 0.05), true]);
+      }
+      return;
+    }
     if (st.playing && !ended) {
       if (player.state !== 1 && player.state !== 3) {
         player.cmd('playVideo');
@@ -11824,9 +11881,6 @@ function partCinema() {
       background:#0b0b0c; border:1px solid #2b2b2e;
       box-shadow:inset 0 0 0 1px #050506, 0 calc(var(--hc-bz,6px) * .8) calc(var(--hc-bz,6px) * 2.4) rgba(0,0,0,.38),
         0 1px 2px rgba(0,0,0,.45); }
-    #hexed-cinema-wall::after { content:''; position:absolute; left:50%; bottom:calc(var(--hc-bz,6px) * .3); width:2px; height:2px;
-      transform:translateX(-50%); border-radius:50%; background:#3a3a3a; }
-    #hexed-cinema-wall.hc-on::after { background:#5b6b60; }
     #hexed-cinema-wall .hc-frame { position:absolute; inset:var(--hc-bz,6px); overflow:hidden; border-radius:1px; background:#000;
       box-shadow:inset 0 0 0 1px #000; }
     /* Idle screen: "Hexed Cinema" in the welcome window's style. */
@@ -12171,17 +12225,27 @@ function partCinema() {
       if (mode() === 'wall') { normalView = !normalView; wall.update(); refresh(); return; }   // flat view <-> wall
       popped = false; reconcile(); wall.update(); refresh();
     };
-    // Credits: the owner's TV power button; for others it opens this remote.
-    const toggleFromCredits = (e) => {
-      const card = e.target.closest && e.target.closest('.credits-card');
-      if (!card || !room) return;
-      if (room.mine) { if (mount) powerOff(); else powerOn(); return; }
-      if (open) hide(); else if (mount || current) show();
+    // A "TV Remote" item in the room opens this remote (not while editing the
+    // pad, so it can still be moved). The game decides furniture clicks by
+    // pixels, so the click point is checked against each remote's box.
+    const editing = () => document.body.classList.contains('room-editing') || document.body.classList.contains('mp-locked') ||
+      Boolean(document.querySelector('#ui.editing'));
+    const remoteAt = (x, y) => [...document.querySelectorAll('#furniture-layer .furniture.everyday-tv-remote')].some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    });
+    const onRemote = (e) => {
+      if (!room || editing() || e.button > 0) return;
+      if (e.target.closest && e.target.closest('#hexed-cinema, #hexed-cinema-wall, #ui, .mp-ui, #top-hud, #bottom-nav')) return;
+      if (!remoteAt(e.clientX, e.clientY)) return;
+      e.preventDefault(); e.stopPropagation();          // pick up the remote, don't walk there
+      if (e.type !== 'pointerdown') return;
+      if (open) { hide(); return; }
+      if (room.mine) { if (!mount) powerOn(); else show(); return; }
+      if (mount || current) show();
+      else flash('The TV is off.');
     };
-    document.addEventListener('click', toggleFromCredits, true);
-    const creditsStyle = document.createElement('style');
-    creditsStyle.textContent = '#currency-hud .credits-card { cursor: pointer; }';
-    (document.head || document.documentElement).appendChild(creditsStyle);
+    ['pointerdown', 'mousedown', 'click'].forEach((t) => document.addEventListener(t, onRemote, true));
 
     // Each player's own sound, subtitles and picture.
     const vol = $('.vol');
