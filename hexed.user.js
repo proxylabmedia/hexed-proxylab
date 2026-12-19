@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.91
+// @version      6.2.92
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11668,7 +11668,7 @@ function partLooks() {
        once by Hexed), so walking and sitting cost nothing extra. */
     ${PARTS('zombie', ['sprite', 'hair', 'facialHair', 'expression', 'eyes', 'top', 'bottom', 'outfit', 'shoes'])}[data-hx-z] { background-image: var(--hx-zimg) !important; }
     ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
-      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M13 78 L31 91'/><path d='M16 76 L14 84 M22 80 L19 88 M28 84 L25 92'/></g><g stroke='%230d0d0d' stroke-opacity='.95' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='22.5' cy='69' r='5.4' stroke-width='1.7'/><path d='M17.6 76.6 L22.5 60.6 L27.4 76.6' stroke-width='1.7'/><path d='M16 70.4 L29.4 70.4' stroke-width='1.5'/></g></svg>") center / 100% 100% no-repeat; }
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M13 78 L31 91'/><path d='M16 76 L14 84 M22 80 L19 88 M28 84 L25 92'/></g><g stroke='%232b333c' stroke-opacity='.82' fill='none' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='22.5' cy='66.5' rx='4.9' ry='4.2' stroke-width='1.6'/><path d='M18.1 72.3 L22.5 60.1 L26.9 72.3' stroke-width='1.6'/><path d='M16.7 67.6 L28.3 67.6' stroke-width='1.4'/></g></svg>") center / 100% 100% no-repeat; }
     /* Face marks don't show from behind. */
     ${VIS('zombie')}.hx-back::after { display: none; }
     /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
