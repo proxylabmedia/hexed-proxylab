@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed Admin by PrøxyLAB
 // @namespace    https://github.com/proxylabmedia/hexed-proxylab
-// @version      1.0.8
+// @version      1.0.9
 // @description  Owner-only: see who uses Hexed and revoke or restore them, from the in-game Settings menu.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -66,7 +66,9 @@
       })
       .catch(() => ({ id: '', name: '' }));
   // Test check-ins (id "test123", name "Hexed test (delete me)") never show.
-  const isTest = (u) => String(u.id || '').toLowerCase() === 'test123' || /^hexed test\b/i.test(String(u.user || ''));
+  // Also the "Tester" check-in from a test run (that name, no account ID).
+  const isTest = (u) => String(u.id || '').toLowerCase() === 'test123' || /^hexed test\b/i.test(String(u.user || '')) ||
+    (String(u.user || '').trim().toLowerCase() === 'tester' && !String(u.id || '').trim());
   const notMe = (u) => !isTest(u) && (!mine || !mine.name || String(u.user).toLowerCase() !== mine.name);
 
   const el = (tag, css, text) => {

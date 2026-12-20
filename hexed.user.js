@@ -1,13 +1,15 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.111
+// @version      6.2.112
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
 // @match        https://www.miplanetgame.com/*
 // @grant        GM_registerMenuCommand
 // @grant        GM_xmlhttpRequest
+// @grant        GM_getValue
+// @grant        GM_setValue
 // @connect      script.google.com
 // @connect      script.googleusercontent.com
 // @connect      raw.githubusercontent.com
@@ -45,6 +47,34 @@
 (() => {
   'use strict';
   if (!/(^|\.)miplanetgame\.com$/i.test(location.hostname)) return;
+
+  // ---- Auto-update (optional, script menu > "Auto-update") -------------------
+  // Script managers only install updates on their own schedule, and no script
+  // can press their install button. With Auto-update on, Hexed keeps the
+  // newest version from GitHub in its own storage and runs that instead of the
+  // installed one, so an update applies with one refresh (the Update button
+  // does it for you). The installed copy still updates itself as usual.
+  const AUTO_ON_KEY = 'hexed_auto_update', AUTO_CODE_KEY = 'hexed_auto_code';
+  const gmGet = (k, d) => { try { return typeof GM_getValue === 'function' ? GM_getValue(k, d) : d; } catch (_) { return d; } };
+  const versionNewer = (a, b) => {
+    const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; }
+    return false;
+  };
+  const INSTALLED_VERSION = (() => { try { return GM_info.script.version || ''; } catch (_) { return ''; } })();
+  if (typeof __HEXED_AUTO__ === 'undefined' && gmGet(AUTO_ON_KEY, false)) {
+    const code = gmGet(AUTO_CODE_KEY, '');
+    const m = /^\/\/\s*@version\s+(\S+)/m.exec(code || '');
+    if (m && versionNewer(m[1], INSTALLED_VERSION)) {
+      try {
+        const info = Object.assign({}, GM_info, { script: Object.assign({}, GM_info.script, { version: m[1] }) });
+        new Function('GM_info', 'GM_registerMenuCommand', 'GM_xmlhttpRequest', 'GM_getValue', 'GM_setValue', '__HEXED_AUTO__', code)(
+          info, GM_registerMenuCommand, GM_xmlhttpRequest, GM_getValue, GM_setValue, m[1]);
+        console.info('[Hexed] running ' + m[1] + ' (auto-update; installed ' + INSTALLED_VERSION + ')');
+        return;
+      } catch (e) { console.warn('[Hexed] the auto-update copy failed; running the installed version.', e); }
+    }
+  }
   // A second installed copy (often an old one left behind) doesn't start its
   // features, but it still checks in, so the player is never missed.
   const extraCopy = !!document.documentElement.dataset.hexedRunning;
@@ -6656,6 +6686,20 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         s['background-image'] = 'none';
         s['box-shadow'] = 'none';
         if (r.hasBorder || r.hasShadow) { s['border-color'] = lineFor; if (!r.hasBorder) { s['border-width'] = '1px'; s['border-style'] = 'solid'; } }
+        // Clothes you have on (in the preview): an accent border and a soft
+        // accent glow, small enough to stay inside the gap between cards. On
+        // Glass the card also gets a faint accent tint and a thin dark ring
+        // under the glow, so it reads clearly on the frost.
+        if (el.matches('#clothes-items .clothes-card.equipped')) {
+          // A charcoal (very dark) accent wouldn't show as a glow: white then.
+          const glow = isAccentDark() ? '#FFFFFF' : pal.accent;
+          s['border-color'] = glow;
+          if (!r.hasBorder) { s['border-width'] = '1px'; s['border-style'] = 'solid'; }
+          s['box-shadow'] = pal.glass
+            ? `0 0 0 1px ${glow}, 0 0 0 2px rgba(0, 0, 0, 0.45), 0 0 6px 1px ${glow}`
+            : `0 0 0 1px ${glow}, 0 0 5px 1px ${glow}`;
+          if (pal.glass) s['background-color'] = `color-mix(in srgb, ${glow} 22%, transparent)`;
+        }
       } else if (role === 'accent' || role === 'danger') {
         s['background-color'] = role === 'accent' ? pal.accent : DANGER_FILL;
         s['background-image'] = 'none';
@@ -7222,6 +7266,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   const writeSkinStyle = () => {
     const pal = skinPalette();
     const css = `
+      /* Room for the glow on worn clothes at the edges of the scrolling grid. */
+      #clothes-panel #clothes-items { padding: 6px !important; box-sizing: border-box !important; }
       [data-mp-skin="root"] {
         --mp-skin-card: ${pal.cardBg}; --mp-skin-text: ${pal.text}; --mp-skin-line: ${pal.innerLine};
         --mp-skin-accent: ${pal.accent}; --mp-skin-accent-ink: ${pal.accentInk};
@@ -13548,10 +13594,10 @@ function partUpdateCheck() {
       if (go) {
         go.textContent = button.label;
         go.onclick = () => {
-          button.onClick();
-          root.querySelector('.t').textContent = 'Install it, then reload the game';
-          root.querySelector('.d').textContent = 'Your script manager opened the update in a new tab.';
+          root.querySelector('.t').textContent = button.reloads ? 'Updating…' : 'Install it, then reload the game';
+          root.querySelector('.d').textContent = button.reloads ? 'Loading the new version.' : 'Your script manager opened the update in a new tab.';
           go.remove();
+          button.onClick();
         };
       }
       document.body.appendChild(host);
@@ -13572,27 +13618,49 @@ function partUpdateCheck() {
     notice('hexed_notice_two_copies', 'Two copies of Hexed are installed', 'Open Violentmonkey or Tampermonkey and remove the older one.');
   }
   if (!RUNNING_VERSION || typeof GM_xmlhttpRequest !== 'function') return;
+  const autoOn = () => Boolean(gmGet(AUTO_ON_KEY, false));
+  const gmSet = (k, v) => { try { if (typeof GM_setValue === 'function') GM_setValue(k, v); } catch (_) {} };
+  // Auto-update on: the newest version is kept ready and Update applies it by
+  // reloading the game. Off: Update opens the install page as before.
+  const updateButton = () => autoOn()
+    ? { label: 'Update', onClick: () => location.reload(), reloads: true }
+    : { label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank') };
   // Ask GitHub for the newest version. On load, only an update is shown;
   // from the menu ("Check for updates") there's always an answer.
-  const check = (asked) => GM_xmlhttpRequest({
+  const check = (asked, lead = '') => GM_xmlhttpRequest({
     method: 'GET', url: INSTALL_URL + '?check=' + Date.now(), timeout: 20000, anonymous: true,
     onload: (r) => {
-      const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
+      const text = r.responseText || '';
+      const m = /^\/\/\s*@version\s+(\S+)/m.exec(text);
       try { console.info('[Hexed] running', RUNNING_VERSION, '· newest', m ? m[1] : '?'); } catch (_) {}
       if (m && newer(m[1], RUNNING_VERSION)) {
-        notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), 'Update available', `Hexed ${m[1]} is out now.`, {
-          label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank')
-        }, asked);
-      } else if (asked) {
-        notice('hexed_notice_current_' + Date.now(), m ? 'Hexed is up to date' : 'Couldn’t check for updates',
-          m ? `You have the newest version, ${RUNNING_VERSION}.` : 'GitHub didn’t answer. Try again in a minute.', null, true);
+        if (autoOn() && /==\/UserScript==/.test(text) && text.length < 6e6) gmSet(AUTO_CODE_KEY, text);
+        notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), lead ? lead + ' · update available' : 'Update available',
+          `Hexed ${m[1]} is out now.`, updateButton(), asked);
+      } else {
+        // Up to date: no stored copy is needed once the installed one is as new.
+        if (m && !newer(m[1], INSTALLED_VERSION)) gmSet(AUTO_CODE_KEY, '');
+        if (asked) {
+          notice('hexed_notice_current_' + Date.now(), m ? (lead ? lead + ' · up to date' : 'Hexed is up to date') : 'Couldn’t check for updates',
+            m ? `You have the newest version, ${RUNNING_VERSION}.` : 'GitHub didn’t answer. Try again in a minute.', null, true);
+        }
       }
     },
     onerror: () => { if (asked) notice('hexed_notice_current_' + Date.now(), 'Couldn’t check for updates', 'GitHub didn’t answer. Try again in a minute.', null, true); }
   });
   try { GM_registerMenuCommand('Check for updates', () => check(true)); } catch (_) {}
+  try {
+    GM_registerMenuCommand(autoOn() ? 'Auto-update: On (click to turn off)' : 'Auto-update: Off (click to turn on)', () => {
+      const on = !autoOn();
+      gmSet(AUTO_ON_KEY, on);
+      if (!on) gmSet(AUTO_CODE_KEY, '');
+      if (on) check(true, 'Auto-update is on');
+      else notice('hexed_notice_auto_' + Date.now(), 'Auto-update is off', 'Updates come through Tampermonkey / Violentmonkey again.', null, true);
+    });
+  } catch (_) {}
   check(false);
 }
+
 runHere('Update check', partUpdateCheck);
 
 if (ACCESS_URL) runHere('Access', partAccess); else startHexed();
