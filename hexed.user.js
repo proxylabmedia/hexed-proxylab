@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.112
+// @version      6.2.113
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13182,7 +13182,7 @@ function partCinema() {
             <input type="range" class="seek" min="0" max="100" step="1" value="0"><span class="time">0:00</span>
             <button class="nextbtn" title="Play the next video in the queue">⏭ Next</button>
           </div>
-          <div class="row"><input type="text" class="link" placeholder="Search or paste a link" spellcheck="false"><button class="go acc">Add</button></div>
+          <div class="row"><input type="text" class="link" placeholder="Paste YouTube, Twitch, Archive, or Vimeo links…" spellcheck="false"><button class="go acc">Add</button></div>
           <div class="results"></div>
           <div class="label qhead">Up next</div>
           <div class="queue"></div>
