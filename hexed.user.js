@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.124
+// @version      6.2.125
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12908,8 +12908,23 @@ function partCinema() {
     const who = auto ? '' : String(myName()).slice(0, 40);
     const next = { v: st.v, owner: room.owner, by, who, playing: st.playing, pos: Math.max(0, Math.round(st.pos * 10) / 10) };
     setRaw({ ...(raw || {}), play: { ...next, at: serverNow() } });       // at once here; others via Firebase
-    return req('PUT', playPath(), { ...next, at: { '.sv': 'timestamp' } }).catch((e) => ui.flash('Couldn’t send that: ' + e.message));
+    const at = { '.sv': 'timestamp' };
+    // Firebase rules older than this Hexed refuse the newer fields (by, who) and
+    // with them the whole video. Then it's sent the old way, so it still
+    // reaches everyone (only the "(Name) paused" notices and the owner's-pick
+    // protection need the new rules).
+    const legacy = () => req('PUT', playPath(), { v: next.v, owner: next.owner, playing: next.playing, pos: next.pos, at });
+    if (oldRules) return legacy().catch((e) => ui.flash('Couldn’t send that: ' + e.message));
+    return req('PUT', playPath(), { ...next, at }).catch((e) => {
+      if (!/^HTTP 40[013]/.test(e.message)) { ui.flash('Couldn’t send that: ' + e.message); return; }
+      return legacy().then(() => {
+        oldRules = true;
+        log('the Firebase rules are older than this Hexed (no play.by / play.who): sending videos the old way');
+        if (room && room.mine) ui.flash('Your Firebase rules are out of date: videos still work; publish cinema/firebase-rules.json for the rest.');
+      }, (e2) => ui.flash('Couldn’t send that: ' + e2.message));
+    });
   };
+  let oldRules = false;
   // Play/pause for everyone (a click on the TV, or the remote's buttons).
   const togglePlay = () => { if (current && canControl()) write({ ...current, playing: !current.playing, pos: expected(current) }); };
   const stopShared = () => {
