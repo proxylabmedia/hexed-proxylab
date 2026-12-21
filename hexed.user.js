@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.118
+// @version      6.2.119
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11726,7 +11726,7 @@ function partLookTags() {
   // hide from behind, and the strap sits lower when seated. Worked out the
   // moment the game changes the avatar's frame, not on a timer.
   const face = (v) => {
-    if (!v || !v.isConnected) return;
+    if (!v || !v.isConnected || v.dataset.hxDance) return;      // dancing: the pose says which way
     const f = facingAway(v), away = f >= 9, sit = f === 7 || f === 8 || f === 16 || f === 17;
     if (v.classList.contains('hx-back') !== away) v.classList.toggle('hx-back', away);
     if (v.classList.contains('hx-sit') !== sit) v.classList.toggle('hx-sit', sit);
@@ -11775,6 +11775,111 @@ function partLookTags() {
   setInterval(() => { watchRoom(); tick(); }, 2000);
   watchRoom();
   tick();
+
+  // ---- Dancing --------------------------------------------------------------
+  // While dancing, the game hides the avatar's pictures and draws one of six
+  // poses on a canvas of its own, bobbing up and down. So that the gun, the
+  // tattoo and the zombie look dance along: the face marks and the gun move with
+  // the pose (offsets worked out from the game's own pose sizes), and a zombie's
+  // canvas is recoloured. All of it runs only when the game draws a new pose
+  // (at most every 300 ms), and each pose's zombie colours are made once.
+  const CELL = 887 / 3;                                  // the game's frame height (source px)
+  const POSE_H = [283, 276, 283, 282, 274, 280];         // the game's DANCE_SPRITE_FRAMES heights
+  const FACE_Y = 107, BODY_Y = 165;                      // tattoo / gun height in a standing frame
+  // How far (source px) a point at height y of a standing frame moves in pose p
+  // (the game stands each pose on the floor line, the dip squashed 3%).
+  const poseShift = (p, y) => {
+    const dip = p % 3 === 1, q = dip ? 0.97 : 1, foot = 281 + (dip ? 2 * CELL / 208 : 0);
+    return foot - POSE_H[p] * q + q * (y - 5) - y;
+  };
+  const visualOf = (root) => root.id === 'player' ? document.getElementById('player-visual') : root.querySelector('[data-mp-part="player-visual"]');
+  // Which pose is showing: [row, frame] from the game's own key for the frame.
+  const poseOf = (root, v) => {
+    let c, key = '';
+    if (root.id === 'player') {
+      if (!root.classList.contains('sprite-dance-active')) return null;
+      c = document.getElementById('local-dance-canvas'); key = c && c._danceFrameKey || '';
+    } else {
+      c = root._danceCanvas;
+      if (!c || c.style.display !== 'block') return null;
+      key = String(root._danceRenderKey || ''); key = key.slice(key.indexOf('|') + 1);
+    }
+    if (!c) return null;
+    let row = -1, frame = -1;
+    try { const k = JSON.parse(key); row = k[0]; frame = k[1]; } catch (_) {}
+    if (!(row === 0 || row === 1) || !(frame >= 0 && frame <= 2)) {
+      const dp = root.id === 'player' && window.getMiPlanetDancePose && window.getMiPlanetDancePose();
+      if (!dp || !dp.dance) return null;
+      row = v.classList.contains('hx-back') ? 1 : 0; frame = [0, 1, 2, 1][dp.danceBeat] || 0; key = '';
+    }
+    return { p: row * 3 + frame, row, c, key };
+  };
+  // Zombie colours for a pose: skin grey-green, the rest a little dirtier.
+  const zPoses = new Map();                              // frame key -> recoloured copy
+  const zombieDance = (c, key) => {
+    if (key && c._hxZ === key) return;
+    const g = c.getContext('2d');
+    if (!g || !c.width || !c.height) return;
+    const done = key && zPoses.get(key);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    if (done && done.width === c.width && done.height === c.height) { g.clearRect(0, 0, c.width, c.height); g.drawImage(done, 0, 0); }
+    else {
+      const im = g.getImageData(0, 0, c.width, c.height), px = im.data;
+      for (let i = 0; i < px.length; i += 4) {
+        if (!px[i + 3]) continue;
+        const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
+        if (r > 70 && r - gg >= 14 && r - gg <= 100 && gg - b >= 10 && gg - b <= 95) {
+          px[i] = 0.6 * L + 20; px[i + 1] = 0.72 * L + 30; px[i + 2] = 0.45 * L + 10;
+        } else {
+          px[i] = 0.86 * r + 0.08 * gg + 0.02 * b + 3; px[i + 1] = 0.06 * r + 0.84 * gg + 0.02 * b + 2; px[i + 2] = 0.04 * r + 0.06 * gg + 0.74 * b;
+        }
+      }
+      g.putImageData(im, 0, 0);
+      if (key) {
+        const copy = document.createElement('canvas'); copy.width = c.width; copy.height = c.height;
+        copy.getContext('2d').drawImage(c, 0, 0);
+        zPoses.set(key, copy);
+        if (zPoses.size > 48) { const old = zPoses.keys().next().value; zPoses.get(old).width = 0; zPoses.delete(old); }
+      }
+    }
+    c._hxZ = key || null;
+  };
+  const setVar = (v, name, val) => { if (v.style.getPropertyValue(name) !== val) v.style.setProperty(name, val); };
+  const danceUpdate = (root) => {
+    if (!root || root.nodeType !== 1) return;
+    const v = visualOf(root);
+    if (!v) return;
+    const zombie = root.classList.contains('hx-look-zombie');
+    const dressed = zombie || root.classList.contains('hx-tat') || v.classList.contains('hx-armed');
+    const d = dressed ? poseOf(root, v) : null;
+    if (!d) {
+      if (v.dataset.hxDance) {
+        delete v.dataset.hxDance;
+        v.style.removeProperty('--hx-dy-face'); v.style.removeProperty('--hx-dy-body');
+        face(v);                                          // facing back from the standing frame
+      }
+      return;
+    }
+    v.dataset.hxDance = '1';
+    const k = v.offsetHeight / CELL;
+    setVar(v, '--hx-dy-face', (poseShift(d.p, FACE_Y) * k).toFixed(1) + 'px');
+    setVar(v, '--hx-dy-body', (poseShift(d.p, BODY_Y) * k).toFixed(1) + 'px');
+    if (v.classList.contains('hx-back') !== (d.row === 1)) v.classList.toggle('hx-back', d.row === 1);
+    if (zombie) zombieDance(d.c, d.key);
+  };
+  // The game says when it has drawn a new pose for you; for other players,
+  // right after it draws theirs.
+  window.addEventListener('miplanet-avatar-frame', (e) => danceUpdate(e.detail));
+  window.addEventListener('miplanet-dance-change', () => danceUpdate(document.getElementById('player')));
+  const hookRemote = () => {
+    const orig = window.renderMiPlanetRemoteDance;
+    if (typeof orig !== 'function' || orig.__hexed) return;
+    const wrapped = function (root) { const r = orig.apply(this, arguments); try { danceUpdate(root); } catch (_) {} return r; };
+    wrapped.__hexed = true;
+    window.renderMiPlanetRemoteDance = wrapped;
+  };
+  hookRemote();
+  setInterval(hookRemote, 5000);
 }
 function partLooks() {
   if (!CINEMA_DB) return;
@@ -11803,6 +11908,9 @@ function partLooks() {
     :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"]).hx-back::before { display: none; }
     /* Face marks don't show from behind. */
     ${VIS('zombie')}.hx-back::after { display: none; }
+    /* Dancing: face marks and gun move with the pose (set by Look Tags). */
+    ${VIS('zombie')}::after, :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"])::before { translate: 0 var(--hx-dy-face, 0px); }
+    .hx-armed > .hx-gun, .hx-armed > .hx-strap { translate: 0 var(--hx-dy-body, 0px); }
     /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
        (or over the back when facing away), with its sling across the body. */
     .hx-armed { isolation: isolate; }
