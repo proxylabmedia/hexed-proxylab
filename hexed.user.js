@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.117
+// @version      6.2.118
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12555,7 +12555,16 @@ function partCinema() {
     iframe: null, vid: '', time: 0, timeAt: 0, state: -1, duration: 0, title: '', muted: false,
     heard: false, error: 0, listenTimer: 0, controls: false, soundSet: false,
     kind: 'yt', media: null, frame: null, hls: null,
-    now() { return this.time + (this.state === 1 ? (performance.now() - this.timeAt) / 1000 : 0); },
+    rate: 1,
+    now() { return this.time + (this.state === 1 ? (performance.now() - this.timeAt) / 1000 * this.rate : 0); },
+    // Speed up or slow down a little (to catch up without jumping).
+    // (YouTube and video files only: Vimeo and Twitch just jump when far off.)
+    setRate(r) {
+      if (r === this.rate || !(this.kind === 'yt' || this.media)) return;
+      this.time = this.now(); this.timeAt = performance.now(); this.rate = r;
+      if (this.kind === 'yt') this.cmd('setPlaybackRate', [r]);
+      else if (this.media) { try { this.media.playbackRate = r; } catch (_) {} }
+    },
     cmd(func, args = []) {
       if (this.kind !== 'yt') { this.extCmd(func, args); return; }
       try { this.iframe && this.iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*'); } catch (_) {}
@@ -12564,7 +12573,7 @@ function partCinema() {
       this.unload();
       this.vid = vid; this.time = start; this.timeAt = performance.now(); this.state = -1; this.heard = false;
       this.error = 0; this.duration = 0; this.title = ''; this.controls = Boolean(controls); this.soundSet = false;
-      this.muted = prefs.muted;
+      this.muted = prefs.muted; this.rate = 1;
       this.kind = kindOf(vid);
       if (this.kind !== 'yt') { this.extLoad(host, vid, start, playing, controls); return; }
       const f = document.createElement('iframe');
@@ -12779,14 +12788,38 @@ function partCinema() {
     return ['x', 'y', 'w', 'skew'].every((k) => typeof m[k] === 'number' && isFinite(m[k])) ? m : null;
   };
   let loaded = false;        // this pad's TV data has arrived from Firebase
+  // "(Name) paused the video" etc. across the top, for everyone in the pad.
+  // play.who is who did the last thing (empty when it happened by itself,
+  // like the next video in the queue starting).
+  let toastEl = null, toastTimer = 0;
+  const toast = (text) => {
+    if (!toastEl) {
+      toastEl = document.createElement('div');
+      toastEl.setAttribute('data-html2canvas-ignore', 'true');
+      toastEl.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:2147483647;padding:9px 16px;border-radius:999px;' +
+        'background:#242424;color:#fff;border:1px solid #000;box-shadow:0 0 0 1px #3a3a3a inset,0 8px 22px rgba(0,0,0,.45);pointer-events:none;' +
+        'font:700 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;transition:opacity .25s;';
+    }
+    toastEl.textContent = text;
+    toastEl.style.opacity = '1';
+    (document.body || document.documentElement).appendChild(toastEl);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; setTimeout(() => toastEl.remove(), 300); }, 3500);
+  };
+  const announce = (a, b) => {
+    if (!b || !b.who) return;
+    const name = String(b.who).toLowerCase() === String(myName()).toLowerCase() ? 'You' : String(b.who);
+    if (!a || a.v !== b.v) toast(name + ' started a video');
+    else if (!a.playing && b.playing) toast(name + ' resumed the video');
+    else if (a.playing && !b.playing) toast(name + ' paused the video');
+  };
   const setRaw = (data) => {
     const first = !loaded;
     loaded = true;
     raw = data && typeof data === 'object' ? data : null;
-    // Videos don't outlast the owner's visit: one left over (a refresh, a
-    // closed tab) is cleared when the owner arrives.
-    if (first && room && room.mine && raw && raw.play) { delete raw.play; req('DELETE', playPath()).catch(() => {}); }
+    const before = current;
     current = validState(raw && raw.play);
+    if (!first) announce(before, current);
     mount = validMount(raw && raw.mount);
     if (!mount) { popped = false; normalView = false; }
     reconcile(); ui.refresh(); wall.update();
@@ -12846,13 +12879,16 @@ function partCinema() {
   };
   // st: what to put on. chosen: true when this is a new pick (it becomes this
   // player's choice); otherwise whoever chose it stays the chooser.
-  const write = (st, chosen) => {
-    if (!room || !canControl()) return;
-    if (chosen && !room.mine && current && ownerChose(current)) return;   // the owner's pick stays
+  // auto: it happens by itself (the queue moving on at the end of a video), so
+  // anyone's game may do it and nobody is named for it.
+  const write = (st, chosen, auto) => {
+    if (!room || (!auto && !canControl())) return Promise.resolve();
+    if (chosen && !room.mine && current && ownerChose(current)) return Promise.resolve();   // the owner's pick stays
     const by = String((chosen ? (room.mine ? room.owner : myName()) : st.by) || room.owner).slice(0, 40);
-    const next = { v: st.v, owner: room.owner, by, playing: st.playing, pos: Math.max(0, Math.round(st.pos * 10) / 10) };
+    const who = auto ? '' : String(myName()).slice(0, 40);
+    const next = { v: st.v, owner: room.owner, by, who, playing: st.playing, pos: Math.max(0, Math.round(st.pos * 10) / 10) };
     setRaw({ ...(raw || {}), play: { ...next, at: serverNow() } });       // at once here; others via Firebase
-    req('PUT', playPath(), { ...next, at: { '.sv': 'timestamp' } }).catch((e) => ui.flash('Couldn’t send that: ' + e.message));
+    return req('PUT', playPath(), { ...next, at: { '.sv': 'timestamp' } }).catch((e) => ui.flash('Couldn’t send that: ' + e.message));
   };
   // Play/pause for everyone (a click on the TV, or the remote's buttons).
   const togglePlay = () => { if (current && canControl()) write({ ...current, playing: !current.playing, pos: expected(current) }); };
@@ -12941,12 +12977,11 @@ function partCinema() {
     req('DELETE', queuePath(id)).catch(() => {});
   };
   // A queued video onto the TV; it stays the choice of whoever queued it.
-  const playItem = (it, playing) => {
-    if (!room || !it || !canOverride()) return;
+  const playItem = (it, playing, auto) => {
+    if (!room || !it || (!auto && !canOverride())) return;
     if (!mount && !room.mine) return;
-    unqueue(it.id);
     if (!mount) writeMount(savedSpot() || wall.defaultMount(), true);
-    write({ v: it.v, by: it.by, playing, pos: 0 });
+    write({ v: it.v, by: it.by, playing, pos: 0 }, false, auto).then(() => unqueue(it.id));
   };
   const playNext = (playing) => playItem(queueList()[0], playing);
   // Finished videos stay finished (YouTube can say "ended" a moment before our
@@ -12954,15 +12989,30 @@ function partCinema() {
   let finishedKey = '';
   const keyOf = (st) => st ? st.v + '@' + st.at : '';
   let advancing = '';
-  const ownerAdvance = () => {
-    if (!room || !room.mine) return;
+  // Anyone's game can move the queue on (the owner may have left the pad). Each
+  // waits a random moment and checks again, so they don't all do it at once;
+  // if two still do, they make the same change.
+  let advanceTimer = 0;
+  const autoAdvance = () => {
+    if (!room || !mount || advanceTimer) return;
     const st = current, q = queueList();
-    if (!st) { if (q.length && mount && advancing !== 'idle:' + q[0].id) { advancing = 'idle:' + q[0].id; playItem(q[0], false); } return; }
-    const done = finishedKey === keyOf(st) || (st.playing && player.duration && expected(st) >= player.duration - 0.6);
-    if (!done || !st.playing || advancing === keyOf(st)) return;
-    advancing = keyOf(st);
-    if (q.length) playItem(q[0], true);                                   // next in the queue
-    else write({ ...st, playing: false, pos: player.duration || expected(st) });   // stop at the end
+    let key;
+    if (!st) { if (!q.length) return; key = 'idle:' + q[0].id; }
+    else {
+      // Over by the shared clock, not by what one player's video says.
+      if (!st.playing || !player.duration || player.vid !== st.v || expected(st) < player.duration - 0.6) return;
+      key = keyOf(st);
+    }
+    if (advancing === key) return;
+    advanceTimer = setTimeout(() => {
+      advanceTimer = 0;
+      const st2 = current, q2 = queueList();
+      if (keyOf(st2) !== (st ? key : '') || advancing === key) return;      // someone else already did it
+      advancing = key;
+      if (!st2) { if (q2.length) playItem(q2[0], false, true); return; }
+      if (q2.length) playItem(q2[0], true, true);                                       // next in the queue
+      else write({ ...st2, playing: false, pos: player.duration || expected(st2) }, false, true);   // stop at the end
+    }, (room.mine ? 0 : 600) + Math.random() * 1500);
   };
   const removeMount = () => {
     if (!room || !room.mine) return;
@@ -12991,7 +13041,7 @@ function partCinema() {
   });
 
   // ---- Keeping the player in step --------------------------------------------------------
-  let autoplayTries = 0;
+  let autoplayTries = 0, lastSeek = 0;
   function reconcile() {
     const st = current;
     const host = !st ? null : mode() === 'wall' ? wall.screen() : (ui.isOpen() ? ui.screen() : null);
@@ -13002,7 +13052,8 @@ function partCinema() {
       autoplayTries = 0; player.load(host, st.v, exp, st.playing, controls); return;
     }
     if (!player.heard || player.error) return;
-    if (player.state === 0 && st.playing) finishedKey = keyOf(st);
+    // This player's video saying "ended" only counts near the real end.
+    if (player.state === 0 && st.playing && (!player.duration || exp >= player.duration - 3)) finishedKey = keyOf(st);
     const ended = finishedKey === keyOf(st) || (player.duration && exp >= player.duration - 0.5);
     if (ended && st.playing) {
       // Over: hold it on its last frame (after a refresh YouTube would start it again).
@@ -13020,8 +13071,21 @@ function partCinema() {
         // muted and offer "Tap to unmute".
         if (++autoplayTries === 4 && !player.muted) { player.cmd('mute'); player.muted = true; prefs.muted = true; ui.needsUnmute = true; }
       } else autoplayTries = 0;
-      if (Math.abs(player.now() - exp) > 2) player.cmd('seekTo', [exp, true]);
+      // Behind (lag, buffering) or ahead: a little faster or slower until it
+      // matches; a jump only when it's far off. This only ever changes this
+      // player's own video, never anyone else's.
+      const d = exp - player.now(), t = performance.now();
+      const live = player.kind === 'tw';
+      if (live) { /* Twitch live has no position to match */ }
+      else if (player.state === 1) {
+        if (Math.abs(d) > 3 && t - lastSeek > 4000) { player.setRate(1); player.cmd('seekTo', [exp + (d > 0 ? 0.4 : 0), true]); lastSeek = t; }
+        else if (Math.abs(d) > 0.5) player.setRate(d > 0 ? 1.25 : 0.8);
+        else if (Math.abs(d) < 0.15) player.setRate(1);
+      } else if (player.state === 3 && Math.abs(d) > 10 && t - lastSeek > 8000) {
+        player.cmd('seekTo', [exp + 1, true]); lastSeek = t;              // stuck loading far behind: skip ahead
+      }
     } else if (!st.playing) {
+      player.setRate(1);
       if (player.state === 1 || player.state === 3) player.cmd('pauseVideo');
       if (Math.abs(player.now() - exp) > 0.5) player.cmd('seekTo', [exp, true]);
     }
@@ -13678,8 +13742,8 @@ function partCinema() {
     ui.mount();
     const r = currentRoom();
     const changed = (r && r.key) !== (room && room.key);
-    // The owner leaving their pad ends the video there.
-    if (changed && room && room.mine) req('DELETE', `/cinema/rooms/${room.key}/play.json`).catch(() => {});
+    // Leaving a pad (the owner too) stops the video for that player only; it
+    // keeps playing for everyone still there.
     room = r;
     if (changed) { log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); }
     else { current = validState(raw && raw.play); mount = validMount(raw && raw.mount); }
@@ -13703,14 +13767,9 @@ function partCinema() {
       writeMount(wall.defaultMount(), true, { off: true });
     }
   };
-  // Refreshing or closing the game ends the owner's video too.
-  window.addEventListener('pagehide', () => {
-    if (!room || !room.mine || !base || !current) return;
-    try { fetch(base + playPath(), { method: 'DELETE', keepalive: true }); } catch (_) {}
-  });
   checkRoom();
   setInterval(checkRoom, 1500);
-  setInterval(() => { reconcile(); ownerAdvance(); remoteGuard(); ownerSetup(); ui.refresh(); wall.update(); }, 1000);
+  setInterval(() => { reconcile(); autoAdvance(); remoteGuard(); ownerSetup(); ui.refresh(); wall.update(); }, 1000);
   log('ready');
 }
 
