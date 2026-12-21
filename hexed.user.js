@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.121
+// @version      6.2.122
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -18,9 +18,6 @@
 // @connect      www.youtube.com
 // @connect      archive.org
 // @connect      vimeo.com
-// @connect      strem.io
-// @connect      *
-// @require      https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js
 // @run-at       document-end
 // @updateURL    https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
 // @downloadURL  https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/hexed.user.js
@@ -12473,12 +12470,10 @@ function partCinema() {
   };
   // ---- Other links: Vimeo, Internet Archive, Twitch, video files ------------------------
   // What's on (v) is a YouTube id, or "vm:<id>[:<hash>]", "ia:<item>/<file>",
-  // "tw:<channel>", "twv:<video id>", "url:<https link to a video file>" or
-  // "st:<type>/<id>|<https stream link>" (a stream a Stremio addon gave us; the
-  // link itself is shared, so everyone plays the very same stream).
+  // "tw:<channel>", "twv:<video id>" or "url:<https link to a video file>".
   const validV = (v) => typeof v === 'string' && v.length <= 500 &&
-    (/^[A-Za-z0-9_-]{11}$/.test(v) || /^(vm|ia|tw|twv|url):\S+$/.test(v) || /^st:[a-z]+\/[^|\s]+\|https:\/\/\S+$/.test(v));
-  const kindOf = (v) => { const m = /^(vm|ia|tw|twv|url|st):/.exec(String(v || '')); return m ? m[1] : 'yt'; };
+    (/^[A-Za-z0-9_-]{11}$/.test(v) || /^(vm|ia|tw|twv|url):\S+$/.test(v));
+  const kindOf = (v) => { const m = /^(vm|ia|tw|twv|url):/.exec(String(v || '')); return m ? m[1] : 'yt'; };
   const keyOfV = (v) => String(v).slice(String(v).indexOf(':') + 1);
   const getJson = (url) => new Promise((resolve, reject) => {
     const done = (t) => { try { resolve(JSON.parse(t)); } catch (e) { reject(e); } };
@@ -12489,141 +12484,20 @@ function partCinema() {
   const mediaUrl = (v) => {
     const k = kindOf(v), rest = keyOfV(v);
     if (k === 'url') return rest;
-    if (k === 'st') return rest.slice(rest.indexOf('|') + 1);
     const i = rest.indexOf('/');
     return 'https://archive.org/download/' + encodeURIComponent(rest.slice(0, i)) + '/' + rest.slice(i + 1).split('/').map(encodeURIComponent).join('/');
   };
   const fileName = (u) => { try { return decodeURIComponent(new URL(u).pathname.split('/').pop()).replace(/\.[a-z0-9]+$/i, ''); } catch (_) { return 'Video'; } };
 
-  // ---- Stremio addons -------------------------------------------------------------------
-  // Paste an addon's manifest link (https://…/manifest.json or stremio://…/manifest.json)
-  // to add it on this device; type "stremio" to see or remove them. Then paste a
-  // Stremio title link (web.stremio.com/#/detail/…, stremio:///detail/…), an IMDb
-  // link or an id (tt0032138, tt0944947:1:1 for an episode) and pick a stream.
-  // Only streams a browser can play are offered: https links (video files or HLS)
-  // and YouTube ids. Torrents and streams that need special headers are skipped.
-  const stremio = (() => {
-    const KEY = 'hexed_cinema_stremio_addons';
-    const CINEMETA = 'https://v3-cinemeta.strem.io';
-    const list = () => (store.get(KEY) || []).filter((a) => a && typeof a.url === 'string' && Array.isArray(a.stream));
-    const save = (l) => store.set(KEY, l);
-    const baseOf = (url) => url.replace(/\/manifest\.json(\?.*)?$/i, '');
-    const encId = (id) => encodeURIComponent(id).replace(/%3A/gi, ':');
-    const clean = (t) => String(t || '').replace(/\s+/g, ' ').trim();
-
-    const manifestUrlOf = (s) => {
-      let m = /^stremio:\/\/(.+\/manifest\.json(?:\?.*)?)$/i.exec(s);
-      if (m) return 'https://' + m[1];
-      return /^https:\/\/\S+\/manifest\.json(\?.*)?$/i.test(s) ? s : '';
-    };
-    const streamSpecs = (man) => (Array.isArray(man.resources) ? man.resources : []).map((r) => {
-      if (r === 'stream') return { types: man.types || [], idPrefixes: man.idPrefixes || null };
-      if (r && r.name === 'stream') return { types: r.types || man.types || [], idPrefixes: r.idPrefixes || man.idPrefixes || null };
-      return null;
-    }).filter(Boolean);
-    const supports = (a, type, id) => a.stream.some((s) => Array.isArray(s.types) && s.types.includes(type) &&
-      (!Array.isArray(s.idPrefixes) || s.idPrefixes.some((p) => id.startsWith(p))));
-
-    const addAddon = async (url) => {
-      let man;
-      try { man = await getJson(url); } catch (_) { return { error: 'Couldn’t open that addon.' }; }
-      if (!man || typeof man !== 'object' || !man.id) return { error: 'That isn’t a Stremio addon.' };
-      const stream = streamSpecs(man);
-      if (!stream.length) return { error: (man.name || 'That addon') + ' has no videos, only titles and posters, so it wasn’t added. Paste the manifest link of the addon your videos come from.' };
-      const l = list().filter((a) => a.url !== url);
-      l.push({ url, name: clean(man.name || man.id).slice(0, 60), stream });
-      save(l);
-      return { note: 'Stremio addon added: ' + clean(man.name || man.id) + '. Now paste a Stremio link.' };
-    };
-    const removeAddon = (url) => save(list().filter((a) => a.url !== url));
-
-    // A Stremio link -> { type, id } (id is the video: the episode for a series).
-    const parseTitle = (s) => {
-      let route = '', m;
-      if ((m = /^stremio:\/\/\/?(detail\/.*)$/i.exec(s))) route = m[1];
-      else if ((m = /^(tt\d{5,10}(?::\d+:\d+)?)$/.exec(s))) return { type: m[1].includes(':') ? 'series' : 'movie', id: m[1] };
-      else {
-        let u; try { u = new URL(s); } catch (_) { return null; }
-        const host = u.hostname.replace(/^(www|m)\./, '');
-        if (host === 'imdb.com') { const im = /^\/title\/(tt\d+)/.exec(u.pathname); return im ? { type: 'movie', id: im[1], imdb: true } : null; }
-        if (!/(^|\.)(stremio\.com|strem\.io)$/.test(host)) return null;
-        route = u.hash.replace(/^#\/?/, '');
-      }
-      m = /^detail\/([a-z]+)\/([^/?#]+)(?:\/([^/?#]+))?/i.exec(route);
-      if (!m) return null;
-      return { type: m[1].toLowerCase(), id: decodeURIComponent(m[3] || m[2]) };
-    };
-
-    const metaCache = new Map();
-    const meta = (type, base) => {
-      const k = type + '/' + base;
-      if (!metaCache.has(k)) metaCache.set(k, getJson(`${CINEMETA}/meta/${type}/${encodeURIComponent(base)}.json`).then((r) => (r && r.meta) || null, () => null));
-      return metaCache.get(k);
-    };
-    const titleOf = async (type, id) => {
-      const [base, s, e] = id.split(':');
-      if (!/^tt\d+$/.test(base) || !/^(movie|series)$/.test(type)) return '';
-      const m = await meta(type, base);
-      if (!m) return '';
-      let t = clean(m.name);
-      if (type === 'series' && s) {
-        const ep = (m.videos || []).find((x) => x.id === id);
-        t += ` S${s}E${e}` + (ep && (ep.name || ep.title) ? ' · ' + clean(ep.name || ep.title) : '');
-      }
-      return t.slice(0, 140);
-    };
-
-    // Streams for a title, from every addon that has them.
-    const streamsFor = async (type, id) => {
-      const addons = list().filter((a) => supports(a, type, id));
-      if (!list().length) return { error: 'Add a Stremio addon first: paste its manifest.json link here.' };
-      if (!addons.length) return { error: 'None of your Stremio addons has streams for that.' };
-      const title = await titleOf(type, id);
-      const got = await Promise.allSettled(addons.map((a) => getJson(`${baseOf(a.url)}/stream/${type}/${encId(id)}.json`).then((r) => ({ a, r }))));
-      const choices = [];
-      let skipped = 0;
-      got.forEach((g) => {
-        if (g.status !== 'fulfilled' || !g.value.r || !Array.isArray(g.value.r.streams)) return;
-        const { a, r } = g.value;
-        r.streams.forEach((s) => {
-          if (!s || typeof s !== 'object') return;
-          const label = clean(s.name) || a.name;
-          const sub = clean(s.title || s.description).slice(0, 160);
-          if (typeof s.ytId === 'string' && /^[A-Za-z0-9_-]{11}$/.test(s.ytId)) { choices.push({ v: s.ytId, title, label, sub, addon: a.name }); return; }
-          const bh = s.behaviorHints || {};
-          const needsHeaders = bh.proxyHeaders && bh.proxyHeaders.request && Object.keys(bh.proxyHeaders.request).length;
-          if (typeof s.url !== 'string' || !/^https:\/\//i.test(s.url) || bh.notWebReady || needsHeaders) { skipped++; return; }
-          const v = 'st:' + type + '/' + id + '|' + s.url;
-          if (!validV(v)) { skipped++; return; }
-          choices.push({ v, title: title || label, label, sub, addon: a.name });
-        });
-      });
-      if (!choices.length) return { error: skipped ? 'No streams a browser can play (' + skipped + ' torrent or app-only ones skipped).' : 'No streams found for that.' };
-      return { choices, skipped, title };
-    };
-
-    // Anything Stremio -> { note } | { choices } | { error } | null (not Stremio).
-    const parse = async (text) => {
-      const s = String(text || '').trim();
-      const man = manifestUrlOf(s);
-      if (man) return addAddon(man);
-      const t = parseTitle(s);
-      if (!t) return null;
-      if (t.type === 'series' && !t.id.includes(':')) return { error: 'That’s a whole series: open an episode in Stremio and copy its link.' };
-      if (t.imdb && !(await meta('movie', t.id))) return { error: 'For a series, copy an episode link from Stremio instead.' };
-      return streamsFor(t.type, t.id);
-    };
-    return { list, removeAddon, parse, titleOf };
-  })();
+  // (Stremio support was removed in 6.2.122; clear what it saved on this device.)
+  try { localStorage.removeItem('hexed_cinema_stremio_addons'); } catch (_) {}
   // A title for anything that isn't YouTube (YouTube says its own).
   const titleFor = async (v) => {
     const k = kindOf(v), rest = keyOfV(v);
     try {
       if (k === 'vm') { const [id, h] = rest.split(':'); return String((await getJson('https://vimeo.com/api/oembed.json?url=' + encodeURIComponent('https://vimeo.com/' + id + (h ? '/' + h : '')))).title || ''); }
       if (k === 'ia') { const t = (await getJson('https://archive.org/metadata/' + encodeURIComponent(rest.split('/')[0]) + '/metadata/title')).result; return String(Array.isArray(t) ? t[0] : t || ''); }
-      if (k === 'st') { const p = rest.slice(0, rest.indexOf('|')), i = p.indexOf('/'); return await stremio.titleOf(p.slice(0, i), p.slice(i + 1)); }
     } catch (_) {}
-    if (k === 'st') return 'Stremio';
     if (k === 'tw') return rest + ' (live)';
     if (k === 'twv') return 'Twitch video';
     if (k === 'ia') return rest.split('/')[0];
@@ -12692,7 +12566,7 @@ function partCinema() {
   const player = {
     iframe: null, vid: '', time: 0, timeAt: 0, state: -1, duration: 0, title: '', muted: false,
     heard: false, error: 0, listenTimer: 0, controls: false, soundSet: false,
-    kind: 'yt', media: null, frame: null, hls: null,
+    kind: 'yt', media: null, frame: null,
     rate: 1,
     now() { return this.time + (this.state === 1 ? (performance.now() - this.timeAt) / 1000 * this.rate : 0); },
     // Speed up or slow down a little (to catch up without jumping).
@@ -12739,7 +12613,6 @@ function partCinema() {
     },
     unload() {
       clearInterval(this.listenTimer);
-      if (this.hls) { try { this.hls.destroy(); } catch (_) {} this.hls = null; }
       if (this.media) { try { this.media.pause(); this.media.removeAttribute('src'); this.media.load(); } catch (_) {} }
       if (this.iframe) this.iframe.remove();
       this.iframe = null; this.media = null; this.frame = null; this.vid = ''; this.state = -1;
@@ -12753,7 +12626,7 @@ function partCinema() {
       this.iframe = box;
       const k = this.kind;
       titleFor(vid).then((t) => { if (this.vid === vid && t) { this.title = t; ui.refresh(); } });
-      if (k === 'ia' || k === 'url' || k === 'st') {
+      if (k === 'ia' || k === 'url') {
         const m = document.createElement('video');
         m.preload = 'auto'; m.playsInline = true; m.muted = this.muted; m.volume = prefs.vol / 100;
         m.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain';
@@ -12773,20 +12646,7 @@ function partCinema() {
         m.addEventListener('ended', () => { tick(); this.state = 0; });
         m.addEventListener('volumechange', () => { this.muted = m.muted; });
         m.addEventListener('error', () => { this.error = 1; ui.refresh(); });
-        const src = mediaUrl(vid);
-        // HLS (.m3u8, common for Stremio streams): Safari plays it itself,
-        // other browsers through hls.js (loaded by @require).
-        const H = typeof Hls !== 'undefined' ? Hls : null;
-        if (/\.m3u8(\?|#|$)/i.test(src) && !m.canPlayType('application/vnd.apple.mpegurl') && H && H.isSupported()) {
-          // Keep only a short window of video in memory: by default hls.js keeps
-          // everything already watched (a whole film's worth of RAM).
-          const hls = new H({ startPosition: start, backBufferLength: 20, maxBufferLength: 30, maxMaxBufferLength: 60,
-            maxBufferSize: 60 * 1000 * 1000 });
-          hls.on(H.Events.ERROR, (_, d) => { if (d && d.fatal) { this.error = 1; ui.refresh(); } });
-          hls.loadSource(src);
-          hls.attachMedia(m);
-          this.hls = hls;
-        } else m.src = src + (start > 0 && !src.includes('#') ? '#t=' + Math.floor(start) : '');
+        m.src = mediaUrl(vid) + (start > 0 ? '#t=' + Math.floor(start) : '');
         box.appendChild(m);
         this.media = m;
         if (playing) m.play().catch(() => {});
@@ -13571,7 +13431,7 @@ function partCinema() {
             <button class="nextbtn" title="Play the next video in the queue">⏭ Next</button>
           </div>
           <div class="note ownpick" hidden>The pad owner picked this video: you can play and pause it, but not stop or skip it.</div>
-          <div class="row"><input type="text" class="link" placeholder="Search, or paste YouTube, Twitch, Archive, Vimeo or Stremio links…" spellcheck="false"><button class="go acc">Add</button></div>
+          <div class="row"><input type="text" class="link" placeholder="Search, or paste YouTube, Twitch, Archive or Vimeo links…" spellcheck="false"><button class="go acc">Add</button></div>
           <div class="results"></div>
           <div class="label qhead">Up next</div>
           <div class="queue"></div>
@@ -13700,55 +13560,20 @@ function partCinema() {
       enqueue(v, title).then((r) => { if (r) flash(r); });
     };
     const note = (text) => Object.assign(document.createElement('div'), { className: 'note', textContent: text });
-    const resButton = (title, sub, onclick) => {
-      const b = document.createElement('button'); b.type = 'button'; b.className = 'res';
-      const txt = document.createElement('div');
-      txt.append(Object.assign(document.createElement('div'), { className: 'rt', textContent: title }), Object.assign(document.createElement('div'), { className: 'rc', textContent: sub }));
-      b.append(txt);
-      b.onclick = onclick;
-      return b;
-    };
-    // "stremio": this device's Stremio addons, each with a remove button.
-    const showAddons = () => {
-      const l = stremio.list();
-      results.replaceChildren(note(l.length ? 'Your Stremio addons (click one to remove it):' : 'No Stremio addons yet. Paste an addon’s manifest.json link to add one.'));
-      l.forEach((a) => results.append(resButton('✕ ' + a.name, a.url.replace(/^https:\/\//, '').slice(0, 80), () => { stremio.removeAddon(a.url); flash('Removed ' + a.name + '.'); showAddons(); })));
-    };
-    const showStreams = (r) => {
-      results.replaceChildren(note((r.title ? r.title + ': ' : '') + 'pick a stream' + (r.skipped ? ' (' + r.skipped + ' a browser can’t play were left out)' : '') + '.'));
-      r.choices.forEach((c) => results.append(resButton(c.label, [c.sub, c.addon].filter(Boolean).join(' · '), () => addVideo(c.v, c.title))));
-    };
     const searchOrAdd = () => {
       const text = $('.link').value.trim();
       if (!text) return;
-      if (/^stremio$/i.test(text)) { showAddons(); return; }
-      if (/^(https?:\/\/|stremio:\/\/|tt\d{5,10}(:\d+:\d+)?$)/i.test(text)) {
-        results.replaceChildren(note('Loading…'));
-        stremio.parse(text).then((st) => {
-          if (st) {
-            results.replaceChildren();
-            if (st.choices) showStreams(st);
-            else {
-              // Stays in view under the box (the red line below fades out).
-              if (st.note) $('.link').value = '';
-              results.replaceChildren(note((st.note ? '✓ ' : '⚠ ') + (st.note || st.error)));
-            }
-            return;
-          }
-          const v = videoIdOf(text);
-          if (v) { addVideo(v, ''); return; }
-          if (/^stremio:/i.test(text)) { results.replaceChildren(); flash('That Stremio link can’t be played here.'); return; }
-          if (!/^https?:\/\//i.test(text)) { results.replaceChildren(); return; }
-          return parseLink(text).then((r) => {
-            results.replaceChildren();
-            if (r && r.v) addVideo(r.v, r.title);
-            else flash((r && r.error) || 'That link can’t be played here.');
-          });
-        }, (e) => { results.replaceChildren(); flash('Stremio: ' + e.message); });
-        return;
-      }
       const v = videoIdOf(text);
       if (v) { addVideo(v, ''); return; }
+      if (/^https?:\/\//i.test(text)) {
+        results.replaceChildren(note('Loading…'));
+        parseLink(text).then((r) => {
+          results.replaceChildren();
+          if (r && r.v) addVideo(r.v, r.title);
+          else flash((r && r.error) || 'That link can’t be played here.');
+        });
+        return;
+      }
       results.replaceChildren(note('Searching…'));
       searchYouTube(text).then((items) => {
         results.replaceChildren();
