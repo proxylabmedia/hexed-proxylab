@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.125
+// @version      6.2.126
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -961,6 +961,11 @@
     pastelUseCount[idx] += 1;
     speakerPastelMap.set(key, idx);
     return idx;
+  };
+  // Other Hexed parts (the cinema's "(Name) paused the video") ask for a
+  // player's name colour here, so it's the same one their chat name has.
+  window.__hexedNameColor = (name) => {
+    try { const i = getPastelIndexForSpeaker(name); return i === null ? '' : pastelPalette[i]; } catch (_) { return ''; }
   };
 
   const menuBackdrops = `#bottom-nav-backdrop, #nav-backdrop, #bottom-bar, [id*="bottom-nav" i][id*="wrap" i], [id*="bottom-nav" i][id*="bg" i], [class*="bottom-nav" i][id*="wrap" i], [class*="bottom-nav" i][id*="bg" i]`;
@@ -12820,7 +12825,15 @@ function partCinema() {
         'background:#242424;color:#fff;border:1px solid #000;box-shadow:0 0 0 1px #3a3a3a inset,0 8px 22px rgba(0,0,0,.45);pointer-events:none;' +
         'font:700 13px system-ui,-apple-system,"Segoe UI",Arial,sans-serif;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;transition:opacity .25s;';
     }
-    toastEl.textContent = text;
+    toastEl.replaceChildren();
+    if (typeof text === 'string') toastEl.textContent = text;
+    else {
+      const who = document.createElement('span');
+      who.textContent = text.name;
+      const c = typeof window.__hexedNameColor === 'function' && text.key ? window.__hexedNameColor(text.key) : '';
+      if (c) who.style.color = c;
+      toastEl.append(who, document.createTextNode(' ' + text.rest));
+    }
     toastEl.style.opacity = '1';
     (document.body || document.documentElement).appendChild(toastEl);
     clearTimeout(toastTimer);
@@ -12829,9 +12842,10 @@ function partCinema() {
   const announce = (a, b) => {
     if (!b || !b.who) return;
     const name = String(b.who).toLowerCase() === String(myName()).toLowerCase() ? 'You' : String(b.who);
-    if (!a || a.v !== b.v) toast(name + ' started a video');
-    else if (!a.playing && b.playing) toast(name + ' resumed the video');
-    else if (a.playing && !b.playing) toast(name + ' paused the video');
+    const say = (rest) => toast({ name, key: String(b.who), rest });
+    if (!a || a.v !== b.v) say('started a video');
+    else if (!a.playing && b.playing) say('resumed the video');
+    else if (a.playing && !b.playing) say('paused the video');
   };
   const setRaw = (data) => {
     const first = !loaded;
@@ -13081,6 +13095,10 @@ function partCinema() {
     const st = current;
     const host = !st ? null : mode() === 'wall' ? wall.screen() : (ui.isOpen() ? ui.screen() : null);
     if (!st || !host) { if (player.vid) player.unload(); return; }
+    // Still loading into the pad (the game's loading screen is up): no video and
+    // no sound yet; it starts at the right second once you're in.
+    const loadingEl = document.querySelector('.mp-loading');
+    if (loadingEl && !loadingEl.hidden) { if (player.vid) player.unload(); return; }
     const exp = expected(st);
     const controls = prefs.yt && host === ui.screen() && kindOf(st.v) === 'yt';
     if (player.vid !== st.v || !player.iframe || player.iframe.parentElement !== host || player.controls !== controls) {
@@ -13174,7 +13192,7 @@ function partCinema() {
       background:var(--hc-acc,#F07818); border:2px solid #000; cursor:nwse-resize; }
     #hexed-cinema-wall.hc-setup .hc-size { display:block; }
     #hexed-cinema-wall [hidden] { display:none !important; }
-    #hexed-cinema-wall.hc-normal { z-index:2147483647 !important; }
+    #hexed-cinema-wall.hc-normal { z-index:2147483647 !important; cursor:grab; touch-action:none; }
     @media (hover: none) and (pointer: coarse) { #hexed-cinema-wall { touch-action: manipulation; } }
     #hexed-cinema-wall.hc-normal .hc-size { display:block; }
   `;
@@ -13229,22 +13247,24 @@ function partCinema() {
       ? { x: ROOM.w - HOME.x - HOME.w, y: HOME.y, w: HOME.w, skew: -fittedMount('right').skew }
       : { x: HOME.x, y: HOME.y, w: HOME.w, skew: fittedMount('right').skew };
     const defaultMount = () => homeMount('right');
-    // This player's flat screen (in window pixels): fixed in the top-left
-    // corner; only its size is theirs to change (corner dot).
+    // This player's flat screen (in window pixels): starts in the top-left
+    // corner; drag it anywhere, corner dot to resize. Kept on screen.
     const FLAT_GAP = 8;
     const flatBox = () => {
-      const w0 = prefs.flat && typeof prefs.flat.w === 'number' ? prefs.flat.w : Math.round(Math.min(520, innerWidth * 0.38));
+      const pf = prefs.flat || {};
+      const w0 = typeof pf.w === 'number' ? pf.w : Math.round(Math.min(520, innerWidth * 0.38));
       const w = Math.max(200, Math.min(w0, innerWidth - 2 * FLAT_GAP, (innerHeight - 2 * FLAT_GAP) * 16 / 9));
-      return { x: FLAT_GAP, y: FLAT_GAP, w };
+      const h = tvHeight(w);
+      const x = typeof pf.x === 'number' ? Math.max(FLAT_GAP, Math.min(pf.x, innerWidth - w - FLAT_GAP)) : FLAT_GAP;
+      const y = typeof pf.y === 'number' ? Math.max(FLAT_GAP, Math.min(pf.y, innerHeight - h - FLAT_GAP)) : FLAT_GAP;
+      return { x, y, w };
     };
     // Drag to move, corner dot to resize (owner, while placing it).
     let drag = null;
     let flatDrag = null, justDragged = false, clickTimer = 0;
     el.addEventListener('pointerdown', (e) => {
       if (!setup && normalView && mount) {
-        e.stopPropagation();
-        if (!e.target.classList.contains('hc-size')) return;   // fixed in place: only the corner dot resizes it
-        e.preventDefault();
+        e.preventDefault(); e.stopPropagation();
         flatDrag = { sx: e.clientX, sy: e.clientY, f: { ...flatBox() }, resize: e.target.classList.contains('hc-size'), moved: false };
         el.setPointerCapture(e.pointerId);
         return;
@@ -13260,7 +13280,7 @@ function partCinema() {
         const dx = e.clientX - flatDrag.sx, dy = e.clientY - flatDrag.sy;
         if (!flatDrag.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
         flatDrag.moved = true;
-        prefs.flat = { w: flatDrag.f.w + dx };
+        prefs.flat = flatDrag.resize ? { ...flatDrag.f, w: flatDrag.f.w + dx } : { ...flatDrag.f, x: flatDrag.f.x + dx, y: flatDrag.f.y + dy };
         update();
         return;
       }
@@ -13270,7 +13290,7 @@ function partCinema() {
       writeMount(m);
     });
     el.addEventListener('pointerup', () => {
-      if (flatDrag) { justDragged = flatDrag.moved; flatDrag = null; if (justDragged) { prefs.flat = { w: flatBox().w }; savePrefs(); } return; }
+      if (flatDrag) { justDragged = flatDrag.moved; flatDrag = null; if (justDragged) { prefs.flat = flatBox(); savePrefs(); } return; }
       if (drag) { drag = null; writeMount(mount, true); }
     });
     // Click: play/pause for everyone (anyone the owner lets control it). It
