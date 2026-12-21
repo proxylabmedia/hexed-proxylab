@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.122
+// @version      6.2.124
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12447,7 +12447,7 @@ function partCinema() {
   };
 
   // Each player's own sound and picture choices (saved on this device).
-  const prefs = Object.assign({ vol: 80, muted: false, yt: false, cc: false }, store.get('hexed_cinema_prefs') || {});
+  const prefs = Object.assign({ vol: 80, muted: false, yt: false, cc: false, fit: false }, store.get('hexed_cinema_prefs') || {});
   const ccLang = String(navigator.language || 'en').slice(0, 2).toLowerCase();
   const savePrefs = () => store.set('hexed_cinema_prefs', prefs);
 
@@ -12605,11 +12605,30 @@ function partCinema() {
       f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;pointer-events:' + (controls ? 'auto' : 'none');
       host.appendChild(f);
       this.iframe = f;
+      this.fitYouTube();
       let tries = 0;
       this.listenTimer = setInterval(() => {
         if (this.heard || ++tries > 60) { clearInterval(this.listenTimer); return; }
         try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'hexed-cinema', channel: 'widget' }), '*'); } catch (_) {}
       }, 250);
+    },
+    // "Fit" (each player's own choice): YouTube lays itself out as a full-size
+    // 1280x720 player, scaled down to the screen, so its small-player layout
+    // never cuts the picture off (and it picks a sharper quality). Off: YouTube
+    // fills the screen as before. Cheap: only writes when the size changes.
+    fitYouTube() {
+      const f = this.kind === 'yt' && this.iframe;
+      if (!f || !f.parentElement) return;
+      const host = f.parentElement, w = host.clientWidth, h = host.clientHeight;
+      const key = prefs.fit && w && h ? w + 'x' + h : '';
+      if (f._fit === key) return;
+      f._fit = key;
+      if (!key) { f.style.width = '100%'; f.style.height = '100%'; f.style.left = '0'; f.style.top = '0'; f.style.transform = ''; return; }
+      const VW = 1280, VH = 720, k = Math.min(w / VW, h / VH);
+      f.style.width = VW + 'px'; f.style.height = VH + 'px';
+      f.style.left = (w - VW * k) / 2 + 'px'; f.style.top = (h - VH * k) / 2 + 'px';
+      f.style.right = 'auto'; f.style.bottom = 'auto';
+      f.style.transformOrigin = '0 0'; f.style.transform = 'scale(' + k + ')';
     },
     unload() {
       clearInterval(this.listenTimer);
@@ -13052,6 +13071,7 @@ function partCinema() {
     if (player.vid !== st.v || !player.iframe || player.iframe.parentElement !== host || player.controls !== controls) {
       autoplayTries = 0; player.load(host, st.v, exp, st.playing, controls); return;
     }
+    player.fitYouTube();
     if (!player.heard || player.error) return;
     // This player's video saying "ended" only counts near the real end.
     if (player.state === 0 && st.playing && (!player.duration || exp >= player.duration - 3)) finishedKey = keyOf(st);
@@ -13070,7 +13090,7 @@ function partCinema() {
         player.cmd('playVideo');
         // Still not playing: the browser wants a click before sound, so start
         // muted and offer "Tap to unmute".
-        if (++autoplayTries === 4 && !player.muted) { player.cmd('mute'); player.muted = true; prefs.muted = true; ui.needsUnmute = true; }
+        if (++autoplayTries === 4 && !player.muted) { player.cmd('mute'); player.muted = true; ui.needsUnmute = true; }   // (not saved: only until they tap)
       } else autoplayTries = 0;
       // Behind (lag, buffering) or ahead: a little faster or slower until it
       // matches; a jump only when it's far off. This only ever changes this
@@ -13439,6 +13459,7 @@ function partCinema() {
             <button class="mute" title="Mute / unmute" aria-label="Mute or unmute">🔊</button>
             <input type="range" class="vol" min="0" max="100" step="1" aria-label="Volume">
             <button class="ccbtn" title="Subtitles (when the video has them)">CC</button>
+            <button class="fitbtn" title="Fit the whole YouTube picture to the screen (just for you)">⤢ Fit</button>
             <button class="ytbtn" title="YouTube's own controls for you: pick 1080p, 720p… from its ⚙ gear">⚙ Quality</button>
           </div>
           <div class="row owner-only tvrow">
@@ -13543,7 +13564,7 @@ function partCinema() {
     // Each player's own sound, subtitles and picture.
     const vol = $('.vol');
     vol.value = String(prefs.vol);
-    mute.onclick = () => { prefs.muted = !prefs.muted; player.muted = prefs.muted; player.cmd(prefs.muted ? 'mute' : 'unMute'); ui.needsUnmute = false; savePrefs(); refresh(); };
+    mute.onclick = () => { prefs.muted = !(prefs.muted || player.muted); player.muted = prefs.muted; player.cmd(prefs.muted ? 'mute' : 'unMute'); ui.needsUnmute = false; savePrefs(); refresh(); };
     vol.addEventListener('input', () => {
       prefs.vol = +vol.value; player.cmd('setVolume', [prefs.vol]);
       if (prefs.muted && prefs.vol > 0) { prefs.muted = false; player.muted = false; player.cmd('unMute'); }
@@ -13551,7 +13572,12 @@ function partCinema() {
     });
     $('.ytbtn').onclick = () => { prefs.yt = !prefs.yt; savePrefs(); reconcile(); refresh(); };
     $('.ccbtn').onclick = () => { prefs.cc = !prefs.cc; savePrefs(); applyCaptions(); refresh(); };
+    $('.fitbtn').onclick = () => { prefs.fit = !prefs.fit; savePrefs(); player.fitYouTube(); refresh(); };
     $('.unmute').onclick = () => { prefs.muted = false; player.cmd('unMute'); player.cmd('playVideo'); player.muted = false; ui.needsUnmute = false; savePrefs(); refresh(); };
+    // Joined while a video plays and the browser started it muted (no click on
+    // the page yet): a button at the top, since the remote isn't open.
+    pill.style.top = '62px';
+    pill.onclick = () => $('.unmute').onclick();
 
     // Adding a video: anyone. It goes in the queue (the owner's first one,
     // with nothing on, loads straight onto the TV, paused).
@@ -13651,7 +13677,8 @@ function partCinema() {
     function refresh() {
       const st = current, r = room, onWall = mode() === 'wall';
       const key = st ? st.v + '@' + st.at : 'idle';
-      pill.hidden = true;
+      const soundPill = Boolean(ui.needsUnmute && st && st.playing && !open);
+      if (pill.hidden === soundPill) { paint(); pill.querySelector('.pill-text').textContent = '🔊 Tap for sound'; pill.hidden = !soundPill; }
       // No TV on the wall and something new plays: open for viewers.
       if (!open && st && st.playing && !onWall && closedFor !== key && closedFor.split('@')[0] !== st.v) show();
       if (!open) return;
@@ -13675,6 +13702,8 @@ function partCinema() {
       const isYt = !st || kindOf(st.v) === 'yt';
       $('.ytbtn').hidden = onWall || !isYt;
       $('.ccbtn').hidden = !isYt;
+      $('.fitbtn').hidden = !isYt;
+      $('.fitbtn').classList.toggle('on', Boolean(prefs.fit));
       $('.ccbtn').classList.toggle('on', prefs.cc);
       empty.textContent = player.error
         ? (player.error === 101 || player.error === 150 ? 'This video can’t be played outside YouTube.' : 'This video can’t be played.')
