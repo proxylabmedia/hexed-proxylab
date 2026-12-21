@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.127
+// @version      6.2.128
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13140,16 +13140,15 @@ function partCinema() {
         // muted and offer "Tap to unmute".
         if (++autoplayTries >= 6 && !player.muted && !soundAllowed()) { player.cmd('mute'); player.muted = true; soundOnFirstTouch(); }
       } else autoplayTries = 0;
-      // Behind (lag, buffering) or ahead: a little faster or slower until it
-      // matches; a jump only when it's far off. This only ever changes this
-      // player's own video, never anyone else's.
+      // Behind (lag, buffering) or ahead: it jumps back in step when more than
+      // 2.5 s off, at most every 5 s. Always at normal speed: changing the
+      // speed to catch up made the sound pop and crackle. This only ever
+      // changes this player's own video, never anyone else's.
       const d = exp - player.now(), t = performance.now();
-      const live = player.kind === 'tw';
-      if (live) { /* Twitch live has no position to match */ }
+      player.setRate(1);
+      if (player.kind === 'tw') { /* Twitch live has no position to match */ }
       else if (player.state === 1) {
-        if (Math.abs(d) > 3 && t - lastSeek > 4000) { player.setRate(1); player.cmd('seekTo', [exp + (d > 0 ? 0.4 : 0), true]); lastSeek = t; }
-        else if (Math.abs(d) > 0.5) player.setRate(d > 0 ? 1.25 : 0.8);
-        else if (Math.abs(d) < 0.15) player.setRate(1);
+        if (Math.abs(d) > 2.5 && t - lastSeek > 5000) { player.cmd('seekTo', [exp + (d > 0 ? 0.4 : 0), true]); lastSeek = t; }
       } else if (player.state === 3 && Math.abs(d) > 10 && t - lastSeek > 8000) {
         player.cmd('seekTo', [exp + 1, true]); lastSeek = t;              // stuck loading far behind: skip ahead
       }
