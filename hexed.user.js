@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.128
+// @version      6.2.129
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13203,7 +13203,7 @@ function partCinema() {
     #hexed-cinema-wall.hc-setup { cursor:move; outline:2px dashed var(--hc-acc,#F07818); outline-offset:3px; }
     #hexed-cinema-wall.hc-setup .hc-hint { opacity:1; }
     #hexed-cinema-wall .hc-size { display:none; position:absolute; right:-9px; bottom:-9px; width:18px; height:18px; border-radius:50%;
-      background:var(--hc-acc,#F07818); border:2px solid #000; cursor:nwse-resize; }
+      background:#242424; border:2px solid #000; box-shadow:inset 0 0 0 1px #3a3a3a; cursor:nwse-resize; }
     #hexed-cinema-wall.hc-setup .hc-size { display:block; }
     #hexed-cinema-wall [hidden] { display:none !important; }
     #hexed-cinema-wall.hc-normal { z-index:2147483647 !important; cursor:grab; touch-action:none; }
