@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.116
+// @version      6.2.117
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13074,7 +13074,7 @@ function partCinema() {
       background:var(--hc-acc,#F07818); border:2px solid #000; cursor:nwse-resize; }
     #hexed-cinema-wall.hc-setup .hc-size { display:block; }
     #hexed-cinema-wall [hidden] { display:none !important; }
-    #hexed-cinema-wall.hc-normal { z-index:2100000000; cursor:grab; }
+    #hexed-cinema-wall.hc-normal { z-index:2147483647 !important; }
     #hexed-cinema-wall.hc-normal .hc-size { display:block; }
   `;
   const wall = (() => {
@@ -13128,25 +13128,22 @@ function partCinema() {
       ? { x: ROOM.w - HOME.x - HOME.w, y: HOME.y, w: HOME.w, skew: -fittedMount('right').skew }
       : { x: HOME.x, y: HOME.y, w: HOME.w, skew: fittedMount('right').skew };
     const defaultMount = () => homeMount('right');
-    // This player's flat screen (in window pixels), kept on screen.
+    // This player's flat screen (in window pixels): fixed in the top-left
+    // corner; only its size is theirs to change (corner dot).
+    const FLAT_GAP = 8;
     const flatBox = () => {
-      const hud = document.getElementById('top-hud');
-      const hb = hud ? hud.getBoundingClientRect().bottom : 70;
-      const d = { w: Math.round(Math.min(520, innerWidth * 0.38)), x: 0, y: 0 };
-      d.x = innerWidth - d.w - 24; d.y = Math.max(hb + 110, innerHeight * 0.26);
-      const f = Object.assign(d, prefs.flat || {});
-      f.w = Math.max(200, Math.min(f.w, innerWidth - 16));
-      const h = f.w * 9 / 16;
-      f.x = Math.max(8, Math.min(f.x, innerWidth - f.w - 8));
-      f.y = Math.max(8, Math.min(f.y, innerHeight - h - 8));
-      return f;
+      const w0 = prefs.flat && typeof prefs.flat.w === 'number' ? prefs.flat.w : Math.round(Math.min(520, innerWidth * 0.38));
+      const w = Math.max(200, Math.min(w0, innerWidth - 2 * FLAT_GAP, (innerHeight - 2 * FLAT_GAP) * 16 / 9));
+      return { x: FLAT_GAP, y: FLAT_GAP, w };
     };
     // Drag to move, corner dot to resize (owner, while placing it).
     let drag = null;
     let flatDrag = null, justDragged = false, clickTimer = 0;
     el.addEventListener('pointerdown', (e) => {
       if (!setup && normalView && mount) {
-        e.preventDefault(); e.stopPropagation();
+        e.stopPropagation();
+        if (!e.target.classList.contains('hc-size')) return;   // fixed in place: only the corner dot resizes it
+        e.preventDefault();
         flatDrag = { sx: e.clientX, sy: e.clientY, f: { ...flatBox() }, resize: e.target.classList.contains('hc-size'), moved: false };
         el.setPointerCapture(e.pointerId);
         return;
@@ -13162,7 +13159,7 @@ function partCinema() {
         const dx = e.clientX - flatDrag.sx, dy = e.clientY - flatDrag.sy;
         if (!flatDrag.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
         flatDrag.moved = true;
-        prefs.flat = flatDrag.resize ? { ...flatDrag.f, w: flatDrag.f.w + dx } : { ...flatDrag.f, x: flatDrag.f.x + dx, y: flatDrag.f.y + dy };
+        prefs.flat = { w: flatDrag.f.w + dx };
         update();
         return;
       }
@@ -13172,7 +13169,7 @@ function partCinema() {
       writeMount(m);
     });
     el.addEventListener('pointerup', () => {
-      if (flatDrag) { justDragged = flatDrag.moved; flatDrag = null; if (justDragged) { prefs.flat = flatBox(); savePrefs(); } return; }
+      if (flatDrag) { justDragged = flatDrag.moved; flatDrag = null; if (justDragged) { prefs.flat = { w: flatBox().w }; savePrefs(); } return; }
       if (drag) { drag = null; writeMount(mount, true); }
     });
     // Click: play/pause for everyone (anyone the owner lets control it). It
@@ -13214,10 +13211,17 @@ function partCinema() {
       const show = Boolean(mount && room && hasRemote() && (mode() === 'wall' || (setup && room.mine)));
       if (!show) { if (el.isConnected) el.remove(); lastSig = ''; return; }
       if (!style.isConnected) (document.head || document.documentElement).appendChild(style);
-      const host = layer();
-      if (!host) return;
-      if (el.parentElement !== host) host.prepend(el);
       const flat = normalView && !setup;
+      // On the wall it lives in the room (so it scales with it); flat, on the
+      // page itself, so it sits over every card and panel of the game.
+      const host = flat ? document.body : layer();
+      if (!host) return;
+      if (el.parentElement !== host) {
+        const moving = el.isConnected;
+        if (flat) host.appendChild(el); else host.prepend(el);
+        // Moving a video frame reloads it: start it again at the right second.
+        if (moving && player.vid) { player.unload(); reconcile(); }
+      }
       // Nothing changed since last time (same spot, size, view and state):
       // leave the TV alone.
       const sr = scene() ? scene().getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
@@ -13227,29 +13231,25 @@ function partCinema() {
       lastSig = sig;
       el.style.setProperty('--hc-acc', theme().acc);
       if (flat) {
-        // Flat, facing this player, where they put it (small and clear of the
-        // game's buttons by default). Same screen, so the video doesn't reload.
-        const s = scene(), k = scale();
-        const r = s ? s.getBoundingClientRect() : { left: 0, top: 0 };
+        // Flat, facing this player, fixed in the top-left corner of the window.
         const f = flatBox();
-        const bzScreen = bezelOf(f.w);
-        const h = (f.w - 2 * bzScreen) * 9 / 16 + 2 * bzScreen;  // 16:9 picture inside the bezel
-        el.style.left = (f.x - r.left) / k.x + 'px';
-        el.style.top = (f.y - r.top) / k.y + 'px';
-        el.style.width = f.w / k.x + 'px'; el.style.height = h / k.y + 'px';
+        el.style.position = 'fixed';
+        el.style.left = f.x + 'px'; el.style.top = f.y + 'px';
+        el.style.width = f.w + 'px'; el.style.height = tvHeight(f.w) + 'px';   // 16:9 picture inside the bezel
         el.style.transform = 'none';
       } else {
         const rr = roomRect(), wPx = mount.w * rr.s;
+        el.style.position = '';
         el.style.left = rr.left + mount.x * rr.s + 'px'; el.style.top = rr.top + mount.y * rr.s + 'px';
         el.style.width = wPx + 'px'; el.style.height = tvHeight(wPx) + 'px';
         el.style.transform = `skewY(${mount.skew}deg)`;
       }
       // Bezel and corners in proportion to the screen, on the wall and flat.
-      const bz = flat ? bezelOf(flatBox().w) / scale().x
+      const bz = flat ? bezelOf(flatBox().w)
         : bezelOf(mount.w * roomRect().s);
       el.style.setProperty('--hc-bz', bz + 'px');
       el.style.setProperty('--hc-r', Math.max(2, Math.round(bz * 0.45)) + 'px');
-      el.style.setProperty('--hc-fs', Math.max(9, Math.round((flat ? flatBox().w / scale().x : mount.w * roomRect().s) * 0.085)) + 'px');
+      el.style.setProperty('--hc-fs', Math.max(9, Math.round((flat ? flatBox().w : mount.w * roomRect().s) * 0.085)) + 'px');
       el.classList.toggle('hc-on', Boolean(current && current.playing));
       el.classList.toggle('hc-normal', flat);
       el.classList.toggle('hc-setup', setup);
