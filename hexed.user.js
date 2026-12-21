@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.119
+// @version      6.2.120
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -120,6 +120,31 @@
   // Only ever run on the game itself, even if a userscript manager is set to
   // inject everywhere.
   if (!/(^|\.)miplanetgame\.com$/i.test(location.hostname)) return;
+  // Phones (a touch screen with the game in its phone layout): the game places
+  // its own Menu drawer, chat, dance button and corner tools there. Hexed's PC
+  // layout (menu docking, the arrow tab, moving those buttons) stays out of it,
+  // so every button works; the colours and everything else still apply.
+  // A computer with a mouse never counts, so the PC layout is untouched.
+  const touchUI = () => document.documentElement.classList.contains('mp-phone') &&
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+  // Gives the game's phone controls back if Hexed had already placed them
+  // (Hexed's layout is written as !important inline styles).
+  const LAYOUT_PROPS = ['position', 'inset', 'left', 'right', 'top', 'bottom', 'transform', 'translate', 'margin', 'margin-left',
+    'margin-right', 'margin-top', 'margin-bottom', 'z-index', 'display', 'visibility', 'pointer-events', 'width', 'min-width',
+    'max-width', 'height', 'min-height', 'max-height', 'flex', 'flex-direction', 'flex-wrap', 'flex-basis', 'grid-template-columns',
+    'grid-auto-flow', 'overflow', 'overflow-x', 'overflow-y', 'padding', 'gap', 'order', 'align-items', 'justify-content'];
+  const releaseForPhone = () => {
+    const els = [...document.querySelectorAll('#bottom-nav, #bottom-nav > *, #navigation-toggle, .mp-dance-button, #corner-tools-toggle')];
+    els.forEach((el) => LAYOUT_PROPS.forEach((prop) => {
+      if (el.style.getPropertyPriority(prop) === 'important') el.style.removeProperty(prop);
+    }));
+  };
+  {
+    let wasTouchUI = false;
+    const checkTouchUI = () => { const now = touchUI(); if (now && !wasTouchUI) releaseForPhone(); wasTouchUI = now; };
+    new MutationObserver(checkTouchUI).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    [0, 500, 1500, 4000].forEach((d) => setTimeout(checkTouchUI, d));
+  }
   // Only one copy of Night Shift may run. Two copies (e.g. an old version left
   // enabled next to a new one) fight over the same menu and Themes panel.
   if (document.documentElement.dataset.mpNightShiftRunning) {
@@ -135,7 +160,7 @@
     if (!target || document.getElementById(STYLE_ID)) return;
     const earlyStyle = document.createElement('style');
     earlyStyle.id = STYLE_ID;
-    earlyStyle.textContent = '#navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; }';
+    earlyStyle.textContent = '@media not all and (hover: none) and (pointer: coarse) { #navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; } }';
     target.appendChild(earlyStyle);
   })();
   // 6.1.15: no hover tooltip on the arrow that opens and closes the menu.
@@ -171,12 +196,12 @@
     if (!target || document.getElementById('hexed-keep-arrow')) return;
     const keepArrow = document.createElement('style');
     keepArrow.id = 'hexed-keep-arrow';
-    keepArrow.textContent =
+    keepArrow.textContent = '@media not all and (hover: none) and (pointer: coarse) {' +
       'html.mp-phone #ui #navigation-toggle { width: 25px !important; min-width: 25px !important; max-width: 25px !important;' +
       ' height: 58px !important; min-height: 58px !important; max-height: 58px !important; padding: 0 !important;' +
       ' font: 34px/1 Arial, sans-serif !important; border-radius: 0 6px 6px 0 !important; }' +
       'html.mp-phone #ui #navigation-toggle::after, html.mp-phone #ui #navigation-toggle::before' +
-      ' { content: none !important; display: none !important; }';
+      ' { content: none !important; display: none !important; } }';
     target.appendChild(keepArrow);
   })();
   const NAV_ITEM_ID = 'mp-theme-nav-item';
@@ -1506,6 +1531,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
 
       const clickedToggle = eventTarget.closest('#navigation-toggle');
       if (!clickedToggle || isExcluded(clickedToggle)) return;
+      if (touchUI()) return;            // phones: the game's Menu button opens its menu
 
       event.preventDefault();
       event.stopPropagation();
@@ -1540,6 +1566,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
 
   const syncDanceButtonPosition = () => {
+    if (touchUI()) return;
     const danceButton = document.querySelector('.mp-dance-button');
     if (!danceButton || isExcluded(danceButton)) return;
 
@@ -1740,6 +1767,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   // Place the arrow against the menu's right edge. Called after every sizing
   // step and whenever the menu changes size, so it never uses stale numbers.
   const positionNavToggle = (nav) => {
+    if (touchUI()) return;
     if (!nav || roomEditModeActive) return;
     const toggleCandidates = Array.from(document.querySelectorAll('#navigation-toggle')).filter((el) => !isExcluded(el));
     const navigationToggle = toggleCandidates[0] || null;
@@ -1882,6 +1910,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
 
   const finalizeNavLayout = (nav) => {
+    if (touchUI()) return;
     setNavOverflow(nav);
     centerNav(nav);
     positionNavToggle(nav);
@@ -2138,7 +2167,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
 
   const applyNavPosition = (nav, opts = {}) => {
-    if (!nav) return;
+    if (!nav || touchUI()) return;
     // Do this before isExcluded(): the editor UI can cause exclusion checks to
     // return early, but the navigation bar must still be hidden while editing.
     if (roomEditModeActive) {
@@ -2320,6 +2349,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
 
   const syncCornerArrowToNewButton = () => {
+    if (touchUI()) return;
     const toggle = document.getElementById('corner-tools-toggle');
     if (!toggle || isHudTabHidden) return;
     const list = document.getElementById('corner-tools-list');
@@ -3076,7 +3106,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     const padWhisper = getPadWhisperColors();
 
     return `
-      #navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; }
+      @media not all and (hover: none) and (pointer: coarse) { #navigation-toggle:not([data-mp-position-ready="true"]) { visibility: hidden !important; } }
       #top-hud${guard}, #player-hud-card${guard}, #currency-hud${guard} {
         background: transparent !important; background-color: transparent !important;
         border-color: transparent !important; box-shadow: none !important;
@@ -13247,6 +13277,7 @@ function partCinema() {
     #hexed-cinema-wall.hc-setup .hc-size { display:block; }
     #hexed-cinema-wall [hidden] { display:none !important; }
     #hexed-cinema-wall.hc-normal { z-index:2147483647 !important; }
+    @media (hover: none) and (pointer: coarse) { #hexed-cinema-wall { touch-action: manipulation; } }
     #hexed-cinema-wall.hc-normal .hc-size { display:block; }
   `;
   const wall = (() => {
@@ -13348,20 +13379,30 @@ function partCinema() {
     // waits a moment, so the two clicks of a double-click don't pause it.
     // Double-click: watch it flat on your own screen, or put it back on the
     // wall. That's each player's own choice; nobody can do it for them.
+    // Phones don't reliably send double-clicks, so there two quick taps count.
+    const touchScreen = () => matchMedia('(hover: none) and (pointer: coarse)').matches;
+    let lastTap = 0;
+    const toggleFlat = () => { normalView = !normalView; update(); ui.refresh(); };
     el.addEventListener('click', (e) => {
       if (setup) return;
       e.stopPropagation();
       if (justDragged) { justDragged = false; return; }   // that was a move, not a click
       clearTimeout(clickTimer);
+      if (touchScreen()) {
+        const t = performance.now();
+        if (t - lastTap < 350) { lastTap = 0; toggleFlat(); return; }   // double tap
+        lastTap = t;
+        clickTimer = setTimeout(togglePlay, 300);
+        return;
+      }
       if (e.detail > 1) return;                            // part of a double-click
       clickTimer = setTimeout(togglePlay, 280);
     });
     el.addEventListener('dblclick', (e) => {
       e.stopPropagation();
       clearTimeout(clickTimer);
-      if (setup) return;
-      normalView = !normalView;
-      update(); ui.refresh();
+      if (setup || touchScreen()) return;                  // phones: handled by the taps above
+      toggleFlat();
     });
     ['pointerdown', 'mousedown', 'touchstart'].forEach((t) => el.addEventListener(t, (e) => { if (!setup) e.stopPropagation(); }));
     // Hover, even when a game layer sits over the TV: check what's under the pointer.
@@ -13429,7 +13470,7 @@ function partCinema() {
       if (idle.hidden !== Boolean(current)) idle.hidden = Boolean(current);
       // On hover: what a click and a double-click do. While moving the TV, how to move it.
       const hintText = setup ? 'Drag to move · corner dot to resize'
-        : (current && canControl() ? 'click: pause/play · ' : '') + 'double-click: ' + (flat ? 'back to wall' : 'watch normally');
+        : (current && canControl() ? (touchScreen() ? 'tap' : 'click') + ': pause/play · ' : '') + (touchScreen() ? 'double-tap: ' : 'double-click: ') + (flat ? 'back to wall' : 'watch normally');
       if (hint.textContent !== hintText) hint.textContent = hintText;
       if (hint.hidden !== !hintText) hint.hidden = !hintText;
     }
