@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.120
+// @version      6.2.121
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12778,7 +12778,10 @@ function partCinema() {
         // other browsers through hls.js (loaded by @require).
         const H = typeof Hls !== 'undefined' ? Hls : null;
         if (/\.m3u8(\?|#|$)/i.test(src) && !m.canPlayType('application/vnd.apple.mpegurl') && H && H.isSupported()) {
-          const hls = new H({ startPosition: start });
+          // Keep only a short window of video in memory: by default hls.js keeps
+          // everything already watched (a whole film's worth of RAM).
+          const hls = new H({ startPosition: start, backBufferLength: 20, maxBufferLength: 30, maxMaxBufferLength: 60,
+            maxBufferSize: 60 * 1000 * 1000 });
           hls.on(H.Events.ERROR, (_, d) => { if (d && d.fatal) { this.error = 1; ui.refresh(); } });
           hls.loadSource(src);
           hls.attachMedia(m);
