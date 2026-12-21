@@ -28,8 +28,9 @@ sync) and, for searching, one switch in your existing Google Script.
           "play": {
             ".write": true,
             ".validate": "!newData.exists() || newData.hasChildren(['v', 'owner', 'playing', 'pos', 'at'])",
-            "v": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val().matches(/^[A-Za-z0-9_-]{11}$/) || newData.val().beginsWith('vm:') || newData.val().beginsWith('ia:') || newData.val().beginsWith('tw:') || newData.val().beginsWith('twv:') || newData.val().beginsWith('url:https://'))" },
+            "v": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val().matches(/^[A-Za-z0-9_-]{11}$/) || newData.val().beginsWith('vm:') || newData.val().beginsWith('ia:') || newData.val().beginsWith('tw:') || newData.val().beginsWith('twv:') || newData.val().beginsWith('url:https://') || (newData.val().beginsWith('st:') && newData.val().contains('|https://')))" },
             "owner": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "by": { ".validate": "newData.isString() && newData.val().length <= 40" },
             "playing": { ".validate": "newData.isBoolean()" },
             "pos": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 86400" },
             "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
@@ -49,12 +50,19 @@ sync) and, for searching, one switch in your existing Google Script.
             "$item": {
               ".write": true,
               ".validate": "!newData.exists() || (!data.exists() && newData.hasChildren(['v', 'title', 'by', 'at']))",
-              "v": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val().matches(/^[A-Za-z0-9_-]{11}$/) || newData.val().beginsWith('vm:') || newData.val().beginsWith('ia:') || newData.val().beginsWith('tw:') || newData.val().beginsWith('twv:') || newData.val().beginsWith('url:https://'))" },
+              "v": { ".validate": "newData.isString() && newData.val().length <= 500 && (newData.val().matches(/^[A-Za-z0-9_-]{11}$/) || newData.val().beginsWith('vm:') || newData.val().beginsWith('ia:') || newData.val().beginsWith('tw:') || newData.val().beginsWith('twv:') || newData.val().beginsWith('url:https://') || (newData.val().beginsWith('st:') && newData.val().contains('|https://')))" },
               "title": { ".validate": "newData.isString() && newData.val().length <= 150" },
               "by": { ".validate": "newData.isString() && newData.val().length <= 40" },
               "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
               "$other": { ".validate": false }
             }
+          },
+          "cfg": {
+            ".write": true,
+            ".validate": "!newData.exists() || newData.hasChildren(['guests', 'owner'])",
+            "guests": { ".validate": "newData.isBoolean()" },
+            "owner": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "$other": { ".validate": false }
           },
           "$other": { ".validate": false }
         }
@@ -81,8 +89,8 @@ sync) and, for searching, one switch in your existing Google Script.
 
 2. Click **Publish**.
 
-These rules only allow the small pieces Cinema uses (which video, play/pause,
-position, time, and where the screen hangs). Nothing else can be stored.
+These rules only allow the small pieces Cinema uses (which video and who picked it,
+play/pause, position, time, where the screen hangs, and whether guests may control it). Nothing else can be stored.
 
 ## 3. Turn on YouTube search (in your existing Google Script)
 1. Open your **Hexed Access** Sheet → **Extensions → Apps Script**.
