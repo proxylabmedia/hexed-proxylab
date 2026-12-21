@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.126
+// @version      6.2.127
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13091,6 +13091,21 @@ function partCinema() {
 
   // ---- Keeping the player in step --------------------------------------------------------
   let autoplayTries = 0, lastSeek = 0;
+  // Browsers allow video with sound once you've clicked or typed on the page.
+  // Before that (rare: joining without a click yet) it plays muted, and the
+  // sound comes on by itself at the first click or key anywhere. No buttons.
+  const soundAllowed = () => Boolean(navigator.userActivation && navigator.userActivation.hasBeenActive);
+  let soundArmed = false;
+  const soundOnFirstTouch = () => {
+    if (soundArmed) return;
+    soundArmed = true;
+    const on = () => {
+      soundArmed = false;
+      ['pointerdown', 'keydown', 'touchstart'].forEach((t) => removeEventListener(t, on, true));
+      if (player.muted && !prefs.muted) { player.cmd('unMute'); player.cmd('setVolume', [prefs.vol]); player.muted = false; ui.refresh(); }
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, on, true));
+  };
   function reconcile() {
     const st = current;
     const host = !st ? null : mode() === 'wall' ? wall.screen() : (ui.isOpen() ? ui.screen() : null);
@@ -13123,7 +13138,7 @@ function partCinema() {
         player.cmd('playVideo');
         // Still not playing: the browser wants a click before sound, so start
         // muted and offer "Tap to unmute".
-        if (++autoplayTries === 4 && !player.muted) { player.cmd('mute'); player.muted = true; ui.needsUnmute = true; }   // (not saved: only until they tap)
+        if (++autoplayTries >= 6 && !player.muted && !soundAllowed()) { player.cmd('mute'); player.muted = true; soundOnFirstTouch(); }
       } else autoplayTries = 0;
       // Behind (lag, buffering) or ahead: a little faster or slower until it
       // matches; a jump only when it's far off. This only ever changes this
@@ -13299,8 +13314,17 @@ function partCinema() {
     // wall. That's each player's own choice; nobody can do it for them.
     // Phones don't reliably send double-clicks, so there two quick taps count.
     const touchScreen = () => matchMedia('(hover: none) and (pointer: coarse)').matches;
-    let lastTap = 0;
-    const toggleFlat = () => { normalView = !normalView; update(); ui.refresh(); };
+    let lastTap = 0, toggledAt = 0;
+    // A single click waits long enough to know it isn't the first half of a
+    // double-click (Windows allows up to half a second between the two). If a
+    // pause still went out just before a double-click, it's undone.
+    const CLICK_WAIT = 420;
+    const clickPlay = () => { toggledAt = performance.now(); togglePlay(); };
+    const toggleFlat = () => {
+      clearTimeout(clickTimer);
+      if (performance.now() - toggledAt < 900) { toggledAt = 0; togglePlay(); }   // undo
+      normalView = !normalView; update(); ui.refresh();
+    };
     el.addEventListener('click', (e) => {
       if (setup) return;
       e.stopPropagation();
@@ -13308,13 +13332,13 @@ function partCinema() {
       clearTimeout(clickTimer);
       if (touchScreen()) {
         const t = performance.now();
-        if (t - lastTap < 350) { lastTap = 0; toggleFlat(); return; }   // double tap
+        if (t - lastTap < CLICK_WAIT) { lastTap = 0; toggleFlat(); return; }   // double tap
         lastTap = t;
-        clickTimer = setTimeout(togglePlay, 300);
+        clickTimer = setTimeout(clickPlay, CLICK_WAIT);
         return;
       }
       if (e.detail > 1) return;                            // part of a double-click
-      clickTimer = setTimeout(togglePlay, 280);
+      clickTimer = setTimeout(clickPlay, CLICK_WAIT);
     });
     el.addEventListener('dblclick', (e) => {
       e.stopPropagation();
@@ -13348,10 +13372,17 @@ function partCinema() {
       const host = flat ? document.body : layer();
       if (!host) return;
       if (el.parentElement !== host) {
-        const moving = el.isConnected;
-        if (flat) host.appendChild(el); else host.prepend(el);
-        // Moving a video frame reloads it: start it again at the right second.
-        if (moving && player.vid) { player.unload(); reconcile(); }
+        const ref = flat ? null : host.firstChild;
+        // Chrome and Edge can move it without reloading the video (it keeps
+        // playing, sound and all). Elsewhere moving a video frame reloads it:
+        // then it starts again at the right second.
+        let kept = false;
+        if (el.isConnected && typeof host.moveBefore === 'function') { try { host.moveBefore(el, ref); kept = true; } catch (_) {} }
+        if (!kept) {
+          const moving = el.isConnected;
+          host.insertBefore(el, ref);
+          if (moving && player.vid) { player.unload(); reconcile(); }
+        }
       }
       // Nothing changed since last time (same spot, size, view and state):
       // leave the TV alone.
@@ -13609,10 +13640,6 @@ function partCinema() {
     $('.ccbtn').onclick = () => { prefs.cc = !prefs.cc; savePrefs(); applyCaptions(); refresh(); };
     $('.fitbtn').onclick = () => { prefs.fit = !prefs.fit; savePrefs(); player.fitYouTube(); refresh(); };
     $('.unmute').onclick = () => { prefs.muted = false; player.cmd('unMute'); player.cmd('playVideo'); player.muted = false; ui.needsUnmute = false; savePrefs(); refresh(); };
-    // Joined while a video plays and the browser started it muted (no click on
-    // the page yet): a button at the top, since the remote isn't open.
-    pill.style.top = '62px';
-    pill.onclick = () => $('.unmute').onclick();
 
     // Adding a video: anyone. It goes in the queue (the owner's first one,
     // with nothing on, loads straight onto the TV, paused).
@@ -13712,8 +13739,7 @@ function partCinema() {
     function refresh() {
       const st = current, r = room, onWall = mode() === 'wall';
       const key = st ? st.v + '@' + st.at : 'idle';
-      const soundPill = Boolean(ui.needsUnmute && st && st.playing && !open);
-      if (pill.hidden === soundPill) { paint(); pill.querySelector('.pill-text').textContent = '🔊 Tap for sound'; pill.hidden = !soundPill; }
+      pill.hidden = true;
       // No TV on the wall and something new plays: open for viewers.
       if (!open && st && st.playing && !onWall && closedFor !== key && closedFor.split('@')[0] !== st.v) show();
       if (!open) return;
@@ -13744,7 +13770,7 @@ function partCinema() {
         ? (player.error === 101 || player.error === 150 ? 'This video can’t be played outside YouTube.' : 'This video can’t be played.')
         : st ? '' : 'Nothing is playing.';
       empty.hidden = Boolean(st && !player.error && player.vid);
-      $('.unmute').hidden = !ui.needsUnmute;
+      $('.unmute').hidden = true;
       startBtn.disabled = !st || st.playing;
       pauseBtn.disabled = !st || !st.playing;
       // The seek bar only once the video has started (not for one that's
