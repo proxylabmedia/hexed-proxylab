@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.129
+// @version      6.2.130
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -75,6 +75,50 @@
       } catch (e) { console.warn('[Hexed] the auto-update copy failed; running the installed version.', e); }
     }
   }
+  // ---- On / Off (Settings > Hexed) ------------------------------------------
+  // A switch in the game's Settings window turns Hexed completely off: the
+  // game reloads and, while it's off, nothing of Hexed runs except this one
+  // switch (so it can be turned back on the same way).
+  const OFF_KEY = 'hexed_off';
+  const hexedOff = (() => { try { return localStorage.getItem(OFF_KEY) === '1'; } catch (_) { return false; } })();
+  (() => {
+    const ID = 'hexed-onoff-row';
+    const flip = () => {
+      try { localStorage.setItem(OFF_KEY, hexedOff ? '0' : '1'); } catch (_) {}
+      location.reload();
+    };
+    const add = (box) => {
+      if (box.querySelector('#' + ID)) return;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.id = ID;
+      b.setAttribute('data-html2canvas-ignore', 'true');
+      b.textContent = hexedOff ? 'Hexed: Off' : 'Hexed: On';
+      b.setAttribute('aria-pressed', String(!hexedOff));
+      b.title = hexedOff ? 'Turn Hexed on (the game reloads)' : 'Turn Hexed off (the game reloads)';
+      b.onclick = () => { b.disabled = true; b.textContent = hexedOff ? 'Turning on…' : 'Turning off…'; flip(); };
+      // Between "Purchase history" and "Log out", in the game's button look,
+      // and the row's buttons a little narrower so all five fit on one line.
+      const logout = [...box.querySelectorAll(':scope > button')].find((x) => /log\s*out/i.test(x.textContent));
+      if (logout) {
+        b.className = logout.className;
+        logout.before(b);
+        [...box.querySelectorAll(':scope > button')].forEach((x) => {
+          if (x.closest('header')) return;
+          x.style.setProperty('padding-left', '9px'); x.style.setProperty('padding-right', '9px'); x.style.setProperty('white-space', 'nowrap');
+        });
+      } else {
+        const admin = box.querySelector('#hexed-admin-row');
+        if (admin) box.insertBefore(b, admin); else box.append(b);
+      }
+    };
+    setInterval(() => {
+      const box = document.querySelector('.mp-dialog.mp-view-settings');
+      if (box && !box.dataset.hexedAdmin) add(box);
+    }, 500);
+  })();
+  if (hexedOff) { console.info('[Hexed] turned off in Settings'); return; }
+
   // A second installed copy (often an old one left behind) doesn't start its
   // features, but it still checks in, so the player is never missed.
   const extraCopy = !!document.documentElement.dataset.hexedRunning;
