@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.1
+// @version      9.0.2
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13969,7 +13969,9 @@ function partUpdateCheck() {
   };
   // Shown on every load while it still applies (once per page).
   const shownKeys = new Set();
-  const notice = (key, title, detail, button, now) => {
+  // inStack: put the card in the game's own notification stack (bottom right),
+  // the width of the notifications there, instead of at the bottom centre.
+  const notice = (key, title, detail, button, now, inStack = false) => {
     if (shownKeys.has(key)) return;
     shownKeys.add(key);
     const show = () => {
@@ -14006,6 +14008,18 @@ function partUpdateCheck() {
         .card.glass { background: rgba(28,28,30,.58); -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%);
           box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 14px 36px rgba(0,0,0,.4); }
         .card.glass .d { color: #d6d6d6; } .card.glass .x { color: #cfcfcf; } .card.glass .x:hover { background: rgba(255,255,255,.12); }
+        /* In the game's notification stack: same card, the stack's width. */
+        .card.stacked { position: relative; left: auto; bottom: auto; z-index: auto; width: 100%; max-width: none; transform: none;
+          animation: inStack .32s cubic-bezier(.2,1.2,.4,1) both; }
+        @keyframes inStack { from { opacity: 0; transform: translateX(24px); } }
+        .card.stacked { gap: 10px; padding: 10px 8px 10px 11px; }
+        .card.stacked .text { flex: 1; min-width: 0; }
+        .card.stacked .icon { width: 30px; height: 30px; }
+        .card.stacked .icon svg { width: 15px; height: 15px; }
+        .card.stacked .t { font-size: 13.5px; white-space: nowrap; }
+        .card.stacked .d { font-size: 11.5px; }
+        .card.stacked .go { padding: 7px 11px; font-size: 12.5px; margin-left: 0; }
+        .card.stacked .x { width: 22px; height: 22px; }
         @media (prefers-reduced-motion: reduce) { .card { animation: none; } }
       </style>
       <div class="card" role="status">
@@ -14032,7 +14046,12 @@ function partUpdateCheck() {
           button.onClick();
         };
       }
-      document.body.appendChild(host);
+      const stack = inStack && [...document.querySelectorAll('.mp-notifications')].find((n) => n.getClientRects().length);
+      if (stack) {
+        card.classList.add('stacked');
+        host.style.cssText = 'display:block;pointer-events:auto';
+        stack.append(host);
+      } else document.body.appendChild(host);
     };
     if (now) show(); else whenInGame(show);
   };
@@ -14059,7 +14078,7 @@ function partUpdateCheck() {
     : { label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank') };
   // Ask GitHub for the newest version. On load, only an update is shown;
   // from the menu ("Check for updates") there's always an answer.
-  const check = (asked, lead = '') => GM_xmlhttpRequest({
+  const check = (asked, lead = '', live = false) => GM_xmlhttpRequest({
     method: 'GET', url: INSTALL_URL + '?check=' + Date.now(), timeout: 20000, anonymous: true,
     onload: (r) => {
       const text = r.responseText || '';
@@ -14068,7 +14087,7 @@ function partUpdateCheck() {
       if (m && newer(m[1], RUNNING_VERSION)) {
         if (autoOn() && /==\/UserScript==/.test(text) && text.length < 6e6) gmSet(AUTO_CODE_KEY, text);
         notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), lead ? lead + ' · update available' : 'Update available',
-          'A new update for Hexed 9.0 is out now.', updateButton(), asked);
+          'A new update for Hexed 9.0 is out now.', updateButton(), asked, live);
       } else {
         // Up to date: no stored copy is needed once the installed one is as new.
         if (m && !newer(m[1], INSTALLED_VERSION)) gmSet(AUTO_CODE_KEY, '');
@@ -14105,7 +14124,7 @@ function partUpdateCheck() {
         const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
         if (!m || told === m[1] || !newer(m[1], RUNNING_VERSION)) return;
         told = m[1];
-        check(false);                      // the full check: notice (and Auto-update's copy)
+        check(false, '', true);            // the full check: notice (in the game's stack) and Auto-update's copy
       }
     });
   };
