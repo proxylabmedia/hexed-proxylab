@@ -1,7 +1,7 @@
 // ==UserScript==
-// @name         Hexed 6.0 by PrøxyLAB
+// @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.131
+// @version      9.0.0
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -24,7 +24,7 @@
 // ==/UserScript==
 
 /*
- * Hexed 6.0 by PrøxyLAB
+ * Hexed 9.0 by PrøxyLAB
  *
  *   1. Night Shift    – dark / light / glass theme, colours, emoji picker, nav
  *   2. Performance    – lightning button: shadows, shines, animations, objects, FPS
@@ -158,15 +158,16 @@
       if (box && !box.dataset.hexedAdmin) add(box);
     }, 500);
   })();
-  if (hexedOff) { console.info('[Hexed] turned off in Settings'); return; }
+  // Off: only the update check still runs (see the end of the script).
+  if (hexedOff) console.info('[Hexed] turned off in Settings (update notices still show)');
 
   // A second installed copy (often an old one left behind) doesn't start its
   // features, but it still checks in, so the player is never missed.
-  const extraCopy = !!document.documentElement.dataset.hexedRunning;
-  if (extraCopy) console.warn('[Hexed 6.0 by PrøxyLAB] Another copy is already running; this copy only checks in.');
-  else document.documentElement.dataset.hexedRunning = '6.0';
+  const extraCopy = !hexedOff && !!document.documentElement.dataset.hexedRunning;
+  if (extraCopy) console.warn('[Hexed 9.0 by PrøxyLAB] Another copy is already running; this copy only checks in.');
+  else if (!hexedOff) document.documentElement.dataset.hexedRunning = '9.0';
 
-  const TAG = '[Hexed 6.0 by PrøxyLAB]';
+  const TAG = '[Hexed 9.0 by PrøxyLAB]';
 
   // Run a part in this (sandboxed) script.
   function runHere(name, part) {
@@ -13942,6 +13943,8 @@ function partUpdateCheck() {
   // A clean charcoal card at the bottom centre, in the player's accent colour.
   // The player's Hexed theme: background (charcoal / white / glass) and accent.
   const themeOf = () => {
+    // Hexed off: no theme is on, so the plain charcoal card with orange.
+    if (hexedOff) return { acc: '#F07818', bg: 'charcoal' };
     const presets = { orange: '#F07818', red: '#E04848', blue: '#6AA8E8', green: '#2EA043', purple: '#8B5CF6', pink: '#E07AA5', amber: '#D98A1C', charcoal: '#5a5a5a' };
     let st = {};
     try { st = JSON.parse(localStorage.getItem('miplanet_theme_state_v2200') || '{}'); } catch (_) {}
@@ -14090,7 +14093,13 @@ function partUpdateCheck() {
   check(false);
 }
 
-runHere('Update check', partUpdateCheck);
+// With Hexed off in Settings, the update check is all that runs (once, even
+// with two copies installed), so updates are never missed.
+if (!hexedOff || !document.documentElement.dataset.hexedOffCheck) {
+  if (hexedOff) document.documentElement.dataset.hexedOffCheck = '1';
+  runHere('Update check', partUpdateCheck);
+}
+if (hexedOff) return;
 
 if (ACCESS_URL) runHere('Access', partAccess); else startHexed();
 })();

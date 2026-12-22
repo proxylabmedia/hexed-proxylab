@@ -5,11 +5,11 @@
   (its `@updateURL` / `@downloadURL`).
 - Owner's standing instruction: every edit to the script is committed and pushed
   straight to `main` (no branch, no pull request), with `// @version` raised by
-  one patch step (e.g. 6.2.9 -> 6.2.10). Then reply with just "done".
+  one patch step (e.g. 9.0.1 -> 9.0.2). Then reply with just "done".
 - GitHub's raw link is cached for up to 5 minutes per region. After pushing,
   wait 5 minutes (and confirm the link serves the new @version) before
   replying "done", so the owner's Update button finds the new version.
-- The @name is "Hexed 6.0 by PrøxyLAB" while @version keeps counting up
-  (6.2.x): managers only update when @version rises, so never lower it.
+- The @name is "Hexed 9.0 by PrøxyLAB" and @version counts up from 9.0.0
+  (9.0.x): managers only update when @version rises, so never lower it.
 - `.github/workflows/bump-version.yml` also raises `@version` automatically after
   any push that changed the script but not its version.
