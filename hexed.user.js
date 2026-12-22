@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.0
+// @version      9.0.1
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14041,7 +14041,7 @@ function partUpdateCheck() {
     GM_registerMenuCommand('Preview update notice', () => {
       const v = RUNNING_VERSION || '6.2';
       const next = v.replace(/(\d+)$/, (n) => String(+n + 1));
-      notice('hexed_notice_preview_' + Date.now(), 'Update available', `Hexed ${next} is out now.`, {
+      notice('hexed_notice_preview_' + Date.now(), 'Update available', 'A new update for Hexed 9.0 is out now.', {
         label: 'Update', onClick: () => {}
       }, true);
     });
@@ -14068,13 +14068,13 @@ function partUpdateCheck() {
       if (m && newer(m[1], RUNNING_VERSION)) {
         if (autoOn() && /==\/UserScript==/.test(text) && text.length < 6e6) gmSet(AUTO_CODE_KEY, text);
         notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), lead ? lead + ' · update available' : 'Update available',
-          `Hexed ${m[1]} is out now.`, updateButton(), asked);
+          'A new update for Hexed 9.0 is out now.', updateButton(), asked);
       } else {
         // Up to date: no stored copy is needed once the installed one is as new.
         if (m && !newer(m[1], INSTALLED_VERSION)) gmSet(AUTO_CODE_KEY, '');
         if (asked) {
           notice('hexed_notice_current_' + Date.now(), m ? (lead ? lead + ' · up to date' : 'Hexed is up to date') : 'Couldn’t check for updates',
-            m ? `You have the newest version, ${RUNNING_VERSION}.` : 'GitHub didn’t answer. Try again in a minute.', null, true);
+            m ? 'You have the newest Hexed 9.0.' : 'GitHub didn’t answer. Try again in a minute.', null, true);
         }
       }
     },
@@ -14091,6 +14091,26 @@ function partUpdateCheck() {
     });
   } catch (_) {}
   check(false);
+  // Live: while the game is open, a tiny look at GitHub every 5 minutes (just
+  // the first lines of the script, where its version is). A new version
+  // brings up the notice right away, mid-game, once per version.
+  let lastPeek = Date.now(), told = '';
+  const peek = () => {
+    if (document.hidden) return;
+    lastPeek = Date.now();
+    GM_xmlhttpRequest({
+      method: 'GET', url: INSTALL_URL + '?peek=' + Date.now(), timeout: 20000, anonymous: true,
+      headers: { Range: 'bytes=0-1499' },
+      onload: (r) => {
+        const m = /^\/\/\s*@version\s+(\S+)/m.exec(r.responseText || '');
+        if (!m || told === m[1] || !newer(m[1], RUNNING_VERSION)) return;
+        told = m[1];
+        check(false);                      // the full check: notice (and Auto-update's copy)
+      }
+    });
+  };
+  setInterval(peek, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastPeek > 5 * 60 * 1000) peek(); });
 }
 
 // With Hexed off in Settings, the update check is all that runs (once, even
