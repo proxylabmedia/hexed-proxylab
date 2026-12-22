@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 6.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      6.2.130
+// @version      6.2.131
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -83,10 +83,51 @@
   const hexedOff = (() => { try { return localStorage.getItem(OFF_KEY) === '1'; } catch (_) { return false; } })();
   (() => {
     const ID = 'hexed-onoff-row';
+    // The pad chat comes along through the reload: its lines are saved for a
+    // moment (in this tab only) and put back once the game is in the same pad
+    // again. The game itself returns you to the pad you were in.
+    const CARRY_KEY = 'hexed_chat_carry';
+    const padLabel = () => { const p = document.getElementById('current-room-panel'); return (p && !p.hidden && p.getAttribute('aria-label')) || ''; };
+    const chatLog = () => document.querySelector('.mp-chat .mp-chat-log') || document.querySelector('.mp-chat-log');
+    const saveChat = () => {
+      const log = chatLog();
+      if (!log || !log.children.length) return;
+      const copy = log.cloneNode(true);
+      // Hexed's own colours and marks stay behind (with Hexed off it's the
+      // game's plain look; with it on, Hexed styles them again).
+      copy.querySelectorAll('*').forEach((n) => {
+        const ours = [...n.attributes].some((a) => a.name.startsWith('data-mp-'));
+        [...n.attributes].forEach((a) => { if (a.name.startsWith('data-mp-')) n.removeAttribute(a.name); });
+        if (ours) n.removeAttribute('style');
+      });
+      try { sessionStorage.setItem(CARRY_KEY, JSON.stringify({ at: Date.now(), pad: padLabel(), html: copy.innerHTML })); } catch (_) {}
+    };
     const flip = () => {
+      saveChat();
       try { localStorage.setItem(OFF_KEY, hexedOff ? '0' : '1'); } catch (_) {}
       location.reload();
     };
+    (() => {
+      let carry = null;
+      try { carry = JSON.parse(sessionStorage.getItem(CARRY_KEY) || 'null'); sessionStorage.removeItem(CARRY_KEY); } catch (_) {}
+      if (!carry || !carry.html || Date.now() - carry.at > 3 * 60 * 1000) return;
+      const started = Date.now();
+      let calm = 0;
+      const wait = setInterval(() => {
+        if (Date.now() - started > 45000) { clearInterval(wait); return; }
+        const loading = document.querySelector('.mp-loading');
+        const ready = document.body && !document.body.classList.contains('mp-locked') && (!loading || loading.hidden) && padLabel() && chatLog();
+        calm = ready ? calm + 1 : 0;
+        if (calm < 3) return;                          // in the pad, and settled
+        clearInterval(wait);
+        if (carry.pad && padLabel() !== carry.pad) return;   // a different pad: its own chat
+        const log = chatLog();
+        const t = document.createElement('template');
+        t.innerHTML = carry.html;
+        log.prepend(t.content);
+        log.scrollTop = log.scrollHeight;
+      }, 400);
+    })();
     const add = (box) => {
       if (box.querySelector('#' + ID)) return;
       const b = document.createElement('button');
