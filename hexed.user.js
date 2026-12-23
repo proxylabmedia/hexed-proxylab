@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.36
+// @version      9.0.38
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12691,28 +12691,23 @@ function partBong() {
   const addMenu = (menu) => {
     if (menu.querySelector('.hx-bong-btn')) return;
     const items = [], p0 = here();
-    if (carryingMe()) {
+    // Bong: on puts your one bong in your hand (a beaker or a straight tube,
+    // either one, the first time); off puts it away. While it's in your hand:
+    // Hit, Swap bong, and Place bong (on the floor of the pad you're in).
+    const holding = carryingMe();
+    items.push(['Bong', () => act(holding ? 'unequip' : 'equip', { c: Math.random() < 0.5 ? 0 : 1 }), holding ? 'on' : '']);
+    if (holding) {
       items.push(['Hit', hit]);
-      // Swap the design of the one in your hand.
       const now = designOf(carriers().get(String(myName()).toLowerCase()));
-      items.push([now ? 'Switch to beaker' : 'Switch to straight tube', () => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on: true, c: now ? 0 : 1 }) }))]);
-      // Put down: on the floor of the pad you're in (any number per pad).
-      if (state.pad) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
-      else items.push(['Put down (in a pad only)', null]);
-    } else {
-      // Everyone has one bong of their own (placed once; after that it's
-      // wherever they left it, and they have to go and find it).
-      if (state.pad) {
-        items.push(['Place beaker bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: 0 }); }]);
-        items.push(['Place straight tube', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: 1 }); }]);
-      }
-      // The pad owner can clear the floor: every bong on it is gone (their
-      // owners can place a new one).
-      if (state.mine && (state.bongs || []).length) items.push(['Remove all bongs', () => act('removeAll')]);
+      items.push(['Swap bong', () => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on: true, c: now ? 0 : 1 }) }))]);
+      if (state.pad) items.push(['Place bong', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
     }
-    items.forEach(([label, fn]) => {
+    // The pad owner can clear the floor (only when there's more than one):
+    // every bong on it is gone, and their owners can get a new one.
+    if (state.mine && (state.bongs || []).length > 1) items.push(['Remove all bongs', () => act('removeAll'), 'wide']);
+    items.forEach(([label, fn, cls]) => {
       const x = document.createElement('button');
-      x.type = 'button'; x.className = 'hx-bong-btn'; x.textContent = label;
+      x.type = 'button'; x.className = 'hx-bong-btn' + (cls ? ' ' + cls : ''); x.textContent = label;
       if (!fn) { x.disabled = true; x.style.opacity = '.55'; menu.appendChild(x); return; }
       x.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); fn(); closeMenu(); });
       menu.appendChild(x);
@@ -13206,10 +13201,11 @@ function partLooks() {
     .hx-armed.hx-back > .hx-gun { z-index: 40; }
     .hx-armed > .hx-gun img, .hx-armed > .hx-strap img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
     /* The picker. */
-    #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
+    #hexed-look-menu { position: fixed; z-index: 2147483600; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 7px; border-radius: 12px;
       background: #242424; border: 1px solid #000; box-shadow: 0 0 0 1px #3a3a3a inset, 0 12px 30px rgba(0,0,0,.5);
       transform: translate(-50%, calc(-100% - 10px)); font: 800 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
-    #hexed-look-menu button { padding: 7px 11px; border-radius: 8px; border: 1px solid #000; background: #363636; color: #fff; cursor: pointer; font: inherit; white-space: nowrap; }
+    #hexed-look-menu button { padding: 7px 11px; border-radius: 8px; border: 1px solid #000; background: #363636; color: #fff; cursor: pointer; font: inherit; white-space: nowrap; text-align: center; }
+    #hexed-look-menu button.wide { grid-column: 1 / -1; }
     #hexed-look-menu button:hover { filter: brightness(1.18); }
     #hexed-look-menu button.on { background: var(--hx-acc, #F07818); }
     /* Matches the Hexed background: white or glass (charcoal above). */
@@ -13517,7 +13513,7 @@ function partLooks() {
       else if (st.backgroundMode === 'glass') menu.classList.add('glass');
     } catch (_) {}
     menu.style.setProperty('--hx-acc', acc);
-    [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn], ['', 'Normal', !mine && !gunOn && !tatOn]].forEach(([what, label, on]) => {
+    [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn]].forEach(([what, label, on]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
       if (on) b.classList.add('on');
@@ -14275,7 +14271,8 @@ function partCinema() {
   const carry = (on, c) => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on, c }) }));
   document.addEventListener('hexed-bong-do', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
-    if (!d || !room || !loaded) return;
+    if (!d) return;
+    if ((!room || !loaded) && d.action !== 'equip' && d.action !== 'unequip') return;   // (the Bong switch works anywhere)
     raw = raw && typeof raw === 'object' ? raw : {};
     const list = bongsNow(), find = (id) => list.find((b) => b.id === id);
     const xy = (v) => Math.max(-500, Math.min(2500, Math.round(Number(v) || 0)));
@@ -14314,6 +14311,20 @@ function partCinema() {
         if (at) { toast(at === 'held' ? 'You already have a bong: it\'s in someone\'s hand' : at === room.key ? 'You already have a bong: it\'s in this pad' : 'You already have a bong: go and find it'); return; }
         return put({ x: xy(d.x), y: xy(d.y), c: d.c === 1 ? 1 : 0 }, mine).then(() => whereIs(mine));
       }).catch((err) => { log('bong:', err.message); toast("Couldn't place the bong, try again"); });
+    } else if (d.action === 'equip') {
+      // Your one bong into your hand: only if it isn't lying somewhere.
+      const mine = bongKey(myName());
+      if (!mine) return;
+      req('GET', `/bongat/${mine}.json`).then((at) => {
+        if (at) { toast(at === 'held' ? 'Your bong is in someone\'s hand' : room && at === room.key ? 'Your bong is on the floor here: click it to pick it up' : 'Your bong is in another pad: go and find it'); return; }
+        carry(true, d.c === 1 ? 1 : 0); setCarried(mine);
+        return req('PUT', `/bongat/${mine}.json`, 'held');
+      }).catch((err) => { log('bong:', err.message); toast("Couldn't get your bong, try again"); });
+    } else if (d.action === 'unequip') {
+      // Put away (not on any floor): its owner can get it back with Bong.
+      carry(false);
+      if (carriedBy) req('DELETE', `/bongat/${carriedBy}.json`).catch(() => {});
+      setCarried('');
     } else if (d.action === 'removeAll' && room.mine) {
       list.forEach((b) => { take(b.id).catch(() => {}); if (owned(b.id)) req('DELETE', `/bongat/${b.id}.json`).catch(() => {}); });
     } else if (d.action === 'pickup' && find(d.id)) {
