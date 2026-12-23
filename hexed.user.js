@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.26
+// @version      9.0.27
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12741,6 +12741,9 @@ function partLookTags() {
     '<path d="M76 145.26 L80 150.54 L80 165.46 L76 160.18 Z" fill="#0e0d0b" opacity=".38"/>' +
     '<g transform="rotate(52.85 61.25 133.25)"><rect x="55.25" y="128.85" width="12" height="8.8" rx="1" fill="#2b2d31" stroke="#0d0e10" stroke-width=".7"/>' +
     '<rect x="57.25" y="130.85" width="8" height="4.8" rx=".6" fill="none" stroke="#5f646b" stroke-width=".7"/></g></svg>';
+  const GUN_URL = 'data:image/svg+xml,' + encodeURIComponent(GUN);
+  const STRAP_URL = 'data:image/svg+xml,' + encodeURIComponent(STRAP);
+  const picture = (url) => { const im = document.createElement('img'); im.src = url; im.alt = ''; im.draggable = false; im.decoding = 'async'; return im; };
   // Which frame of the game's 6 x 3 picture grid is showing (9-17 face away;
   // 7, 8, 16 and 17 are sitting). Seen from behind? Worked out from which frame of the game's 6 x 3
   // picture grid is showing (frames 9-17 face away).
@@ -12765,8 +12768,10 @@ function partLookTags() {
       return;
     }
     if (!gun) {
-      gun = document.createElement('div'); gun.className = 'hx-gun'; gun.innerHTML = GUN;
-      const strap = document.createElement('div'); strap.className = 'hx-strap'; strap.innerHTML = STRAP;
+      // Ready-made pictures (drawn once, shared by every avatar), not live
+      // drawings that would be redrawn every time a walking avatar repaints.
+      gun = document.createElement('div'); gun.className = 'hx-gun'; gun.appendChild(picture(GUN_URL));
+      const strap = document.createElement('div'); strap.className = 'hx-strap'; strap.appendChild(picture(STRAP_URL));
       visual.append(gun, strap);
       visual.classList.add('hx-armed');
     }
@@ -13080,7 +13085,7 @@ function partLooks() {
     .hx-armed.hx-back > .hx-strap { z-index: 39; }
     .hx-armed.hx-sit > .hx-strap { transform-origin: 35% 47%; transform: translateY(5%) scale(.9); }
     .hx-armed.hx-back > .hx-gun { z-index: 40; }
-    .hx-armed > .hx-gun svg, .hx-armed > .hx-strap svg { display: block; width: 100%; height: 100%; }
+    .hx-armed > .hx-gun img, .hx-armed > .hx-strap img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
     /* The picker. */
     #hexed-look-menu { position: fixed; z-index: 2147483600; display: flex; gap: 6px; padding: 7px; border-radius: 12px;
       background: #242424; border: 1px solid #000; box-shadow: 0 0 0 1px #3a3a3a inset, 0 12px 30px rgba(0,0,0,.5);
