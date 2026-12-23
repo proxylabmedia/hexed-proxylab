@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.22
+// @version      9.0.23
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12334,9 +12334,10 @@ function partBong() {
   // The room; the game's whole UI layer as one piece (top cards, menu and its
   // button stay locked together); the pad chat and the dance button (each on
   // its own, in a layer of no size). All get the very same motion on screen.
-  // (The room itself is never moved: the game measures where it is to lay
-  // out the menu, so moving it made the menu jump. Everything in it moves.)
-  const FLOAT = ['#room-angle-scene > *', '#ui', '.mp-chat', '.mp-dance-button'];
+  // (The room moves as one piece: moving its parts separately made each a
+  // layer of its own, and the floor could then cover every avatar and bong.
+  // What the game measures reads at rest, see hexedRectFix.)
+  const FLOAT = ['#room-angle-scene', '#ui', '.mp-chat', '.mp-dance-button'];
   const floaters = () => FLOAT.flatMap((q) => [...document.querySelectorAll(q)]).filter((el) => el.isConnected && el.getClientRects().length);
   // Each part's own turning point, on screen (measured once, untouched).
   const pins = new Map();
@@ -12567,7 +12568,11 @@ function partBong() {
       if (state.pad) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
       else items.push(['Put down (in a pad only)', null]);
     } else if (state.mine) {
-      items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
+      // No more bongs here than avatars: on the floor plus in hands here.
+      const people = document.querySelectorAll('#player, #furniture-layer .mp-remote').length;
+      const held = [...carriers().keys()].filter((n) => visualOf(n)).length;
+      if ((state.bongs || []).length + held < people) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
+      else items.push([`Place bong (max ${people}: one per person here)`, null]);
       // Remove: the nearest one to you.
       const near = p0 && (state.bongs || []).map((b) => [Math.hypot(b.x - p0[0], b.y - p0[1]), b]).sort((a, b) => a[0] - b[0])[0];
       if (near) items.push(['Remove nearest bong', () => act('remove', { id: near[1].id })]);
