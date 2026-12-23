@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.28
+// @version      9.0.29
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12504,7 +12504,9 @@ function partBong() {
   const bongUrls = new Map();
   const bongUrl = (c) => {
     if (bongUrls.has(c)) return bongUrls.get(c);
-    const vec = 'data:image/svg+xml,' + encodeURIComponent(SVG(c));
+    // (with its real size: without one a picture is taken as 300 x 150 and the bong squeezed thin)
+    const vec = 'data:image/svg+xml,' + encodeURIComponent(SVG(c).replace('<svg ', '<svg width="48" height="112" preserveAspectRatio="none" ')
+      .replace('>', '><style>.hxb-bubbles{opacity:0}</style>'));   // (bubbles only show in a hit, on the live drawing)
     bongUrls.set(c, vec);
     const img = new Image();
     img.onload = () => {
