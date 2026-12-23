@@ -114,6 +114,9 @@
         "$other": { ".validate": false }
       }
     },
+    "bongat": {
+      "$o": { ".read": true, ".write": true, ".validate": "!newData.exists() || (newData.isString() && newData.val().length <= 80)" }
+    },
     "cinema_clock": {
       "$c": { ".read": true, ".write": true, ".validate": "newData.isNumber() || !newData.exists()" }
     }

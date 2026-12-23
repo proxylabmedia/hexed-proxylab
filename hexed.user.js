@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.34
+// @version      9.0.35
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12698,17 +12698,16 @@ function partBong() {
       // Put down: on the floor of the pad you're in (any number per pad).
       if (state.pad) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
       else items.push(['Put down (in a pad only)', null]);
-    } else if (state.mine) {
-      // No more bongs here than avatars: on the floor plus in hands here.
-      const people = document.querySelectorAll('#player, #furniture-layer .mp-remote').length;
-      const held = [...carriers().keys()].filter((n) => visualOf(n)).length;
-      if ((state.bongs || []).length + held < people) {
+    } else {
+      // Everyone has one bong of their own (placed once; after that it's
+      // wherever they left it, and they have to go and find it).
+      if (state.pad) {
         items.push(['Place beaker bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: 0 }); }]);
         items.push(['Place straight tube', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: 1 }); }]);
-      } else items.push([`Place bong (max ${people}: one per person here)`, null]);
-      // Remove: the nearest one to you.
-      const near = p0 && (state.bongs || []).map((b) => [Math.hypot(b.x - p0[0], b.y - p0[1]), b]).sort((a, b) => a[0] - b[0])[0];
-      if (near) items.push(['Remove nearest bong', () => act('remove', { id: near[1].id })]);
+      }
+      // The pad owner can clear the floor: every bong on it is gone (their
+      // owners can place a new one).
+      if (state.mine && (state.bongs || []).length) items.push(['Remove all bongs', () => act('removeAll')]);
     }
     items.forEach(([label, fn]) => {
       const x = document.createElement('button');
@@ -14243,6 +14242,7 @@ function partCinema() {
   const oldBongPath = () => `/cinema/rooms/${room.key}/bong.json`;
   const puffPath = (id) => `/cinema/rooms/${room.key}/puffs${id ? '/' + id : ''}.json`;
   const colourOf = () => 0;      // (the bong's design: 0 beaker, 1 straight tube)
+  const bongKey = (name) => { const n = String(name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 60); return n ? 'o_' + n : ''; };
   const bongsNow = () => {
     const out = [];
     const list = raw && raw.bongs && typeof raw.bongs === 'object' ? raw.bongs : {};
@@ -14293,17 +14293,39 @@ function partCinema() {
       const next = { ...(raw.bongs || {}) }; delete next[id]; raw.bongs = next; sendBong();
       return req('DELETE', bongsPath(id));
     };
-    if (d.action === 'place' && room.mine) add({ x: xy(d.x), y: xy(d.y), c: d.c === 0 || d.c === 1 || d.c === 3 ? d.c : colourOf(room.owner) }).catch((err) => log('bong:', err.message));
-    else if (d.action === 'remove' && room.mine && find(d.id)) take(d.id).catch(() => {});
-    else if (d.action === 'pickup' && find(d.id)) { carry(true, find(d.id).c); take(d.id).catch(() => {}); }
-    else if (d.action === 'drop') {
+    // Each player's own bong is saved under their name (o_<name>), on the
+    // floor of whichever pad it's in; bongat/o_<name> says where it is
+    // (that pad, or "held").
+    const put = (b, key) => {
+      raw.bongs = { ...(raw.bongs || {}), [key]: { ...b, at: serverNow() } }; sendBong();
+      return req('PUT', bongsPath(key), { ...b, at: { '.sv': 'timestamp' } })
+        .catch((err) => { const next = { ...(raw.bongs || {}) }; delete next[key]; raw.bongs = next; sendBong(); throw err; });
+    };
+    const whereIs = (key) => req('PUT', `/bongat/${key}.json`, room.key);
+    const owned = (id) => /^o_/.test(String(id));
+    let carriedBy = ''; try { carriedBy = localStorage.getItem('hexed_bong_o') || ''; } catch (_) {}
+    const setCarried = (k) => { try { if (k) localStorage.setItem('hexed_bong_o', k); else localStorage.removeItem('hexed_bong_o'); } catch (_) {} };
+    if (d.action === 'place') {
+      const mine = bongKey(myName());
+      if (!mine) return;
+      req('GET', `/bongat/${mine}.json`).then((at) => {
+        if (at) { toast(at === 'held' ? 'You already have a bong: it\'s in someone\'s hand' : at === room.key ? 'You already have a bong: it\'s in this pad' : 'You already have a bong: go and find it'); return; }
+        return put({ x: xy(d.x), y: xy(d.y), c: d.c === 1 ? 1 : 0 }, mine).then(() => whereIs(mine));
+      }).catch((err) => { log('bong:', err.message); toast("Couldn't place the bong, try again"); });
+    } else if (d.action === 'removeAll' && room.mine) {
+      list.forEach((b) => { take(b.id).catch(() => {}); if (owned(b.id)) req('DELETE', `/bongat/${b.id}.json`).catch(() => {}); });
+    } else if (d.action === 'pickup' && find(d.id)) {
+      carry(true, find(d.id).c); setCarried(owned(d.id) ? d.id : '');
+      take(d.id).catch(() => {});
+      if (owned(d.id)) req('PUT', `/bongat/${d.id}.json`, 'held').catch(() => {});
+    } else if (d.action === 'drop') {
       let c = d.c;
       if (!(c >= 0 && c <= 3)) { try { c = JSON.parse(document.documentElement.dataset.hexedLooks || '{}').self.bongc; } catch (_) {} }
+      const b = { x: xy(d.x), y: xy(d.y), c: col(c) };
       // Out of your hand only once it's saved on the floor (else it stays with you).
-      add({ x: xy(d.x), y: xy(d.y), c: col(c) }).then(() => carry(false)).catch((err) => {
-        log('bong:', err.message);
-        toast("Couldn't put the bong down, try again");
-      });
+      (carriedBy ? put(b, carriedBy).then(() => whereIs(carriedBy)) : add(b))
+        .then(() => { carry(false); setCarried(''); })
+        .catch((err) => { log('bong:', err.message); toast("Couldn't put the bong down, try again"); });
     }
   });
   const setRaw = (data) => {
