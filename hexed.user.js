@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.18
+// @version      9.0.19
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12175,7 +12175,8 @@ function partBong() {
   };
   // From behind: the forearm bends forward, in front of the body, out of
   // sight. Only the real one is hidden (cut just under the elbow).
-  const BACK_FOREARM = [[168, 191], [212, 191], [212, 230], [168, 230]].map((p) => [CELL - p[0], p[1]]);
+  // (Traced round the arm in the back view's own art, so clothes beside it stay.)
+  const BACK_FOREARM = [[94, 192], [120, 192], [120, 222], [109, 226], [99, 224], [92, 208]];
   const backBend = (h, on) => {
     if (on === Boolean(h.bent)) return;
     if (on) {
