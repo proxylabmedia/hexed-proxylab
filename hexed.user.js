@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.15
+// @version      9.0.16
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11986,6 +11986,9 @@ function partBong() {
     ['#b3125f', '#d92f84', '#ef62a6', '#ffb0d4', '#6e0a39'],   // pink
     ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // green
   ];
+  // A bong keeps its colour: on the floor it's saved with it (held: "c<n>"),
+  // in a hand with the player (fx bongc). A pad's new bong: the owner's.
+  const bongColour = (b) => { const m = b && /^c([0-3])$/.exec(String(b.held || '')); return m ? +m[1] : colourFor(b && b.owner); };
   const colourFor = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % COLOURS.length; };
   // An original drawing, 48 x 112 units: a tube flaring at the neck into a
   // round globe (one outline, one piece of glass), a metal stem and bowl on
@@ -12018,28 +12021,40 @@ function partBong() {
     .hx-bong-held.hx-back { z-index:-1; }            /* seen from behind: behind the body (and the gun) */
     .hx-bong-held > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
     .hx-holding { isolation:isolate; }
-    /* Your own high (20 s after the third hit): the room - not the menus -
-       sways and its colours go wild, with a pulsing tint at the edges. Fixed
-       steps (3 strengths) so the graphics card runs it, not the page. */
-    html.hx-high-1 #room-angle-scene, html.hx-high-2 #room-angle-scene, html.hx-high-3 #room-angle-scene { will-change: filter, rotate, scale, translate; }
-    html.hx-high-1 #room-angle-scene { animation: hxSway1 9s ease-in-out infinite, hxHue1 7s linear infinite; }
-    html.hx-high-2 #room-angle-scene { animation: hxSway2 9s ease-in-out infinite, hxHue2 7s linear infinite; }
-    html.hx-high-3 #room-angle-scene { animation: hxSway3 9s ease-in-out infinite, hxHue3 7s linear infinite; }
-    @keyframes hxSway1 { 0%,100% { rotate:0deg; scale:1.01; translate:0 0; } 25% { rotate:.4deg; scale:1.02; translate:4px -2px; } 50% { rotate:-.2deg; scale:1.012; translate:-3px 2px; } 75% { rotate:-.4deg; scale:1.022; translate:2px 3px; } }
-    @keyframes hxSway2 { 0%,100% { rotate:0deg; scale:1.02; translate:0 0; } 25% { rotate:.8deg; scale:1.035; translate:7px -4px; } 50% { rotate:-.4deg; scale:1.022; translate:-6px 4px; } 75% { rotate:-.8deg; scale:1.04; translate:4px 6px; } }
-    @keyframes hxSway3 { 0%,100% { rotate:0deg; scale:1.03; translate:0 0; } 25% { rotate:1.2deg; scale:1.05; translate:10px -6px; } 50% { rotate:-.6deg; scale:1.03; translate:-8px 5px; } 75% { rotate:-1.2deg; scale:1.055; translate:6px 8px; } }
-    @keyframes hxHue1 { 0%,100% { filter:hue-rotate(0deg) saturate(1.25); } 33% { filter:hue-rotate(25deg) saturate(1.45); } 66% { filter:hue-rotate(-20deg) saturate(1.35); } }
-    @keyframes hxHue2 { 0%,100% { filter:hue-rotate(0deg) saturate(1.5); } 33% { filter:hue-rotate(60deg) saturate(1.9); } 66% { filter:hue-rotate(-50deg) saturate(1.7); } }
-    @keyframes hxHue3 { 0%,100% { filter:hue-rotate(0deg) saturate(1.8); } 33% { filter:hue-rotate(110deg) saturate(2.4); } 66% { filter:hue-rotate(-90deg) saturate(2.1); } }
-    #hx-high-fx { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:0; transition:opacity 1.5s linear; will-change:opacity, transform;
-      background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(170, 40, 210, .28) 80%, rgba(40, 0, 80, .5) 100%);
-      animation: hxPulse 4s ease-in-out infinite; }
-    @keyframes hxPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
-    @media (prefers-reduced-motion: reduce) { #room-angle-scene { animation-name: none !important; } #hx-high-fx { animation: none; } }
+    #hx-high-fx, #hx-high-fx2 { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:0; transition:opacity .35s linear; will-change:opacity, transform; }
+    #hx-high-fx { background: radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(160, 40, 200, .26) 78%, rgba(70, 10, 110, .5) 100%); animation: hxPulse 4.5s ease-in-out infinite; }
+    #hx-high-fx2 { display:none; }
+    #hx-high-fx2 > i { display:none; }
+    @keyframes hxPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes hxSwap { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
     .hxb-bubbles { opacity:0; }
     .hx-hit .hxb-bubbles { animation: hxbBub .35s linear 0.5s 4; }
     @keyframes hxbBub { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }`;
   (document.head || document.documentElement).appendChild(css);
+  // Your own high (20 s after the third hit): the room - not the menus -
+  // sways and its colours drift, with a pulsing tint round the edges. Ten
+  // fixed strengths (so the graphics card animates it, not the page); moving
+  // between them keeps the motion's place (a negative delay), so it never
+  // jumps.
+  const highCss = document.createElement('style');
+  let hk = '';
+  for (let L = 1; L <= 10; L++) {
+    const k = L / 10, f = (n) => +(n * k).toFixed(4);
+    hk += `@keyframes hxSway${L} { 0%, 100% { rotate: 0deg; scale: ${1 + f(.025)}; translate: 0 0; }` +
+      ` 25% { rotate: ${f(1.1)}deg; scale: ${1 + f(.045)}; translate: ${f(10)}px ${f(-6)}px; }` +
+      ` 50% { rotate: ${f(-.6)}deg; scale: ${1 + f(.03)}; translate: ${f(-8)}px ${f(5)}px; }` +
+      ` 75% { rotate: ${f(-1.2)}deg; scale: ${1 + f(.05)}; translate: ${f(6)}px ${f(8)}px; } }\n` +
+      // Colours only get more intense (saturation, contrast), no colour turning.
+      `@keyframes hxHue${L} { 0%, 100% { filter: saturate(${1 + f(.8)}) contrast(${1 + f(.08)}); }` +
+      ` 50% { filter: saturate(${1 + f(1.3)}) contrast(${1 + f(.12)}); } }\n` +
+      // The room and the cards on it float together, all turning about the
+      // same point on screen (set from JS), so the menu's button stays on the menu.
+      `html.hx-high-${L} :is(#room-angle-scene, #top-hud, #bottom-nav, #navigation-toggle) { will-change: filter, rotate, scale, translate; animation: hxSway${L} 9s ease-in-out infinite, hxHue${L} 13s ease-in-out infinite; animation-delay: var(--hx-phase, 0ms); }\n`;
+  }
+  hk += '#hx-high-fx2 { animation: hxPulse 4.5s ease-in-out infinite; } #hx-high-fx { animation: hxPulse 4.5s ease-in-out infinite; }\n' +
+    '@media (prefers-reduced-motion: reduce) { #room-angle-scene { rotate: none !important; scale: none !important; translate: none !important; } }';
+  highCss.textContent = hk;
+  (document.head || document.documentElement).appendChild(highCss);
 
   // Room coordinates (the game's 1920 x 1080 room picture) <-> the room layer.
   const layer = () => document.getElementById('furniture-layer');
@@ -12080,7 +12095,7 @@ function partBong() {
       floor._c = -1;
     }
     if (floor.parentElement !== host) host.appendChild(floor);
-    const fc = colourFor(b.owner);
+    const fc = bongColour(b);
     if (floor._c !== fc) { floor._c = fc; floor.innerHTML = SVG(fc); }
     const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.4, w = h * 48 / 112;
     floor.style.left = (lx - w / 2) + 'px'; floor.style.top = (ly - h) + 'px';
@@ -12105,20 +12120,21 @@ function partBong() {
     for (let i = 0; i <= 12; i++) { const a = Math.PI + (Math.PI * i) / 12; pts.push([ELBOW[0] + r * Math.cos(a), ELBOW[1] + r * Math.sin(a)]); }
     return pts.concat([[208, 200], [209, 226], [186, 228], [177, 224], [176.5, 206], [172, 192]]);
   })();
-  // Which way the avatar faces (frames 9 and up of the game's grid face away).
-  const facingAway = (v) => {
+  // The game's current frame (0 standing, 1-6 walking, 7-8 sitting, 9 and up facing away; -1 unknown).
+  const frameIndex = (v) => {
     const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
     const pixi = v.hasAttribute('data-pixi-frame') && v.style.getPropertyValue('--walk-frame');
     const size = pixi ? v.style.getPropertyValue('--walk-sheet') : sp && sp.style.backgroundSize;
     const pos = pixi ? v.style.getPropertyValue('--walk-frame') : sp && sp.style.backgroundPosition;
     const sz = String(size).match(/-?[\d.]+/g), ps = String(pos).match(/-?[\d.]+/g);
-    if (!sz || !ps || sz.length < 2 || ps.length < 2) return false;
+    if (!sz || !ps || sz.length < 2 || ps.length < 2) return -1;
     const sw = +sz[0], sh = +sz[1], bx = +ps[0], by = +ps[1];
-    if (!(sw > 0 && sh > 0)) return false;
+    if (!(sw > 0 && sh > 0)) return -1;
     const lx = pixi || !sp ? 0 : sp.offsetLeft;
     const row = Math.round(-by / (sh / 3)), col = Math.floor((v.offsetWidth / 2 - lx - bx) / (sw / 6));
-    return row * 6 + col >= 9;
+    return row * 6 + col;
   };
+  const facingAway = (v) => frameIndex(v) >= 9;
   // Where the game's current frame sits in the avatar box: origin and the size
   // of one art unit, in the box's own pixels.
   const frameBox = (v) => {
@@ -12210,9 +12226,20 @@ function partBong() {
   };
   // Everyone carrying a bong (by name): { el, v, lift }.
   const holds = new Map();
+  // The arm and hand hanging at the side (standing frame), cut out of the bong.
+  const ARM_SIDE = [[171, 148], [183, 147], [192, 168], [198, 192], [200, 212], [196, 221], [186, 224], [178, 219], [176, 205], [173, 180]];
+  let cutKey = '', cutVal = '';
+  const armCut = (fb) => {
+    const key = [fb.ox, fb.oy, fb.ux, fb.uy].map((n) => n.toFixed(2)).join(',');
+    if (key === cutKey) return cutVal;
+    const d = ARM_SIDE.map((p, i) => { const q = toBox(fb, p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + 'Z';
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='4000' height='4000'><path fill-rule='evenodd' d='M0 0H4000V4000H0Z ${d}'/></svg>`;
+    cutKey = key; cutVal = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") 0 0 / 4000px 4000px no-repeat`;
+    return cutVal;
+  };
   // Draw the bong in the hand; h.lift: 0 carried at the side, 1 at the mouth.
   const pose = (h) => {
-    const t = h.lift, v = h.v, back = facingAway(v);
+    const t = h.lift, v = h.v, fi = frameIndex(v), back = fi >= 9;
     const fb = frameBox(v), svg = h.el.firstChild;
     svg.setAttribute('viewBox', `0 0 ${v.offsetWidth || 1} ${v.offsetHeight || 1}`);
     svg.querySelector('.hxh-frame').setAttribute('transform', `translate(${fb.ox} ${fb.oy}) scale(${fb.ux} ${fb.uy})`);
@@ -12228,9 +12255,14 @@ function partBong() {
       hand = lerp2(REST, rot(HAND, ELBOW, CURL * e), Math.min(1, e * 4));
       tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 9 * (1 - e);
     }
-    // Facing you it's in front of the body (under the raised forearm while
-    // hitting); from behind, the body hides it.
-    h.el.classList.toggle('hx-back', back);
+    // Standing facing you it's in front of the body, with the arm and hand
+    // cut out of it (so they're over it); walking, the swinging arm passes in
+    // front, so it's behind the body; raised for a hit it's in front, under
+    // the forearm; from behind, the body hides it.
+    const walking = !back && fi > 0 && t <= 0.001;
+    h.el.classList.toggle('hx-back', back || walking);
+    const cut = !back && !walking && t <= 0.001 ? armCut(fb) : '';
+    if (h._cut !== cut) { h.el.style.webkitMask = cut; h.el.style.mask = cut; h._cut = cut; }
     const gy = GRIP[1] + (GRIP_HIT[1] - GRIP[1]) * e;
     svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-gy})`);
     if (!back && t > 0.001) {
@@ -12246,11 +12278,12 @@ function partBong() {
   // Who carries one: from everyone's saved looks (fx/<player>.bong).
   const carriers = () => {
     let L = null; try { L = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
-    const out = new Set();
+    const out = new Map();     // name -> colour
     if (!L) return out;
     const me = String(myName()).toLowerCase();
-    if (L.self && L.self.bong && me) out.add(me);
-    Object.entries(L.names || {}).forEach(([n, e]) => { if (e && e.bong && n !== me) out.add(n); });   // (yours: from this game, not the saved copy)
+    const col = (n, c) => (c >= 0 && c <= 3 ? c : colourFor(n));
+    if (L.self && L.self.bong && me) out.set(me, col(me, L.self.bongc));
+    Object.entries(L.names || {}).forEach(([n, e]) => { if (e && e.bong && n !== me) out.set(n, col(n, e.bongc)); });   // (yours: from this game, not the saved copy)
     return out;
   };
   // Stoned (3 hits): red eyes, for whoever it is.
@@ -12282,6 +12315,18 @@ function partBong() {
   (document.body || document.documentElement).appendChild(filters);
   const tinted = new Set();      // eye pictures we've tinted
   let highFx = null, highLevel = 0;
+  // Each floating part turns about the middle of the screen (in its own
+  // coordinates), so they all move as one picture.
+  const FLOAT = ['room-angle-scene', 'top-hud', 'bottom-nav', 'navigation-toggle'];
+  const pinOrigins = (on) => FLOAT.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (!on) { if (el.dataset.hxOrigin !== undefined) { el.style.transformOrigin = el.dataset.hxOrigin; delete el.dataset.hxOrigin; } return; }
+    if (el.dataset.hxOrigin === undefined) el.dataset.hxOrigin = el.style.transformOrigin || '';
+    const r = el.getBoundingClientRect();
+    el.style.transformOrigin = `${(innerWidth / 2 - r.left).toFixed(1)}px ${(innerHeight / 2 - r.top).toFixed(1)}px`;
+  });
+  addEventListener('resize', () => { if (highLevel) { pinOrigins(false); pinOrigins(true); } });
   const drawEyes = () => {
     const want = stonedSet(), now = new Set();
     for (const [n, end] of want) {
@@ -12294,28 +12339,37 @@ function partBong() {
       if (k) { now.add(eyes); tinted.add(eyes); }
     }
     for (const e of tinted) if (!now.has(e)) { if (e.style.filter.indexOf('hx-red-') >= 0) e.style.filter = ''; tinted.delete(e); }
-    // Your own screen: the high, 20 s from the third hit (ramps up 3 s, peaks,
-    // winds down from 12 s).
+    // Your own screen: the high, 20 s from the third hit (up over 3 s, down
+    // from 12 s).
     const mine = want.get(String(myName()).toLowerCase()), root = document.documentElement;
     const since = mine ? 60000 - (mine - Date.now()) : -1;
-    const k = since < 0 || since > 20000 ? 0 : Math.min(1, since / 3000, (20000 - since) / 8000);
-    const level = k <= 0.02 ? 0 : k < 0.4 ? 1 : k < 0.75 ? 2 : 3;
+    const high = since < 0 || since > 20000 ? 0 : Math.min(1, since / 3000, (20000 - since) / 8000);
+    const level = high <= 0.02 ? 0 : Math.max(1, Math.round(high * 10));
+    if (level && !highLevel) pinOrigins(true);
+    if (!level && highLevel) pinOrigins(false);
     if (level !== highLevel) {
-      root.classList.remove('hx-high-1', 'hx-high-2', 'hx-high-3');
-      if (level) root.classList.add('hx-high-' + level);
+      if (highLevel) root.classList.remove('hx-high-' + highLevel);
+      if (level) { root.style.setProperty('--hx-phase', -Math.round(since) + 'ms'); root.classList.add('hx-high-' + level); }
+      else root.style.removeProperty('--hx-phase');
       highLevel = level;
     }
-    if (level && !highFx) { highFx = document.createElement('div'); highFx.id = 'hx-high-fx'; highFx.setAttribute('data-html2canvas-ignore', 'true'); }
+    if (level && !highFx) {
+      highFx = [document.createElement('div'), document.createElement('div')];
+      highFx[0].id = 'hx-high-fx'; highFx[1].id = 'hx-high-fx2';
+      highFx.forEach((d) => d.setAttribute('data-html2canvas-ignore', 'true'));
+    }
     if (highFx) {
-      if (level && !highFx.isConnected) (document.body || root).appendChild(highFx);
-      const op = level ? k.toFixed(2) : '0';
-      if (highFx.style.opacity !== op) highFx.style.opacity = op;
-      if (!level && highFx.isConnected && !mine) highFx.remove();
+      highFx.forEach((d, i) => {
+        if (level && !d.isConnected && !i) (document.body || root).appendChild(d);
+        const op = (i ? 0 : level ? high : 0).toFixed(2);
+        if (d.style.opacity !== op) d.style.opacity = op;
+        if (!level && !mine && d.isConnected) d.remove();
+      });
     }
     if (!filters.isConnected) (document.body || document.documentElement).appendChild(filters);
   };
   const carryingMe = () => carriers().has(String(myName()).toLowerCase());
-  const letGo = (h) => { armDown(h); h.v.classList.remove('hx-holding'); h.el.remove(); };
+  const letGo = (h) => { if (h.watch) h.watch.disconnect(); armDown(h); h.v.classList.remove('hx-holding'); h.el.remove(); };
   const dancing = (v) => { const c = v && v.querySelector('#local-dance-canvas, .mp-dance-canvas'); return Boolean(c && c.offsetWidth && getComputedStyle(c).display !== 'none'); };
   const switching = () => { const l = document.querySelector('.mp-loading'); return Boolean(l && l.offsetParent !== null && getComputedStyle(l).visibility !== 'hidden'); };
   const drawHeld = () => {
@@ -12332,18 +12386,23 @@ function partBong() {
       h.el.style.display = d ? 'none' : '';
       if (d) { h.lift = 0; armDown(h); }
     }
-    for (const n of want) {
+    for (const [n, c] of want) {
+      if (holds.has(n) && holds.get(n).c !== c) { letGo(holds.get(n)); holds.delete(n); }
       if (holds.has(n)) { const h = holds.get(n); if (!h.anim && !dancing(h.v)) pose(h); continue; }
       const v = visualOf(n);
       if (!v) continue;
       const el = document.createElement('div');
       el.className = 'hx-bong-held';
       el.setAttribute('data-html2canvas-ignore', 'true');
-      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG(colourFor(n))}</g></g></svg>`;
+      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG(c)}</g></g></svg>`;
       v.appendChild(el);
       v.classList.add('hx-holding');
-      const h = { el, v, lift: 0, anim: false };
+      const h = { el, v, c, lift: 0, anim: false };
       holds.set(n, h);
+      const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+      h.watch = new MutationObserver(() => { if (!h.anim && h.el.isConnected) pose(h); });
+      h.watch.observe(v, { attributes: true, attributeFilter: ['style', 'data-pixi-frame'] });
+      if (sp) h.watch.observe(sp, { attributes: true, attributeFilter: ['style'] });
       pose(h);
     }
   };
@@ -12380,7 +12439,7 @@ function partBong() {
       const [lx, ly] = toLayer(b.x, b.y);
       if (Math.hypot(f[0] - lx, (f[1] - ly) * 1.6) < avatarH() * 0.55) {
         clearInterval(wantTimer);
-        document.dispatchEvent(new CustomEvent('hexed-bong-do', { detail: JSON.stringify({ action: 'pickup' }) }));
+        document.dispatchEvent(new CustomEvent('hexed-bong-do', { detail: JSON.stringify({ action: 'pickup', c: bongColour(state.bong) }) }));
       }
     }, 200);
   }, true);
@@ -12402,7 +12461,7 @@ function partBong() {
     if (carryingMe()) {
       items.push(['Hit', hit]);
       // Put down: on the floor of the pad you're in (one bong per pad).
-      if (state.pad && !b) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1] }); }]);
+      if (state.pad && !b) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
       else items.push([state.pad ? 'Put down (this pad has one already)' : 'Put down (in a pad only)', null]);
     } else if (state.mine && !b) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
     else if (state.mine && b) items.push(['Remove bong', () => act('remove')]);
@@ -13072,6 +13131,7 @@ function partLooks() {
     if (gunOn) body.gun = true;
     if (tatOn) body.tat = true;
     if (carrying) body.bong = true;
+    if (carrying && carryC >= 0) body.bongc = carryC;
     if (carrying && puffAt) body.puff = { '.sv': 'timestamp' };
     if (stoned > Date.now()) body.stoned = stoned;
     (mine || gunOn || tatOn || carrying || stoned > Date.now() ? req('PUT', path, body) : req('DELETE', path))
@@ -13080,13 +13140,15 @@ function partLooks() {
 
   // Carrying the bong (it goes everywhere with you, logged out too), and the
   // time of your last hit (everyone with Hexed sees the smoke).
-  let carrying = false, puffAt = 0;
-  try { carrying = localStorage.getItem('hexed_bong') === '1'; } catch (_) {}
+  let carrying = false, puffAt = 0, carryC = -1;
+  try { carrying = localStorage.getItem('hexed_bong') === '1'; carryC = Number(localStorage.getItem('hexed_bong_c') ?? -1); } catch (_) {}
+  if (!(carryC >= 0 && carryC <= 3)) carryC = -1;
   document.addEventListener('hexed-carry', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
     if (!d) return;
     carrying = Boolean(d.on); puffAt = 0;
-    try { localStorage.setItem('hexed_bong', carrying ? '1' : '0'); } catch (_) {}
+    if (carrying) carryC = Number(d.c) >= 0 && Number(d.c) <= 3 ? Math.round(Number(d.c)) : -1;
+    try { localStorage.setItem('hexed_bong', carrying ? '1' : '0'); localStorage.setItem('hexed_bong_c', String(carryC)); } catch (_) {}
     show(); publish();
   });
   // Every third hit (within half an hour): red eyes for 60 seconds.
@@ -13111,7 +13173,7 @@ function partLooks() {
     const ids = {}, names = {}, self = String(myName()).trim().toLowerCase();
     Object.entries(fx || {}).forEach(([k, v]) => {
       if (!v) return;
-      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true, tat: v.tat === true, bong: v.bong === true, stoned: typeof v.stoned === 'number' ? v.stoned : 0 };
+      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true, tat: v.tat === true, bong: v.bong === true, bongc: typeof v.bongc === 'number' ? v.bongc : -1, stoned: typeof v.stoned === 'number' ? v.stoned : 0 };
       // A new hit by someone else: their smoke.
       if (typeof v.puff === 'number' && puffSeen[k] !== v.puff) {
         const fresh = fxLoaded && puffSeen[k] !== undefined || Date.now() - v.puff < 8000;
@@ -13124,7 +13186,7 @@ function partLooks() {
       if (v.name) names[String(v.name).trim().toLowerCase()] = e;
     });
     fxLoaded = true;
-    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn, tat: tatOn, bong: carrying, stoned }, ids, names });
+    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn, tat: tatOn, bong: carrying, bongc: carryC, stoned }, ids, names });
   };
   const listen = () => {
     try {
@@ -13146,19 +13208,6 @@ function partLooks() {
       setInterval(() => req('GET', '/fx.json').then((t) => { fx = JSON.parse(t) || {}; show(); }).catch(() => {}), 10000);
     }
   };
-
-  // Shot: you get back up a zombie (on until you take it off).
-  document.addEventListener('hexed-shot-show', (e) => {
-    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
-    const me = myName();
-    if (!d || !me || String(d.to || '').trim().toLowerCase() !== me.toLowerCase() || mine === 'zombie') return;
-    setTimeout(() => {
-      if (mine === 'zombie') return;
-      mine = 'zombie';
-      try { localStorage.setItem(KEY, mine); } catch (_) {}
-      show(); publish();
-    }, 3400);
-  });
 
   // Click yourself: the picker.
   let menu = null;
@@ -13922,7 +13971,10 @@ function partCinema() {
   // Picked up: it leaves the pad and goes with you (the Looks part saves it on
   // your player, so it stays in your hand in every room and after you log
   // out). Put down: it's on the floor of the pad you're in.
-  const carry = (on) => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on }) }));
+  const carry = (on, c) => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on, c }) }));
+  // (the same colour-from-name as the page part's)
+  const colourOf = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 4; };
+  const colourTag = (c) => 'c' + Math.max(0, Math.min(3, Math.round(Number(c) || 0)));
   document.addEventListener('hexed-bong-do', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
     if (!d || !room || !loaded) return;
@@ -13936,10 +13988,13 @@ function partCinema() {
     const xy = (v) => Math.max(-500, Math.min(2500, Math.round(Number(v) || 0)));
     if (d.action === 'place' && room.mine && !cur) put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).catch((err) => log('bong:', err.message));
     else if (d.action === 'remove' && room.mine && cur) gone().catch(() => {});
-    else if (d.action === 'pickup' && cur) { carry(true); gone().catch(() => {}); }
+    else if (d.action === 'pickup' && cur) { carry(true, d.c); gone().catch(() => {}); }
     else if (d.action === 'drop' && !cur) {
       // Out of your hand only once it's saved on the floor (else it stays with you).
-      put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).then(() => carry(false)).catch((err) => {
+      let c = d.c;
+      if (!(c >= 0 && c <= 3)) { try { c = JSON.parse(document.documentElement.dataset.hexedLooks || '{}').self.bongc; } catch (_) {} }
+      if (!(c >= 0 && c <= 3)) c = colourOf(myName());
+      put({ x: xy(d.x), y: xy(d.y), held: colourTag(c), owner: room.owner }).then(() => carry(false)).catch((err) => {
         log('bong:', err.message);
         if (raw) delete raw.bong; sendBong();
         toast("Couldn't put the bong down, try again");
