@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.38
+// @version      9.0.39
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12358,7 +12358,7 @@ function partBong() {
       // The hand goes round the elbow with the forearm; the bong tips so its
       // mouthpiece lands on the mouth.
       hand = lerp2(REST, rot(HAND, ELBOW, CURL_F * e), Math.min(1, e * 4));
-      tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 25 * (1 - e);
+      tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 6 * (1 - e);      // carried: upright, a light lean to the right
     }
     // Facing you (standing or walking) it's in your hand, in front of you; raised for a hit it's in front, under
     // the forearm; from behind, the body hides it.
