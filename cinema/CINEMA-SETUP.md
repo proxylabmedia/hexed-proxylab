@@ -68,6 +68,25 @@ sync) and, for searching, one switch in your existing Google Script.
               "$other": { ".validate": false }
             }
           },
+          "bong": {
+            ".write": true,
+            ".validate": "!newData.exists() || newData.hasChildren(['x', 'y', 'held', 'owner', 'at'])",
+            "x": { ".validate": "newData.isNumber() && newData.val() >= -500 && newData.val() <= 2500" },
+            "y": { ".validate": "newData.isNumber() && newData.val() >= -500 && newData.val() <= 2500" },
+            "held": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "owner": { ".validate": "newData.isString() && newData.val().length <= 40" },
+            "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+            "$other": { ".validate": false }
+          },
+          "puffs": {
+            "$p": {
+              ".write": true,
+              ".validate": "!newData.exists() || newData.hasChildren(['by', 'at'])",
+              "by": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+              "$other": { ".validate": false }
+            }
+          },
           "cfg": {
             ".write": true,
             ".validate": "!newData.exists() || newData.hasChildren(['guests', 'owner'])",
@@ -88,6 +107,16 @@ sync) and, for searching, one switch in your existing Google Script.
         "gun": { ".validate": "newData.isBoolean()" },
         "tat": { ".validate": "newData.isBoolean()" },
         "name": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "$other": { ".validate": false }
+      }
+    },
+    "ammo": {
+      "$p": {
+        ".read": true,
+        ".write": true,
+        ".validate": "!newData.exists() || newData.hasChildren(['period', 'used'])",
+        "period": { ".validate": "newData.isString() && newData.val().length <= 12" },
+        "used": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
         "$other": { ".validate": false }
       }
     },

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.9
+// @version      9.0.11
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11486,6 +11486,7 @@ function startHexed() {
     runHere('Cinema', partCinema);
     runInPage('Look Tags', partLookTags);
     runInPage('Shots', partShots);
+    runInPage('Bong', partBong);
     runHere('Looks', partLooks);
   };
   if (document.readyState === 'loading') {
@@ -11780,6 +11781,16 @@ function partShots() {
   const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n : ''; };
   const DOWN_MS = 3400;
   let downUntil = 0;
+  let ammo = { left: 100, max: 100 };
+  document.addEventListener('hexed-ammo', (e) => {
+    try { ammo = JSON.parse(e.detail) || ammo; } catch (_) {}
+    document.querySelectorAll('.hx-assassinate').forEach(label);
+  });
+  const label = (b) => {
+    const out = ammo.left <= 0;
+    b.textContent = out ? 'Out of ammo · resets 6 PM CT' : `Assassinate (${ammo.left} left)`;
+    b.disabled = out;
+  };
   const css = document.createElement('style');
   // The fall only rotates (cheap: the graphics card does it); the hit flash
   // and blood are drawn on one canvas.
@@ -11798,10 +11809,11 @@ function partShots() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'mp-danger hx-assassinate';
-    b.textContent = 'Assassinate';
+    label(b);
+    document.dispatchEvent(new CustomEvent('hexed-ammo-ask'));
     b.addEventListener('click', (e) => {
       e.preventDefault(); e.stopPropagation();
-      if (Date.now() < downUntil) return;               // can't shoot while you're down
+      if (Date.now() < downUntil || ammo.left <= 0) return;   // down, or out of ammo
       document.dispatchEvent(new CustomEvent('hexed-shoot', { detail: JSON.stringify({ to: name }) }));
       const x = menu.querySelector('.mp-close');
       if (x) x.click();
@@ -11952,6 +11964,223 @@ function partShots() {
       pool(target, away);
     }
     if (String(d.to).toLowerCase() === myName().toLowerCase()) downUntil = Date.now() + DOWN_MS;
+  });
+}
+// ==========================================================================
+// Bong: the pad owner places it anywhere in the pad (it stays there, even with
+// everyone logged out). Click it: you walk over and pick it up. Your avatar menu
+// then has Hit (bubbles, then a cloud of smoke everyone with Hexed sees) and
+// Put down (it stays where you put it). The Cinema part keeps it in Firebase.
+// ==========================================================================
+function partBong() {
+  const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n : ''; };
+  const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase() && String(a || '').trim() !== '';
+  let state = { bong: null, me: '', mine: false };
+
+  // An original drawing: tall glass tube, two rings, round base, red into
+  // orange, with a metal stem and bowl on the side.
+  const SVG = '<svg viewBox="0 0 44 112" xmlns="http://www.w3.org/2000/svg"><defs>' +
+    '<linearGradient id="hxbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8141c"/><stop offset=".55" stop-color="#d9261a"/><stop offset=".78" stop-color="#ec5a18"/><stop offset="1" stop-color="#f59b1d"/></linearGradient>' +
+    '<linearGradient id="hxbS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".0"/><stop offset=".62" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>' +
+    '<linearGradient id="hxbM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>' +
+    '<g class="hxb-stem"><path d="M27 86 L39 73" stroke="url(#hxbM)" stroke-width="4" stroke-linecap="round"/><path d="M35 70 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#hxbM)" stroke="#55585e" stroke-width=".8"/><ellipse cx="39" cy="72.5" rx="3" ry="2.4" fill="#5e6b2e"/></g>' +
+    '<rect x="15" y="6" width="14" height="50" rx="3" fill="url(#hxbG)"/><rect x="15" y="6" width="14" height="50" rx="3" fill="url(#hxbS)"/>' +
+    '<ellipse cx="22" cy="6.5" rx="8.5" ry="2.6" fill="#a50f15" stroke="#7d0a10" stroke-width="1"/><ellipse cx="22" cy="6.3" rx="5.5" ry="1.4" fill="#3a0507"/>' +
+    '<ellipse cx="22" cy="57" rx="11" ry="5.5" fill="url(#hxbG)"/><ellipse cx="22" cy="57" rx="11" ry="5.5" fill="url(#hxbS)"/>' +
+    '<ellipse cx="22" cy="67" rx="13" ry="6.5" fill="url(#hxbG)"/><ellipse cx="22" cy="67" rx="13" ry="6.5" fill="url(#hxbS)"/>' +
+    '<circle cx="22" cy="88" r="17" fill="url(#hxbG)"/><circle cx="22" cy="88" r="17" fill="url(#hxbS)"/>' +
+    '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="18" cy="96" r="1.6"/><circle cx="24" cy="99" r="1.2"/><circle cx="21" cy="93" r="1"/><circle cx="26" cy="95" r="1.4"/></g>' +
+    '<path d="M13 80 Q16 74 22 73" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+    '<rect x="17" y="9" width="2.4" height="44" rx="1.2" fill="#fff" fill-opacity=".38"/>' +
+    '<ellipse cx="22" cy="104.5" rx="13.5" ry="3.2" fill="#1b0b07"/></svg>';
+
+  const css = document.createElement('style');
+  css.textContent = `
+    .hx-bong-floor { position:absolute; pointer-events:none; }
+    .hx-bong-floor::after { content:""; position:absolute; left:8%; right:8%; bottom:-2%; height:9%; border-radius:50%; background:rgba(0,0,0,.28); filter:blur(1px); z-index:-1; }
+    .hx-bong-floor svg, .hx-bong-held svg { display:block; width:100%; height:100%; overflow:visible; }
+    .hx-bong-held { position:absolute; left:58%; top:47%; width:20%; height:37%; pointer-events:none; z-index:7; transform-origin:30% 90%; }
+    .hx-bong-held.hx-hit { animation: hxbHit 2.1s ease-in-out both; }
+    @keyframes hxbHit { 0% { transform:none; } 22% { transform:translate(-92%,-44%) rotate(-12deg); } 70% { transform:translate(-92%,-44%) rotate(-12deg); } 100% { transform:none; } }
+    .hxb-bubbles { opacity:0; }
+    .hx-hit .hxb-bubbles { animation: hxbBub .35s linear 0.45s 4; }
+    @keyframes hxbBub { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }
+    @media (prefers-reduced-motion: reduce) { .hx-bong-held.hx-hit, .hx-hit .hxb-bubbles { animation-duration:1ms !important; } }`;
+  (document.head || document.documentElement).appendChild(css);
+
+  // Room coordinates (the game's 1920 x 1080 room picture) <-> the room layer.
+  const layer = () => document.getElementById('furniture-layer');
+  const roomRect = () => {
+    const g = document.getElementById('game'), f = document.getElementById('floor');
+    const W = g && g.clientWidth || innerWidth, H = g && g.clientHeight || innerHeight;
+    const sw = f && f.naturalWidth || 1920, sh = f && f.naturalHeight || 1080;
+    const k = Math.min(W / sw, H / sh), rw = sw * k, rh = sh * k;
+    return { left: (W - rw) / 2, top: (H - rh) / 2, s: rw / 1920 };
+  };
+  const avatarH = () => { const v = document.getElementById('player-visual'); return (v && v.offsetHeight) || 208 * roomRect().s; };
+  // Your feet, in room-layer pixels.
+  const myFeet = () => {
+    const p = document.getElementById('player'), v = document.getElementById('player-visual');
+    if (!p || !v || typeof p._roomLeft !== 'number') return null;
+    return [p._roomLeft + v.offsetWidth / 2, p._roomTop + v.offsetHeight];
+  };
+  const toRoom = (lx, ly) => { const rr = roomRect(); return [(lx - rr.left) / rr.s, (ly - rr.top) / rr.s]; };
+  const toLayer = (x, y) => { const rr = roomRect(); return [rr.left + x * rr.s, rr.top + y * rr.s]; };
+
+  // A player's avatar picture, by name.
+  const visualOf = (name) => {
+    if (same(name, myName())) return document.getElementById('player-visual');
+    const el = [...document.querySelectorAll('#furniture-layer .mp-remote')].find((r) => same((r._playerData || {}).name, name));
+    return el ? (el._visual || el.querySelector('[data-mp-part="player-visual"]')) : null;
+  };
+
+  // ---- On the floor ----
+  let floor = null;
+  const drawFloor = () => {
+    const b = state.bong, host = layer();
+    if (!b || b.held || !host) { if (floor) floor.remove(); return; }
+    if (!floor) {
+      floor = document.createElement('div');
+      floor.className = 'hx-bong-floor';
+      floor.setAttribute('data-html2canvas-ignore', 'true');
+      floor.innerHTML = SVG;
+    }
+    if (floor.parentElement !== host) host.appendChild(floor);
+    const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.46, w = h * 44 / 112;
+    floor.style.left = (lx - w / 2) + 'px'; floor.style.top = (ly - h) + 'px';
+    floor.style.width = w + 'px'; floor.style.height = h + 'px';
+    let z = 20;
+    try { if (typeof window.getAvatarDepth === 'function') z = window.getAvatarDepth(lx, ly, w, h); } catch (_) {}
+    if (floor.style.zIndex !== String(z)) floor.style.zIndex = String(z);
+  };
+
+  // ---- In someone's hand ----
+  let heldEl = null, heldBy = '';
+  const drawHeld = () => {
+    const b = state.bong, who = b && b.held;
+    const v = who ? visualOf(who) : null;
+    if (!v) { if (heldEl) heldEl.remove(); heldBy = ''; return; }
+    if (!heldEl) {
+      heldEl = document.createElement('div');
+      heldEl.className = 'hx-bong-held';
+      heldEl.setAttribute('data-html2canvas-ignore', 'true');
+      heldEl.innerHTML = SVG;
+    }
+    if (heldEl.parentElement !== v) v.appendChild(heldEl);
+    heldBy = who;
+  };
+  const draw = () => { drawFloor(); drawHeld(); };
+
+  document.addEventListener('hexed-bong-state', (e) => {
+    try { state = JSON.parse(e.detail) || state; } catch (_) {}
+    draw();
+  });
+  // Keep it in place as the room scrolls, zooms or people come and go (cheap).
+  setInterval(draw, 1000);
+  addEventListener('resize', draw);
+
+  // ---- Click it: walk over, then pick it up ----
+  // Your click goes on to the game as usual (so you walk there); once you're
+  // next to it, it's yours.
+  let wantAt = 0, wantTimer = 0;
+  const editing = () => document.body.classList.contains('room-editing') || document.body.classList.contains('mp-locked');
+  document.addEventListener('pointerdown', (e) => {
+    if (!e.isTrusted || e.button > 0 || !floor || !floor.isConnected || editing()) return;
+    const r = floor.getBoundingClientRect(), pad = 6;
+    if (e.clientX < r.left - pad || e.clientX > r.right + pad || e.clientY < r.top - pad || e.clientY > r.bottom + pad) return;
+    wantAt = Date.now();
+    clearInterval(wantTimer);
+    wantTimer = setInterval(() => {
+      const b = state.bong;
+      if (!b || b.held || Date.now() - wantAt > 12000) { clearInterval(wantTimer); return; }
+      const f = myFeet();
+      if (!f) return;
+      const [lx, ly] = toLayer(b.x, b.y);
+      if (Math.hypot(f[0] - lx, (f[1] - ly) * 1.6) < avatarH() * 0.55) {
+        clearInterval(wantTimer);
+        document.dispatchEvent(new CustomEvent('hexed-bong-do', { detail: JSON.stringify({ action: 'pickup' }) }));
+      }
+    }, 200);
+  }, true);
+
+  // ---- Your avatar menu: Hit / Put down (holding it), Place / Remove (owner) ----
+  const act = (action, extra) => document.dispatchEvent(new CustomEvent('hexed-bong-do', { detail: JSON.stringify(Object.assign({ action }, extra || {})) }));
+  const closeMenu = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  const here = () => { const f = myFeet(); return f ? toRoom(f[0], f[1]) : null; };
+  const addMenu = (menu) => {
+    if (menu.querySelector('.hx-bong-btn')) return;
+    const b = state.bong, me = myName(), items = [];
+    if (b && same(b.held, me)) { items.push(['Hit', () => act('hit')]); items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1] }); }]); }
+    else if (state.mine && !b) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
+    else if (state.mine && b && !b.held) items.push(['Remove bong', () => act('remove')]);
+    items.forEach(([label, fn]) => {
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'hx-bong-btn'; x.textContent = label;
+      x.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); fn(); closeMenu(); });
+      menu.appendChild(x);
+    });
+  };
+  new MutationObserver((recs) => {
+    for (const r of recs) for (const n of r.addedNodes) if (n.nodeType === 1 && n.id === 'hexed-look-menu') addMenu(n);
+  }).observe(document.body, { childList: true });
+
+  // Someone holding it isn't in the pad any more (left, closed the game) for
+  // 20 seconds: it goes back where it was.
+  let goneSince = 0;
+  setInterval(() => {
+    const b = state.bong;
+    if (!b || !b.held || same(b.held, myName()) || visualOf(b.held)) { goneSince = 0; return; }
+    if (!goneSince) goneSince = Date.now();
+    else if (Date.now() - goneSince > 20000) { goneSince = 0; act('drop', { stale: true }); }
+  }, 5000);
+
+  // ---- A hit: raise it, bubbles, then smoke ----
+  let fx = null, g2 = null, raf = 0, smoke = [];
+  const canvas = () => {
+    if (!fx) {
+      fx = document.createElement('canvas');
+      fx.setAttribute('data-html2canvas-ignore', 'true');
+      fx.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483645;';
+      g2 = fx.getContext('2d');
+    }
+    if (!fx.isConnected) (document.body || document.documentElement).appendChild(fx);
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+    if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
+    g2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return g2;
+  };
+  const frame = (t) => {
+    raf = 0;
+    const g = canvas();
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    smoke = smoke.filter((p) => t - p.t0 < p.life);
+    for (const p of smoke) {
+      if (t < p.t0) continue;
+      const k = (t - p.t0) / p.life, s = (t - p.t0) / 1000;
+      const x = p.x + p.vx * s + Math.sin(s * 2 + p.ph) * 6, y = p.y - p.vy * s, r = p.r0 + p.grow * k;
+      const grad = g.createRadialGradient(x, y, 0, x, y, r);
+      const a = 0.42 * (1 - k) * Math.min(1, k * 6);
+      grad.addColorStop(0, `rgba(232,232,236,${a})`); grad.addColorStop(1, 'rgba(232,232,236,0)');
+      g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    if (smoke.length) raf = requestAnimationFrame(frame);
+    else g.clearRect(0, 0, innerWidth, innerHeight);
+  };
+  document.addEventListener('hexed-puff-show', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d) return;
+    if (heldEl && same(heldBy, d.by)) { heldEl.classList.remove('hx-hit'); requestAnimationFrame(() => heldEl.classList.add('hx-hit')); }
+    const v = visualOf(d.by);
+    if (!v) return;
+    const r = v.getBoundingClientRect();
+    if (!r.width) return;
+    const mx = r.left + r.width * 0.53, my = r.top + r.height * 0.31;   // the mouth
+    const now = performance.now(), scale = r.height / 208;
+    for (let i = 0; i < 22; i++) {
+      smoke.push({ t0: now + 1250 + i * 45, life: 2200 + Math.random() * 900, x: mx, y: my, ph: Math.random() * 6,
+        vx: (8 + Math.random() * 30) * scale, vy: (22 + Math.random() * 30) * scale, r0: 5 * scale, grow: (34 + Math.random() * 30) * scale });
+    }
+    if (!raf) raf = requestAnimationFrame(frame);
   });
 }
 function partLookTags() {
@@ -13270,12 +13499,43 @@ function partCinema() {
       if (!first && now - sh.at < 10000) showShot(sh);
     });
   };
+  // ---- Ammo: 100 shots a day per player, the day starting at 6:00 PM
+  // Central time (Chicago, daylight saving included). Kept in Firebase
+  // (ammo/<player>: { period, used }) so it follows the player everywhere.
+  const AMMO = 100;
+  const ammoPeriod = () => {
+    // The date (Chicago) on which the current 6 PM-to-6 PM day began.
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(serverNow())).map((x) => [x.type, x.value]));
+    let d = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day));
+    if (+parts.hour < 18) d = new Date(d.getTime() - 86400000);
+    return d.toISOString().slice(0, 10);
+  };
+  const ammoKey = () => 'n_' + String(myName()).toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 60);
+  let ammo = null;            // { period, used } once read
+  const ammoLeft = () => (!ammo || ammo.period !== ammoPeriod() ? AMMO : Math.max(0, AMMO - (ammo.used || 0)));
+  const sendAmmo = () => document.dispatchEvent(new CustomEvent('hexed-ammo', { detail: JSON.stringify({ left: ammoLeft(), max: AMMO }) }));
+  const loadAmmo = () => {
+    if (!myName()) { setTimeout(loadAmmo, 2000); return; }
+    req('GET', `/ammo/${ammoKey()}.json`).then((v) => {
+      ammo = v && typeof v === 'object' && typeof v.used === 'number' ? v : { period: ammoPeriod(), used: 0 };
+      sendAmmo();
+    }).catch(() => { ammo = ammo || { period: ammoPeriod(), used: 0 }; sendAmmo(); });
+  };
+  setTimeout(loadAmmo, 1500);               // (after the rest of this part has started)
+  setInterval(sendAmmo, 60000);              // the count comes back at 6 PM even with nobody shooting
+  document.addEventListener('hexed-ammo-ask', sendAmmo);
   document.addEventListener('hexed-shoot', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
     if (!d || !d.to || !room) return;
     const t = Date.now();
     if (t - lastShotAt < 1500) return;                     // a short cooldown
+    if (ammoLeft() <= 0) { sendAmmo(); return; }           // out of ammo until 6 PM Central
     lastShotAt = t;
+    const period = ammoPeriod();
+    ammo = { period, used: (ammo && ammo.period === period ? ammo.used || 0 : 0) + 1 };
+    req('PUT', `/ammo/${ammoKey()}.json`, ammo).catch(() => {});
+    sendAmmo();
     const by = String(myName()).slice(0, 40), to = String(d.to).slice(0, 40);
     ownShot = { by, to, t };
     showShot({ by, to });
@@ -13286,6 +13546,72 @@ function partCinema() {
       setTimeout(() => { if (key) req('DELETE', `/cinema/rooms/${key}/shots/${r.name}.json`).catch(() => {}); }, 8000);
     }).catch((err) => log('shot not sent:', err.message));
   });
+  // ---- The pad's bong ------------------------------------------------------
+  // cinema/rooms/<pad>/bong: { x, y, held, owner, at }: where it stands (room
+  // coordinates, kept while everyone's away) and who holds it. puffs/<id>:
+  // { by, at }: someone took a hit (smoke for everyone). The page part "Bong"
+  // draws it and asks for changes; this part writes them.
+  const bongPath = () => `/cinema/rooms/${room.key}/bong.json`;
+  const puffPath = (id) => `/cinema/rooms/${room.key}/puffs${id ? '/' + id : ''}.json`;
+  const bongNow = () => (raw && raw.bong && typeof raw.bong === 'object' && typeof raw.bong.x === 'number' && typeof raw.bong.y === 'number' ? raw.bong : null);
+  let bongSig = '', heldIn = null;     // heldIn: { key, bong } while you hold it
+  const sendBong = () => {
+    const b = bongNow();
+    const detail = JSON.stringify({ bong: b, me: String(myName()), mine: Boolean(room && room.mine) });
+    if (b && room && String(b.held || '').toLowerCase() === String(myName()).toLowerCase()) heldIn = { key: room.key, bong: b };
+    else if (heldIn && room && heldIn.key === room.key) heldIn = null;
+    if (detail === bongSig) return;
+    bongSig = detail;
+    document.dispatchEvent(new CustomEvent('hexed-bong-state', { detail }));
+  };
+  const puffsSeen = new Set();
+  let ownPuff = 0;
+  const handlePuffs = (first) => {
+    const puffs = raw && raw.puffs && typeof raw.puffs === 'object' ? raw.puffs : {};
+    const now = serverNow();
+    Object.entries(puffs).forEach(([id, pf]) => {
+      if (puffsSeen.has(id) || !pf || typeof pf.by !== 'string' || typeof pf.at !== 'number') return;
+      puffsSeen.add(id);
+      if (now - pf.at > 60000) { if (room) req('DELETE', puffPath(id)).catch(() => {}); return; }
+      if (pf.by.toLowerCase() === String(myName()).toLowerCase() && Date.now() - ownPuff < 6000) return;   // ours: already shown
+      if (!first && now - pf.at < 10000) document.dispatchEvent(new CustomEvent('hexed-puff-show', { detail: JSON.stringify({ by: pf.by }) }));
+    });
+  };
+  // Put it back where it was if you leave the pad (or close the game) holding it.
+  const releaseHeld = (key, bong, beacon) => {
+    const next = { x: bong.x, y: bong.y, held: '', owner: bong.owner, at: { '.sv': 'timestamp' } };
+    const url = base + `/cinema/rooms/${key}/bong.json`;
+    if (beacon) { try { fetch(url, { method: 'PUT', body: JSON.stringify(next), keepalive: true }); } catch (_) {} }
+    else req('PUT', `/cinema/rooms/${key}/bong.json`, next).catch(() => {});
+  };
+  window.addEventListener('pagehide', () => { if (heldIn) releaseHeld(heldIn.key, heldIn.bong, true); });
+  document.addEventListener('hexed-bong-do', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d || !room) return;
+    const me = String(myName()).slice(0, 40), cur = bongNow();
+    const isMine = (n) => String(n || '').toLowerCase() === me.toLowerCase();
+    const put = (next) => {
+      raw = raw && typeof raw === 'object' ? raw : {};
+      raw.bong = { ...next, at: serverNow() }; sendBong();
+      req('PUT', bongPath(), { ...next, at: { '.sv': 'timestamp' } }).catch((err) => log('bong:', err.message));
+    };
+    const xy = (v) => Math.max(-500, Math.min(2500, Math.round(Number(v) || 0)));
+    if (d.action === 'place' && room.mine && !cur) put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner });
+    else if (d.action === 'remove' && room.mine && cur) { delete raw.bong; sendBong(); req('DELETE', bongPath()).catch(() => {}); }
+    else if (d.action === 'pickup' && cur && !cur.held) put({ x: cur.x, y: cur.y, held: me, owner: cur.owner || room.owner });
+    else if (d.action === 'drop' && cur && (isMine(cur.held) || d.stale)) {
+      put({ x: d.stale ? cur.x : xy(d.x), y: d.stale ? cur.y : xy(d.y), held: '', owner: cur.owner || room.owner });
+    } else if (d.action === 'hit' && cur && isMine(cur.held)) {
+      ownPuff = Date.now();
+      document.dispatchEvent(new CustomEvent('hexed-puff-show', { detail: JSON.stringify({ by: me }) }));
+      req('POST', puffPath(), { by: me, at: { '.sv': 'timestamp' } }).then((r) => {
+        if (!r || !r.name) return;
+        puffsSeen.add(r.name);
+        const key = room && room.key;
+        setTimeout(() => { if (key) req('DELETE', `/cinema/rooms/${key}/puffs/${r.name}.json`).catch(() => {}); }, 8000);
+      }).catch(() => {});
+    }
+  });
   const setRaw = (data) => {
     const first = !loaded;
     loaded = true;
@@ -13294,6 +13620,8 @@ function partCinema() {
     current = validState(raw && raw.play);
     if (!first) announce(before, current);
     handleShots(first);
+    handlePuffs(first);
+    sendBong();
     mount = validMount(raw && raw.mount);
     if (!mount) { popped = false; normalView = false; }
     reconcile(); ui.refresh(); wall.update();
@@ -13301,15 +13629,26 @@ function partCinema() {
   const applyEvent = (path, data, merge) => {
     const parts = String(path || '/').split('/').filter(Boolean);
     if (!parts.length) { setRaw(merge && raw && data ? { ...raw, ...data } : data); return; }
-    // A shot (or a shot being deleted): only the shot list changes, so the TV
-    // isn't checked again, and nothing else is copied.
-    if (parts[0] === 'shots' && loaded) {
+    // Shots, smoke puffs and the bong: only that part changes, so the TV isn't
+    // checked again, and nothing else is copied.
+    if ((parts[0] === 'shots' || parts[0] === 'puffs' || parts[0] === 'bong') && loaded) {
       raw = raw && typeof raw === 'object' ? raw : {};
-      const shots = { ...(raw.shots || {}) };
-      if (parts.length === 1) { if (data === null) raw.shots = {}; else raw.shots = merge ? { ...shots, ...data } : data; }
-      else if (parts.length === 2) { if (data === null) delete shots[parts[1]]; else shots[parts[1]] = data; raw.shots = shots; }
-      else { setRawSlow(parts, data, merge); return; }
-      handleShots(false);
+      const top = parts[0];
+      if (parts.length === 1) {
+        if (data === null) delete raw[top];
+        else raw[top] = merge && raw[top] && typeof raw[top] === 'object' ? { ...raw[top], ...data } : data;
+      } else {
+        const sub = raw[top] && typeof raw[top] === 'object' ? { ...raw[top] } : {};
+        let o = sub;
+        for (let i = 1; i < parts.length - 1; i++) { o[parts[i]] = o[parts[i]] && typeof o[parts[i]] === 'object' ? { ...o[parts[i]] } : {}; o = o[parts[i]]; }
+        const last = parts[parts.length - 1];
+        if (data === null) delete o[last];
+        else o[last] = merge && o[last] && typeof o[last] === 'object' ? { ...o[last], ...data } : data;
+        raw[top] = sub;
+      }
+      if (top === 'shots') handleShots(false);
+      else if (top === 'puffs') handlePuffs(false);
+      else sendBong();
       return;
     }
     setRawSlow(parts, data, merge);
@@ -14264,6 +14603,7 @@ function partCinema() {
     const changed = (r && r.key) !== (room && room.key);
     // Leaving a pad (the owner too) stops the video for that player only; it
     // keeps playing for everyone still there.
+    if (changed && heldIn) { releaseHeld(heldIn.key, heldIn.bong, false); heldIn = null; }
     room = r;
     if (changed) { log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); }
     else { current = validState(raw && raw.play); mount = validMount(raw && raw.mount); }
