@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.24
+// @version      9.0.25
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12204,24 +12204,33 @@ function partBong() {
     const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><path fill-rule='evenodd' d='M-9999 -9999H9999V9999H-9999Z ${d}'/></svg>`;
     return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") 0 0 / ${W}px ${H}px no-repeat`;
   };
-  const armUp = (h) => {
-    const v = h.v, fb = frameBox(v);
+  // From behind (the back view's own art): the arm on the other side, its
+  // elbow, hand, and forearm (round at the elbow), and the copy goes behind
+  // the body, so only what shows past the body and head is seen.
+  const ELBOW_B = [109, 182], HAND_B = [106, 212];
+  const FOREARM_B = (() => {
+    const r = 12, pts = [];
+    for (let i = 0; i <= 12; i++) { const a = Math.PI + (Math.PI * i) / 12; pts.push([ELBOW_B[0] + r * Math.cos(a), ELBOW_B[1] + r * Math.sin(a)]); }
+    return pts.concat([[121, 196], [120.5, 216], [111, 223], [100, 221], [94, 206], [96, 190]]);
+  })();
+  const armUp = (h, back) => {
+    const v = h.v, fb = frameBox(v), poly = back ? FOREARM_B : FOREARM;
     const arm = document.createElement('div');
     arm.className = 'hx-arm';
     arm.setAttribute('data-html2canvas-ignore', 'true');
-    const e = toBox(fb, ELBOW);
-    arm.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:8;clip-path:${polyCss(fb, FOREARM)};transform-origin:${e[0]}px ${e[1]}px;`;
+    const e = toBox(fb, back ? ELBOW_B : ELBOW);
+    arm.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:${back ? 0 : 8};clip-path:${polyCss(fb, poly)};transform-origin:${e[0]}px ${e[1]}px;`;
     const hidden = [];
     for (const layer of [...v.children]) {
       if (isOurs(layer)) continue;
       const c = layer.cloneNode(true);
       copyLook(layer, c);
       arm.appendChild(c);
-      const m = holeMask(fb, layer, FOREARM);
+      const m = holeMask(fb, layer, poly);
       if (m) { layer.style.webkitMask = m; layer.style.mask = m; hidden.push(layer); }
     }
-    v.appendChild(arm);
-    h.arm = { el: arm, hidden };
+    if (back) v.insertBefore(arm, v.firstChild); else v.appendChild(arm);
+    h.arm = { el: arm, hidden, back: Boolean(back) };
   };
   // From behind: the forearm bends forward, in front of the body, out of
   // sight. Only the real one is hidden (cut just under the elbow).
@@ -12261,8 +12270,9 @@ function partBong() {
     let hand, tilt = 0;
     const REST = [HAND[0] + 6 + step[0], HAND[1] - 4 + step[1]];      // carried loosely by the neck, tipped out so the tube clears the elbow; follows the hand as you walk
     if (back) {
-      // From behind: up in front of the face (the head and body hide it).
-      hand = [CELL - REST[0] + 40 * e, REST[1] - 60 * e];
+      // From behind: the hand goes round the elbow up to the face (the head
+      // and body hide the bong).
+      hand = lerp2([CELL - REST[0], REST[1]], rot(HAND_B, ELBOW_B, -CURL * e), Math.min(1, e * 4));
     } else {
       // The hand goes round the elbow with the forearm; the bong tips so its
       // mouthpiece lands on the mouth.
@@ -12275,13 +12285,10 @@ function partBong() {
 
     const gy = GRIP[1] + (GRIP_HIT[1] - GRIP[1]) * e;
     svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-gy})`);
-    if (!back && t > 0.001) {
-      backBend(h, false);
-      if (!h.arm) armUp(h);
-      h.arm.el.style.transform = `rotate(${CURL * e}deg)`;
-    } else if (back && e > 0.25) {
-      if (h.arm) { h.arm.hidden.forEach((l) => { l.style.webkitMask = ''; l.style.mask = ''; }); h.arm.el.remove(); h.arm = null; }
-      backBend(h, true);
+    if (t > 0.001) {
+      if (h.arm && h.arm.back !== back) armDown(h);      // turned round mid-hit
+      if (!h.arm) armUp(h, back);
+      h.arm.el.style.transform = `rotate(${(back ? -CURL : CURL) * e}deg)`;
     } else armDown(h);
   };
   const NS = 'http://www.w3.org/2000/svg';
@@ -12386,7 +12393,7 @@ function partBong() {
     const t = since / 1000, w = (p) => Math.sin((2 * Math.PI * t) / p);
     const rot = A * (1.0 * w(9) + 0.25 * w(4.1)), sc = 1 + A * (0.03 + 0.012 * w(6.3));
     const tx = A * (9 * w(9.7) + 2 * w(3.3)), ty = A * (6 * w(7.4) + 1.5 * w(2.9));
-    const sat = 1 + A * (0.4 + 0.12 * w(5.5)), con = 1 + A * 0.03;
+    const sat = 1 + A * (0.4 + 0.12 * w(5.5)), con = 1 + A * (0.08 + 0.015 * w(7.9));
     // (A chat that opens during the high joins in.)
     const cx = innerWidth / 2, cy = innerHeight / 2, ra = (rot * Math.PI) / 180, cos = Math.cos(ra), sin = Math.sin(ra);
     // Parts the game took away or replaced let go; new ones join.
@@ -12599,6 +12606,9 @@ function partBong() {
 
   // ---- A hit: raise it, bubbles, then smoke ----
   let fx = null, g2 = null, raf = 0, smoke = [];
+  // Facing away, the smoke is drawn on a second canvas just behind that
+  // avatar, so the head hides what's behind it.
+  let fxB = null, gB = null, backNode = null;
   const canvas = () => {
     if (!fx) {
       fx = document.createElement('canvas');
@@ -12615,24 +12625,31 @@ function partBong() {
     if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
     g2.setTransform(dpr, 0, 0, dpr, 0, 0);
     fx._w = W; fx._h = H;
+    if (!fxB) { fxB = document.createElement('canvas'); fxB.setAttribute('data-html2canvas-ignore', 'true'); gB = fxB.getContext('2d'); }
+    if (host && fxB.parentElement !== host) host.appendChild(fxB);
+    const bz = backNode && backNode.isConnected ? (parseInt(backNode.style.zIndex, 10) || 20) - 1 : -1;
+    fxB.style.cssText = `position:${host ? 'absolute' : 'fixed'};left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:${bz};`;
+    if (fxB.width !== w || fxB.height !== h) { fxB.width = w; fxB.height = h; }
+    gB.setTransform(dpr, 0, 0, dpr, 0, 0);
     return g2;
   };
   const frame = (t) => {
     raf = 0;
-    const g = canvas();
-    g.clearRect(0, 0, fx._w, fx._h);
+    const g0 = canvas();
+    g0.clearRect(0, 0, fx._w, fx._h); gB.clearRect(0, 0, fx._w, fx._h);
     smoke = smoke.filter((p) => t - p.t0 < p.life);
     for (const p of smoke) {
       if (t < p.t0) continue;
       const k = (t - p.t0) / p.life, s = (t - p.t0) / 1000;
       const x = p.x + p.vx * s + Math.sin(s * 2 + p.ph) * 6, y = p.y - p.vy * s, r = p.r0 + p.grow * k;
+      const g = p.back ? gB : g0;
       const grad = g.createRadialGradient(x, y, 0, x, y, r);
       const a = 0.42 * (1 - k) * Math.min(1, k * 6);
       grad.addColorStop(0, `rgba(232,232,236,${a})`); grad.addColorStop(1, 'rgba(232,232,236,0)');
       g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
     }
     if (smoke.length) raf = requestAnimationFrame(frame);
-    else g.clearRect(0, 0, fx._w, fx._h);
+    else { g0.clearRect(0, 0, fx._w, fx._h); gB.clearRect(0, 0, fx._w, fx._h); }
   };
   document.addEventListener('hexed-puff-show', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
@@ -12663,8 +12680,9 @@ function partBong() {
     const lk = host ? lr.width / (host.offsetWidth || lr.width) : 1;
     const mx = (r.left + m[0] * kx - lr.left) / lk, my = (r.top + m[1] * ky - lr.top) / lk;
     const now = performance.now(), scale = (v.offsetHeight || r.height) / 208;
+    if (away) backNode = v.closest('#player, .mp-remote') || v;
     for (let i = 0; i < 22; i++) {
-      smoke.push({ t0: now + 1400 + i * 45, life: 2200 + Math.random() * 900, x: mx, y: my, ph: Math.random() * 6,
+      smoke.push({ back: away, t0: now + 1400 + i * 45, life: 2200 + Math.random() * 900, x: mx, y: my, ph: Math.random() * 6,
         vx: (8 + Math.random() * 30) * scale, vy: (22 + Math.random() * 30) * scale, r0: 5 * scale, grow: (34 + Math.random() * 30) * scale });
     }
     if (!raf) raf = requestAnimationFrame(frame);
