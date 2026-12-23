@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.29
+// @version      9.0.30
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11948,21 +11948,61 @@ function partShots() {
         vx: away * (40 + Math.random() * 120), vy: -(30 + Math.random() * 110), c: i % 3 ? '#b3001b' : '#7a0010' });
     }
   };
-  // The pool on the floor, just behind the avatar (one per avatar, reused).
+  // The blood pool on the floor, just behind the avatar. It lies in a layer of
+  // its own between the floor and the game's items (so it never covers a rug,
+  // furniture or anyone), cut to the pad's floor picture (so it never goes past
+  // the edge). One of 5 puddle shapes, picked at random each shot.
+  const PUDDLES = [
+    ['M171.6 29.8 Q199.4 38.8 182.1 46.4 Q164.8 54.1 132.3 59.5 Q99.7 64.9 74.4 67.9 Q49.1 70.9 42.0 62.6 Q34.9 54.4 28.5 44.2 Q22.1 34.0 39.8 22.5 Q57.4 11.0 85.6 12.5 Q113.9 14.0 128.9 17.4 Q143.8 20.9 171.6 29.8Z', [[27.6, 68.3, 2.7]]],
+    ['M173.7 29.0 Q192.1 36.5 174.8 48.0 Q157.6 59.5 120.2 64.1 Q82.7 68.8 53.7 61.6 Q24.7 54.4 25.6 43.2 Q26.4 32.1 47.8 20.5 Q69.1 8.8 112.2 15.2 Q155.4 21.5 173.7 29.0Z', [[192.1, 58.5, 4.5], [142.3, 5.1, 3.4], [-7.2, 40.8, 2.7]]],
+    ['M177.0 29.3 Q196.7 44.7 172.6 55.6 Q148.5 66.5 120.3 69.4 Q92.1 72.4 62.2 60.8 Q32.4 49.1 28.3 38.4 Q24.2 27.7 46.6 19.7 Q69.0 11.7 113.2 12.8 Q157.4 13.9 177.0 29.3Z', [[166.1, 11.3, 3.5], [31.6, 71.7, 4.9]]],
+    ['M157.5 31.0 Q166.9 40.3 163.6 50.0 Q160.3 59.7 122.9 65.0 Q85.4 70.3 67.6 62.9 Q49.8 55.6 32.5 45.4 Q15.2 35.2 34.9 27.7 Q54.6 20.2 75.8 16.5 Q97.1 12.9 122.6 17.2 Q148.1 21.6 157.5 31.0Z', [[191.0, 55.5, 2.9]]],
+    ['M167.0 31.2 Q179.8 41.6 164.8 49.4 Q149.8 57.1 137.7 62.7 Q125.5 68.3 87.1 65.3 Q48.7 62.3 27.9 59.1 Q7.2 55.8 17.4 41.4 Q27.6 26.9 49.4 22.1 Q71.2 17.3 87.6 15.5 Q104.0 13.6 129.1 17.2 Q154.2 20.8 167.0 31.2Z', [[105.2, 1.9, 4.1]]]
+  ];
+  const puddleUrls = PUDDLES.map(([d, drops]) => 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 100" width="220" height="100" preserveAspectRatio="none">' +
+    '<defs><radialGradient id="b" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="#a3001a"/><stop offset=".62" stop-color="#7d0012"/><stop offset="1" stop-color="#5c000c"/></radialGradient></defs>' +
+    `<path d="${d}" fill="url(#b)"/>` + drops.map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.55}" fill="#6e0010"/>`).join('') +
+    '<ellipse cx="78" cy="30" rx="26" ry="5" fill="#ff6a7a" opacity=".18"/></svg>'));
+  const bloodLayer = () => {
+    const scene = document.getElementById('room-angle-scene'), floor = document.getElementById('floor'), walls = document.getElementById('walls');
+    if (!scene || !floor) return null;
+    let el = document.getElementById('hx-blood-layer');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'hx-blood-layer';
+      el.setAttribute('data-html2canvas-ignore', 'true');
+      el.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;' +
+        '-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;';
+    }
+    // Right above the walls (same level, later in the page): under every item.
+    if (el.parentElement !== scene || el.previousElementSibling !== (walls || floor)) (walls || floor).after(el);
+    const m = floor.currentSrc || floor.src;
+    if (m && el._mask !== m) { el._mask = m; el.style.webkitMaskImage = el.style.maskImage = `url("${m}")`; }
+    return el;
+  };
   const pool = (target, away) => {
-    if (!target || !target.parentElement) return;
+    if (!target || !target.isConnected) return;
+    const layerEl = bloodLayer();
+    if (!layerEl) return;
+    const lr = layerEl.getBoundingClientRect(), tr = target.getBoundingClientRect();
+    if (!lr.width || !tr.width || !layerEl.offsetWidth) return;
+    const kx = lr.width / layerEl.offsetWidth, ky = lr.height / layerEl.offsetHeight;
+    const th = tr.height / ky, x = (tr.left + tr.width / 2 - lr.left) / kx, feet = (tr.bottom - lr.top) / ky;
     let el = target._hxPool;
     if (!el) {
-      el = target._hxPool = document.createElement('div');
-      el.setAttribute('data-html2canvas-ignore', 'true');
+      el = target._hxPool = document.createElement('img');
+      el.alt = ''; el.draggable = false;
     }
-    const tw = target.offsetWidth || 1, th = target.offsetHeight || tw * 2;
-    el.style.cssText = `position:absolute;left:${50 + away * (th * 0.42 / tw) * 100}%;bottom:-1%;width:0;height:0;transform:translate(-50%,50%);` +
-      'border-radius:50%;background:radial-gradient(ellipse at 45% 40%,#a3001a 0%,#7d0012 62%,#5c000c 100%);opacity:.9;pointer-events:none;z-index:0;';
-    if (el.parentElement !== target.parentElement || el.nextSibling !== target) target.parentElement.insertBefore(el, target);
+    el.src = puddleUrls[Math.floor(Math.random() * puddleUrls.length)];
+    const w = th * 0.95, h = w * 0.42, cx = x + away * th * 0.42;
+    el.style.cssText = `position:absolute;left:${cx - w / 2}px;top:${feet - h * 0.55}px;width:${w}px;height:${h}px;opacity:.92;pointer-events:none;` +
+      `transform-origin:50% 50%;transform:scale(.08) rotate(${(Math.random() * 16 - 8).toFixed(1)}deg);`;
+    if (el.parentElement !== layerEl) layerEl.appendChild(el);
     el.getAnimations().forEach((a) => a.cancel());
-    el.animate([{ width: '8%', height: '2%' }, { width: `${(th * 0.95 / tw) * 100}%`, height: '17%' }], { duration: 1200, delay: 380, easing: 'ease-out', fill: 'forwards' });
-    el.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 500, delay: DOWN_MS - 450, fill: 'forwards' });
+    const turn = el.style.transform.replace(/scale\([^)]*\)\s*/, '');
+    el.animate([{ transform: 'scale(.08) ' + turn }, { transform: 'scale(1) ' + turn }], { duration: 1200, delay: 380, easing: 'ease-out', fill: 'forwards' });
+    el.animate([{ opacity: 0.92 }, { opacity: 0 }], { duration: 500, delay: DOWN_MS - 450, fill: 'forwards' });
     clearTimeout(el._hxGone);
     el._hxGone = setTimeout(() => el.remove(), DOWN_MS + 150);
   };
