@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.43
+// @version      9.0.44
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13027,9 +13027,9 @@ function tick(t){
  if(previousHeading!==heading&&moving){previousHeading=heading;followSide=heading.endsWith('left')?1:-1;}
  if(!petPosition)followSide=heading.endsWith('left')?1:-1;
  // Proportional feet-to-body scale in local units; scene transform handles camera pan/zoom.
- const hLocal=r.height/(m?.sy||1),widthLocal=Math.max(56,Math.min(148,hLocal*.52)),heightLocal=widthLocal*112/128;
+ const hLocal=r.height/(m?.sy||1),widthLocal=Math.max(56,Math.min(148,hLocal*.52))*(active().id==='lion'?1.6:1),heightLocal=widthLocal*112/128;
  const width=widthLocal*(m?.sx||1),height=heightLocal*(m?.sy||1);
- let point={x:feet.x+followSide*(r.width*.34+width*.23),y:feet.y+(heading.startsWith('back')?height*.10:-height*.055)};
+ let point={x:feet.x+followSide*(r.width*.34+width*(active().id==='lion'?.5:.23)),y:feet.y+(heading.startsWith('back')?height*.10:-height*.055)};
  if(moving&&breadcrumb.length>2&&m){const trail=breadcrumb[Math.max(0,breadcrumb.length-3)];const trailing=toScreen(trail,m);point.x=point.x*.84+trailing.x*.16;point.y=point.y*.84+trailing.y*.16;}
  point=floorGoal(point,feet,m,t);
  if(routeMode==='stay'&&stayPoint)point=m?toScreen(stayPoint,m):stayPoint;
@@ -13160,14 +13160,14 @@ requestAnimationFrame(tick);
    const fx=r._roomLeft+aw/2,fy=r._roomTop+ah;
    const onFloor=(x,y)=>{try{return typeof window.isOnFloor!=='function'||window.isOnFloor(x,y)!==false;}catch{return true;}};
    if(isFinite(e.lfx)){if(fx-e.lfx>1)e.side=-1;else if(fx-e.lfx<-1)e.side=1;}e.lfx=fx;   // trails behind them
-   let tx=fx+e.side*aw*.55,ty=fy-2;
+   const big=e.p&&e.p.id==='lion'?1.6:1;let tx=fx+e.side*(aw*.55+(big>1?Math.max(56,Math.min(148,ah*.52))*big*.3:0)),ty=fy-2;
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
    if(d>420){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(.2+Math.min(.5,d*.004)));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;}else{e.x=tx;e.y=ty;}}
    if(walking)e.dir=(dy<-1.5?'back':'front')+'-'+(dx<0?'left':'right');
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
-   const w=Math.max(56,Math.min(148,ah*.52)),h=w*112/128;
+   const w=Math.max(56,Math.min(148,ah*.52))*big,h=w*112/128;
    e.el.style.width=w+'px';e.el.style.height=h+'px';
    {const L2=layer.getBoundingClientRect(),k=L2.width/(layer.offsetWidth||L2.width||1),S=Math.max(1,Math.min(5,Math.ceil(w*k*(window.devicePixelRatio||1)/128*2)/2));if(e.cv.width!==Math.round(128*S)){e.cv.width=Math.round(128*S);e.cv.height=Math.round(112*S);e.S=S;e.drawn='';}}
    e.el.style.transform=`translate(${e.x-w/2}px,${e.y-h*94/112}px)`;
