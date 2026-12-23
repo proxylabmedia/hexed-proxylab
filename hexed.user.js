@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.3
+// @version      9.0.4
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11914,37 +11914,112 @@ function partLookTags() {
     }
     return { p: row * 3 + frame, row, c, key };
   };
-  // Zombie colours for a pose: skin grey-green, the rest a little dirtier.
-  const zPoses = new Map();                              // frame key -> recoloured copy
-  const zombieDance = (c, key) => {
-    if (key && c._hxZ === key) return;
+  // The avatar's real skin and hair colours, read once from its own
+  // (un-recoloured) pictures, so while dancing only that skin turns green and
+  // only that hair turns grey: never a hat or clothes that happen to be close.
+  const colourRefs = new Map();                          // picture -> {r, g, b, L} (null while reading)
+  const readRef = (src, box) => {
+    const k = src + '|' + box.join(',');
+    if (colourRefs.has(k)) return colourRefs.get(k);
+    colourRefs.set(k, null);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const cw = img.naturalWidth / 6, ch = img.naturalHeight / 3;
+        const sw = Math.max(1, Math.round(cw * box[2])), sh = Math.max(1, Math.round(ch * box[3]));
+        const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+        const g = c.getContext('2d');
+        g.drawImage(img, cw * box[0], ch * box[1], sw, sh, 0, 0, sw, sh);
+        const px = g.getImageData(0, 0, sw, sh).data;
+        // The average, plus its dark, middle and light shades (hair has highlights).
+        const all = [];
+        for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200) all.push([px[i], px[i + 1], px[i + 2], 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]]);
+        if (all.length) {
+          const avg = (list) => { const s = list.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map((v) => v / list.length); return { r: s[0], g: s[1], b: s[2], L: 0.3 * s[0] + 0.59 * s[1] + 0.11 * s[2] }; };
+          all.sort((p, q) => p[3] - q[3]);
+          const third = Math.max(1, Math.floor(all.length / 3));
+          const ref = avg(all);
+          ref.shades = [all.slice(0, third), all.slice(third, 2 * third), all.slice(2 * third)].filter((x) => x.length).map(avg);
+          colourRefs.set(k, ref);
+        }
+      } catch (_) {}
+    };
+    img.src = new URL(src, location.href).href;
+    return null;
+  };
+  const layerSrc = (root, part) => {
+    const l = root.id === 'player' ? document.getElementById('player-' + part) : root.querySelector(`[data-mp-part="player-${part}"]`);
+    if (!l) return '';
+    const m = /url\(["']?([^"')]+)["']?\)/.exec(l.style.backgroundImage || '');
+    return l.dataset.hxSrc || (m && m[1]) || '';
+  };
+  const refsFor = (root) => {
+    const skinSrc = layerSrc(root, 'sprite'), hairSrc = layerSrc(root, 'hair');
+    // Everything worn is read too, so nothing worn is ever taken for skin or hair.
+    // (Hats are drawn as their own stacked pictures.)
+    const hats = [...root.querySelectorAll('.avatar-stacked-hat')].map((h) => {
+      const m = /url\(["']?([^"')]+)["']?\)/.exec(h.style.backgroundImage || ''); return m ? m[1] : '';
+    });
+    const worn = ['hat', 'top', 'outfit', 'mask', 'glasses', 'neck'].map((part) => layerSrc(root, part)).concat(hats).filter(Boolean)
+      .map((src) => readRef(src, [0, 0, 6, 3]));             // the whole picture
+    return {
+      skin: skinSrc ? readRef(skinSrc, [0.47, 0.25, 0.06, 0.04]) : null,          // the cheek, first frame
+      hair: hairSrc ? readRef(hairSrc, [0.3, 0.04, 0.4, 0.22]) : null,            // the top of the head
+      worn: worn.filter(Boolean),
+      wornPending: worn.some((w) => !w)
+    };
+  };
+  // Zombie colours for a dance pose: each pixel is judged as this avatar's
+  // skin or hair by whichever tint it's closer to (and only within range of
+  // it); skin goes grey-green, hair dead grey, everything else stays.
+  const zPoses = new Map();                              // colours + frame key -> recoloured copy
+  const tint = (c) => [(c.r - c.g) / c.L, (c.g - c.b) / c.L];
+  const zombieDance = (c, key, refs) => {
+    const skin = refs && refs.skin, hair = refs && refs.hair;
+    if (!skin || refs.wornPending) return;
+    const id = (o) => o ? Math.round(o.r) + ',' + Math.round(o.g) + ',' + Math.round(o.b) : '-';
+    const tag = key ? key + '|' + id(skin) + '|' + id(hair) + '|' + refs.worn.map(id).join(';') + '|4' : '';
+    if (tag && c._hxZ === tag) return;
     const g = c.getContext('2d');
     if (!g || !c.width || !c.height) return;
-    const done = key && zPoses.get(key);
+    const done = tag && zPoses.get(tag);
     g.setTransform(1, 0, 0, 1, 0, 0);
     if (done && done.width === c.width && done.height === c.height) { g.clearRect(0, 0, c.width, c.height); g.drawImage(done, 0, 0); }
     else {
       const im = g.getImageData(0, 0, c.width, c.height), px = im.data;
+      const [srg, sgb] = tint(skin);
+      const hairTints = hair ? (hair.shades || [hair]).map(tint) : [];
+      const wornTints = [].concat(...refs.worn.map((w) => (w.shades || [w]).map(tint)));
       for (let i = 0; i < px.length; i += 4) {
-        if (!px[i + 3]) continue;
+        if (px[i + 3] < 40) continue;
         const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-        if (r > 70 && r - gg >= 14 && r - gg <= 100 && gg - b >= 10 && gg - b <= 95) {
+        if (L < 12) continue;
+        const rg = (r - gg) / L, gb = (gg - b) / L;
+        const ds = Math.hypot(rg - srg, gb - sgb);
+        let dh = 9, dw = 9;
+        for (const [a, b2] of hairTints) dh = Math.min(dh, Math.hypot(rg - a, gb - b2));
+        for (const [a, b2] of wornTints) dw = Math.min(dw, Math.hypot(rg - a, gb - b2));
+        if (ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
           px[i] = 0.6 * L + 20; px[i + 1] = 0.72 * L + 30; px[i + 2] = 0.45 * L + 10;
-        } else {
-          px[i] = 0.86 * r + 0.08 * gg + 0.02 * b + 3; px[i + 1] = 0.06 * r + 0.84 * gg + 0.02 * b + 2; px[i + 2] = 0.04 * r + 0.06 * gg + 0.74 * b;
+        } else if (hair && dh < 0.2 && dh <= ds * 1.6 && dh < dw * 0.7 && L > hair.L * 0.3 && L < hair.L * 2) {
+          const v = L * 0.72 + 18; px[i] = v + 3; px[i + 1] = v; px[i + 2] = v - 2;
         }
       }
       g.putImageData(im, 0, 0);
-      if (key) {
+      if (tag) {
         const copy = document.createElement('canvas'); copy.width = c.width; copy.height = c.height;
         copy.getContext('2d').drawImage(c, 0, 0);
-        zPoses.set(key, copy);
+        zPoses.set(tag, copy);
         if (zPoses.size > 48) { const old = zPoses.keys().next().value; zPoses.get(old).width = 0; zPoses.delete(old); }
       }
     }
-    c._hxZ = key || null;
+    c._hxZ = tag || null;
   };
   const setVar = (v, name, val) => { if (v.style.getPropertyValue(name) !== val) v.style.setProperty(name, val); };
+  // Read zombies' colours ahead of time, so the first dance pose is already right.
+  const readZombieColours = () => document.querySelectorAll('#player.hx-look-zombie, #furniture-layer .mp-remote.hx-look-zombie').forEach(refsFor);
+  setInterval(readZombieColours, 1500);
+  readZombieColours();
   const danceUpdate = (root) => {
     if (!root || root.nodeType !== 1) return;
     const v = visualOf(root);
@@ -11965,7 +12040,7 @@ function partLookTags() {
     setVar(v, '--hx-dy-face', (poseShift(d.p, FACE_Y) * k).toFixed(1) + 'px');
     setVar(v, '--hx-dy-body', (poseShift(d.p, BODY_Y) * k).toFixed(1) + 'px');
     if (v.classList.contains('hx-back') !== (d.row === 1)) v.classList.toggle('hx-back', d.row === 1);
-    if (zombie) zombieDance(d.c, d.key);
+    if (zombie) zombieDance(d.c, d.key, refsFor(root));
   };
   // The game says when it has drawn a new pose for you; for other players,
   // right after it draws theirs.
@@ -12177,7 +12252,8 @@ function partLooks() {
   const lurch = () => {
     if (document.hidden) return;
     lurchStep = (lurchStep + 1) % LURCH.length;
-    const now = new Set(document.querySelectorAll('#player.hx-look-zombie #player-visual, #furniture-layer .mp-remote.hx-look-zombie [data-mp-part="player-visual"]'));
+    // (Not while dancing: the dance moves as the game animates it.)
+    const now = new Set([...document.querySelectorAll('#player.hx-look-zombie #player-visual, #furniture-layer .mp-remote.hx-look-zombie [data-mp-part="player-visual"]')].filter((v) => !v.dataset.hxDance));
     lurching.forEach((v) => { if (!now.has(v)) { v.style.removeProperty('rotate'); v.style.removeProperty('translate'); lurching.delete(v); } });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     now.forEach((v, i) => {
