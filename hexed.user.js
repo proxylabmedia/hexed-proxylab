@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.4
+// @version      9.0.5
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11919,7 +11919,7 @@ function partLookTags() {
   // only that hair turns grey: never a hat or clothes that happen to be close.
   const colourRefs = new Map();                          // picture -> {r, g, b, L} (null while reading)
   const readRef = (src, box) => {
-    const k = src + '|' + box.join(',');
+    const k = src + '|' + box.join(',');   // (box: x, y, w, h in frames, then an optional 'iris')
     if (colourRefs.has(k)) return colourRefs.get(k);
     colourRefs.set(k, null);
     const img = new Image();
@@ -11932,8 +11932,14 @@ function partLookTags() {
         g.drawImage(img, cw * box[0], ch * box[1], sw, sh, 0, 0, sw, sh);
         const px = g.getImageData(0, 0, sw, sh).data;
         // The average, plus its dark, middle and light shades (hair has highlights).
+        // For eyes, only the coloured part (the iris), not whites or outlines.
         const all = [];
-        for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200) all.push([px[i], px[i + 1], px[i + 2], 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]]);
+        for (let i = 0; i < px.length; i += 4) {
+          if (px[i + 3] <= 200) continue;
+          const r = px[i], g2 = px[i + 1], b = px[i + 2];
+          if (box[4] === 'iris' && Math.max(r, g2, b) - Math.min(r, g2, b) < 40) continue;
+          all.push([r, g2, b, 0.3 * r + 0.59 * g2 + 0.11 * b]);
+        }
         if (all.length) {
           const avg = (list) => { const s = list.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map((v) => v / list.length); return { r: s[0], g: s[1], b: s[2], L: 0.3 * s[0] + 0.59 * s[1] + 0.11 * s[2] }; };
           all.sort((p, q) => p[3] - q[3]);
@@ -11965,6 +11971,7 @@ function partLookTags() {
     return {
       skin: skinSrc ? readRef(skinSrc, [0.47, 0.25, 0.06, 0.04]) : null,          // the cheek, first frame
       hair: hairSrc ? readRef(hairSrc, [0.3, 0.04, 0.4, 0.22]) : null,            // the top of the head
+      eyes: layerSrc(root, 'eyes') ? readRef(layerSrc(root, 'eyes'), [0, 0, 6, 3, 'iris']) : null,
       worn: worn.filter(Boolean),
       wornPending: worn.some((w) => !w)
     };
@@ -11978,7 +11985,7 @@ function partLookTags() {
     const skin = refs && refs.skin, hair = refs && refs.hair;
     if (!skin || refs.wornPending) return;
     const id = (o) => o ? Math.round(o.r) + ',' + Math.round(o.g) + ',' + Math.round(o.b) : '-';
-    const tag = key ? key + '|' + id(skin) + '|' + id(hair) + '|' + refs.worn.map(id).join(';') + '|4' : '';
+    const tag = key ? key + '|' + id(skin) + '|' + id(hair) + '|' + id(refs.eyes) + '|' + refs.worn.map(id).join(';') + '|5' : '';
     if (tag && c._hxZ === tag) return;
     const g = c.getContext('2d');
     if (!g || !c.width || !c.height) return;
@@ -11990,6 +11997,8 @@ function partLookTags() {
       const [srg, sgb] = tint(skin);
       const hairTints = hair ? (hair.shades || [hair]).map(tint) : [];
       const wornTints = [].concat(...refs.worn.map((w) => (w.shades || [w]).map(tint)));
+      const eyeTints = refs.eyes ? (refs.eyes.shades || [refs.eyes]).map(tint) : [];
+      const headBottom = c.height * 0.45;                       // eyes are only ever up here
       for (let i = 0; i < px.length; i += 4) {
         if (px[i + 3] < 40) continue;
         const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
@@ -11999,6 +12008,15 @@ function partLookTags() {
         let dh = 9, dw = 9;
         for (const [a, b2] of hairTints) dh = Math.min(dh, Math.hypot(rg - a, gb - b2));
         for (const [a, b2] of wornTints) dw = Math.min(dw, Math.hypot(rg - a, gb - b2));
+        // Eyes (the iris colour, in the head): pale, like the zombie's standing eyes.
+        if (eyeTints.length && (i / 4 / c.width) < headBottom && Math.max(r, gg, b) - Math.min(r, gg, b) >= 30) {
+          let de = 9;
+          for (const [a, b2] of eyeTints) de = Math.min(de, Math.hypot(rg - a, gb - b2));
+          if (de < 0.25 && de < ds && de < dh && de < dw * 0.8) {
+            const v = Math.min(255, L * 1.45 + 30); px[i] = v * 0.96; px[i + 1] = v; px[i + 2] = v * 0.82;
+            continue;
+          }
+        }
         if (ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
           px[i] = 0.6 * L + 20; px[i + 1] = 0.72 * L + 30; px[i + 2] = 0.45 * L + 10;
         } else if (hair && dh < 0.2 && dh <= ds * 1.6 && dh < dw * 0.7 && L > hair.L * 0.3 && L < hair.L * 2) {
@@ -12076,7 +12094,7 @@ function partLooks() {
        once by Hexed), so walking and sitting cost nothing extra. */
     ${PARTS('zombie', ['sprite', 'hair', 'facialHair', 'expression', 'eyes', 'top', 'bottom', 'outfit', 'shoes'])}[data-hx-z] { background-image: var(--hx-zimg) !important; }
     ${VIS('zombie')}::after { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%; pointer-events: none; z-index: 30;
-      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M53 4 L48 14 L55 21 L50 31'/><path d='M48 14 L42 17'/><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14.4 72.7 L34.4 86.7'/><path d='M18.4 70.7 L16.4 79.7 M24.4 74.7 L21.4 83.7 M30.4 78.7 L27.4 87.7'/></g></svg>") center / 100% 100% no-repeat; }
+      background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14.4 72.7 L34.4 86.7'/><path d='M18.4 70.7 L16.4 79.7 M24.4 74.7 L21.4 83.7 M30.4 78.7 L27.4 87.7'/></g></svg>") center / 100% 100% no-repeat; }
     /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
     :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"])::before { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%;
       pointer-events: none; z-index: 31; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><g stroke='%232b333c' stroke-opacity='.82' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(-3.4 -3.4) rotate(-5 22.5 66.5) translate(22.5 66.5) scale(.93) translate(-22.5 -66.5)'><ellipse cx='22.5' cy='66.5' rx='4.9' ry='4.2' stroke-width='1.6'/><path d='M18.1 72.3 L22.5 60.1 L26.9 72.3' stroke-width='1.6'/><path d='M16.7 67.6 L28.3 67.6' stroke-width='1.4'/></g></svg>") center / 100% 100% no-repeat; }
