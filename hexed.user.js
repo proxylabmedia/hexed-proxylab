@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.35
+// @version      9.0.36
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12195,8 +12195,9 @@ function partBong() {
   // A hit: the avatar's own forearm (with whatever sleeve it's wearing) bends
   // up at the elbow and brings the mouthpiece to the mouth.
   const CELL = 295, MOUTH = [147.5, 118], ELBOW = [184, 182], HAND = [186, 214];
-  const SC = 0.923, GRIP = [24, 63], GRIP_HIT = [24, 50.0];                       // bong size; the neck (where it's held), in bong units
-  const CURL = 152;                                       // degrees the forearm turns at the elbow
+  const SC = 0.923, GRIP = [24, 63], GRIP_HIT = [24, 59.5];                       // bong size; the neck (where it's held), in bong units
+  const CURL = 152;                                       // degrees the forearm turns at the elbow (seen from behind)
+  const CURL_F = 120;                                     // (facing you: across the chest, so the bong stands nearly upright, clear of the elbow)
   // Where the hand is in each walking frame (1-6), from the game's art,
   // relative to the standing frame.
   const WALK_HAND = { 1: [5, -8], 2: [0, -5], 3: [-3, -6], 4: [5, -8], 5: [-6, -5], 6: [-1, -8] };
@@ -12356,7 +12357,7 @@ function partBong() {
     } else {
       // The hand goes round the elbow with the forearm; the bong tips so its
       // mouthpiece lands on the mouth.
-      hand = lerp2(REST, rot(HAND, ELBOW, CURL * e), Math.min(1, e * 4));
+      hand = lerp2(REST, rot(HAND, ELBOW, CURL_F * e), Math.min(1, e * 4));
       tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 25 * (1 - e);
     }
     // Facing you (standing or walking) it's in your hand, in front of you; raised for a hit it's in front, under
@@ -12372,7 +12373,7 @@ function partBong() {
     if (t > 0.001) {
       if (h.arm && h.arm.back !== back) armDown(h);      // turned round mid-hit
       if (!h.arm) armUp(h, back);
-      h.arm.el.style.transform = `rotate(${(back ? -CURL : CURL) * e}deg)`;
+      h.arm.el.style.transform = `rotate(${(back ? -CURL : CURL_F) * e}deg)`;
     } else armDown(h);
   };
   const NS = 'http://www.w3.org/2000/svg';
@@ -13307,8 +13308,9 @@ function partLooks() {
                     // the edge, so the arm shows through).
                     const bite = bites[Math.floor(y / ch) * 6 + Math.floor(x / cw)];
                     if (bite) {
-                      const rim = (noise(lx / 2.5, ly / 2.5, 19) - 0.5) * 0.7;
-                      const bx = (lx - (bite[0] - cw * 0.032)) / (cw * 0.015), by = (ly - bite[1]) / (ch * 0.024);
+                      // (a bullet hole: small and round, a little in from the edge)
+                      const rim = (noise(lx / 2.5, ly / 2.5, 19) - 0.5) * 0.35;
+                      const bx = (lx - (bite[0] - cw * 0.036)) / (cw * 0.012), by = (ly - bite[1]) / (cw * 0.012);
                       if (bx * bx + by * by < 1 + rim) { px[i + 3] = 0; continue; }
                     }
                   }
