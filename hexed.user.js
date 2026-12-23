@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.11
+// @version      9.0.12
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11975,37 +11975,40 @@ function partShots() {
 function partBong() {
   const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n : ''; };
   const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase() && String(a || '').trim() !== '';
-  let state = { bong: null, me: '', mine: false };
+  let state = { bong: null, pad: false, mine: false };
 
-  // An original drawing: tall glass tube, two rings, round base, red into
-  // orange, with a metal stem and bowl on the side.
-  const SVG = '<svg viewBox="0 0 44 112" xmlns="http://www.w3.org/2000/svg"><defs>' +
-    '<linearGradient id="hxbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8141c"/><stop offset=".55" stop-color="#d9261a"/><stop offset=".78" stop-color="#ec5a18"/><stop offset="1" stop-color="#f59b1d"/></linearGradient>' +
-    '<linearGradient id="hxbS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".0"/><stop offset=".62" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>' +
+  // An original drawing: tall glass tube, a ring, and a round globe base, red
+  // into orange, with a metal stem and bowl on the side. 48 x 112 units.
+  const BONG = '<defs>' +
+    '<linearGradient id="hxbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8141c"/><stop offset=".5" stop-color="#d9261a"/><stop offset=".75" stop-color="#ec5a18"/><stop offset="1" stop-color="#f59b1d"/></linearGradient>' +
+    '<radialGradient id="hxbB" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff8a3a"/><stop offset=".45" stop-color="#ef5a18"/><stop offset=".8" stop-color="#d22a17"/><stop offset="1" stop-color="#9e1012"/></radialGradient>' +
+    '<linearGradient id="hxbS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>' +
     '<linearGradient id="hxbM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>' +
-    '<g class="hxb-stem"><path d="M27 86 L39 73" stroke="url(#hxbM)" stroke-width="4" stroke-linecap="round"/><path d="M35 70 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#hxbM)" stroke="#55585e" stroke-width=".8"/><ellipse cx="39" cy="72.5" rx="3" ry="2.4" fill="#5e6b2e"/></g>' +
-    '<rect x="15" y="6" width="14" height="50" rx="3" fill="url(#hxbG)"/><rect x="15" y="6" width="14" height="50" rx="3" fill="url(#hxbS)"/>' +
-    '<ellipse cx="22" cy="6.5" rx="8.5" ry="2.6" fill="#a50f15" stroke="#7d0a10" stroke-width="1"/><ellipse cx="22" cy="6.3" rx="5.5" ry="1.4" fill="#3a0507"/>' +
-    '<ellipse cx="22" cy="57" rx="11" ry="5.5" fill="url(#hxbG)"/><ellipse cx="22" cy="57" rx="11" ry="5.5" fill="url(#hxbS)"/>' +
-    '<ellipse cx="22" cy="67" rx="13" ry="6.5" fill="url(#hxbG)"/><ellipse cx="22" cy="67" rx="13" ry="6.5" fill="url(#hxbS)"/>' +
-    '<circle cx="22" cy="88" r="17" fill="url(#hxbG)"/><circle cx="22" cy="88" r="17" fill="url(#hxbS)"/>' +
-    '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="18" cy="96" r="1.6"/><circle cx="24" cy="99" r="1.2"/><circle cx="21" cy="93" r="1"/><circle cx="26" cy="95" r="1.4"/></g>' +
-    '<path d="M13 80 Q16 74 22 73" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>' +
-    '<rect x="17" y="9" width="2.4" height="44" rx="1.2" fill="#fff" fill-opacity=".38"/>' +
-    '<ellipse cx="22" cy="104.5" rx="13.5" ry="3.2" fill="#1b0b07"/></svg>';
+    '<g class="hxb-stem"><path d="M33 84 L44 72" stroke="url(#hxbM)" stroke-width="4" stroke-linecap="round"/><path d="M40 69 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#hxbM)" stroke="#55585e" stroke-width=".8"/><ellipse cx="44" cy="71.5" rx="3" ry="2.4" fill="#5e6b2e"/></g>' +
+    '<rect x="17" y="4" width="14" height="56" rx="3" fill="url(#hxbG)"/><rect x="17" y="4" width="14" height="56" rx="3" fill="url(#hxbS)"/>' +
+    '<ellipse cx="24" cy="4.5" rx="8.5" ry="2.6" fill="#a50f15" stroke="#7d0a10" stroke-width="1"/><ellipse cx="24" cy="4.3" rx="5.5" ry="1.4" fill="#3a0507"/>' +
+    '<ellipse cx="24" cy="58" rx="11" ry="5" fill="url(#hxbG)"/><ellipse cx="24" cy="58" rx="11" ry="5" fill="url(#hxbS)"/>' +
+    '<circle cx="24" cy="85" r="21" fill="url(#hxbB)"/>' +
+    '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="20" cy="93" r="1.8"/><circle cx="27" cy="97" r="1.3"/><circle cx="23" cy="89" r="1.1"/><circle cx="29" cy="91" r="1.5"/></g>' +
+    '<path d="M12 78 Q15 69 23 67" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '<rect x="19" y="7" width="2.4" height="48" rx="1.2" fill="#fff" fill-opacity=".38"/>' +
+    '<ellipse cx="24" cy="107" rx="13" ry="2.6" fill="#1b0b07"/>';
+  const SVG = '<svg viewBox="0 0 48 112" xmlns="http://www.w3.org/2000/svg">' + BONG + '</svg>';
 
   const css = document.createElement('style');
   css.textContent = `
     .hx-bong-floor { position:absolute; pointer-events:none; }
     .hx-bong-floor::after { content:""; position:absolute; left:8%; right:8%; bottom:-2%; height:9%; border-radius:50%; background:rgba(0,0,0,.28); filter:blur(1px); z-index:-1; }
-    .hx-bong-floor svg, .hx-bong-held svg { display:block; width:100%; height:100%; overflow:visible; }
-    .hx-bong-held { position:absolute; left:58%; top:47%; width:20%; height:37%; pointer-events:none; z-index:7; transform-origin:30% 90%; }
-    .hx-bong-held.hx-hit { animation: hxbHit 2.1s ease-in-out both; }
-    @keyframes hxbHit { 0% { transform:none; } 22% { transform:translate(-92%,-44%) rotate(-12deg); } 70% { transform:translate(-92%,-44%) rotate(-12deg); } 100% { transform:none; } }
+    .hx-bong-floor svg { display:block; width:100%; height:100%; overflow:visible; }
+    /* Held: one drawing over the whole avatar (the game's 295-unit frame), so
+       the bong sits in the hand and the drawn arm lines up with the body. */
+    .hx-bong-held { position:absolute; inset:0; pointer-events:none; z-index:7; }
+    .hx-bong-held.hx-back { z-index:-1; }            /* seen from behind: behind the body (and the gun) */
+    .hx-bong-held > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .hx-holding { isolation:isolate; }
     .hxb-bubbles { opacity:0; }
-    .hx-hit .hxb-bubbles { animation: hxbBub .35s linear 0.45s 4; }
-    @keyframes hxbBub { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }
-    @media (prefers-reduced-motion: reduce) { .hx-bong-held.hx-hit, .hx-hit .hxb-bubbles { animation-duration:1ms !important; } }`;
+    .hx-hit .hxb-bubbles { animation: hxbBub .35s linear 0.5s 4; }
+    @keyframes hxbBub { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }`;
   (document.head || document.documentElement).appendChild(css);
 
   // Room coordinates (the game's 1920 x 1080 room picture) <-> the room layer.
@@ -12038,7 +12041,7 @@ function partBong() {
   let floor = null;
   const drawFloor = () => {
     const b = state.bong, host = layer();
-    if (!b || b.held || !host) { if (floor) floor.remove(); return; }
+    if (!b || !host) { if (floor) floor.remove(); return; }
     if (!floor) {
       floor = document.createElement('div');
       floor.className = 'hx-bong-floor';
@@ -12046,7 +12049,7 @@ function partBong() {
       floor.innerHTML = SVG;
     }
     if (floor.parentElement !== host) host.appendChild(floor);
-    const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.46, w = h * 44 / 112;
+    const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.46, w = h * 48 / 112;
     floor.style.left = (lx - w / 2) + 'px'; floor.style.top = (ly - h) + 'px';
     floor.style.width = w + 'px'; floor.style.height = h + 'px';
     let z = 20;
@@ -12055,19 +12058,149 @@ function partBong() {
   };
 
   // ---- In someone's hand ----
-  let heldEl = null, heldBy = '';
-  const drawHeld = () => {
-    const b = state.bong, who = b && b.held;
-    const v = who ? visualOf(who) : null;
-    if (!v) { if (heldEl) heldEl.remove(); heldBy = ''; return; }
-    if (!heldEl) {
-      heldEl = document.createElement('div');
-      heldEl.className = 'hx-bong-held';
-      heldEl.setAttribute('data-html2canvas-ignore', 'true');
-      heldEl.innerHTML = SVG;
+  // Points in the game's standing frame (295 x 295 units, from its body art):
+  // the right shoulder, the hand hanging at the hip, the hand raised to the
+  // chest, and the mouth.
+  const CELL = 295, SHOULDER = [180, 150], HAND_REST = [188, 214], HAND_UP = [157, 151], MOUTH = [151, 114];
+  const SC = 0.98, GRIP = [24, 40];                 // bong size, and where the hand holds it (bong units)
+  const UPPER = 34, FORE = 34;                      // arm lengths
+  // Which way the avatar faces (frames 9 and up of the game's grid face away).
+  const facingAway = (v) => {
+    const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+    const pixi = v.hasAttribute('data-pixi-frame') && v.style.getPropertyValue('--walk-frame');
+    const size = pixi ? v.style.getPropertyValue('--walk-sheet') : sp && sp.style.backgroundSize;
+    const pos = pixi ? v.style.getPropertyValue('--walk-frame') : sp && sp.style.backgroundPosition;
+    const sz = String(size).match(/-?[\d.]+/g), ps = String(pos).match(/-?[\d.]+/g);
+    if (!sz || !ps || sz.length < 2 || ps.length < 2) return false;
+    const sw = +sz[0], sh = +sz[1], bx = +ps[0], by = +ps[1];
+    if (!(sw > 0 && sh > 0)) return false;
+    const row = Math.round(-by / (sh / 3)), col = Math.floor((v.offsetWidth / 2 - bx) / (sw / 6));
+    return row * 6 + col >= 9;
+  };
+  // Where the game's current frame sits in the avatar box: origin and the size
+  // of one art unit, in the box's own pixels (from the sprite's background
+  // settings, the same numbers the game draws it with).
+  const frameBox = (v) => {
+    const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+    const pixi = v.hasAttribute('data-pixi-frame') && v.style.getPropertyValue('--walk-frame');
+    const size = pixi ? v.style.getPropertyValue('--walk-sheet') : sp && sp.style.backgroundSize;
+    const pos = pixi ? v.style.getPropertyValue('--walk-frame') : sp && sp.style.backgroundPosition;
+    const sz = String(size).match(/-?[\d.]+/g), ps = String(pos).match(/-?[\d.]+/g);
+    const lx = pixi || !sp ? 0 : sp.offsetLeft, ly = pixi || !sp ? 0 : sp.offsetTop;
+    if (!sz || !ps || sz.length < 2 || ps.length < 2 || !(+sz[0] > 0)) {
+      // Unknown: assume the frame fills the box, centred.
+      const h = v.offsetHeight || 208, u = h / CELL;
+      return { ox: (v.offsetWidth - CELL * u) / 2, oy: 0, ux: u, uy: u };
     }
-    if (heldEl.parentElement !== v) v.appendChild(heldEl);
-    heldBy = who;
+    const cw = +sz[0] / 6, ch = +sz[1] / 3, bx = +ps[0], by = +ps[1];
+    const row = Math.max(0, Math.round(-by / ch)), col = Math.max(0, Math.floor((v.offsetWidth / 2 - lx - bx) / cw));
+    return { ox: lx + bx + col * cw, oy: ly + by + row * ch, ux: cw / CELL, uy: ch / CELL };
+  };
+  const toBox = (fb, p) => [fb.ox + p[0] * fb.ux, fb.oy + p[1] * fb.uy];
+  // The avatar's own skin colour, read once per body picture.
+  const skins = new Map();
+  const skinOf = (v) => {
+    const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+    const m = sp && /url\(["']?([^"')]+)["']?\)/.exec(sp.style.backgroundImage || getComputedStyle(sp).backgroundImage || '');
+    const url = m && m[1];
+    if (!url) return '#d39a68';
+    if (!skins.has(url)) {
+      skins.set(url, '#d39a68');
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas'); c.width = c.height = 1;
+          const g = c.getContext('2d');
+          // Middle of the upper arm in the standing frame (top-left cell of the grid).
+          g.drawImage(img, (184 / 1774) * img.naturalWidth * (1774 / CELL / 6) * 0 + 184 * img.naturalWidth / 1774, 196 * img.naturalHeight / 887, 1, 1, 0, 0, 1, 1);
+          const d = g.getImageData(0, 0, 1, 1).data;
+          if (d[3] > 200) skins.set(url, `rgb(${d[0]},${d[1]},${d[2]})`);
+        } catch (_) {}
+      };
+      img.src = url;
+    }
+    return skins.get(url);
+  };
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  // The elbow for a hand at h (two-link arm, elbow bending out to the side).
+  const elbow = (s0, h) => {
+    const dx = h[0] - s0[0], dy = h[1] - s0[1], d = Math.min(Math.hypot(dx, dy), UPPER + FORE - 0.01);
+    const a = Math.atan2(dy, dx), b = Math.acos((UPPER * UPPER + d * d - FORE * FORE) / (2 * UPPER * d));
+    return [s0[0] + UPPER * Math.cos(a - b), s0[1] + UPPER * Math.sin(a - b)];
+  };
+  // Everyone carrying a bong (by name): { el, v, lift }.
+  const holds = new Map();
+  const NS = 'http://www.w3.org/2000/svg';
+  // Hide / show the game's own arm while the drawn one is up (that strip of
+  // the body pictures only).
+  const maskArm = (v, on, back) => {
+    const fb = frameBox(v);
+    const a = toBox(fb, [back ? CELL - 201 : 176, 144]), b = toBox(fb, [back ? CELL - 176 : 201, 228]);
+    for (const layer of v.children) {
+      if (layer.classList.contains('hx-bong-held') || layer.classList.contains('hx-gun') || layer.classList.contains('hx-strap') || layer.tagName === 'CANVAS') continue;
+      const L = a[0] - layer.offsetLeft, T = a[1] - layer.offsetTop;
+      const mask = on ? `linear-gradient(#000 0 0), linear-gradient(#000 0 0) ${L}px ${T}px / ${b[0] - a[0]}px ${b[1] - a[1]}px no-repeat` : '';
+      layer.style.webkitMask = mask; layer.style.mask = mask;
+      layer.style.webkitMaskComposite = on ? 'xor' : ''; layer.style.maskComposite = on ? 'exclude' : '';
+    }
+  };
+  // Draw the bong in the hand; t = how far the arm is raised (0 at the hip, 1 at the mouth).
+  const pose = (h) => {
+    const t = h.lift, v = h.v, back = facingAway(v);
+    h.el.classList.toggle('hx-back', back);
+    const fb = frameBox(v), svg = h.el.firstChild;
+    svg.setAttribute('viewBox', `0 0 ${v.offsetWidth || 1} ${v.offsetHeight || 1}`);
+    svg.querySelector('.hxh-frame').setAttribute('transform', `translate(${fb.ox} ${fb.oy}) scale(${fb.ux} ${fb.uy})`);
+    const mx = (p) => (back ? [CELL - p[0], p[1]] : p);
+    const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const hand = mx(lerp(HAND_REST, HAND_UP, e)), tilt = (back ? 8 : -8) * e;
+    svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-GRIP[1]})`);
+    const arm = svg.querySelector('.hxh-arm'), show = t > 0.02 && !back;
+    arm.style.display = show ? '' : 'none';
+    if (show) {
+      const sh = mx(SHOULDER), el = elbow(sh, hand), skin = skinOf(v);
+      const d = `M${sh[0]} ${sh[1]} L${el[0]} ${el[1]} L${hand[0]} ${hand[1]}`;
+      arm.querySelector('.o').setAttribute('d', d);
+      const inner = arm.querySelector('.i'); inner.setAttribute('d', d); inner.setAttribute('stroke', skin);
+      const fist = arm.querySelector('.h'); fist.setAttribute('cx', hand[0]); fist.setAttribute('cy', hand[1]); fist.setAttribute('fill', skin);
+    }
+    if (show !== h.el._masked) { maskArm(v, show, back); h.el._masked = show; }
+  };
+  // Who carries one: from everyone's saved looks (fx/<player>.bong).
+  const carriers = () => {
+    let L = null; try { L = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
+    const out = new Set();
+    if (!L) return out;
+    const me = String(myName()).toLowerCase();
+    if (L.self && L.self.bong && me) out.add(me);
+    Object.entries(L.names || {}).forEach(([n, e]) => { if (e && e.bong && n !== me) out.add(n); });   // (yours: from this game, not the saved copy)
+    return out;
+  };
+  const carryingMe = () => carriers().has(String(myName()).toLowerCase());
+  const letGo = (h) => { maskArm(h.v, false, false); h.v.classList.remove('hx-holding'); h.el.remove(); };
+  const drawHeld = () => {
+    const want = carriers();
+    for (const [n, h] of holds) {
+      const v = want.has(n) ? visualOf(n) : null;
+      if (v !== h.v || !h.el.isConnected) { letGo(h); holds.delete(n); }
+    }
+    for (const n of want) {
+      if (holds.has(n)) { const h = holds.get(n); if (!h.anim) pose(h); continue; }
+      const v = visualOf(n);
+      if (!v) continue;
+      const el = document.createElement('div');
+      el.className = 'hx-bong-held';
+      el.setAttribute('data-html2canvas-ignore', 'true');
+      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG}</g>` +
+        '<g class="hxh-arm" style="display:none" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path class="o" stroke="#3b2418" stroke-opacity=".55" stroke-width="15"/><path class="i" stroke-width="12.5"/>' +
+        '<circle class="h" r="7.5" stroke="#3b2418" stroke-opacity=".55" stroke-width="1.4"/></g></g></svg>';
+      v.appendChild(el);
+      v.classList.add('hx-holding');
+      const h = { el, v, lift: 0, anim: false };
+      holds.set(n, h);
+      pose(h);
+    }
   };
   const draw = () => { drawFloor(); drawHeld(); };
 
@@ -12075,8 +12208,11 @@ function partBong() {
     try { state = JSON.parse(e.detail) || state; } catch (_) {}
     draw();
   });
-  // Keep it in place as the room scrolls, zooms or people come and go (cheap).
-  setInterval(draw, 1000);
+  // Someone picked one up or put it down (their saved looks changed).
+  new MutationObserver(() => drawHeld()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-hexed-looks'] });
+  // Keep it in place as the room scrolls, zooms or people come and go, and
+  // turned the right way as they walk (cheap).
+  setInterval(draw, 400);
   addEventListener('resize', draw);
 
   // ---- Click it: walk over, then pick it up ----
@@ -12092,7 +12228,7 @@ function partBong() {
     clearInterval(wantTimer);
     wantTimer = setInterval(() => {
       const b = state.bong;
-      if (!b || b.held || Date.now() - wantAt > 12000) { clearInterval(wantTimer); return; }
+      if (!b || carryingMe() || Date.now() - wantAt > 12000) { clearInterval(wantTimer); return; }
       const f = myFeet();
       if (!f) return;
       const [lx, ly] = toLayer(b.x, b.y);
@@ -12104,15 +12240,25 @@ function partBong() {
   }, true);
 
   // ---- Your avatar menu: Hit / Put down (holding it), Place / Remove (owner) ----
+  let lastHit = 0;
+  const hit = () => {
+    if (Date.now() - lastHit < 2600) return;
+    lastHit = Date.now();
+    document.dispatchEvent(new CustomEvent('hexed-puff-show', { detail: JSON.stringify({ by: myName() }) }));
+    document.dispatchEvent(new CustomEvent('hexed-puff-send'));
+  };
   const act = (action, extra) => document.dispatchEvent(new CustomEvent('hexed-bong-do', { detail: JSON.stringify(Object.assign({ action }, extra || {})) }));
   const closeMenu = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
   const here = () => { const f = myFeet(); return f ? toRoom(f[0], f[1]) : null; };
   const addMenu = (menu) => {
     if (menu.querySelector('.hx-bong-btn')) return;
-    const b = state.bong, me = myName(), items = [];
-    if (b && same(b.held, me)) { items.push(['Hit', () => act('hit')]); items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1] }); }]); }
-    else if (state.mine && !b) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
-    else if (state.mine && b && !b.held) items.push(['Remove bong', () => act('remove')]);
+    const b = state.bong, items = [];
+    if (carryingMe()) {
+      items.push(['Hit', hit]);
+      // Put down: on the floor of the pad you're in (one bong per pad).
+      if (state.pad && !b) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1] }); }]);
+    } else if (state.mine && !b) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
+    else if (state.mine && b) items.push(['Remove bong', () => act('remove')]);
     items.forEach(([label, fn]) => {
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'hx-bong-btn'; x.textContent = label;
@@ -12123,16 +12269,6 @@ function partBong() {
   new MutationObserver((recs) => {
     for (const r of recs) for (const n of r.addedNodes) if (n.nodeType === 1 && n.id === 'hexed-look-menu') addMenu(n);
   }).observe(document.body, { childList: true });
-
-  // Someone holding it isn't in the pad any more (left, closed the game) for
-  // 20 seconds: it goes back where it was.
-  let goneSince = 0;
-  setInterval(() => {
-    const b = state.bong;
-    if (!b || !b.held || same(b.held, myName()) || visualOf(b.held)) { goneSince = 0; return; }
-    if (!goneSince) goneSince = Date.now();
-    else if (Date.now() - goneSince > 20000) { goneSince = 0; act('drop', { stale: true }); }
-  }, 5000);
 
   // ---- A hit: raise it, bubbles, then smoke ----
   let fx = null, g2 = null, raf = 0, smoke = [];
@@ -12169,15 +12305,31 @@ function partBong() {
   document.addEventListener('hexed-puff-show', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
     if (!d) return;
-    if (heldEl && same(heldBy, d.by)) { heldEl.classList.remove('hx-hit'); requestAnimationFrame(() => heldEl.classList.add('hx-hit')); }
+    drawHeld();
+    const h = holds.get(String(d.by).toLowerCase());
+    if (h && !h.anim) {
+      // Arm up (0.45 s), hold while it bubbles, then back down: 2.2 s.
+      h.anim = true;
+      h.el.classList.remove('hx-hit'); void h.el.offsetWidth; h.el.classList.add('hx-hit');
+      const t0 = performance.now(), D = 2200;
+      const step = (t) => {
+        const k = (t - t0) / D;
+        h.lift = k < 0.2 ? k / 0.2 : k < 0.72 ? 1 : Math.max(0, 1 - (k - 0.72) / 0.28);
+        if (h.el.isConnected) pose(h);
+        if (k < 1) requestAnimationFrame(step); else { h.lift = 0; h.anim = false; if (h.el.isConnected) pose(h); h.el.classList.remove('hx-hit'); }
+      };
+      requestAnimationFrame(step);
+    }
     const v = visualOf(d.by);
     if (!v) return;
     const r = v.getBoundingClientRect();
     if (!r.width) return;
-    const mx = r.left + r.width * 0.53, my = r.top + r.height * 0.31;   // the mouth
+    const away = facingAway(v), m = toBox(frameBox(v), [away ? CELL - MOUTH[0] : MOUTH[0], MOUTH[1]]);
+    const kx = r.width / (v.offsetWidth || r.width), ky = r.height / (v.offsetHeight || r.height);
+    const mx = r.left + m[0] * kx, my = r.top + m[1] * ky;   // the mouth
     const now = performance.now(), scale = r.height / 208;
     for (let i = 0; i < 22; i++) {
-      smoke.push({ t0: now + 1250 + i * 45, life: 2200 + Math.random() * 900, x: mx, y: my, ph: Math.random() * 6,
+      smoke.push({ t0: now + 1400 + i * 45, life: 2200 + Math.random() * 900, x: mx, y: my, ph: Math.random() * 6,
         vx: (8 + Math.random() * 30) * scale, vy: (22 + Math.random() * 30) * scale, r0: 5 * scale, grow: (34 + Math.random() * 30) * scale });
     }
     if (!raf) raf = requestAnimationFrame(frame);
@@ -12771,22 +12923,47 @@ function partLooks() {
     if (mine) body.look = mine;
     if (gunOn) body.gun = true;
     if (tatOn) body.tat = true;
-    (mine || gunOn || tatOn ? req('PUT', path, body) : req('DELETE', path))
+    if (carrying) body.bong = true;
+    if (carrying && puffAt) body.puff = { '.sv': 'timestamp' };
+    (mine || gunOn || tatOn || carrying ? req('PUT', path, body) : req('DELETE', path))
       .catch((e) => console.warn('[Hexed] Looks:', e.message));
   };
+
+  // Carrying the bong (it goes everywhere with you, logged out too), and the
+  // time of your last hit (everyone with Hexed sees the smoke).
+  let carrying = false, puffAt = 0;
+  try { carrying = localStorage.getItem('hexed_bong') === '1'; } catch (_) {}
+  document.addEventListener('hexed-carry', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d) return;
+    carrying = Boolean(d.on); puffAt = 0;
+    try { localStorage.setItem('hexed_bong', carrying ? '1' : '0'); } catch (_) {}
+    show(); publish();
+  });
+  document.addEventListener('hexed-puff-send', () => { if (carrying) { puffAt = Date.now(); publish(); } });
+  const puffSeen = {};
+  let fxLoaded = false;
 
   // Everyone's looks, live from Firebase, handed to the page part.
   let fx = {};
   const show = () => {
-    const ids = {}, names = {};
+    const ids = {}, names = {}, self = String(myName()).trim().toLowerCase();
     Object.entries(fx || {}).forEach(([k, v]) => {
       if (!v) return;
-      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true, tat: v.tat === true };
-      if (!e.look && !e.gun && !e.tat) return;
+      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true, tat: v.tat === true, bong: v.bong === true };
+      // A new hit by someone else: their smoke.
+      if (typeof v.puff === 'number' && puffSeen[k] !== v.puff) {
+        const fresh = fxLoaded && puffSeen[k] !== undefined || Date.now() - v.puff < 8000;
+        puffSeen[k] = v.puff;
+        if (fresh && v.name && String(v.name).trim().toLowerCase() !== self && Math.abs(Date.now() - v.puff) < 15000)
+          document.dispatchEvent(new CustomEvent('hexed-puff-show', { detail: JSON.stringify({ by: String(v.name) }) }));
+      } else if (puffSeen[k] === undefined) puffSeen[k] = typeof v.puff === 'number' ? v.puff : 0;
+      if (!e.look && !e.gun && !e.tat && !e.bong) return;
       if (k.indexOf('id_') === 0) ids[k.slice(3)] = e;
       if (v.name) names[String(v.name).trim().toLowerCase()] = e;
     });
-    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn, tat: tatOn }, ids, names });
+    fxLoaded = true;
+    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn, tat: tatOn, bong: carrying }, ids, names });
   };
   const listen = () => {
     try {
@@ -12952,7 +13129,7 @@ function partLooks() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
   show();
-  if (mine || gunOn || tatOn) publish();
+  if (mine || gunOn || tatOn || carrying) publish();
   listen();
 }
 
@@ -13547,70 +13724,46 @@ function partCinema() {
     }).catch((err) => log('shot not sent:', err.message));
   });
   // ---- The pad's bong ------------------------------------------------------
-  // cinema/rooms/<pad>/bong: { x, y, held, owner, at }: where it stands (room
-  // coordinates, kept while everyone's away) and who holds it. puffs/<id>:
-  // { by, at }: someone took a hit (smoke for everyone). The page part "Bong"
-  // draws it and asks for changes; this part writes them.
+  // cinema/rooms/<pad>/bong: { x, y, held, owner, at }: a bong on this pad's
+  // floor (room coordinates; it stays while everyone's away). In someone's
+  // hand it's saved on that player instead (fx/<player>.bong). The page part
+  // "Bong" draws it and asks for changes; this part writes them.
   const bongPath = () => `/cinema/rooms/${room.key}/bong.json`;
   const puffPath = (id) => `/cinema/rooms/${room.key}/puffs${id ? '/' + id : ''}.json`;
   const bongNow = () => (raw && raw.bong && typeof raw.bong === 'object' && typeof raw.bong.x === 'number' && typeof raw.bong.y === 'number' ? raw.bong : null);
-  let bongSig = '', heldIn = null;     // heldIn: { key, bong } while you hold it
+  let bongSig = '';
   const sendBong = () => {
     const b = bongNow();
-    const detail = JSON.stringify({ bong: b, me: String(myName()), mine: Boolean(room && room.mine) });
-    if (b && room && String(b.held || '').toLowerCase() === String(myName()).toLowerCase()) heldIn = { key: room.key, bong: b };
-    else if (heldIn && room && heldIn.key === room.key) heldIn = null;
+    const detail = JSON.stringify({ bong: b, pad: Boolean(room && loaded), mine: Boolean(room && room.mine) });
     if (detail === bongSig) return;
     bongSig = detail;
     document.dispatchEvent(new CustomEvent('hexed-bong-state', { detail }));
   };
   const puffsSeen = new Set();
-  let ownPuff = 0;
-  const handlePuffs = (first) => {
+  const handlePuffs = () => {
+    // (9.0.11 sent smoke through the pad; it now goes with the player. Old ones are cleared.)
     const puffs = raw && raw.puffs && typeof raw.puffs === 'object' ? raw.puffs : {};
-    const now = serverNow();
-    Object.entries(puffs).forEach(([id, pf]) => {
-      if (puffsSeen.has(id) || !pf || typeof pf.by !== 'string' || typeof pf.at !== 'number') return;
-      puffsSeen.add(id);
-      if (now - pf.at > 60000) { if (room) req('DELETE', puffPath(id)).catch(() => {}); return; }
-      if (pf.by.toLowerCase() === String(myName()).toLowerCase() && Date.now() - ownPuff < 6000) return;   // ours: already shown
-      if (!first && now - pf.at < 10000) document.dispatchEvent(new CustomEvent('hexed-puff-show', { detail: JSON.stringify({ by: pf.by }) }));
-    });
+    Object.keys(puffs).forEach((id) => { if (!puffsSeen.has(id)) { puffsSeen.add(id); if (room) req('DELETE', puffPath(id)).catch(() => {}); } });
   };
-  // Put it back where it was if you leave the pad (or close the game) holding it.
-  const releaseHeld = (key, bong, beacon) => {
-    const next = { x: bong.x, y: bong.y, held: '', owner: bong.owner, at: { '.sv': 'timestamp' } };
-    const url = base + `/cinema/rooms/${key}/bong.json`;
-    if (beacon) { try { fetch(url, { method: 'PUT', body: JSON.stringify(next), keepalive: true }); } catch (_) {} }
-    else req('PUT', `/cinema/rooms/${key}/bong.json`, next).catch(() => {});
-  };
-  window.addEventListener('pagehide', () => { if (heldIn) releaseHeld(heldIn.key, heldIn.bong, true); });
+  // Picked up: it leaves the pad and goes with you (the Looks part saves it on
+  // your player, so it stays in your hand in every room and after you log
+  // out). Put down: it's on the floor of the pad you're in.
+  const carry = (on) => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on }) }));
   document.addEventListener('hexed-bong-do', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
-    if (!d || !room) return;
-    const me = String(myName()).slice(0, 40), cur = bongNow();
-    const isMine = (n) => String(n || '').toLowerCase() === me.toLowerCase();
+    if (!d || !room || !loaded) return;
+    const cur = bongNow();
     const put = (next) => {
       raw = raw && typeof raw === 'object' ? raw : {};
       raw.bong = { ...next, at: serverNow() }; sendBong();
-      req('PUT', bongPath(), { ...next, at: { '.sv': 'timestamp' } }).catch((err) => log('bong:', err.message));
+      return req('PUT', bongPath(), { ...next, at: { '.sv': 'timestamp' } });
     };
+    const gone = () => { if (raw) delete raw.bong; sendBong(); return req('DELETE', bongPath()); };
     const xy = (v) => Math.max(-500, Math.min(2500, Math.round(Number(v) || 0)));
-    if (d.action === 'place' && room.mine && !cur) put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner });
-    else if (d.action === 'remove' && room.mine && cur) { delete raw.bong; sendBong(); req('DELETE', bongPath()).catch(() => {}); }
-    else if (d.action === 'pickup' && cur && !cur.held) put({ x: cur.x, y: cur.y, held: me, owner: cur.owner || room.owner });
-    else if (d.action === 'drop' && cur && (isMine(cur.held) || d.stale)) {
-      put({ x: d.stale ? cur.x : xy(d.x), y: d.stale ? cur.y : xy(d.y), held: '', owner: cur.owner || room.owner });
-    } else if (d.action === 'hit' && cur && isMine(cur.held)) {
-      ownPuff = Date.now();
-      document.dispatchEvent(new CustomEvent('hexed-puff-show', { detail: JSON.stringify({ by: me }) }));
-      req('POST', puffPath(), { by: me, at: { '.sv': 'timestamp' } }).then((r) => {
-        if (!r || !r.name) return;
-        puffsSeen.add(r.name);
-        const key = room && room.key;
-        setTimeout(() => { if (key) req('DELETE', `/cinema/rooms/${key}/puffs/${r.name}.json`).catch(() => {}); }, 8000);
-      }).catch(() => {});
-    }
+    if (d.action === 'place' && room.mine && !cur) put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).catch((err) => log('bong:', err.message));
+    else if (d.action === 'remove' && room.mine && cur) gone().catch(() => {});
+    else if (d.action === 'pickup' && cur) { carry(true); gone().catch(() => {}); }
+    else if (d.action === 'drop' && !cur) { carry(false); put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).catch((err) => log('bong:', err.message)); }
   });
   const setRaw = (data) => {
     const first = !loaded;
@@ -13620,7 +13773,7 @@ function partCinema() {
     current = validState(raw && raw.play);
     if (!first) announce(before, current);
     handleShots(first);
-    handlePuffs(first);
+    handlePuffs();
     sendBong();
     mount = validMount(raw && raw.mount);
     if (!mount) { popped = false; normalView = false; }
@@ -13647,7 +13800,7 @@ function partCinema() {
         raw[top] = sub;
       }
       if (top === 'shots') handleShots(false);
-      else if (top === 'puffs') handlePuffs(false);
+      else if (top === 'puffs') handlePuffs();
       else sendBong();
       return;
     }
@@ -14603,9 +14756,8 @@ function partCinema() {
     const changed = (r && r.key) !== (room && room.key);
     // Leaving a pad (the owner too) stops the video for that player only; it
     // keeps playing for everyone still there.
-    if (changed && heldIn) { releaseHeld(heldIn.key, heldIn.bong, false); heldIn = null; }
     room = r;
-    if (changed) { log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); }
+    if (changed) { log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); sendBong(); }
     else { current = validState(raw && raw.play); mount = validMount(raw && raw.mount); }
     wall.update(); ui.refresh();
   };
