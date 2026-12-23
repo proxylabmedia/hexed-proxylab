@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.21
+// @version      9.0.22
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -205,12 +205,17 @@
 const hexedRectFix = () => {
   const P = Element.prototype, orig = P.getBoundingClientRect;
   if (!orig || orig.__hexedRest) return;
+  // The high moves every floating part by the same screen motion
+  // (data-hx-f: middle x, y, shift x, y, turn, size); undo it on the box.
   const atRest = function () {
-    const f = document.documentElement.dataset.hxHigh === '1' && this.closest ? this.closest('[data-hx-float]') : null;
-    if (!f) return orig.call(this);
-    const st = f.style, keep = [st.rotate, st.scale, st.translate];
-    st.rotate = 'none'; st.scale = 'none'; st.translate = 'none';
-    try { return orig.call(this); } finally { st.rotate = keep[0]; st.scale = keep[1]; st.translate = keep[2]; }
+    const r = orig.call(this), F = document.documentElement.getAttribute('data-hx-f');
+    if (!F || !this.closest || !this.closest('[data-hx-float]')) return r;
+    const [cx, cy, tx, ty, deg, sc] = F.split(',').map(Number), a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+    const X = (r.left + r.right) / 2 - cx - tx, Y = (r.top + r.bottom) / 2 - cy - ty;
+    const px = cx + (c * X + s * Y) / sc, py = cy + (-s * X + c * Y) / sc;
+    const ac = Math.abs(c), as = Math.abs(s), dd = sc * (ac * ac - as * as) || 1;
+    const w = Math.max(0, (r.width * ac - r.height * as) / dd), h = Math.max(0, (r.height * ac - r.width * as) / dd);
+    return new DOMRect(px - w / 2, py - h / 2, w, h);
   };
   atRest.__hexedRest = true;
   P.getBoundingClientRect = atRest;
@@ -663,6 +668,8 @@ try { hexedRectFix(); } catch (_) {}
   };
   const setStylePropIfChanged = (el, prop, value, priority = 'important') => {
     if (!el || !el.style) return;
+    // (During the high the floating parts carry its motion: leave that alone.)
+    if ((prop === 'translate' || prop === 'transform' || prop === 'rotate' || prop === 'scale' || prop === 'filter' || prop === 'transition') && el.hasAttribute && el.hasAttribute('data-hx-float')) return;
     if ((prop === 'background' || prop === 'background-color') && value === '#242424') value = getSurfaceColor();
     // The browser rewrites a "background" shorthand next to a separate
     // background-color, so it never reads back the same and was written again
@@ -11996,12 +12003,17 @@ function partBong() {
   (() => {
     const P = Element.prototype, orig = P.getBoundingClientRect;
     if (!orig || orig.__hexedRest) return;
+    // The high moves every floating part by the same screen motion
+    // (data-hx-f: middle x, y, shift x, y, turn, size); undo it on the box.
     const atRest = function () {
-      const f = document.documentElement.dataset.hxHigh === '1' && this.closest ? this.closest('[data-hx-float]') : null;
-      if (!f) return orig.call(this);
-      const st = f.style, keep = [st.rotate, st.scale, st.translate];
-      st.rotate = 'none'; st.scale = 'none'; st.translate = 'none';
-      try { return orig.call(this); } finally { st.rotate = keep[0]; st.scale = keep[1]; st.translate = keep[2]; }
+      const r = orig.call(this), F = document.documentElement.getAttribute('data-hx-f');
+      if (!F || !this.closest || !this.closest('[data-hx-float]')) return r;
+      const [cx, cy, tx, ty, deg, sc] = F.split(',').map(Number), a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+      const X = (r.left + r.right) / 2 - cx - tx, Y = (r.top + r.bottom) / 2 - cy - ty;
+      const px = cx + (c * X + s * Y) / sc, py = cy + (-s * X + c * Y) / sc;
+      const ac = Math.abs(c), as = Math.abs(s), dd = sc * (ac * ac - as * as) || 1;
+      const w = Math.max(0, (r.width * ac - r.height * as) / dd), h = Math.max(0, (r.height * ac - r.width * as) / dd);
+      return new DOMRect(px - w / 2, py - h / 2, w, h);
     };
     atRest.__hexedRest = true;
     P.getBoundingClientRect = atRest;
@@ -12330,13 +12342,19 @@ function partBong() {
   const pins = new Map();
   const clearFloat = (el) => {
     el.style.rotate = ''; el.style.scale = ''; el.style.translate = ''; el.style.filter = ''; el.style.willChange = '';
-    const t = pins.get(el); if (t) el.style.transition = t.transition;
+    const t = pins.get(el);
+    if (t) { el.style.transition = t.transition; if (t.room) { el.style.transform = t.keepT; el.style.transformOrigin = t.keepO; } }
     el.removeAttribute('data-hx-float');
     pins.delete(el);
   };
   // Where a part's turning point is on screen, measured with no motion on it
   // (all set back within the same instant, so nothing is drawn meanwhile).
   const measure = (el) => {
+    // A part already floating: its box reads at rest (see the resting place above).
+    if (el.hasAttribute('data-hx-float') && document.documentElement.hasAttribute('data-hx-f')) {
+      const r = el.getBoundingClientRect(), o = String(getComputedStyle(el).transformOrigin).split(' ').map(parseFloat);
+      return [r.left + (o[0] || 0), r.top + (o[1] || 0)];
+    }
     const keep = [el.style.transform, el.style.rotate, el.style.scale, el.style.translate];
     el.style.transform = 'none'; el.style.rotate = 'none'; el.style.scale = 'none'; el.style.translate = 'none';
     const r = el.getBoundingClientRect(), o = String(getComputedStyle(el).transformOrigin).split(' ').map(parseFloat);
@@ -12348,7 +12366,9 @@ function partBong() {
     floaters().forEach((el) => {
       if (pins.has(el)) return;
       const o = measure(el);
-      pins.set(el, { o, transition: el.style.transition });
+      const room = el.parentElement && el.parentElement.id === 'room-angle-scene' ? el.parentElement : null;
+      if (room && getComputedStyle(el).transform !== 'none') return;     // (a part with its own transform: left alone)
+      pins.set(el, { o, transition: el.style.transition, room, keepT: el.style.transform, keepO: el.style.transformOrigin });
       el.setAttribute('data-hx-float', '');
       el.style.transition = 'none';        // (no easing between frames: that's what makes things bounce)
       el.style.willChange = 'rotate, scale, translate, filter';
@@ -12371,7 +12391,27 @@ function partBong() {
     // Parts the game took away or replaced let go; new ones join.
     for (const el of [...pins.keys()]) if (!el.isConnected) pins.delete(el);
     pinOrigins(true);
-    pins.forEach(({ o }, el) => {
+    document.documentElement.setAttribute('data-hx-f', [cx, cy, tx, ty, rot, sc].map((n) => +n.toFixed(4)).join(','));
+    // The room's own mapping to the screen (the game stretches it to fit the
+    // window, not always evenly): its contents move in its units.
+    let rm = null;
+    pins.forEach(({ o, room }, el) => {
+      el.style.filter = `saturate(${sat.toFixed(3)}) contrast(${con.toFixed(3)})`;
+      if (room) {
+        if (!rm) {
+          const rr = room.getBoundingClientRect();
+          rm = { ax: rr.width / (room.offsetWidth || rr.width || 1), ay: rr.height / (room.offsetHeight || rr.height || 1), bx: rr.left, by: rr.top };
+        }
+        // Screen: S' = C + T + sc R (S - C); room units P with S = A P + b:
+        // P' = A^-1 (S'(A P + b) - b). As a matrix on the part (origin 0 0).
+        const { ax, ay, bx, by } = rm, px = el.offsetLeft, py = el.offsetTop;
+        const Sx = ax * px + bx - cx, Sy = ay * py + by - cy;
+        const Gx = (cx + tx + sc * (cos * Sx - sin * Sy) - bx) / ax, Gy = (cy + ty + sc * (sin * Sx + cos * Sy) - by) / ay;
+        const a = sc * cos, b = sc * sin * ax / ay, c = -sc * sin * ay / ax, d = sc * cos;
+        el.style.transformOrigin = '0 0';
+        el.style.transform = `matrix(${a.toFixed(6)}, ${b.toFixed(6)}, ${c.toFixed(6)}, ${d.toFixed(6)}, ${(Gx - px).toFixed(3)}, ${(Gy - py).toFixed(3)})`;
+        return;
+      }
       // Turn and grow about the screen's middle: the same as turning about
       // the part's own point, then moving by (C - O) - R*S*(C - O).
       const dx = cx - o[0], dy = cy - o[1];
@@ -12379,7 +12419,6 @@ function partBong() {
       el.style.rotate = rot.toFixed(3) + 'deg';
       el.style.scale = sc.toFixed(4);
       el.style.translate = `${(tx + mx).toFixed(2)}px ${(ty + my).toFixed(2)}px`;
-      el.style.filter = `saturate(${sat.toFixed(3)}) contrast(${con.toFixed(3)})`;
     });
     if (highFx) highFx.style.opacity = (A * 0.85).toFixed(3);
     highRaf = requestAnimationFrame(highFrame);
@@ -12388,6 +12427,7 @@ function partBong() {
     if (highRaf) cancelAnimationFrame(highRaf);
     highRaf = 0; highStart = 0;
     delete document.documentElement.dataset.hxHigh;
+    document.documentElement.removeAttribute('data-hx-f');
     pinOrigins(false);
     if (highFx) highFx.remove();
   };
