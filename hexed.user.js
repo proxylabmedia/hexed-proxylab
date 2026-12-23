@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.13
+// @version      9.0.14
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11979,19 +11979,37 @@ function partBong() {
 
   // An original drawing: tall glass tube, a ring, and a round globe base, red
   // into orange, with a metal stem and bowl on the side. 48 x 112 units.
-  const BONG = '<defs>' +
-    '<linearGradient id="hxbG" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="107"><stop offset="0" stop-color="#c3121b"/><stop offset=".45" stop-color="#d6241a"/><stop offset=".7" stop-color="#e94e18"/><stop offset="1" stop-color="#f7a01e"/></linearGradient>' +
-    '<linearGradient id="hxbS" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="45" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>' +
-    '<linearGradient id="hxbM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>' +
-    '<g class="hxb-stem"><path d="M33 84 L44 72" stroke="url(#hxbM)" stroke-width="4" stroke-linecap="round"/><path d="M40 69 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#hxbM)" stroke="#55585e" stroke-width=".8"/><ellipse cx="44" cy="71.5" rx="3" ry="2.4" fill="#5e6b2e"/></g>' +
-    // One outline: tube, a smooth flare at the neck, the round globe.
-    '<path d="M17 7 Q17 4 20 4 L28 4 Q31 4 31 7 L31 58 C31 63 35 64.5 38 66.5 A21 21 0 1 1 10 66.5 C13 64.5 17 63 17 58 Z" fill="url(#hxbG)"/>' +
-    '<path d="M17 7 Q17 4 20 4 L28 4 Q31 4 31 7 L31 58 C31 63 35 64.5 38 66.5 A21 21 0 1 1 10 66.5 C13 64.5 17 63 17 58 Z" fill="url(#hxbS)" stroke="#7d0a10" stroke-opacity=".55" stroke-width=".8"/>' +
-    '<ellipse cx="24" cy="4.6" rx="7" ry="1.9" fill="#3a0507"/>' +
-    '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="20" cy="93" r="1.8"/><circle cx="27" cy="97" r="1.3"/><circle cx="23" cy="89" r="1.1"/><circle cx="29" cy="91" r="1.5"/></g>' +
-    '<path d="M12 80 Q14 71 21 68" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-    '<rect x="19.5" y="8" width="2.2" height="47" rx="1.1" fill="#fff" fill-opacity=".36"/>';
-  const SVG = '<svg viewBox="0 0 48 112" xmlns="http://www.w3.org/2000/svg">' + BONG + '</svg>';
+  // Colours: each player always gets the same one (from their name).
+  const COLOURS = [
+    ['#c3121b', '#d6241a', '#e94e18', '#f7a01e', '#7d0a10'],   // red into orange
+    ['#4a1488', '#6a24b8', '#8f45da', '#c18af2', '#2e0b57'],   // purple
+    ['#b3125f', '#d92f84', '#ef62a6', '#ffb0d4', '#6e0a39'],   // pink
+    ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // green
+  ];
+  const colourFor = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % COLOURS.length; };
+  // An original drawing, 48 x 112 units: a straight tube with a lipped
+  // mouthpiece, a smooth neck into a round globe on a flat foot, a metal stem
+  // and bowl on the side. One outline, so it reads as one piece of glass.
+  const OUTLINE = 'M17.5 9 L17.5 57 C17.5 62 13.5 64.5 10.5 67.5 C5 72.5 2.5 78.5 2.5 85.5 C2.5 95 8 102 14 104.5 L14 106.5 Q24 108.5 34 106.5 L34 104.5 C40 102 45.5 95 45.5 85.5 C45.5 78.5 43 72.5 37.5 67.5 C34.5 64.5 30.5 62 30.5 57 L30.5 9 Z';
+  const BONG = (c) => {
+    const [a, b, m, d, rim] = COLOURS[c] || COLOURS[0], id = 'hxb' + c;
+    return '<defs>' +
+      `<linearGradient id="${id}G" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="107"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset=".72" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>` +
+      `<linearGradient id="${id}S" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="46" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".28" stop-color="#000" stop-opacity="0"/><stop offset=".58" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>` +
+      `<radialGradient id="${id}R" cx=".36" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
+      `<linearGradient id="${id}M" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe1e5"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>` +
+      `<g class="hxb-stem"><path d="M34 86 L44.5 74" stroke="url(#${id}M)" stroke-width="3.6" stroke-linecap="round"/><path d="M41 70.5 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#${id}M)" stroke="#55585e" stroke-width=".8"/><ellipse cx="45" cy="73" rx="3" ry="2.3" fill="#5e6b2e"/></g>` +
+      `<path d="${OUTLINE}" fill="url(#${id}G)"/>` +
+      `<path d="${OUTLINE}" fill="url(#${id}S)" stroke="${rim}" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round"/>` +
+      `<circle cx="24" cy="85.5" r="21" fill="url(#${id}R)"/>` +
+      // the mouthpiece lip
+      `<rect x="15.5" y="4" width="17" height="5.5" rx="2.2" fill="url(#${id}G)" stroke="${rim}" stroke-opacity=".6" stroke-width=".9"/>` +
+      `<ellipse cx="24" cy="4.6" rx="6.2" ry="1.6" fill="#1a0406" fill-opacity=".75"/>` +
+      '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="20" cy="93" r="1.8"/><circle cx="27" cy="97" r="1.3"/><circle cx="23" cy="89" r="1.1"/><circle cx="29" cy="91" r="1.5"/></g>' +
+      '<path d="M10 82 Q12 73 19.5 69.5" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<rect x="20" y="12" width="2.2" height="43" rx="1.1" fill="#fff" fill-opacity=".36"/>';
+  };
+  const SVG = (c) => `<svg viewBox="0 0 48 112" xmlns="http://www.w3.org/2000/svg">${BONG(c)}</svg>`;
 
   const css = document.createElement('style');
   css.textContent = `
@@ -12004,6 +12022,27 @@ function partBong() {
     .hx-bong-held.hx-back { z-index:-1; }            /* seen from behind: behind the body (and the gun) */
     .hx-bong-held > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
     .hx-holding { isolation:isolate; }
+    /* Your own red-eyes minute: the room sways and its colours drift, with a
+       pulsing tint round the edges. --hx-high (0..1) fades it in and out.
+       Only rotate/scale/translate and filter on the room, so the game's own
+       transforms are left alone. */
+    html.hx-high #game { animation: hxSway 9s ease-in-out infinite, hxHue 13s linear infinite; }
+    @keyframes hxSway {
+      0%, 100% { rotate: 0deg; scale: calc(1 + var(--hx-high) * .025); translate: 0 0; }
+      25% { rotate: calc(var(--hx-high) * 1.1deg); scale: calc(1 + var(--hx-high) * .045); translate: calc(var(--hx-high) * 10px) calc(var(--hx-high) * -6px); }
+      50% { rotate: calc(var(--hx-high) * -.6deg); scale: calc(1 + var(--hx-high) * .03); translate: calc(var(--hx-high) * -8px) calc(var(--hx-high) * 5px); }
+      75% { rotate: calc(var(--hx-high) * -1.2deg); scale: calc(1 + var(--hx-high) * .05); translate: calc(var(--hx-high) * 6px) calc(var(--hx-high) * 8px); }
+    }
+    @keyframes hxHue {
+      0%, 100% { filter: hue-rotate(0deg) saturate(calc(1 + var(--hx-high) * .7)) contrast(calc(1 + var(--hx-high) * .08)); }
+      33% { filter: hue-rotate(calc(var(--hx-high) * 22deg)) saturate(calc(1 + var(--hx-high) * 1.1)) contrast(calc(1 + var(--hx-high) * .1)) blur(calc(var(--hx-high) * .5px)); }
+      66% { filter: hue-rotate(calc(var(--hx-high) * -18deg)) saturate(calc(1 + var(--hx-high) * .9)) contrast(calc(1 + var(--hx-high) * .06)); }
+    }
+    #hx-high-fx { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:var(--hx-high, 0);
+      background: radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(160, 40, 200, .30) 78%, rgba(40, 0, 70, .55) 100%);
+      mix-blend-mode: screen; animation: hxPulse 4.5s ease-in-out infinite; }
+    @keyframes hxPulse { 0%, 100% { filter: hue-rotate(0deg); transform: scale(1); } 50% { filter: hue-rotate(140deg); transform: scale(1.06); } }
+    @media (prefers-reduced-motion: reduce) { html.hx-high #game { animation: hxHue 13s linear infinite; } #hx-high-fx { animation: none; } }
     .hxb-bubbles { opacity:0; }
     .hx-hit .hxb-bubbles { animation: hxbBub .35s linear 0.5s 4; }
     @keyframes hxbBub { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }`;
@@ -12045,9 +12084,11 @@ function partBong() {
       floor = document.createElement('div');
       floor.className = 'hx-bong-floor';
       floor.setAttribute('data-html2canvas-ignore', 'true');
-      floor.innerHTML = SVG;
+      floor._c = -1;
     }
     if (floor.parentElement !== host) host.appendChild(floor);
+    const fc = colourFor(b.owner);
+    if (floor._c !== fc) { floor._c = fc; floor.innerHTML = SVG(fc); }
     const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.4, w = h * 48 / 112;
     floor.style.left = (lx - w / 2) + 'px'; floor.style.top = (ly - h) + 'px';
     floor.style.width = w + 'px'; floor.style.height = h + 'px';
@@ -12062,7 +12103,7 @@ function partBong() {
   // A hit: the avatar's own forearm (with whatever sleeve it's wearing) bends
   // up at the elbow and brings the mouthpiece to the mouth.
   const CELL = 295, MOUTH = [151, 115], ELBOW = [184, 182], HAND = [186, 214];
-  const SC = 0.68, GRIP = [24, 63];                       // bong size; the neck (where it's held), in bong units
+  const SC = 0.84, GRIP = [24, 63], GRIP_HIT = [24, 53];                       // bong size; the neck (where it's held), in bong units
   const CURL = 152;                                       // degrees the forearm turns at the elbow
   // The forearm and hand, in frame units (a little wider than the bare arm, for sleeves).
   // Its elbow end is round, centred on the elbow, so it turns there without a seam.
@@ -12105,7 +12146,7 @@ function partBong() {
   const toBox = (fb, p) => [fb.ox + p[0] * fb.ux, fb.oy + p[1] * fb.uy];
   const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   const rot = (p, c, deg) => { const a = deg * Math.PI / 180, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
-  const isOurs = (el) => el.classList.contains('hx-bong-held') || el.classList.contains('hx-arm') || el.classList.contains('hx-red-eyes') || el.classList.contains('hx-gun') || el.classList.contains('hx-strap') || el.tagName === 'CANVAS' || el.tagName === 'STYLE';
+  const isOurs = (el) => el.classList.contains('hx-bong-held') || el.classList.contains('hx-arm') || el.classList.contains('hx-gun') || el.classList.contains('hx-strap') || el.tagName === 'CANVAS' || el.tagName === 'STYLE';
 
   // The avatar's forearm, copied from all its layers (body, clothes, ...):
   // shown turned at the elbow while the real one is hidden.
@@ -12149,7 +12190,26 @@ function partBong() {
     v.appendChild(arm);
     h.arm = { el: arm, hidden };
   };
+  // From behind: the forearm bends forward, in front of the body, out of
+  // sight. Only the real one is hidden (cut just under the elbow).
+  const BACK_FOREARM = [[168, 191], [212, 191], [212, 230], [168, 230]].map((p) => [CELL - p[0], p[1]]);
+  const backBend = (h, on) => {
+    if (on === Boolean(h.bent)) return;
+    if (on) {
+      const fb = frameBox(h.v), hidden = [];
+      for (const layer of [...h.v.children]) {
+        if (isOurs(layer)) continue;
+        const m = holeMask(fb, layer, BACK_FOREARM);
+        if (m) { layer.style.webkitMask = m; layer.style.mask = m; hidden.push(layer); }
+      }
+      h.bent = hidden;
+    } else {
+      h.bent.forEach((l) => { l.style.webkitMask = ''; l.style.mask = ''; });
+      h.bent = null;
+    }
+  };
   const armDown = (h) => {
+    backBend(h, false);
     if (!h.arm) return;
     h.arm.hidden.forEach((l) => { l.style.webkitMask = ''; l.style.mask = ''; });
     h.arm.el.remove();
@@ -12167,22 +12227,26 @@ function partBong() {
     let hand, tilt = 0;
     const REST = [HAND[0] + 4, HAND[1] - 4];
     if (back) {
-      // From behind: it comes up in front of the face, behind the head.
-      hand = [CELL - REST[0] + 22 * e, REST[1] - 62 * e];
+      // From behind: up in front of the face (the head and body hide it).
+      hand = [CELL - REST[0] + 40 * e, REST[1] - 60 * e];
     } else {
       // The hand goes round the elbow with the forearm; the bong tips so its
       // mouthpiece lands on the mouth.
       hand = lerp2(REST, rot(HAND, ELBOW, CURL * e), Math.min(1, e * 4));
       tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 9 * (1 - e);
     }
-    // At the side (and from behind) it's behind the body, so the hand is over
-    // its neck; raised in front, it's in front of the body, under the forearm.
-    const front = !back && e > 0.2;
-    h.el.classList.toggle('hx-back', !front);
-    svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-GRIP[1]})`);
+    // Facing you it's in front of the body (under the raised forearm while
+    // hitting); from behind, the body hides it.
+    h.el.classList.toggle('hx-back', back);
+    const gy = GRIP[1] + (GRIP_HIT[1] - GRIP[1]) * e;
+    svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-gy})`);
     if (!back && t > 0.001) {
+      backBend(h, false);
       if (!h.arm) armUp(h);
       h.arm.el.style.transform = `rotate(${CURL * e}deg)`;
+    } else if (back && e > 0.25) {
+      if (h.arm) { h.arm.hidden.forEach((l) => { l.style.webkitMask = ''; l.style.mask = ''; }); h.arm.el.remove(); h.arm = null; }
+      backBend(h, true);
     } else armDown(h);
   };
   const NS = 'http://www.w3.org/2000/svg';
@@ -12208,39 +12272,52 @@ function partBong() {
   };
   // Fade in over 6 s, red, fade out over the last 12 s.
   const redness = (end) => { const left = end - Date.now(), gone = 60000 - left; return Math.max(0, Math.min(1, gone / 6000, left / 12000)); };
-  const redEyes = new Map();   // name -> { el, v, key }
+  // The red is a colour filter on the eye picture itself, so it moves with
+  // every frame (walking, turning) with nothing to keep in step. 20 strengths,
+  // for the fade.
+  const STEPS = 20;
+  const filters = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  filters.setAttribute('width', '0'); filters.setAttribute('height', '0');
+  filters.setAttribute('aria-hidden', 'true');
+  filters.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;';
+  let fdefs = '';
+  for (let k = 1; k <= STEPS; k++) {
+    const t = k / STEPS, g = (1 - 0.7 * t).toFixed(3), r = (1 + 0.1 * t).toFixed(3);
+    fdefs += `<filter id="hx-red-${k}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${r} 0 0 0 0  0 ${g} 0 0 0  0 0 ${g} 0 0  0 0 0 1 0"/></filter>`;
+  }
+  filters.innerHTML = fdefs;
+  (document.body || document.documentElement).appendChild(filters);
+  const tinted = new Set();      // eye pictures we've tinted
+  let highFx = null;
   const drawEyes = () => {
-    const want = stonedSet();
-    for (const [n, r] of redEyes) if (!want.has(n) || visualOf(n) !== r.v) { r.el.remove(); redEyes.delete(n); }
+    const want = stonedSet(), now = new Set();
     for (const [n, end] of want) {
       const v = visualOf(n);
       const eyes = v && v.querySelector('#player-eyes, [data-mp-part="player-eyes"]');
       if (!eyes) continue;
-      let r = redEyes.get(n);
-      if (!r) {
-        const el = document.createElement('div');
-        el.className = 'hx-red-eyes';
-        el.setAttribute('data-html2canvas-ignore', 'true');
-        r = { el, v, key: '' }; redEyes.set(n, r);
-      }
-      if (r.el.parentElement !== v) v.appendChild(r.el);
-      r.el.style.opacity = redness(end).toFixed(3);
-      const cs = getComputedStyle(eyes);
-      const key = [cs.backgroundImage, cs.backgroundSize, cs.backgroundPosition, eyes.offsetLeft, eyes.offsetTop, eyes.offsetWidth, eyes.offsetHeight, cs.zIndex, cs.transform].join('|');
-      if (key === r.key) continue;
-      r.key = key;
-      const st = r.el.style;
-      st.cssText = `position:absolute;pointer-events:none;left:${eyes.offsetLeft}px;top:${eyes.offsetTop}px;width:${eyes.offsetWidth}px;height:${eyes.offsetHeight}px;` +
-        `z-index:${cs.zIndex === 'auto' ? 4 : cs.zIndex};transform:${cs.transform};background:rgba(225,25,25,.62);mix-blend-mode:multiply;` +
-        `opacity:${redness(end).toFixed(3)};transition:opacity .45s linear;`;
-      for (const pre of ['webkitMask', 'mask']) {
-        st[pre + 'Image'] = cs.backgroundImage; st[pre + 'Size'] = cs.backgroundSize;
-        st[pre + 'Position'] = cs.backgroundPosition; st[pre + 'Repeat'] = 'no-repeat';
-      }
+      const k = dancing(v) ? 0 : Math.round(redness(end) * STEPS);
+      const f = k ? `url(#hx-red-${k})` : '';
+      if (eyes.style.filter !== f) eyes.style.filter = f;
+      if (k) { now.add(eyes); tinted.add(eyes); }
     }
+    for (const e of tinted) if (!now.has(e)) { if (e.style.filter.indexOf('hx-red-') >= 0) e.style.filter = ''; tinted.delete(e); }
+    // Your own screen, while your eyes are red.
+    const mine = want.get(String(myName()).toLowerCase());
+    const high = mine ? redness(mine) : 0, root = document.documentElement;
+    if (high > 0.01) {
+      root.style.setProperty('--hx-high', high.toFixed(3));
+      if (!root.classList.contains('hx-high')) root.classList.add('hx-high');
+      if (!highFx) { highFx = document.createElement('div'); highFx.id = 'hx-high-fx'; highFx.setAttribute('data-html2canvas-ignore', 'true'); }
+      if (!highFx.isConnected) (document.body || root).appendChild(highFx);
+    } else if (root.classList.contains('hx-high')) {
+      root.classList.remove('hx-high'); root.style.removeProperty('--hx-high');
+      if (highFx) highFx.remove();
+    }
+    if (!filters.isConnected) (document.body || document.documentElement).appendChild(filters);
   };
   const carryingMe = () => carriers().has(String(myName()).toLowerCase());
   const letGo = (h) => { armDown(h); h.v.classList.remove('hx-holding'); h.el.remove(); };
+  const dancing = (v) => { const c = v && v.querySelector('#local-dance-canvas, .mp-dance-canvas'); return Boolean(c && c.offsetWidth && getComputedStyle(c).display !== 'none'); };
   const switching = () => { const l = document.querySelector('.mp-loading'); return Boolean(l && l.offsetParent !== null && getComputedStyle(l).visibility !== 'hidden'); };
   const drawHeld = () => {
     const hide = switching();
@@ -12250,17 +12327,20 @@ function partBong() {
     for (const [n, h] of holds) {
       const v = want.has(n) ? visualOf(n) : null;
       if (!v || !v.isConnected) { if (!want.has(n)) { letGo(h); holds.delete(n); } continue; }   // (out of sight for now: kept, not rebuilt)
-      if (v !== h.v) { letGo(h); holds.delete(n); }
-      else if (!h.el.isConnected) v.appendChild(h.el);
+      if (v !== h.v) { letGo(h); holds.delete(n); continue; }
+      if (!h.el.isConnected) v.appendChild(h.el);
+      const d = dancing(v);
+      h.el.style.display = d ? 'none' : '';
+      if (d) { h.lift = 0; armDown(h); }
     }
     for (const n of want) {
-      if (holds.has(n)) { const h = holds.get(n); if (!h.anim) pose(h); continue; }
+      if (holds.has(n)) { const h = holds.get(n); if (!h.anim && !dancing(h.v)) pose(h); continue; }
       const v = visualOf(n);
       if (!v) continue;
       const el = document.createElement('div');
       el.className = 'hx-bong-held';
       el.setAttribute('data-html2canvas-ignore', 'true');
-      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG}</g></g></svg>`;
+      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG(colourFor(n))}</g></g></svg>`;
       v.appendChild(el);
       v.classList.add('hx-holding');
       const h = { el, v, lift: 0, anim: false };
@@ -12279,6 +12359,7 @@ function partBong() {
   // Keep it in place as the room scrolls, zooms or people come and go, and
   // turned the right way as they walk (cheap).
   setInterval(draw, 400);
+  setInterval(() => { if (tinted.size || stonedSet().size) drawEyes(); }, 150);
   addEventListener('resize', draw);
 
   // ---- Click it: walk over, then pick it up ----
@@ -12375,7 +12456,7 @@ function partBong() {
     if (!d) return;
     drawHeld();
     const h = holds.get(String(d.by).toLowerCase());
-    if (h && !h.anim) {
+    if (h && !h.anim && !dancing(h.v)) {
       // Arm up (0.45 s), hold while it bubbles, then back down: 2.2 s.
       h.anim = true;
       h.el.classList.remove('hx-hit'); void h.el.offsetWidth; h.el.classList.add('hx-hit');
@@ -13066,6 +13147,19 @@ function partLooks() {
       setInterval(() => req('GET', '/fx.json').then((t) => { fx = JSON.parse(t) || {}; show(); }).catch(() => {}), 10000);
     }
   };
+
+  // Shot: you get back up a zombie (on until you take it off).
+  document.addEventListener('hexed-shot-show', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    const me = myName();
+    if (!d || !me || String(d.to || '').trim().toLowerCase() !== me.toLowerCase() || mine === 'zombie') return;
+    setTimeout(() => {
+      if (mine === 'zombie') return;
+      mine = 'zombie';
+      try { localStorage.setItem(KEY, mine); } catch (_) {}
+      show(); publish();
+    }, 3400);
+  });
 
   // Click yourself: the picker.
   let menu = null;
