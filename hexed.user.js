@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.25
+// @version      9.0.26
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12641,7 +12641,12 @@ function partBong() {
     for (const p of smoke) {
       if (t < p.t0) continue;
       const k = (t - p.t0) / p.life, s = (t - p.t0) / 1000;
-      const x = p.x + p.vx * s + Math.sin(s * 2 + p.ph) * 6, y = p.y - p.vy * s, r = p.r0 + p.grow * k;
+      // Out of the mouth first (a small puff pushed out, slowing), then it
+      // rises and spreads.
+      const out = 1 - Math.exp(-s * 2.2);
+      const x = p.x + p.ox * out + p.vx * s * 0.5 + Math.sin(s * 2 + p.ph) * 4 * k;
+      const y = p.y + p.oy * out - p.vy * s * s * 0.6;
+      const r = p.r0 + p.grow * Math.pow(k, 0.8);
       const g = p.back ? gB : g0;
       const grad = g.createRadialGradient(x, y, 0, x, y, r);
       const a = 0.42 * (1 - k) * Math.min(1, k * 6);
@@ -12682,8 +12687,10 @@ function partBong() {
     const now = performance.now(), scale = (v.offsetHeight || r.height) / 208;
     if (away) backNode = v.closest('#player, .mp-remote') || v;
     for (let i = 0; i < 22; i++) {
+      const dir = (Math.random() - 0.5) * 1.6;      // mostly straight out, a little either way
       smoke.push({ back: away, t0: now + 1400 + i * 45, life: 2200 + Math.random() * 900, x: mx, y: my, ph: Math.random() * 6,
-        vx: (8 + Math.random() * 30) * scale, vy: (22 + Math.random() * 30) * scale, r0: 5 * scale, grow: (34 + Math.random() * 30) * scale });
+        ox: Math.sin(dir) * (10 + Math.random() * 14) * scale, oy: (3 + Math.random() * 5) * scale,
+        vx: (Math.random() - 0.5) * 12 * scale, vy: (14 + Math.random() * 16) * scale, r0: 2.5 * scale, grow: (30 + Math.random() * 26) * scale });
     }
     if (!raf) raf = requestAnimationFrame(frame);
   });
