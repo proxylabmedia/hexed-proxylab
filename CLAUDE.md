@@ -13,3 +13,7 @@
   (9.0.x): managers only update when @version rises, so never lower it.
 - `.github/workflows/bump-version.yml` also raises `@version` automatically after
   any push that changed the script but not its version.
+- Bongs: purple only, two designs (0 = beaker, 1 = straight tube). During a
+  hit the mouthpiece tip must touch the avatar's mouth exactly (check it in a
+  test, e.g. the tip's screen point vs MOUTH), and the bong's angle must not
+  change when adjusting this.

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.32
+// @version      9.0.33
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12088,34 +12088,14 @@ function partBong() {
   const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase() && String(a || '').trim() !== '';
   let state = { bongs: [], pad: false, mine: false };
 
-  // An original drawing: tall glass tube, a ring, and a round globe base, red
-  // into orange, with a metal stem and bowl on the side. 48 x 112 units.
-  // Colours: each player always gets the same one (from their name).
-  const COLOURS = [
-    ['#c3121b', '#d6241a', '#e94e18', '#f7a01e', '#7d0a10'],   // red into orange
-    ['#3a0f7a', '#4f1ca6', '#6a34d0', '#8a62ea', '#22074a'],   // purple (deep violet, no pink in it)
-    ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // (was pink: shown green)
-    ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // green
-  ];
-  const colourFor = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return [0, 1, 3][h % 3]; };   // red, purple, green
-  // An original drawing, 48 x 112 units: a tube flaring at the neck into a
-  // round globe (one outline, one piece of glass), a metal stem and bowl on
-  // the side.
-  const OUTLINE = 'M17 7 Q17 4 20 4 L28 4 Q31 4 31 7 L31 58 C31 63 35 64.5 38 66.5 A21 21 0 1 1 10 66.5 C13 64.5 17 63 17 58 Z';
-  const BONG = (c) => {
-    const [a, b, m, d, rim] = COLOURS[c] || COLOURS[0], id = 'hxb' + c;
-    return '<defs>' +
-      `<linearGradient id="${id}G" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="107"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset=".7" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>` +
-      `<linearGradient id="${id}S" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="45" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>` +
-      `<linearGradient id="${id}M" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>` +
-      `<g class="hxb-stem"><path d="M33 84 L44 72" stroke="url(#${id}M)" stroke-width="4" stroke-linecap="round"/><path d="M40 69 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#${id}M)" stroke="#55585e" stroke-width=".8"/><ellipse cx="44" cy="71.5" rx="3" ry="2.4" fill="#5e6b2e"/></g>` +
-      `<path d="${OUTLINE}" fill="url(#${id}G)"/>` +
-      `<path d="${OUTLINE}" fill="url(#${id}S)" stroke="${rim}" stroke-opacity=".55" stroke-width=".8"/>` +
-      '<ellipse cx="24" cy="4.6" rx="7" ry="1.9" fill="#3a0507"/>' +
-      '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="20" cy="93" r="1.8"/><circle cx="27" cy="97" r="1.3"/><circle cx="23" cy="89" r="1.1"/><circle cx="29" cy="91" r="1.5"/></g>' +
-      '<path d="M12 80 Q14 71 21 68" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-      '<rect x="19.5" y="8" width="2.2" height="47" rx="1.1" fill="#fff" fill-opacity=".36"/>';
-  };
+  // Two original drawings, 48 x 112 units, purple glass: 0 = beaker (short
+  // cone base), 1 = straight tube (round foot). Both: a plain neck, and
+  // a downstem from the triangle bowl into the water feeding a tree perc.
+  // The bong's number (c) is its design; any other old number is the beaker.
+  const DESIGNS = ["<defs><linearGradient id=\"hxb0G\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3a0f7a\"/><stop offset=\".45\" stop-color=\"#4f1ca6\"/><stop offset=\".75\" stop-color=\"#6a34d0\"/><stop offset=\"1\" stop-color=\"#8a62ea\"/></linearGradient><linearGradient id=\"hxb0S\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\".32\"/><stop offset=\".3\" stop-color=\"#000\" stop-opacity=\"0\"/><stop offset=\".62\" stop-color=\"#fff\" stop-opacity=\".16\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\".38\"/></linearGradient><linearGradient id=\"hxb0Mt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e2e4e8\"/><stop offset=\"1\" stop-color=\"#7c8088\"/></linearGradient><linearGradient id=\"hxb0W\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fd8ff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#3b8fd0\" stop-opacity=\".7\"/></linearGradient><linearGradient id=\"hxb0Si\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#4f1ca6\"/><stop offset=\".5\" stop-color=\"#8a62ea\"/><stop offset=\"1\" stop-color=\"#3a0f7a\"/></linearGradient></defs><path d=\"M17.5 5 L17.5 80 L8 102 Q7 109 14 109 L34 109 Q41 109 40 102 L30.5 80 L30.5 5 Z\" fill=\"url(#hxb0G)\"/><clipPath id=\"hxb0k1\"><path d=\"M17.5 5 L17.5 80 L8 102 Q7 109 14 109 L34 109 Q41 109 40 102 L30.5 80 L30.5 5 Z\"/></clipPath><path d=\"M0 81 L48 81 L48 112 L0 112 Z\" fill=\"url(#hxb0W)\" clip-path=\"url(#hxb0k1)\"/><path d=\"M17.5 5 L17.5 80 L8 102 Q7 109 14 109 L34 109 Q41 109 40 102 L30.5 80 L30.5 5 Z\" fill=\"url(#hxb0S)\" stroke=\"#22074a\" stroke-opacity=\".6\" stroke-width=\".8\"/><path d=\"M36 95 L24 101\" stroke=\"#c9b8ff\" stroke-opacity=\".55\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><rect x=\"23\" y=\"70\" width=\"2\" height=\"31\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"18.5\" y=\"68.8\" width=\"11.0\" height=\"2.4\" rx=\"1.2\" fill=\"#c9b8ff\" fill-opacity=\".7\"/><rect x=\"18.7\" y=\"70\" width=\"1.6\" height=\"22\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"18.7\" y=\"89.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"20.9\" cy=\"88\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"18.3\" cy=\"84\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><rect x=\"21.0\" y=\"70\" width=\"1.6\" height=\"22\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"21.0\" y=\"89.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"23.2\" cy=\"88\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"20.6\" cy=\"84\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><rect x=\"25.4\" y=\"70\" width=\"1.6\" height=\"22\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"25.4\" y=\"89.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"27.599999999999998\" cy=\"88\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"25.0\" cy=\"84\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><rect x=\"27.7\" y=\"70\" width=\"1.6\" height=\"22\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"27.7\" y=\"89.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"29.9\" cy=\"88\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"27.3\" cy=\"84\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><path d=\"M36.5 95 L42.5 86\" stroke=\"#22074a\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><path d=\"M36.5 95 L42.5 86\" stroke=\"#6a34d0\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M36.5 95 L42.5 86\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\".9\" stroke-linecap=\"round\" transform=\"translate(-.6 -.6)\"/><g transform=\"translate(36.5 95) rotate(-56.309932474020215)\"><rect x=\"-.5\" y=\"-3.1\" width=\"3.2\" height=\"6.2\" rx=\".8\" fill=\"#4f1ca6\" stroke=\"#22074a\" stroke-width=\".6\"/></g><g transform=\"translate(42.5 86) rotate(33.7)\"><path d=\"M-6 -7 L6 -7 L1.4 .4 L-1.4 .4 Z\" fill=\"url(#hxb0G)\" stroke=\"#22074a\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M-6 -7 L6 -7 L1.4 .4 L-1.4 .4 Z\" fill=\"url(#hxb0S)\"/><ellipse cx=\"0\" cy=\"-7\" rx=\"6\" ry=\"1.7\" fill=\"#8a62ea\" stroke=\"#22074a\" stroke-width=\".6\"/><ellipse cx=\"0\" cy=\"-6.8\" rx=\"4.5\" ry=\"1.1\" fill=\"#56662a\"/><ellipse cx=\"-1\" cy=\"-7.1\" rx=\"1.6\" ry=\".45\" fill=\"#8aa04a\"/><path d=\"M-4.2 -5.4 L-1.5 -.9\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-width=\".8\" stroke-linecap=\"round\"/></g><ellipse cx=\"24\" cy=\"5\" rx=\"6.5\" ry=\"1.8\" fill=\"#1d0533\"/><rect x=\"20\" y=\"10\" width=\"2\" height=\"56\" rx=\"1\" fill=\"#fff\" fill-opacity=\".38\"/><g class=\"hxb-bubbles\" fill=\"#fff\" fill-opacity=\".8\"><circle cx=\"19.5\" cy=\"89\" r=\"1.10\"/><circle cx=\"21.8\" cy=\"86\" r=\"1.45\"/><circle cx=\"26.2\" cy=\"89\" r=\"1.80\"/><circle cx=\"28.5\" cy=\"86\" r=\"1.10\"/></g>", "<defs><linearGradient id=\"hxb1G\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3a0f7a\"/><stop offset=\".45\" stop-color=\"#4f1ca6\"/><stop offset=\".75\" stop-color=\"#6a34d0\"/><stop offset=\"1\" stop-color=\"#8a62ea\"/></linearGradient><linearGradient id=\"hxb1S\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\".32\"/><stop offset=\".3\" stop-color=\"#000\" stop-opacity=\"0\"/><stop offset=\".62\" stop-color=\"#fff\" stop-opacity=\".16\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\".38\"/></linearGradient><linearGradient id=\"hxb1Mt\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e2e4e8\"/><stop offset=\"1\" stop-color=\"#7c8088\"/></linearGradient><linearGradient id=\"hxb1W\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#9fd8ff\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#3b8fd0\" stop-opacity=\".7\"/></linearGradient><linearGradient id=\"hxb1Si\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#4f1ca6\"/><stop offset=\".5\" stop-color=\"#8a62ea\"/><stop offset=\"1\" stop-color=\"#3a0f7a\"/></linearGradient></defs><path d=\"M16.5 5 L16.5 100 Q16.5 104 20 104 L28 104 Q31.5 104 31.5 100 L31.5 5 Z\" fill=\"url(#hxb1G)\"/><clipPath id=\"hxb1k2\"><path d=\"M16.5 5 L16.5 100 Q16.5 104 20 104 L28 104 Q31.5 104 31.5 100 L31.5 5 Z\"/></clipPath><path d=\"M0 75 L48 75 L48 112 L0 112 Z\" fill=\"url(#hxb1W)\" clip-path=\"url(#hxb1k2)\"/><path d=\"M16.5 5 L16.5 100 Q16.5 104 20 104 L28 104 Q31.5 104 31.5 100 L31.5 5 Z\" fill=\"url(#hxb1S)\" stroke=\"#22074a\" stroke-opacity=\".6\" stroke-width=\".8\"/><ellipse cx=\"24\" cy=\"106\" rx=\"16\" ry=\"4\" fill=\"url(#hxb1G)\" stroke=\"#22074a\" stroke-opacity=\".6\" stroke-width=\".8\"/><path d=\"M31.5 90 L24 97\" stroke=\"#c9b8ff\" stroke-opacity=\".55\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><rect x=\"23\" y=\"64\" width=\"2\" height=\"33\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"17.8\" y=\"62.8\" width=\"12.399999999999999\" height=\"2.4\" rx=\"1.2\" fill=\"#c9b8ff\" fill-opacity=\".7\"/><rect x=\"18.0\" y=\"64\" width=\"1.6\" height=\"26\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"18.0\" y=\"87.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"20.2\" cy=\"86\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"17.6\" cy=\"82\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><rect x=\"20.599999999999998\" y=\"64\" width=\"1.6\" height=\"26\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"20.599999999999998\" y=\"87.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"22.799999999999997\" cy=\"86\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"20.2\" cy=\"82\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><rect x=\"25.8\" y=\"64\" width=\"1.6\" height=\"26\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"25.8\" y=\"87.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"28.0\" cy=\"86\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"25.400000000000002\" cy=\"82\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><rect x=\"28.4\" y=\"64\" width=\"1.6\" height=\"26\" rx=\".8\" fill=\"#c9b8ff\" fill-opacity=\".55\"/><rect x=\"28.4\" y=\"87.8\" width=\"1.6\" height=\".7\" fill=\"#1d0533\" fill-opacity=\".6\"/><circle cx=\"30.599999999999998\" cy=\"86\" r=\".9\" fill=\"#fff\" fill-opacity=\".6\"/><circle cx=\"28.0\" cy=\"82\" r=\".6\" fill=\"#fff\" fill-opacity=\".5\"/><path d=\"M31.5 90 L38.5 81\" stroke=\"#22074a\" stroke-width=\"4.6\" stroke-linecap=\"round\"/><path d=\"M31.5 90 L38.5 81\" stroke=\"#6a34d0\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M31.5 90 L38.5 81\" stroke=\"#fff\" stroke-opacity=\".35\" stroke-width=\".9\" stroke-linecap=\"round\" transform=\"translate(-.6 -.6)\"/><g transform=\"translate(31.5 90) rotate(-52.1250163489018)\"><rect x=\"-.5\" y=\"-3.1\" width=\"3.2\" height=\"6.2\" rx=\".8\" fill=\"#4f1ca6\" stroke=\"#22074a\" stroke-width=\".6\"/></g><g transform=\"translate(38.5 81) rotate(37.9)\"><path d=\"M-6 -7 L6 -7 L1.4 .4 L-1.4 .4 Z\" fill=\"url(#hxb1G)\" stroke=\"#22074a\" stroke-width=\".7\" stroke-linejoin=\"round\"/><path d=\"M-6 -7 L6 -7 L1.4 .4 L-1.4 .4 Z\" fill=\"url(#hxb1S)\"/><ellipse cx=\"0\" cy=\"-7\" rx=\"6\" ry=\"1.7\" fill=\"#8a62ea\" stroke=\"#22074a\" stroke-width=\".6\"/><ellipse cx=\"0\" cy=\"-6.8\" rx=\"4.5\" ry=\"1.1\" fill=\"#56662a\"/><ellipse cx=\"-1\" cy=\"-7.1\" rx=\"1.6\" ry=\".45\" fill=\"#8aa04a\"/><path d=\"M-4.2 -5.4 L-1.5 -.9\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-width=\".8\" stroke-linecap=\"round\"/></g><ellipse cx=\"24\" cy=\"5\" rx=\"7.5\" ry=\"1.8\" fill=\"#1d0533\"/><rect x=\"19\" y=\"10\" width=\"2\" height=\"48\" rx=\"1\" fill=\"#fff\" fill-opacity=\".38\"/><g class=\"hxb-bubbles\" fill=\"#fff\" fill-opacity=\".8\"><circle cx=\"18.8\" cy=\"87\" r=\"1.10\"/><circle cx=\"21.4\" cy=\"84\" r=\"1.45\"/><circle cx=\"26.6\" cy=\"87\" r=\"1.80\"/><circle cx=\"29.2\" cy=\"84\" r=\"1.10\"/></g>"];
+  const designOf = (c) => (c === 1 ? 1 : 0);
+  const colourFor = () => 0;      // (no choice made: the beaker)
+  const BONG = (c) => DESIGNS[designOf(c)];
   const SVG = (c) => `<svg viewBox="0 0 48 112" xmlns="http://www.w3.org/2000/svg">${BONG(c)}</svg>`;
 
   const css = document.createElement('style');
@@ -12201,7 +12181,7 @@ function partBong() {
   // A hit: the avatar's own forearm (with whatever sleeve it's wearing) bends
   // up at the elbow and brings the mouthpiece to the mouth.
   const CELL = 295, MOUTH = [151, 115], ELBOW = [184, 182], HAND = [186, 214];
-  const SC = 0.84, GRIP = [24, 63], GRIP_HIT = [24, 53];                       // bong size; the neck (where it's held), in bong units
+  const SC = 0.84, GRIP = [24, 63], GRIP_HIT = [24, 56];                       // bong size; the neck (where it's held), in bong units
   const CURL = 152;                                       // degrees the forearm turns at the elbow
   // Where the hand is in each walking frame (1-6), from the game's art,
   // relative to the standing frame.
@@ -12698,6 +12678,9 @@ function partBong() {
     const items = [], p0 = here();
     if (carryingMe()) {
       items.push(['Hit', hit]);
+      // Swap the design of the one in your hand.
+      const now = designOf(carriers().get(String(myName()).toLowerCase()));
+      items.push([now ? 'Switch to beaker' : 'Switch to straight tube', () => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on: true, c: now ? 0 : 1 }) }))]);
       // Put down: on the floor of the pad you're in (any number per pad).
       if (state.pad) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
       else items.push(['Put down (in a pad only)', null]);
@@ -12705,16 +12688,10 @@ function partBong() {
       // No more bongs here than avatars: on the floor plus in hands here.
       const people = document.querySelectorAll('#player, #furniture-layer .mp-remote').length;
       const held = [...carriers().keys()].filter((n) => visualOf(n)).length;
-      // Colour: whichever of red, purple, green is least used here (ties: random).
-      const pickColour = () => {
-        const n = { 0: 0, 1: 0, 3: 0 };
-        (state.bongs || []).forEach((b) => { if (b.c in n) n[b.c]++; });
-        carriers().forEach((c, name) => { if (visualOf(name) && c in n) n[c]++; });
-        const least = Math.min(n[0], n[1], n[3]), opts = [0, 1, 3].filter((c) => n[c] === least);
-        return opts[Math.floor(Math.random() * opts.length)];
-      };
-      if ((state.bongs || []).length + held < people) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: pickColour() }); }]);
-      else items.push([`Place bong (max ${people}: one per person here)`, null]);
+      if ((state.bongs || []).length + held < people) {
+        items.push(['Place beaker bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: 0 }); }]);
+        items.push(['Place straight tube', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: 1 }); }]);
+      } else items.push([`Place bong (max ${people}: one per person here)`, null]);
       // Remove: the nearest one to you.
       const near = p0 && (state.bongs || []).map((b) => [Math.hypot(b.x - p0[0], b.y - p0[1]), b]).sort((a, b) => a[0] - b[0])[0];
       if (near) items.push(['Remove nearest bong', () => act('remove', { id: near[1].id })]);
@@ -14243,7 +14220,7 @@ function partCinema() {
   const bongsPath = (id) => `/cinema/rooms/${room.key}/bongs${id ? '/' + id : ''}.json`;
   const oldBongPath = () => `/cinema/rooms/${room.key}/bong.json`;
   const puffPath = (id) => `/cinema/rooms/${room.key}/puffs${id ? '/' + id : ''}.json`;
-  const colourOf = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return [0, 1, 3][h % 3]; };
+  const colourOf = () => 0;      // (the bong's design: 0 beaker, 1 straight tube)
   const bongsNow = () => {
     const out = [];
     const list = raw && raw.bongs && typeof raw.bongs === 'object' ? raw.bongs : {};
