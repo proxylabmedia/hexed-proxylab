@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.44
+// @version      9.0.45
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12952,13 +12952,15 @@ let observedRoom=roomKey(),observedOwner=roomOwner();function checkRoom(){const 
 let petPosition=null,autoCheck=0;const durations={bed:10000,bowl:6500,toy:7500,bath:9000,house:12000,post:7500};
 function furnitureUse(item,automatic=false){const f=furniture.find(x=>x[0]===item.id),p=active();if(!f||!enabled||!usable(target)||!roomKey()||!furnitureHere(item)||visit)return;if(now()-p.lastAction<5000)return;const r=roomCanvas()?.getBoundingClientRect();if(!r)return;if(!automatic&&routeMode==='stay')setStay(false);routePlan=null;routeWait=0;visit={item,p,f,phase:'approach',elapsed:0,restored:0,duration:durations[item.id]||8000};message.textContent=`${p.name} is walking to ${f[1]}.`;}
 function cancelVisit(){if(visit){visit=null;routePlan=null;routeWait=0;action='';actionUntil=0;save();}}
+let stuckFor=0,bypassUntil=0;
 function advanceFurniture(t,dt,point,moving){let walking=false; if(!petPosition)petPosition={...point};if(visit&&(moving||visit.p!==active()||!furnitureHere(visit.item)))cancelVisit();if(!visit&&routeMode==='follow'&&!moving&&t>autoCheck&&roomKey()){autoCheck=t+3000;const p=active(),r=roomCanvas()?.getBoundingClientRect();if(r&&now()-p.lastAction>30000){const options=state.furniture.filter(furnitureHere).map(i=>({i,f:furniture.find(f=>f[0]===i.id),d:dist(positionFurniture(i)||point,point)})).filter(o=>o.f&&p[o.f[4]]<65&&o.d<450).sort((a,b)=>p[a.f[4]]-p[b.f[4]]||a.d-b.d);if(options.length)furnitureUse(options[0].i,true);}}
 let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)cancelVisit();else if(visit.phase!=='return'){const offsets={bed:[0,-22],bowl:[24,-8],toy:[22,-10],bath:[0,-22],house:[0,-15],post:[0,-42]};const [x,y]=offsets[visit.item.id]||[0,-15];const pos=positionFurniture(visit.item);const scale=propScale(frameWorld);if(pos)goal={x:pos.x+x*scale*(frameWorld?.sx||1),y:pos.y+y*scale*(frameWorld?.sy||1)};}}
 const d=dist(goal,petPosition);
-const waypoint=moveWaypoint(t,petPosition,goal,frameWorld,!!visit);
+const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
 const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot(dx,dy);
 if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const step=Math.min(segment,dt*scale*(visit?.22:Math.min(.75,.22+d*.005)));petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02&&(d>3||moving);}
 else{if(d<=1)petPosition={...goal};walking=false;}
+if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){bypassUntil=t+2600;stuckFor=0;routePlan=null;}}else stuckFor=0;
 if(visit&&d>4&&!walking&&visit.phase==='approach'&&dt){visit.stuck=(visit.stuck||0)+dt;if(visit.stuck>6500){cancelVisit();message.textContent='Furniture cannot be reached. Try moving it onto open floor.';showBubble('Path blocked','!');}}else if(visit)visit.stuck=0;
 if(visit&&d<4){const v=visit;if(v.phase==='approach'){v.phase='use';v.p.lastAction=now();action=v.f[3];actionUntil=now()+v.duration+500;showBubble(v.f[1],v.f[3]==='Sleep'?'z':'♡',1700);message.textContent=`${v.p.name} is using ${v.f[1]}.`;}if(v.phase==='use'){v.elapsed+=dt;const amount=Math.min(v.f[5]-v.restored,v.f[5]*dt/v.duration);const before=v.p[v.f[4]];v.p[v.f[4]]=clamp(before+amount);v.restored+=amount;v.actual=(v.actual||0)+v.p[v.f[4]]-before;if(Math.floor(v.elapsed/1000)!==Math.floor((v.elapsed-dt)/1000))save();actionUntil=now()+500;if(v.elapsed>=v.duration){v.phase='return';action='';actionUntil=0;v.p.lastAction=now();let evolved='';if(v.actual>=5){state.coins+=10;record('use');evolved=gain(v.p,15);}save();render();message.textContent=evolved||`${v.p.name} finished using ${v.f[1]}.`;}}else if(v.phase==='return'){visit=null;}}
 return {shown:petPosition,walking};}
@@ -13037,8 +13039,9 @@ function tick(t){
  if(routeMode==='follow'&&moving&&dt&&Math.hypot(dx,dy)>.05){walkMs+=dt;if(walkMs>=15000){walkMs-=15000;record('walk',15);state.coins+=3;const evolved=gain(active(),5);save();if(!root.hidden&&['Care','Evolution','Journey'].includes(tab))render();message.textContent=evolved||'+5 XP · +3 coins for walking';showBubble('+5 XP','✦',1500);discoveryNotice();}}
  const before=petPosition?{...petPosition}:null;let {shown,walking}=advanceFurniture(t,dt,point,moving);
  if(m&&shown){const w0=toWorld(shown,m);if(floorWorld(w0,m,toWorld(feet,m)))lastFloorW=w0;else{const back=lastFloorW?toScreen(lastFloorW,m):{...feet};shown=back;petPosition={...back};walking=false;}}   // (Hexed: stays on the floor)
- if(walking&&before&&dist(before,shown)>.4){if(!visit&&routeMode==='follow'&&moving&&!routePlan)facing=heading;else facing=(shown.y<before.y-.1?'back':'front')+'-'+(shown.x<before.x?'left':'right');}
- else if(!visit&&routeMode==='follow')facing=heading;
+ // (Hexed: it faces the way it really goes, its back only when clearly going away; standing, it faces you and turns toward its owner)
+ if(walking&&before&&dist(before,shown)>.4){const mx=shown.x-before.x,my=shown.y-before.y;facing=(my<-Math.max(.35,Math.abs(mx)*.6)?'back':'front')+'-'+(mx<0?'left':'right');}
+ else if(!visit&&!walking)facing='front-'+(shown.x<feet.x?'right':'left');
  if(m){
   const q=toWorld(shown,m);worldAnchor=q;
   if(pet.parentNode!==m.layer){m.layer.append(pet);pet.style.position='absolute';}
@@ -13165,7 +13168,7 @@ requestAnimationFrame(tick);
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
    if(d>420){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(.2+Math.min(.5,d*.004)));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;}else{e.x=tx;e.y=ty;}}
-   if(walking)e.dir=(dy<-1.5?'back':'front')+'-'+(dx<0?'left':'right');
+   if(walking)e.dir=(dy<-Math.max(1.5,Math.abs(dx)*.6)?'back':'front')+'-'+(dx<0?'left':'right');else e.dir='front-'+(e.x<fx?'right':'left');
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(56,Math.min(148,ah*.52))*big,h=w*112/128;
    e.el.style.width=w+'px';e.el.style.height=h+'px';
