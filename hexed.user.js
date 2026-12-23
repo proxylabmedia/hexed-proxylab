@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.47
+// @version      9.0.48
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12083,7 +12083,7 @@ function partPets() {
 function start(){
 if(document.getElementById('mpp-companion-panel')){console.warn('[Hexed] Pets: the separate Pets script is also on. Turn it off: Pets is built into Hexed (others can\'t see your pet, and you can\'t see theirs, while both run).');return;}
 
-const catalog=[['dog','Puppy',0,'#dba36d','Common'],['cat','Kitten',0,'#aeb6c8','Common'],['rabbit','Bunny',100,'#f2d8dd','Common'],['fox','Red Fox',180,'#e78b48','Uncommon'],['bear','Cub',240,'#b68b70','Uncommon'],['panda','Panda',350,'#e9e8e5','Rare'],['dragon','Moon Dragon',600,'#a99be8','Rare'],['star','Starlight Fox',900,'#78c9e6','Legendary'],['solar','Solflare Phoenix',0,'#da8b35','Legendary'],['lunar','Lunar Wyrm',0,'#626cad','Legendary'],['spirit','Silkveil Kitsune',0,'#d9b7de','Legendary'],['voidwolf','Nocturne Wolf',0,'#596274','Legendary'],['aurora','Aurora Stag',0,'#7ba69a','Legendary'],['lion','Lion',0,'#c99a56','Exotic'],['wlion','White Lion',0,'#efe4cf','Exotic'],['tiger','Tiger',0,'#d57a2a','Exotic'],['wtiger','White Tiger',0,'#efebe3','Exotic'],['leopard','Leopard',0,'#cca35d','Exotic'],['panther','Black Panther',0,'#2a252b','Exotic']];
+const catalog=[['dog','Puppy',0,'#dba36d','Common'],['cat','Kitten',0,'#aeb6c8','Common'],['rabbit','Bunny',100,'#f2d8dd','Common'],['fox','Red Fox',180,'#e78b48','Uncommon'],['bear','Cub',240,'#b68b70','Uncommon'],['panda','Panda',350,'#e9e8e5','Rare'],['dragon','Moon Dragon',600,'#a99be8','Rare'],['star','Starlight Fox',900,'#78c9e6','Legendary'],['solar','Solflare Phoenix',0,'#da8b35','Legendary'],['lunar','Lunar Wyrm',0,'#626cad','Legendary'],['spirit','Silkveil Kitsune',0,'#d9b7de','Legendary'],['voidwolf','Nocturne Wolf',0,'#596274','Legendary'],['aurora','Aurora Stag',0,'#7ba69a','Legendary'],['lion','Lion',0,'#c99a56','Exotic'],['wlion','White Lion',0,'#efe4cf','Exotic']];
 const key='mp-pets-companion-v2';const now=()=>Date.now();const fresh=id=>({id,name:catalog.find(c=>c[0]===id)[1],xp:0,hunger:100,happiness:100,energy:100,cleanliness:100,color:'',accessory:'none',updated:now(),lastAction:0});
 let state;try{const raw=localStorage.getItem(key);state=JSON.parse(raw);if(raw&&state?.expeditionVersion!==1&&!localStorage.getItem(key+'-pre-v070-backup'))localStorage.setItem(key+'-pre-v070-backup',raw);if(raw&&state?.adventureVersion!==1&&!localStorage.getItem(key+'-pre-v060-backup'))localStorage.setItem(key+'-pre-v060-backup',raw);if(raw&&state?.schema!==5&&!localStorage.getItem(key+'-pre-v050-backup'))localStorage.setItem(key+'-pre-v050-backup',raw);if(raw&&state?.integrationVersion!==1&&!localStorage.getItem(key+'-pre-v051-backup'))localStorage.setItem(key+'-pre-v051-backup',raw);}catch{}if(!state||!Array.isArray(state.pets)||!state.pets.length){let id='dog';try{if(localStorage.getItem('mp-pet-prototype')==='cat')id='cat'}catch{}state={coins:250,pets:[fresh(id)],active:id};}
 const active=()=>ensurePetAdventure(state.pets.find(p=>p.id===state.active)||state.pets[0]);const level=p=>1+Math.floor(p.xp/100);const stage=p=>level(p)>=10?2:level(p)>=5?1:0;const stages=['Baby','Juvenile','Adult'];const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};const clamp=x=>Math.max(0,Math.min(100,x));
@@ -12598,7 +12598,7 @@ const bind=root.querySelector('[data-bind]'),toggle=root.querySelector('[data-to
 const pet=document.createElement('div');pet.id='mpp-local-companion';pet.setAttribute('role','group');pet.setAttribute('aria-label','Your local companion');pet.style.cssText='position:fixed;left:0;top:0;width:66px;height:60px;pointer-events:none;z-index:2147483645;display:none;will-change:transform';document.body.append(pet);const observations=[];
 let action='',actionUntil=0;function gain(p,amount){const before=stage(p);p.xp+=amount;const after=stage(p);if(after>before){state.coins+=after*100;art();action='Evolve';actionUntil=now()+5000;return `Evolved into ${stages[after]}! +${after*100} bonus coins`;}return '';}// Original illustrated companion sprites. Logical frame: 128 × 112, foot anchor (64,94).
 const DIRECTIONS=['front-left','front-right','back-left','back-right'];
-const palette={lion:['#c99a56','#efd9b0','cat'],wlion:['#efe4cf','#fbf6ea','cat'],tiger:['#d57a2a','#f3ebde','cat'],wtiger:['#efebe3','#fbf9f4','cat'],leopard:['#cca35d','#f0e5cf','cat'],panther:['#2a252b','#332e34','cat'],dog:['#bd845a','#fce5c6','hound'],cat:['#929eb4','#f6e9dd','cat'],rabbit:['#dcb8bf','#fff2e7','rabbit'],fox:['#d5753e','#fff0cf','fox'],bear:['#9d7661','#eac6a4','bear'],panda:['#eae5dc','#fff9ed','panda'],dragon:['#947ec8','#d8e7ef','dragon'],star:['#65aac7','#e6f7ee','fox'],solar:['#da8b35','#ffdf85','bird'],lunar:['#626cad','#dbd5f9','dragon'],spirit:['#d9b7de','#fff3ed','kitsune'],voidwolf:['#596274','#bbcae3','wolf'],aurora:['#7ba69a','#d6e8c6','stag']};
+const palette={lion:['#c99a56','#efd9b0','cat'],wlion:['#efe4cf','#fbf6ea','cat'],dog:['#bd845a','#fce5c6','hound'],cat:['#929eb4','#f6e9dd','cat'],rabbit:['#dcb8bf','#fff2e7','rabbit'],fox:['#d5753e','#fff0cf','fox'],bear:['#9d7661','#eac6a4','bear'],panda:['#eae5dc','#fff9ed','panda'],dragon:['#947ec8','#d8e7ef','dragon'],star:['#65aac7','#e6f7ee','fox'],solar:['#da8b35','#ffdf85','bird'],lunar:['#626cad','#dbd5f9','dragon'],spirit:['#d9b7de','#fff3ed','kitsune'],voidwolf:['#596274','#bbcae3','wolf'],aurora:['#7ba69a','#d6e8c6','stag']};
 function tone(hex,a){return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*(1-Math.abs(a))+(a>0?255:0)*Math.abs(a)).toString(16).padStart(2,'0')).join('');}
 const atlasCache=new Map(),thumbCache=new Map();
 // ---- Hexed: realistic 3D animals (lion, white lion): frames rendered from the 3D models, 8 directions,
@@ -12607,7 +12607,7 @@ const atlasCache=new Map(),thumbCache=new Map();
 // S, SW, W, NW, N (east side mirrored) each a walk row (20, one stride) and an idle row (12), then
 // SW and NW rows for sit (1), sleep (8) and eat (8).
 const BIG_BASE='https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/pets/';
-const BIG={lion:{file:'lion.webp'},wlion:{file:'wlion.webp'},tiger:{file:'tiger.webp'},wtiger:{file:'wtiger.webp'},leopard:{file:'leopard.webp'},panther:{file:'panther.webp'}};
+const BIG={lion:{file:'lion.webp'},wlion:{file:'wlion.webp'}};
 const BIG_STRIDE_MS=1250,BIG_TURN_MS=60;
 const bigTurn={idx:-1,at:0};
 const bigSheet=id=>{const b=BIG[id];if(!b)return null;if(!b.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{b.ready=true;try{thumbCache.clear();}catch{}try{paintKey='';}catch{}try{if(!root.hidden)render();}catch{}};im.src=BIG_BASE+b.file;b.img=im;}return b.ready?b.img:null;};
@@ -12927,7 +12927,7 @@ function updateUI(t,moving){
   else{if(dockLauncher.parentNode!==document.body)document.body.append(dockLauncher);dockLauncher.className='mpp-fallback-launcher';}
   const hxAway=!!(!inRoom&&welcome&&!welcome.hidden&&welcome.getClientRects().length);dockLauncher.hidden=true;if(hxAway)root.hidden=true;
   if(petBubble&&!petBubble.hidden&&now()>bubbleUntil)petBubble.hidden=true;
-  if(petHit)petHit.style.pointerEvents=placing===null&&!picking&&!BIG[active().id]?'auto':'none';   // (big animals: clicks go through to the floor)
+  if(petHit)petHit.style.pointerEvents=placing===null&&!picking?'auto':'none';
  }
  if(moving&&quickOpen)closeQuick();
  positionQuick();
@@ -13053,13 +13053,8 @@ function tick(t){
  // Proportional feet-to-body scale in local units; scene transform handles camera pan/zoom.
  const hLocal=r.height/(m?.sy||1),widthLocal=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6:1),heightLocal=widthLocal*112/128;
  const width=widthLocal*(m?.sx||1),height=heightLocal*(m?.sy||1);
- // (Hexed: out of your way. Walking: it trails behind you, on the path you've just left. Standing:
- // a little behind you and to the side, never in front of you.)
- let point;
- if(moving){const hx=heading.endsWith('left')?-1:1,hy=heading.startsWith('front')?.5:-.5,hl=Math.hypot(hx,hy),back=r.width*.5+width*.6;
-  point={x:feet.x-hx/hl*back+followSide*width*.12,y:feet.y-hy/hl*back};
-  if(breadcrumb.length>3&&m){const trailing=toScreen(breadcrumb[Math.max(0,breadcrumb.length-4)],m);point.x=point.x*.6+trailing.x*.4;point.y=point.y*.6+trailing.y*.4;}}
- else point={x:feet.x+followSide*(r.width*.34+width*(BIG[active().id]?.5:.23)),y:feet.y-height*.16};
+ let point={x:feet.x+followSide*(r.width*.34+width*(BIG[active().id]?.5:.23)),y:feet.y+(heading.startsWith('back')?height*.10:-height*.055)};
+ if(moving&&breadcrumb.length>2&&m){const trail=breadcrumb[Math.max(0,breadcrumb.length-3)];const trailing=toScreen(trail,m);point.x=point.x*.84+trailing.x*.16;point.y=point.y*.84+trailing.y*.16;}
  point=floorGoal(point,feet,m,t);
  if(routeMode==='stay'&&stayPoint)point=m?toScreen(stayPoint,m):stayPoint;
  previous=point;
@@ -13190,11 +13185,7 @@ requestAnimationFrame(tick);
    const fx=r._roomLeft+aw/2,fy=r._roomTop+ah;
    const onFloor=(x,y)=>{try{return typeof window.isOnFloor!=='function'||window.isOnFloor(x,y)!==false;}catch{return true;}};
    if(isFinite(e.lfx)){if(fx-e.lfx>1)e.side=-1;else if(fx-e.lfx<-1)e.side=1;}e.lfx=fx;   // trails behind them
-   const big=e.p&&BIG[e.p.id]?1.6:1,pw=Math.max(56,Math.min(148,ah*.52))*big;
-   e.vx=(e.vx||0)*.8+(isFinite(e.lfy)?fx-(e.pfx??fx):0)*.2;e.vy=(e.vy||0)*.8+(isFinite(e.lfy)?fy-e.lfy:0)*.2;e.pfx=fx;e.lfy=fy;
-   const sp=Math.hypot(e.vx,e.vy);
-   // out of the owner's way: walking, it trails behind them; standing, a little behind and to the side
-   let tx,ty;if(sp>.4){const bk=aw*.5+pw*.6;tx=fx-e.vx/sp*bk;ty=fy-e.vy/sp*bk;}else{tx=fx+e.side*(aw*.55+(big>1?pw*.3:0));ty=fy-2-pw*.1;}
+   const big=e.p&&BIG[e.p.id]?1.6:1;let tx=fx+e.side*(aw*.55+(big>1?Math.max(56,Math.min(148,ah*.52))*big*.3:0)),ty=fy-2;
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
