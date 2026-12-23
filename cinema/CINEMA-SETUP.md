@@ -78,6 +78,17 @@ sync) and, for searching, one switch in your existing Google Script.
             "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
             "$other": { ".validate": false }
           },
+          "bongs": {
+            "$b": {
+              ".write": true,
+              ".validate": "!newData.exists() || newData.hasChildren(['x', 'y', 'c', 'at'])",
+              "x": { ".validate": "newData.isNumber() && newData.val() >= -500 && newData.val() <= 2500" },
+              "y": { ".validate": "newData.isNumber() && newData.val() >= -500 && newData.val() <= 2500" },
+              "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3" },
+              "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+              "$other": { ".validate": false }
+            }
+          },
           "puffs": {
             "$p": {
               ".write": true,

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.19
+// @version      9.0.20
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11975,7 +11975,7 @@ function partShots() {
 function partBong() {
   const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n : ''; };
   const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase() && String(a || '').trim() !== '';
-  let state = { bong: null, pad: false, mine: false };
+  let state = { bongs: [], pad: false, mine: false };
 
   // An original drawing: tall glass tube, a ring, and a round globe base, red
   // into orange, with a metal stem and bowl on the side. 48 x 112 units.
@@ -11983,13 +11983,10 @@ function partBong() {
   const COLOURS = [
     ['#c3121b', '#d6241a', '#e94e18', '#f7a01e', '#7d0a10'],   // red into orange
     ['#4a1488', '#6a24b8', '#8f45da', '#c18af2', '#2e0b57'],   // purple
-    ['#b3125f', '#d92f84', '#ef62a6', '#ffb0d4', '#6e0a39'],   // pink
+    ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // (was pink: shown green)
     ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // green
   ];
-  // A bong keeps its colour: on the floor it's saved with it (held: "c<n>"),
-  // in a hand with the player (fx bongc). A pad's new bong: the owner's.
-  const bongColour = (b) => { const m = b && /^c([0-3])$/.exec(String(b.held || '')); return m ? +m[1] : colourFor(b && b.owner); };
-  const colourFor = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % COLOURS.length; };
+  const colourFor = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return [0, 1, 3][h % 3]; };   // red, purple, green
   // An original drawing, 48 x 112 units: a tube flaring at the neck into a
   // round globe (one outline, one piece of glass), a metal stem and bowl on
   // the side.
@@ -12056,27 +12053,32 @@ function partBong() {
     return el ? (el._visual || el.querySelector('[data-mp-part="player-visual"]')) : null;
   };
 
-  // ---- On the floor ----
-  let floor = null;
+  // ---- On the floor (as many as people put down) ----
+  const floors = new Map();     // id -> element
   const drawFloor = () => {
-    const b = state.bong, host = layer();
-    if (!b || !host || !state.pad) { if (floor) floor.remove(); return; }
-    if (floor) floor.style.visibility = document.querySelector('.mp-loading') && document.querySelector('.mp-loading').offsetParent !== null ? 'hidden' : '';
-    if (!floor) {
-      floor = document.createElement('div');
-      floor.className = 'hx-bong-floor';
-      floor.setAttribute('data-html2canvas-ignore', 'true');
-      floor._c = -1;
+    const host = layer(), list = state.pad && host ? state.bongs || [] : [];
+    const loading = document.querySelector('.mp-loading'), hide = Boolean(loading && loading.offsetParent !== null);
+    const keep = new Set(list.map((b) => b.id));
+    for (const [id, el] of floors) if (!keep.has(id)) { el.remove(); floors.delete(id); }
+    for (const b of list) {
+      let el = floors.get(b.id);
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'hx-bong-floor';
+        el.setAttribute('data-html2canvas-ignore', 'true');
+        el._c = -1; el.dataset.id = b.id;
+        floors.set(b.id, el);
+      }
+      if (el.parentElement !== host) host.appendChild(el);
+      el.style.visibility = hide ? 'hidden' : '';
+      if (el._c !== b.c) { el._c = b.c; el.innerHTML = SVG(b.c); }
+      const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.4, w = h * 48 / 112;
+      el.style.left = (lx - w / 2) + 'px'; el.style.top = (ly - h) + 'px';
+      el.style.width = w + 'px'; el.style.height = h + 'px';
+      let z = 20;
+      try { if (typeof window.getAvatarDepth === 'function') z = window.getAvatarDepth(lx, ly, w, h); } catch (_) {}
+      if (el.style.zIndex !== String(z)) el.style.zIndex = String(z);
     }
-    if (floor.parentElement !== host) host.appendChild(floor);
-    const fc = bongColour(b);
-    if (floor._c !== fc) { floor._c = fc; floor.innerHTML = SVG(fc); }
-    const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.4, w = h * 48 / 112;
-    floor.style.left = (lx - w / 2) + 'px'; floor.style.top = (ly - h) + 'px';
-    floor.style.width = w + 'px'; floor.style.height = h + 'px';
-    let z = 20;
-    try { if (typeof window.getAvatarDepth === 'function') z = window.getAvatarDepth(lx, ly, w, h); } catch (_) {}
-    if (floor.style.zIndex !== String(z)) floor.style.zIndex = String(z);
   };
 
   // ---- In someone's hand ----
@@ -12087,6 +12089,9 @@ function partBong() {
   const CELL = 295, MOUTH = [151, 115], ELBOW = [184, 182], HAND = [186, 214];
   const SC = 0.84, GRIP = [24, 63], GRIP_HIT = [24, 53];                       // bong size; the neck (where it's held), in bong units
   const CURL = 152;                                       // degrees the forearm turns at the elbow
+  // Where the hand is in each walking frame (1-6), from the game's art,
+  // relative to the standing frame.
+  const WALK_HAND = { 1: [5, -8], 2: [0, -5], 3: [-3, -6], 4: [5, -8], 5: [-6, -5], 6: [-1, -8] };
   // The forearm and hand, in frame units (a little wider than the bare arm, for sleeves).
   // Its elbow end is round, centred on the elbow, so it turns there without a seam.
   const FOREARM = (() => {
@@ -12203,13 +12208,13 @@ function partBong() {
   const holds = new Map();
   // Draw the bong in the hand; h.lift: 0 carried at the side, 1 at the mouth.
   const pose = (h) => {
-    const t = h.lift, v = h.v, fi = frameIndex(v), back = fi >= 9;
+    const t = h.lift, v = h.v, fi = frameIndex(v), back = fi >= 9, step = !back && WALK_HAND[fi] || [0, 0];
     const fb = frameBox(v), svg = h.el.firstChild;
     svg.setAttribute('viewBox', `0 0 ${v.offsetWidth || 1} ${v.offsetHeight || 1}`);
     svg.querySelector('.hxh-frame').setAttribute('transform', `translate(${fb.ox} ${fb.oy}) scale(${fb.ux} ${fb.uy})`);
     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     let hand, tilt = 0;
-    const REST = [HAND[0] + 6, HAND[1] - 4];      // carried loosely by the neck, tipped out so the tube clears the elbow
+    const REST = [HAND[0] + 6 + step[0], HAND[1] - 4 + step[1]];      // carried loosely by the neck, tipped out so the tube clears the elbow; follows the hand as you walk
     if (back) {
       // From behind: up in front of the face (the head and body hide it).
       hand = [CELL - REST[0] + 40 * e, REST[1] - 60 * e];
@@ -12219,11 +12224,9 @@ function partBong() {
       hand = lerp2(REST, rot(HAND, ELBOW, CURL * e), Math.min(1, e * 4));
       tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 25 * (1 - e);
     }
-    // Standing facing you it's in front of the body and arm; walking, the
-    // swinging arm passes in front, so it's behind the body; raised for a hit it's in front, under
+    // Facing you (standing or walking) it's in your hand, in front of you; raised for a hit it's in front, under
     // the forearm; from behind, the body hides it.
-    const walking = !back && fi > 0 && t <= 0.001;
-    h.el.classList.toggle('hx-back', back || walking);
+    h.el.classList.toggle('hx-back', back);
 
     const gy = GRIP[1] + (GRIP_HIT[1] - GRIP[1]) * e;
     svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-gy})`);
@@ -12263,7 +12266,7 @@ function partBong() {
   // The red is a colour filter on the eye picture itself, so it moves with
   // every frame (walking, turning) with nothing to keep in step. 20 strengths,
   // for the fade.
-  const STEPS = 20;
+  const STEPS = 100;
   const filters = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   filters.setAttribute('width', '0'); filters.setAttribute('height', '0');
   filters.setAttribute('aria-hidden', 'true');
@@ -12285,18 +12288,21 @@ function partBong() {
   // keeps that button against the menu itself).
   const FLOAT = ['#room-angle-scene', '#top-hud', '.mp-chat'];   // the room, the top bar, the pad chat
   const floaters = () => FLOAT.map((q) => document.querySelector(q)).filter(Boolean);
+  // Each part's own turning point, on screen (measured once, untouched).
+  const pins = new Map();
   const pinOrigins = (on) => floaters().forEach((el) => {
     if (!on) {
-      if (el.dataset.hxOrigin !== undefined) {
-        el.style.transformOrigin = el.dataset.hxOrigin; delete el.dataset.hxOrigin;
-        el.style.rotate = ''; el.style.scale = ''; el.style.translate = ''; el.style.filter = ''; el.style.willChange = '';
-      }
+      if (pins.has(el)) { el.style.rotate = ''; el.style.scale = ''; el.style.translate = ''; el.style.filter = ''; el.style.willChange = ''; pins.delete(el); }
       return;
     }
-    if (el.dataset.hxOrigin !== undefined) return;      // (already set: keep it, or it would jump)
-    el.dataset.hxOrigin = el.style.transformOrigin || '';
+    if (pins.has(el)) return;
+    const cs = getComputedStyle(el), o = String(cs.transformOrigin).split(' ').map(parseFloat);
+    // The box as laid out (without its own transform): its turning point
+    // doesn't move under that transform, so measure it with the transform off.
+    const keep = el.style.transform; el.style.transform = 'none';
     const r = el.getBoundingClientRect();
-    el.style.transformOrigin = `${(innerWidth / 2 - r.left).toFixed(1)}px ${(innerHeight / 2 - r.top).toFixed(1)}px`;
+    el.style.transform = keep;
+    pins.set(el, [r.left + (o[0] || 0), r.top + (o[1] || 0)]);
     el.style.willChange = 'rotate, scale, translate, filter';
   });
   let highStart = 0, highRaf = 0;
@@ -12312,11 +12318,18 @@ function partBong() {
     const tx = A * (9 * w(9.7) + 2 * w(3.3)), ty = A * (6 * w(7.4) + 1.5 * w(2.9));
     const sat = 1 + A * (0.4 + 0.12 * w(5.5)), con = 1 + A * 0.03;
     // (A chat that opens during the high joins in.)
+    const cx = innerWidth / 2, cy = innerHeight / 2, ra = (rot * Math.PI) / 180, cos = Math.cos(ra), sin = Math.sin(ra);
     floaters().forEach((el) => {
-      if (el.dataset.hxOrigin === undefined) pinOrigins(true);
+      if (!pins.has(el)) pinOrigins(true);
+      const o = pins.get(el);
+      if (!o) return;
+      // Turn and grow about the screen's middle: the same as turning about
+      // the part's own point, then moving by (C - O) - R*S*(C - O).
+      const dx = cx - o[0], dy = cy - o[1];
+      const mx = dx - sc * (cos * dx - sin * dy), my = dy - sc * (sin * dx + cos * dy);
       el.style.rotate = rot.toFixed(3) + 'deg';
       el.style.scale = sc.toFixed(4);
-      el.style.translate = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
+      el.style.translate = `${(tx + mx).toFixed(2)}px ${(ty + my).toFixed(2)}px`;
       el.style.filter = `saturate(${sat.toFixed(3)}) contrast(${con.toFixed(3)})`;
     });
     if (highFx) highFx.style.opacity = (A * 0.85).toFixed(3);
@@ -12405,7 +12418,15 @@ function partBong() {
   // Keep it in place as the room scrolls, zooms or people come and go, and
   // turned the right way as they walk (cheap).
   setInterval(draw, 400);
-  setInterval(() => { if (tinted.size || stonedSet().size) drawEyes(); }, 150);
+  // While eyes are fading in or out, every 50 ms (fine steps, smooth).
+  const eyesTick = () => {
+    const want = stonedSet();
+    let fading = false;
+    for (const end of want.values()) { const k = redness(end); if (k > 0 && k < 1) fading = true; }
+    if (tinted.size || want.size) drawEyes();
+    setTimeout(eyesTick, fading ? 50 : 300);
+  };
+  eyesTick();
   addEventListener('resize', draw);
 
   // ---- Click it: walk over, then pick it up ----
@@ -12414,20 +12435,22 @@ function partBong() {
   let wantAt = 0, wantTimer = 0;
   const editing = () => document.body.classList.contains('room-editing') || document.body.classList.contains('mp-locked');
   document.addEventListener('pointerdown', (e) => {
-    if (!e.isTrusted || e.button > 0 || !floor || !floor.isConnected || editing()) return;
-    const r = floor.getBoundingClientRect(), pad = 6;
-    if (e.clientX < r.left - pad || e.clientX > r.right + pad || e.clientY < r.top - pad || e.clientY > r.bottom + pad) return;
+    if (!e.isTrusted || e.button > 0 || !floors.size || editing()) return;
+    const pad = 6;
+    const hitEl = [...floors.values()].find((el) => { if (!el.isConnected) return false; const r = el.getBoundingClientRect(); return e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad; });
+    if (!hitEl) return;
+    const wantId = hitEl.dataset.id;
     wantAt = Date.now();
     clearInterval(wantTimer);
     wantTimer = setInterval(() => {
-      const b = state.bong;
+      const b = (state.bongs || []).find((x) => x.id === wantId);
       if (!b || carryingMe() || Date.now() - wantAt > 12000) { clearInterval(wantTimer); return; }
       const f = myFeet();
       if (!f) return;
       const [lx, ly] = toLayer(b.x, b.y);
       if (Math.hypot(f[0] - lx, (f[1] - ly) * 1.6) < avatarH() * 0.55) {
         clearInterval(wantTimer);
-        document.dispatchEvent(new CustomEvent('hexed-bong-do', { detail: JSON.stringify({ action: 'pickup', c: bongColour(state.bong) }) }));
+        document.dispatchEvent(new CustomEvent('hexed-bong-do', { detail: JSON.stringify({ action: 'pickup', id: wantId }) }));
       }
     }, 200);
   }, true);
@@ -12445,14 +12468,18 @@ function partBong() {
   const here = () => { const f = myFeet(); return f ? toRoom(f[0], f[1]) : null; };
   const addMenu = (menu) => {
     if (menu.querySelector('.hx-bong-btn')) return;
-    const b = state.bong, items = [];
+    const items = [], p0 = here();
     if (carryingMe()) {
       items.push(['Hit', hit]);
-      // Put down: on the floor of the pad you're in (one bong per pad).
-      if (state.pad && !b) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
-      else items.push([state.pad ? 'Put down (this pad has one already)' : 'Put down (in a pad only)', null]);
-    } else if (state.mine && !b) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
-    else if (state.mine && b) items.push(['Remove bong', () => act('remove')]);
+      // Put down: on the floor of the pad you're in (any number per pad).
+      if (state.pad) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
+      else items.push(['Put down (in a pad only)', null]);
+    } else if (state.mine) {
+      items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
+      // Remove: the nearest one to you.
+      const near = p0 && (state.bongs || []).map((b) => [Math.hypot(b.x - p0[0], b.y - p0[1]), b]).sort((a, b) => a[0] - b[0])[0];
+      if (near) items.push(['Remove nearest bong', () => act('remove', { id: near[1].id })]);
+    }
     items.forEach(([label, fn]) => {
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'hx-bong-btn'; x.textContent = label;
@@ -12471,19 +12498,24 @@ function partBong() {
     if (!fx) {
       fx = document.createElement('canvas');
       fx.setAttribute('data-html2canvas-ignore', 'true');
-      fx.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483645;';
       g2 = fx.getContext('2d');
     }
-    if (!fx.isConnected) (document.body || document.documentElement).appendChild(fx);
-    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+    // In the room itself, so it moves and scales with the room.
+    const host = layer();
+    if (host && fx.parentElement !== host) host.appendChild(fx);
+    else if (!host && !fx.isConnected) (document.body || document.documentElement).appendChild(fx);
+    const W = host ? host.offsetWidth || innerWidth : innerWidth, H = host ? host.offsetHeight || innerHeight : innerHeight;
+    fx.style.cssText = `position:${host ? 'absolute' : 'fixed'};left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:2147483645;`;
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(W * dpr), h = Math.round(H * dpr);
     if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
     g2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    fx._w = W; fx._h = H;
     return g2;
   };
   const frame = (t) => {
     raf = 0;
     const g = canvas();
-    g.clearRect(0, 0, innerWidth, innerHeight);
+    g.clearRect(0, 0, fx._w, fx._h);
     smoke = smoke.filter((p) => t - p.t0 < p.life);
     for (const p of smoke) {
       if (t < p.t0) continue;
@@ -12495,7 +12527,7 @@ function partBong() {
       g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
     }
     if (smoke.length) raf = requestAnimationFrame(frame);
-    else g.clearRect(0, 0, innerWidth, innerHeight);
+    else g.clearRect(0, 0, fx._w, fx._h);
   };
   document.addEventListener('hexed-puff-show', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
@@ -12521,8 +12553,11 @@ function partBong() {
     if (!r.width) return;
     const away = facingAway(v), m = toBox(frameBox(v), [away ? CELL - MOUTH[0] : MOUTH[0], MOUTH[1]]);
     const kx = r.width / (v.offsetWidth || r.width), ky = r.height / (v.offsetHeight || r.height);
-    const mx = r.left + m[0] * kx, my = r.top + m[1] * ky;   // the mouth
-    const now = performance.now(), scale = r.height / 208;
+    // The mouth, in the room's own pixels (the room may be scaled or moving).
+    const host = layer(), lr = host ? host.getBoundingClientRect() : { left: 0, top: 0, width: 1 };
+    const lk = host ? lr.width / (host.offsetWidth || lr.width) : 1;
+    const mx = (r.left + m[0] * kx - lr.left) / lk, my = (r.top + m[1] * ky - lr.top) / lk;
+    const now = performance.now(), scale = (v.offsetHeight || r.height) / 208;
     for (let i = 0; i < 22; i++) {
       smoke.push({ t0: now + 1400 + i * 45, life: 2200 + Math.random() * 900, x: mx, y: my, ph: Math.random() * 6,
         vx: (8 + Math.random() * 30) * scale, vy: (22 + Math.random() * 30) * scale, r0: 5 * scale, grow: (34 + Math.random() * 30) * scale });
@@ -13939,13 +13974,27 @@ function partCinema() {
   // floor (room coordinates; it stays while everyone's away). In someone's
   // hand it's saved on that player instead (fx/<player>.bong). The page part
   // "Bong" draws it and asks for changes; this part writes them.
-  const bongPath = () => `/cinema/rooms/${room.key}/bong.json`;
+  // cinema/rooms/<pad>/bongs/<id>: { x, y, c, at }: bongs on this pad's
+  // floor (room coordinates, colour 0-3); they stay while everyone's away.
+  // (9.0.11-9.0.19 kept one at .../bong: still shown and picked up.)
+  const bongsPath = (id) => `/cinema/rooms/${room.key}/bongs${id ? '/' + id : ''}.json`;
+  const oldBongPath = () => `/cinema/rooms/${room.key}/bong.json`;
   const puffPath = (id) => `/cinema/rooms/${room.key}/puffs${id ? '/' + id : ''}.json`;
-  const bongNow = () => (raw && raw.bong && typeof raw.bong === 'object' && typeof raw.bong.x === 'number' && typeof raw.bong.y === 'number' ? raw.bong : null);
+  const colourOf = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return [0, 1, 3][h % 3]; };
+  const bongsNow = () => {
+    const out = [];
+    const list = raw && raw.bongs && typeof raw.bongs === 'object' ? raw.bongs : {};
+    Object.entries(list).forEach(([id, b]) => { if (b && typeof b.x === 'number' && typeof b.y === 'number') out.push({ id, x: b.x, y: b.y, c: typeof b.c === 'number' ? b.c : colourOf(room && room.owner) }); });
+    const o = raw && raw.bong;
+    if (o && typeof o.x === 'number' && typeof o.y === 'number') {
+      const m = /^c([0-3])$/.exec(String(o.held || ''));
+      out.push({ id: '_old', x: o.x, y: o.y, c: m ? +m[1] : colourOf(o.owner) });
+    }
+    return out;
+  };
   let bongSig = '';
   const sendBong = () => {
-    const b = bongNow();
-    const detail = JSON.stringify({ bong: b, pad: Boolean(room && loaded), mine: Boolean(room && room.mine) });
+    const detail = JSON.stringify({ bongs: room ? bongsNow() : [], pad: Boolean(room && loaded), mine: Boolean(room && room.mine) });
     if (detail === bongSig) return;
     bongSig = detail;
     document.dispatchEvent(new CustomEvent('hexed-bong-state', { detail }));
@@ -13960,31 +14009,37 @@ function partCinema() {
   // your player, so it stays in your hand in every room and after you log
   // out). Put down: it's on the floor of the pad you're in.
   const carry = (on, c) => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on, c }) }));
-  // (the same colour-from-name as the page part's)
-  const colourOf = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % 4; };
-  const colourTag = (c) => 'c' + Math.max(0, Math.min(3, Math.round(Number(c) || 0)));
   document.addEventListener('hexed-bong-do', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
     if (!d || !room || !loaded) return;
-    const cur = bongNow();
-    const put = (next) => {
-      raw = raw && typeof raw === 'object' ? raw : {};
-      raw.bong = { ...next, at: serverNow() }; sendBong();
-      return req('PUT', bongPath(), { ...next, at: { '.sv': 'timestamp' } });
-    };
-    const gone = () => { if (raw) delete raw.bong; sendBong(); return req('DELETE', bongPath()); };
+    raw = raw && typeof raw === 'object' ? raw : {};
+    const list = bongsNow(), find = (id) => list.find((b) => b.id === id);
     const xy = (v) => Math.max(-500, Math.min(2500, Math.round(Number(v) || 0)));
-    if (d.action === 'place' && room.mine && !cur) put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).catch((err) => log('bong:', err.message));
-    else if (d.action === 'remove' && room.mine && cur) gone().catch(() => {});
-    else if (d.action === 'pickup' && cur) { carry(true, d.c); gone().catch(() => {}); }
-    else if (d.action === 'drop' && !cur) {
-      // Out of your hand only once it's saved on the floor (else it stays with you).
+    const col = (c) => (c >= 0 && c <= 3 ? Math.round(c) : colourOf(myName()));
+    const add = (b) => {
+      // Shown at once; saved with a new id.
+      const tmp = 'tmp' + Date.now();
+      raw.bongs = { ...(raw.bongs || {}), [tmp]: { ...b, at: serverNow() } }; sendBong();
+      return req('POST', bongsPath(), { ...b, at: { '.sv': 'timestamp' } }).then((r) => {
+        const next = { ...(raw.bongs || {}) }; delete next[tmp];
+        if (r && r.name) next[r.name] = { ...b, at: serverNow() };
+        raw.bongs = next; sendBong();
+      }, (err) => { const next = { ...(raw.bongs || {}) }; delete next[tmp]; raw.bongs = next; sendBong(); throw err; });
+    };
+    const take = (id) => {
+      if (id === '_old') { delete raw.bong; sendBong(); return req('DELETE', oldBongPath()); }
+      const next = { ...(raw.bongs || {}) }; delete next[id]; raw.bongs = next; sendBong();
+      return req('DELETE', bongsPath(id));
+    };
+    if (d.action === 'place' && room.mine) add({ x: xy(d.x), y: xy(d.y), c: colourOf(room.owner) }).catch((err) => log('bong:', err.message));
+    else if (d.action === 'remove' && room.mine && find(d.id)) take(d.id).catch(() => {});
+    else if (d.action === 'pickup' && find(d.id)) { carry(true, find(d.id).c); take(d.id).catch(() => {}); }
+    else if (d.action === 'drop') {
       let c = d.c;
       if (!(c >= 0 && c <= 3)) { try { c = JSON.parse(document.documentElement.dataset.hexedLooks || '{}').self.bongc; } catch (_) {} }
-      if (!(c >= 0 && c <= 3)) c = colourOf(myName());
-      put({ x: xy(d.x), y: xy(d.y), held: colourTag(c), owner: room.owner }).then(() => carry(false)).catch((err) => {
+      // Out of your hand only once it's saved on the floor (else it stays with you).
+      add({ x: xy(d.x), y: xy(d.y), c: col(c) }).then(() => carry(false)).catch((err) => {
         log('bong:', err.message);
-        if (raw) delete raw.bong; sendBong();
         toast("Couldn't put the bong down, try again");
       });
     }
@@ -14008,7 +14063,7 @@ function partCinema() {
     if (!parts.length) { setRaw(merge && raw && data ? { ...raw, ...data } : data); return; }
     // Shots, smoke puffs and the bong: only that part changes, so the TV isn't
     // checked again, and nothing else is copied.
-    if ((parts[0] === 'shots' || parts[0] === 'puffs' || parts[0] === 'bong') && loaded) {
+    if ((parts[0] === 'shots' || parts[0] === 'puffs' || parts[0] === 'bong' || parts[0] === 'bongs') && loaded) {
       raw = raw && typeof raw === 'object' ? raw : {};
       const top = parts[0];
       if (parts.length === 1) {
