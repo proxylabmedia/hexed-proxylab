@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.40
+// @version      9.0.41
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12081,7 +12081,7 @@ function partShots() {
 function partPets() {
 (()=>{'use strict'; if(window.top!==window.self)return;
 function start(){
-if(document.getElementById('mpp-companion-panel'))return;
+if(document.getElementById('mpp-companion-panel')){console.warn('[Hexed] Pets: the separate Pets script is also on. Turn it off: Pets is built into Hexed (others can\'t see your pet, and you can\'t see theirs, while both run).');return;}
 
 const catalog=[['dog','Puppy',0,'#dba36d','Common'],['cat','Kitten',0,'#aeb6c8','Common'],['rabbit','Bunny',100,'#f2d8dd','Common'],['fox','Red Fox',180,'#e78b48','Uncommon'],['bear','Cub',240,'#b68b70','Uncommon'],['panda','Panda',350,'#e9e8e5','Rare'],['dragon','Moon Dragon',600,'#a99be8','Rare'],['star','Starlight Fox',900,'#78c9e6','Legendary'],['solar','Solflare Phoenix',0,'#da8b35','Legendary'],['lunar','Lunar Wyrm',0,'#626cad','Legendary'],['spirit','Silkveil Kitsune',0,'#d9b7de','Legendary'],['voidwolf','Nocturne Wolf',0,'#596274','Legendary'],['aurora','Aurora Stag',0,'#7ba69a','Legendary']];
 const key='mp-pets-companion-v2';const now=()=>Date.now();const fresh=id=>({id,name:catalog.find(c=>c[0]===id)[1],xp:0,hunger:100,happiness:100,energy:100,cleanliness:100,color:'',accessory:'none',updated:now(),lastAction:0});
@@ -13044,6 +13044,56 @@ requestAnimationFrame(tick);
 (()=>{
  const myName=()=>{const el=document.getElementById('hud-player-name');const n=el&&el.textContent.trim();return n&&n!=='Player'?n.toLowerCase():'';};
  document.addEventListener('hexed-pets-open',()=>togglePanel(true));
+ // The panel in your Hexed theme: Charcoal, White or Glass, with your accent.
+ const P='#mpp-companion-panel.hx-t',Q='#mpp-context.hx-t';
+ const tcss=document.createElement('style');tcss.id='hx-pets-theme';
+ tcss.textContent=`
+ ${P}{background:#242424!important;border:1px solid #000!important;box-shadow:0 0 0 1px #3a3a3a inset,0 12px 30px rgba(0,0,0,.5)!important;color:#fff!important}
+ ${P} .mpp-head{background:#2c2c2c;border-bottom:1px solid #000;color:#fff}
+ ${P} .mpp-body{background:transparent}
+ ${P} .mpp-btn,${Q} .mpp-btn{background:#363636;border:1px solid #000;color:#fff;box-shadow:none}
+ ${P} .mpp-btn:hover:not(:disabled),${Q} .mpp-btn:hover:not(:disabled){background:#363636;filter:brightness(1.18);border-color:#000}
+ ${P} .mpp-btn[aria-selected=true]{background:var(--hx-acc);color:#fff;border-color:#000}
+ ${P} .mpp-tabs{border-color:#3a3a3a}
+ ${P} .mpp-item{border-color:#333}
+ ${P} .mpp-item small,${P} .mpp-body p,${P} [data-status],${P} [data-message]{color:#b5b5b5}
+ ${P} .mpp-body h3{color:var(--hx-acc-text,#fff)}
+ ${P} .mpp-bar{background:#151515;border-color:#000}
+ ${P} .mpp-bar i{background:var(--hx-acc)}
+ ${P} input,${P} select{background:#1b1b1b;color:#fff;border:1px solid #000}
+ ${Q}{background:#242424!important;border-color:#000!important}
+ ${P}.light{background:#fff!important;border-color:#cfcfcf!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;color:#242424!important}
+ ${P}.light .mpp-head{background:#f3f3f3;border-color:#d8d8d8;color:#242424}
+ ${P}.light .mpp-btn,${Q}.light .mpp-btn{background:#ececec;color:#242424;border-color:#c4c4c4}
+ ${P}.light .mpp-btn:hover:not(:disabled){background:#ececec;border-color:#c4c4c4}
+ ${P}.light .mpp-btn[aria-selected=true]{background:var(--hx-acc);color:#fff;border-color:#000}
+ ${P}.light .mpp-tabs,${P}.light .mpp-item{border-color:#e2e2e2}
+ ${P}.light .mpp-item small,${P}.light .mpp-body p,${P}.light [data-status],${P}.light [data-message]{color:#666}
+ ${P}.light .mpp-body h3{color:#242424}
+ ${P}.light .mpp-bar{background:#e6e6e6;border-color:#cfcfcf}
+ ${P}.light input,${P}.light select{background:#fff;color:#242424;border-color:#c4c4c4}
+ ${Q}.light{background:#fff!important;border-color:#cfcfcf!important}
+ ${P}.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%);border-color:#000!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;color:#fff!important;text-shadow:0 0 3px rgba(0,0,0,.75)}
+ ${P}.glass .mpp-head{background:rgba(255,255,255,.12);border-color:rgba(0,0,0,.35)}
+ ${P}.glass .mpp-btn,${Q}.glass .mpp-btn{background:rgba(255,255,255,.16);border-color:#000;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
+ ${P}.glass .mpp-btn[aria-selected=true]{background:var(--hx-acc)}
+ ${P}.glass .mpp-tabs,${P}.glass .mpp-item{border-color:rgba(0,0,0,.25)}
+ ${P}.glass .mpp-item small,${P}.glass .mpp-body p,${P}.glass [data-status],${P}.glass [data-message]{color:#f0f0f0}
+ ${P}.glass .mpp-bar{background:rgba(0,0,0,.3);border-color:#000}
+ ${P}.glass input,${P}.glass select{background:rgba(0,0,0,.25);color:#fff;border-color:#000}
+ ${Q}.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:#000!important}`;
+ document.head.appendChild(tcss);
+ let themeSig='';
+ const applyTheme=()=>{
+  let acc='#F07818',mode='';
+  try{const st=JSON.parse(localStorage.getItem('miplanet_theme_state_v2200')||'{}');
+   const presets={orange:'#F07818',red:'#E04848',blue:'#6AA8E8',green:'#2EA043',purple:'#8B5CF6',pink:'#E07AA5',amber:'#D98A1C',charcoal:'#5a5a5a'};
+   acc=st.mode==='custom'&&/^#[0-9a-f]{6}$/i.test(st.customHex||'')?st.customHex:(presets[st.presetKey]||acc);
+   mode=st.backgroundMode==='light'||st.backgroundMode==='white'?'light':st.backgroundMode==='glass'?'glass':'';}catch{}
+  const sig=acc+'|'+mode;if(sig===themeSig&&root.classList.contains('hx-t'))return;themeSig=sig;
+  for(const el of [root,document.getElementById('mpp-context')]){if(!el)continue;el.classList.add('hx-t');el.classList.toggle('light',mode==='light');el.classList.toggle('glass',mode==='glass');el.style.setProperty('--hx-acc',acc);el.style.setProperty('--hx-acc-text',mode==='light'?'#242424':'#fff');}
+ };
+ applyTheme();setInterval(applyTheme,1000);
  // Your pet, for everyone with Hexed (the Looks part sends it).
  let lastLook=null;
  setInterval(()=>{const p=active();const l=enabled&&p?JSON.stringify({i:p.id,c:p.color||'',a:p.accessory||'none',s:stage(p)}):'';if(l!==lastLook){lastLook=l;document.documentElement.dataset.hexedPet=l;}},1000);
