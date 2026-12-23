@@ -6,13 +6,16 @@
  * Properties, and deploy it as a Web app (Execute as: Me, Who has access:
  * Anyone). See ACCESS-SETUP.md.
  *
- * Everyone may use Hexed. Each player's script reports its username when the
- * game loads (first seen / last seen are recorded) and asks whether it has
- * been revoked. Listing players and revoking / restoring need the admin key,
- * which lives only here and in the owner's browser.
+ * New players have to be approved by an admin first. Each player's script
+ * reports its username when the game loads (first seen / last seen are
+ * recorded) and asks for its status: pending (new, waiting for an admin),
+ * approved, denied or revoked. Hexed only runs once approved; pending and
+ * denied players aren't told anything. Listing players and changing statuses
+ * need the admin key (ADMIN_KEY in Project Settings > Script Properties),
+ * which lives only here and in the admins' browsers.
  */
 const SHEET_NAME = 'Access';
-const STATUSES = ['approved', 'revoked'];
+const STATUSES = ['pending', 'approved', 'denied', 'revoked'];
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -34,6 +37,12 @@ function adminKey_() {
 function isAdmin_(key) {
   const real = adminKey_();
   return Boolean(real) && String(key || '') === real;
+}
+
+// A status as stored in the Sheet (a blank cell is an older, approved row).
+function statusOf_(v) {
+  const s = String(v || '').trim().toLowerCase();
+  return STATUSES.indexOf(s) >= 0 ? s : 'approved';
 }
 
 function cleanName_(name) {
@@ -76,8 +85,9 @@ function handle_(p) {
       const row = rowOf_(sh, user, id);
       const now = new Date();
       if (!row) {
-        sh.appendRow([user, 'approved', now, now, id, '']);
-        return { status: 'approved' };
+        // Someone new: waiting for an admin.
+        sh.appendRow([user, 'pending', now, now, id, '']);
+        return { status: 'pending' };
       }
       const cur = sh.getRange(row, 1, 1, 6).getValues()[0];
       if (id && !cur[4]) sh.getRange(row, 5).setValue(id);
@@ -88,8 +98,7 @@ function handle_(p) {
         sh.getRange(row, 6).setValue(past.join(', '));
       }
       sh.getRange(row, 4).setValue(now);                       // last seen
-      const status = String(sh.getRange(row, 2).getValue() || 'approved').toLowerCase();
-      return { status: status === 'revoked' || status === 'denied' ? 'revoked' : 'approved' };
+      return { status: statusOf_(sh.getRange(row, 2).getValue()) };
     } finally {
       lock.releaseLock();
     }
@@ -125,7 +134,7 @@ function handle_(p) {
       .filter((r) => String(r[0]).trim())
       .map((r) => ({
         user: String(r[0]),
-        status: /^(revoked|denied)$/i.test(String(r[1])) ? 'revoked' : 'approved',
+        status: statusOf_(r[1]),
         firstSeen: r[2] ? new Date(r[2]).getTime() : 0,
         lastSeen: r[3] ? new Date(r[3]).getTime() : 0,
         id: String(r[4] || ''),

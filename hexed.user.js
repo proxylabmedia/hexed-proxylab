@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.6
+// @version      9.0.7
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11657,7 +11657,14 @@ function partAccess() {
   let answered = false;
   let shownRevoked = false;
   const revealRevoked = () => { if (!shownRevoked) { shownRevoked = true; showRevoked(); } };
-  if (!wasRevoked) startHexed();
+  // New players need an admin's approval first. Until this browser has been
+  // told "approved", Hexed doesn't start at all, and nothing is shown: to a
+  // new or denied player it simply looks like Hexed isn't working. Approved
+  // before on this browser: it starts at once, as always.
+  const APPROVED_STORE = 'hexed_access_ok';
+  const approvedHere = () => isOwner() || store.get(APPROVED_STORE) === '1';
+  let approvedNow = false;
+  if (!wasRevoked && approvedHere()) { approvedNow = true; startHexed(); }
   // The game's own account ID, so a name change doesn't make a new player.
   // The game's own account (ID and name), so a name change doesn't make a new
   // player. The ID is only used when the account's name matches the name the
@@ -11706,7 +11713,27 @@ function partAccess() {
     } else if (status === 'approved') {
       answered = true;
       store.del(REVOKED_STORE);
-      if (revokedNow) { revokedNow = false; if (card) card.remove(); startHexed(); }
+      store.set(APPROVED_STORE, '1');
+      if (revokedNow) { revokedNow = false; if (card) card.remove(); }
+      if (!approvedNow) { approvedNow = true; log('approved: starting'); startHexed(); }
+    } else if (status === 'pending' || status === 'denied') {
+      // Waiting for an admin, or turned down: stay off, quietly.
+      answered = true;
+      // New here: tell the admins right away (a bare timestamp, no name; their
+      // Hexed Admin then fetches the list). Once per browser.
+      if (status === 'pending' && store.get('hexed_access_pinged') !== '1' && typeof CINEMA_DB === 'string' && CINEMA_DB) {
+        store.set('hexed_access_pinged', '1');
+        const url = CINEMA_DB.replace(/\/+$/, '') + '/cinema_clock/hexednew.json';
+        const body = JSON.stringify({ '.sv': 'timestamp' });
+        try {
+          if (typeof GM_xmlhttpRequest === 'function') GM_xmlhttpRequest({ method: 'PUT', url, data: body, anonymous: true, timeout: 15000, headers: { 'Content-Type': 'application/json' } });
+          else fetch(url, { method: 'PUT', body, credentials: 'omit' }).catch(() => {});
+        } catch (_) {}
+      }
+      store.del(REVOKED_STORE);
+      const had = store.get(APPROVED_STORE) === '1';
+      store.del(APPROVED_STORE);
+      if (approvedNow && had) { log(status + ': turning off'); setTimeout(() => location.reload(), 1500); }
     }
   }).catch((e) => {
     log('check-in failed:', why(e));
@@ -11717,7 +11744,9 @@ function partAccess() {
   if (!isOwner()) whenPlayer((name) => {
     const loop = () => {
       if (isOwner()) return;              // the owner's own account never pings
-      check(playerName() || name).finally(() => setTimeout(loop, 5 * 60 * 1000));
+      // Waiting for approval: asked again every minute, so Hexed switches on
+      // within a minute of an admin approving. Approved: every 5 minutes.
+      check(playerName() || name).finally(() => setTimeout(loop, approvedNow ? 5 * 60 * 1000 : 60 * 1000));
     };
     loop();
   });

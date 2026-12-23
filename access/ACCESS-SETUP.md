@@ -1,8 +1,11 @@
 # Hexed Access — one-time setup (about 10 minutes)
 
-This lets you see who uses Hexed and revoke anyone. Everyone can use Hexed;
-each player's username is logged (first and last seen), and you revoke or
-restore players from the **Access** panel in the game.
+This lets you approve new players, see who uses Hexed and revoke anyone. A new
+player's Hexed stays off (with no message) until an admin approves them; each
+player's username is logged (first and last seen), and admins approve, deny,
+revoke or restore players from the **Hexed Access** panel in the game. Admins
+get a glowing red notice in the middle of the screen the moment someone new
+shows up; it stays until they open the panel.
 
 ## 1. Make the Sheet
 1. Go to https://sheets.new (signed in to the Google account you want to own it).
@@ -39,7 +42,9 @@ log a username and answer "has this player been revoked?"). After it's added:
 2. In the game, click the Settings gear (bottom right) → **Hexed Access** → type
    your admin key once. You'll see everyone using Hexed, with Revoke / Restore.
    Anyone else who installs the admin script can't do anything without your key.
-3. Everyone else uses Hexed as normal. A revoked player sees
+3. A new player's Hexed does nothing until an admin approves them under
+   **Waiting for approval** (then it switches on by itself within a minute).
+   Denied players never get it, and aren't told. A revoked player sees
    "Your privileges to Hexed have been revoked..." and Hexed stays off for them.
 
 If you ever change the code, use **Deploy → Manage deployments → edit (pencil) →
