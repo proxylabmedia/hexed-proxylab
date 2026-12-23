@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.27
+// @version      9.0.28
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12056,12 +12056,13 @@ function partBong() {
   css.textContent = `
     .hx-bong-floor { position:absolute; pointer-events:none; }
     .hx-bong-floor::after { content:""; position:absolute; left:8%; right:8%; bottom:-2%; height:9%; border-radius:50%; background:rgba(0,0,0,.28); filter:blur(1px); z-index:-1; }
-    .hx-bong-floor svg { display:block; width:100%; height:100%; overflow:visible; }
+    .hx-bong-floor svg, .hx-bong-floor img { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; user-select:none; }
     /* Held: one drawing over the whole avatar (the game's 295-unit frame), so
        the bong sits in the hand and the drawn arm lines up with the body. */
     .hx-bong-held { position:absolute; inset:0; pointer-events:none; z-index:7; }
     .hx-bong-held.hx-back { z-index:-1; }            /* seen from behind: behind the body (and the gun) */
     .hx-bong-held > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .hx-bong-held > img.hxh-pic { position:absolute; left:0; top:0; width:48px; height:112px; transform-origin:0 0; pointer-events:none; user-select:none; }
     .hx-holding { isolation:isolate; }
     #hx-high-fx { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:0; will-change:opacity, transform;
       background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(160, 40, 200, .22) 80%, rgba(70, 10, 110, .42) 100%); animation: hxPulse 5s ease-in-out infinite; }
@@ -12115,11 +12116,13 @@ function partBong() {
         floors.set(b.id, el);
       }
       if (el.parentElement !== host) host.appendChild(el);
-      el.style.visibility = hide ? 'hidden' : '';
-      if (el._c !== b.c) { el._c = b.c; el.innerHTML = SVG(b.c); }
+      const vis = hide ? 'hidden' : '';
+      if (el.style.visibility !== vis) el.style.visibility = vis;
+      if (el._c !== b.c) { el._c = b.c; el.innerHTML = `<img alt="" draggable="false" src="${bongUrl(b.c)}">`; }   // a ready-made picture
       const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.4, w = h * 48 / 112;
-      el.style.left = (lx - w / 2) + 'px'; el.style.top = (ly - h) + 'px';
-      el.style.width = w + 'px'; el.style.height = h + 'px';
+      // (Written only when they change.)
+      const box = [(lx - w / 2) + 'px', (ly - h) + 'px', w + 'px', h + 'px'];
+      if (el._box !== box.join()) { el._box = box.join(); [el.style.left, el.style.top, el.style.width, el.style.height] = box; }
       let z = 20;
       try { if (typeof window.getAvatarDepth === 'function') z = window.getAvatarDepth(lx, ly, w, h); } catch (_) {}
       if (el.style.zIndex !== String(z)) el.style.zIndex = String(z);
@@ -12145,6 +12148,21 @@ function partBong() {
     return pts.concat([[208, 200], [209, 226], [186, 228], [177, 224], [176.5, 206], [172, 192]]);
   })();
   // The game's current frame (0 standing, 1-6 walking, 7-8 sitting, 9 and up facing away; -1 unknown).
+  // Avatar box sizes, remembered (refreshed every 400 ms by draw): reading
+  // them fresh on every walking frame made the browser redo its layout.
+  const boxW = (v) => v._hxW || (v._hxW = v.offsetWidth);
+  const boxH = (v) => v._hxH || (v._hxH = v.offsetHeight);
+  const spL = (sp) => sp._hxL !== undefined ? sp._hxL : (sp._hxL = sp.offsetLeft);
+  const spT = (sp) => sp._hxT !== undefined ? sp._hxT : (sp._hxT = sp.offsetTop);
+  const remeasure = (v) => {
+    v._hxW = v.offsetWidth; v._hxH = v.offsetHeight;
+    const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+    if (sp) { sp._hxL = sp.offsetLeft; sp._hxT = sp.offsetTop; }
+  };
+  const frameKey = (v) => {
+    const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
+    return v.style.getPropertyValue('--walk-frame') + '|' + (sp ? sp.style.backgroundPosition + '|' + sp.style.backgroundSize : '');
+  };
   const frameIndex = (v) => {
     const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
     const pixi = v.hasAttribute('data-pixi-frame') && v.style.getPropertyValue('--walk-frame');
@@ -12154,8 +12172,8 @@ function partBong() {
     if (!sz || !ps || sz.length < 2 || ps.length < 2) return -1;
     const sw = +sz[0], sh = +sz[1], bx = +ps[0], by = +ps[1];
     if (!(sw > 0 && sh > 0)) return -1;
-    const lx = pixi || !sp ? 0 : sp.offsetLeft;
-    const row = Math.round(-by / (sh / 3)), col = Math.floor((v.offsetWidth / 2 - lx - bx) / (sw / 6));
+    const lx = pixi || !sp ? 0 : spL(sp);
+    const row = Math.round(-by / (sh / 3)), col = Math.floor((boxW(v) / 2 - lx - bx) / (sw / 6));
     return row * 6 + col;
   };
   const facingAway = (v) => frameIndex(v) >= 9;
@@ -12167,13 +12185,13 @@ function partBong() {
     const size = pixi ? v.style.getPropertyValue('--walk-sheet') : sp && sp.style.backgroundSize;
     const pos = pixi ? v.style.getPropertyValue('--walk-frame') : sp && sp.style.backgroundPosition;
     const sz = String(size).match(/-?[\d.]+/g), ps = String(pos).match(/-?[\d.]+/g);
-    const lx = pixi || !sp ? 0 : sp.offsetLeft, ly = pixi || !sp ? 0 : sp.offsetTop;
+    const lx = pixi || !sp ? 0 : spL(sp), ly = pixi || !sp ? 0 : spT(sp);
     if (!sz || !ps || sz.length < 2 || ps.length < 2 || !(+sz[0] > 0)) {
-      const h = v.offsetHeight || 208, u = h / CELL;
-      return { ox: (v.offsetWidth - CELL * u) / 2, oy: 0, ux: u, uy: u };
+      const h = boxH(v) || 208, u = h / CELL;
+      return { ox: (boxW(v) - CELL * u) / 2, oy: 0, ux: u, uy: u };
     }
     const cw = +sz[0] / 6, ch = +sz[1] / 3, bx = +ps[0], by = +ps[1];
-    const row = Math.max(0, Math.round(-by / ch)), col = Math.max(0, Math.floor((v.offsetWidth / 2 - lx - bx) / cw));
+    const row = Math.max(0, Math.round(-by / ch)), col = Math.max(0, Math.floor((boxW(v) / 2 - lx - bx) / cw));
     return { ox: lx + bx + col * cw, oy: ly + by + row * ch, ux: cw / CELL, uy: ch / CELL };
   };
   const toBox = (fb, p) => [fb.ox + p[0] * fb.ux, fb.oy + p[1] * fb.uy];
@@ -12263,9 +12281,11 @@ function partBong() {
   // Draw the bong in the hand; h.lift: 0 carried at the side, 1 at the mouth.
   const pose = (h) => {
     const t = h.lift, v = h.v, fi = frameIndex(v), back = fi >= 9, step = !back && WALK_HAND[fi] || [0, 0];
-    const fb = frameBox(v), svg = h.el.firstChild;
-    svg.setAttribute('viewBox', `0 0 ${v.offsetWidth || 1} ${v.offsetHeight || 1}`);
-    svg.querySelector('.hxh-frame').setAttribute('transform', `translate(${fb.ox} ${fb.oy}) scale(${fb.ux} ${fb.uy})`);
+    const fb = frameBox(v), svg = h.el.firstChild, live = svg && svg.tagName.toLowerCase() === 'svg';
+    if (live) {
+      svg.setAttribute('viewBox', `0 0 ${boxW(v) || 1} ${boxH(v) || 1}`);
+      svg.querySelector('.hxh-frame').setAttribute('transform', `translate(${fb.ox} ${fb.oy}) scale(${fb.ux} ${fb.uy})`);
+    }
     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     let hand, tilt = 0;
     const REST = [HAND[0] + 6 + step[0], HAND[1] - 4 + step[1]];      // carried loosely by the neck, tipped out so the tube clears the elbow; follows the hand as you walk
@@ -12284,7 +12304,11 @@ function partBong() {
     h.el.classList.toggle('hx-back', back);
 
     const gy = GRIP[1] + (GRIP_HIT[1] - GRIP[1]) * e;
-    svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-gy})`);
+    if (live) svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-gy})`);
+    else if (svg) {
+      const tf = `translate(${fb.ox}px, ${fb.oy}px) scale(${fb.ux}, ${fb.uy}) translate(${hand[0]}px, ${hand[1]}px) rotate(${tilt}deg) scale(${SC}) translate(${-GRIP[0]}px, ${-gy}px)`;
+      if (svg.style.transform !== tf) svg.style.transform = tf;
+    }
     if (t > 0.001) {
       if (h.arm && h.arm.back !== back) armDown(h);      // turned round mid-hit
       if (!h.arm) armUp(h, back);
@@ -12473,6 +12497,33 @@ function partBong() {
   const letGo = (h) => { if (h.watch) h.watch.disconnect(); armDown(h); h.v.classList.remove('hx-holding'); h.el.remove(); };
   const dancing = (v) => { const c = v && v.querySelector('#local-dance-canvas, .mp-dance-canvas'); return Boolean(c && c.offsetWidth && getComputedStyle(c).display !== 'none'); };
   const switching = () => { const l = document.querySelector('.mp-loading'); return Boolean(l && l.offsetParent !== null && getComputedStyle(l).visibility !== 'hidden'); };
+  // In the hand: a ready-made picture between hits (drawn once, cheap to move);
+  // the live drawing during a hit, for its bubbles.
+  // Turned into a plain bitmap once (at 2x its size, so it stays sharp): a
+  // vector picture would be redrawn every time its spot changes as you walk.
+  const bongUrls = new Map();
+  const bongUrl = (c) => {
+    if (bongUrls.has(c)) return bongUrls.get(c);
+    const vec = 'data:image/svg+xml,' + encodeURIComponent(SVG(c));
+    bongUrls.set(c, vec);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const cv = document.createElement('canvas'); cv.width = 48 * 2; cv.height = 112 * 2;
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        const png = cv.toDataURL('image/png');
+        bongUrls.set(c, png);
+        document.querySelectorAll('.hx-bong-held > img.hxh-pic, .hx-bong-floor > img').forEach((im) => { if (im.getAttribute('src') === vec) im.src = png; });
+      } catch (_) {}
+    };
+    img.src = vec;
+    return vec;
+  };
+  const fill = (el, c, live) => {
+    el.innerHTML = live
+      ? `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG(c)}</g></g></svg>`
+      : `<img class="hxh-pic" alt="" draggable="false" src="${bongUrl(c)}">`;
+  };
   const drawHeld = () => {
     const hide = switching();
     for (const h of holds.values()) h.el.style.visibility = hide ? 'hidden' : '';
@@ -12483,6 +12534,7 @@ function partBong() {
       if (!v || !v.isConnected) { if (!want.has(n)) { letGo(h); holds.delete(n); } continue; }   // (out of sight for now: kept, not rebuilt)
       if (v !== h.v) { letGo(h); holds.delete(n); continue; }
       if (!h.el.isConnected) v.appendChild(h.el);
+      remeasure(v);
       const d = dancing(v);
       h.el.style.display = d ? 'none' : '';
       if (d) { h.lift = 0; armDown(h); }
@@ -12495,13 +12547,20 @@ function partBong() {
       const el = document.createElement('div');
       el.className = 'hx-bong-held';
       el.setAttribute('data-html2canvas-ignore', 'true');
-      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG(c)}</g></g></svg>`;
+      fill(el, c, false);
       v.appendChild(el);
+      remeasure(v);
       v.classList.add('hx-holding');
       const h = { el, v, c, lift: 0, anim: false };
       holds.set(n, h);
       const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
-      h.watch = new MutationObserver(() => { if (!h.anim && h.el.isConnected) pose(h); });
+      // Re-placed only when the walking pose really changes.
+      h.watch = new MutationObserver(() => {
+        if (h.anim || !h.el.isConnected) return;
+        const k = frameKey(v);
+        if (k === h.key) return;
+        h.key = k; pose(h);
+      });
       h.watch.observe(v, { attributes: true, attributeFilter: ['style', 'data-pixi-frame'] });
       if (sp) h.watch.observe(sp, { attributes: true, attributeFilter: ['style'] });
       pose(h);
@@ -12664,13 +12723,14 @@ function partBong() {
     if (h && !h.anim && !dancing(h.v)) {
       // Arm up (0.45 s), hold while it bubbles, then back down: 2.2 s.
       h.anim = true;
+      fill(h.el, h.c, true);
       h.el.classList.remove('hx-hit'); void h.el.offsetWidth; h.el.classList.add('hx-hit');
       const t0 = performance.now(), D = 2200;
       const step = (t) => {
         const k = (t - t0) / D;
         h.lift = k < 0.2 ? k / 0.2 : k < 0.72 ? 1 : Math.max(0, 1 - (k - 0.72) / 0.28);
         if (h.el.isConnected) pose(h);
-        if (k < 1) requestAnimationFrame(step); else { h.lift = 0; h.anim = false; if (h.el.isConnected) pose(h); h.el.classList.remove('hx-hit'); }
+        if (k < 1) requestAnimationFrame(step); else { h.lift = 0; h.anim = false; fill(h.el, h.c, false); h.key = ''; if (h.el.isConnected) pose(h); h.el.classList.remove('hx-hit'); }
       };
       requestAnimationFrame(step);
     }
