@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.5
+// @version      9.0.6
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11972,6 +11972,9 @@ function partLookTags() {
       skin: skinSrc ? readRef(skinSrc, [0.47, 0.25, 0.06, 0.04]) : null,          // the cheek, first frame
       hair: hairSrc ? readRef(hairSrc, [0.3, 0.04, 0.4, 0.22]) : null,            // the top of the head
       eyes: layerSrc(root, 'eyes') ? readRef(layerSrc(root, 'eyes'), [0, 0, 6, 3, 'iris']) : null,
+      // Underwear shows only with no pants or outfit on: then it turns green
+      // like the rest of the body, as it does standing.
+      under: skinSrc && !layerSrc(root, 'bottom') && !layerSrc(root, 'outfit') ? readRef(skinSrc, [0.47, 0.715, 0.06, 0.025]) : null,
       worn: worn.filter(Boolean),
       wornPending: worn.some((w) => !w)
     };
@@ -11985,7 +11988,7 @@ function partLookTags() {
     const skin = refs && refs.skin, hair = refs && refs.hair;
     if (!skin || refs.wornPending) return;
     const id = (o) => o ? Math.round(o.r) + ',' + Math.round(o.g) + ',' + Math.round(o.b) : '-';
-    const tag = key ? key + '|' + id(skin) + '|' + id(hair) + '|' + id(refs.eyes) + '|' + refs.worn.map(id).join(';') + '|5' : '';
+    const tag = key ? key + '|' + id(skin) + '|' + id(hair) + '|' + id(refs.eyes) + '|' + id(refs.under) + '|' + refs.worn.map(id).join(';') + '|6' : '';
     if (tag && c._hxZ === tag) return;
     const g = c.getContext('2d');
     if (!g || !c.width || !c.height) return;
@@ -11999,6 +12002,7 @@ function partLookTags() {
       const wornTints = [].concat(...refs.worn.map((w) => (w.shades || [w]).map(tint)));
       const eyeTints = refs.eyes ? (refs.eyes.shades || [refs.eyes]).map(tint) : [];
       const headBottom = c.height * 0.45;                       // eyes are only ever up here
+      const under = refs.under, hipTop = c.height * 0.5, hipBottom = c.height * 0.88;
       for (let i = 0; i < px.length; i += 4) {
         if (px[i + 3] < 40) continue;
         const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
@@ -12014,6 +12018,13 @@ function partLookTags() {
           for (const [a, b2] of eyeTints) de = Math.min(de, Math.hypot(rg - a, gb - b2));
           if (de < 0.25 && de < ds && de < dh && de < dw * 0.8) {
             const v = Math.min(255, L * 1.45 + 30); px[i] = v * 0.96; px[i + 1] = v; px[i + 2] = v * 0.82;
+            continue;
+          }
+        }
+        if (under) {
+          const y = i / 4 / c.width;
+          if (y > hipTop && y < hipBottom && Math.max(r, gg, b) - Math.min(r, gg, b) < 34 && Math.abs(L - under.L) < 70) {
+            px[i] = 0.6 * L + 20; px[i + 1] = 0.72 * L + 30; px[i + 2] = 0.45 * L + 10;
             continue;
           }
         }
