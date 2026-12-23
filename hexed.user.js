@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.30
+// @version      9.0.32
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6139,7 +6139,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
 
   // Hexed's own pieces (the cinema TV and remote, the gun and its strap,
   // the looks picker, notices) are never page changes to restyle for.
-  const HEXED_OWN = '#hexed-cinema-wall, #hexed-cinema, #hexed-look-menu, .hx-gun, .hx-strap, .hexed-notice-host';
+  const HEXED_OWN = '#hexed-cinema-wall, #hexed-cinema, #hexed-look-menu, .hx-gun, .hx-strap, .hexed-notice-host, #hx-blood-layer';
   const isHexedOwn = (m) => {
     const t = m.target;
     if (!(t instanceof Element)) return Boolean(t && t.parentElement && t.parentElement.closest(HEXED_OWN));
@@ -11964,43 +11964,55 @@ function partShots() {
     '<defs><radialGradient id="b" cx="46%" cy="42%" r="62%"><stop offset="0" stop-color="#a3001a"/><stop offset=".62" stop-color="#7d0012"/><stop offset="1" stop-color="#5c000c"/></radialGradient></defs>' +
     `<path d="${d}" fill="url(#b)"/>` + drops.map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.55}" fill="#6e0010"/>`).join('') +
     '<ellipse cx="78" cy="30" rx="26" ry="5" fill="#ff6a7a" opacity=".18"/></svg>'));
+  // The blood goes in the game's own room layer, at the game's floor-covering
+  // depth: over rugs and dance floors (and their shadows), under every other
+  // item and every avatar. Cut to the pad's floor picture, so it never shows
+  // past the pad's edge.
+  const BLOOD_Z = '993280001';   // the game's floor coverings + half a step (above their shadows)
   const bloodLayer = () => {
-    const scene = document.getElementById('room-angle-scene'), floor = document.getElementById('floor'), walls = document.getElementById('walls');
-    if (!scene || !floor) return null;
+    const room = document.getElementById('furniture-layer'), floor = document.getElementById('floor');
+    if (!room) return null;
     let el = document.getElementById('hx-blood-layer');
     if (!el) {
       el = document.createElement('div');
       el.id = 'hx-blood-layer';
       el.setAttribute('data-html2canvas-ignore', 'true');
-      el.style.cssText = 'position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;' +
+      el.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:${BLOOD_Z};overflow:hidden;` +
         '-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;';
     }
-    // Right above the walls (same level, later in the page): under every item.
-    if (el.parentElement !== scene || el.previousElementSibling !== (walls || floor)) (walls || floor).after(el);
-    const m = floor.currentSrc || floor.src;
+    if (el.parentElement !== room) room.insertBefore(el, room.firstChild);
+    const m = floor && (floor.currentSrc || floor.src);
     if (m && el._mask !== m) { el._mask = m; el.style.webkitMaskImage = el.style.maskImage = `url("${m}")`; }
     return el;
+  };
+  // Where the avatar stands, in room-layer pixels: its feet (the game's own
+  // spot for it, not its picture on screen, which may be mid-fall).
+  const feetOf = (v) => {
+    const root = v.closest('#player, .mp-remote') || v;
+    const w = v.offsetWidth || root.offsetWidth, h = v.offsetHeight || root.offsetHeight;
+    if (typeof root._roomLeft === 'number' && typeof root._roomTop === 'number') return [root._roomLeft + w / 2, root._roomTop + h, h];
+    const room = document.getElementById('furniture-layer');
+    const lr = room.getBoundingClientRect(), rr = root.getBoundingClientRect(), k = lr.width / (room.offsetWidth || lr.width || 1) || 1;
+    return [(rr.left + rr.width / 2 - lr.left) / k, (rr.bottom - lr.top) / k, rr.height / k || h];
   };
   const pool = (target, away) => {
     if (!target || !target.isConnected) return;
     const layerEl = bloodLayer();
     if (!layerEl) return;
-    const lr = layerEl.getBoundingClientRect(), tr = target.getBoundingClientRect();
-    if (!lr.width || !tr.width || !layerEl.offsetWidth) return;
-    const kx = lr.width / layerEl.offsetWidth, ky = lr.height / layerEl.offsetHeight;
-    const th = tr.height / ky, x = (tr.left + tr.width / 2 - lr.left) / kx, feet = (tr.bottom - lr.top) / ky;
+    const [x, feet, th] = feetOf(target);
+    if (!isFinite(x) || !isFinite(feet) || !th) return;
     let el = target._hxPool;
     if (!el) {
       el = target._hxPool = document.createElement('img');
       el.alt = ''; el.draggable = false;
     }
     el.src = puddleUrls[Math.floor(Math.random() * puddleUrls.length)];
+    // Under the body as it lies: from the feet out to where the head lands.
     const w = th * 0.95, h = w * 0.42, cx = x + away * th * 0.42;
-    el.style.cssText = `position:absolute;left:${cx - w / 2}px;top:${feet - h * 0.55}px;width:${w}px;height:${h}px;opacity:.92;pointer-events:none;` +
-      `transform-origin:50% 50%;transform:scale(.08) rotate(${(Math.random() * 16 - 8).toFixed(1)}deg);`;
+    const turn = `rotate(${(Math.random() * 16 - 8).toFixed(1)}deg)`;
+    el.style.cssText = `position:absolute;left:${cx - w / 2}px;top:${feet - h * 0.55}px;width:${w}px;height:${h}px;opacity:.92;pointer-events:none;transform-origin:50% 50%;transform:scale(.08) ${turn};`;
     if (el.parentElement !== layerEl) layerEl.appendChild(el);
     el.getAnimations().forEach((a) => a.cancel());
-    const turn = el.style.transform.replace(/scale\([^)]*\)\s*/, '');
     el.animate([{ transform: 'scale(.08) ' + turn }, { transform: 'scale(1) ' + turn }], { duration: 1200, delay: 380, easing: 'ease-out', fill: 'forwards' });
     el.animate([{ opacity: 0.92 }, { opacity: 0 }], { duration: 500, delay: DOWN_MS - 450, fill: 'forwards' });
     clearTimeout(el._hxGone);
@@ -12029,8 +12041,22 @@ function partShots() {
       target._hxDownTimer = setTimeout(() => target.classList.remove('hx-down'), DOWN_MS + 80);
       pool(target, away);
     }
-    if (String(d.to).toLowerCase() === myName().toLowerCase()) downUntil = Date.now() + DOWN_MS;
+    if (String(d.to).toLowerCase() === myName().toLowerCase()) {
+      downUntil = Date.now() + DOWN_MS;
+      // Shot: you stop where you are, and can't walk (or sit) until you're back up.
+      try { if (typeof stopPlayer === 'function') stopPlayer(); } catch (_) {}
+    }
   });
+  // While you're down: clicks and taps on the room don't move you (menus,
+  // chat and buttons still work).
+  const stillDown = (e) => {
+    if (Date.now() >= downUntil || !e.isTrusted) return;
+    const t = e.target;
+    if (!t || !t.closest || !t.closest('#room-angle-scene, #game')) return;
+    if (t.closest('button, input, textarea, select, a, [contenteditable="true"], .mp-dialog, .mp-context, .mp-chat, dialog')) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  };
+  ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'touchstart', 'touchend', 'dblclick'].forEach((k) => addEventListener(k, stillDown, { capture: true, passive: false }));
 }
 // ==========================================================================
 // Bong: the pad owner places it anywhere in the pad (it stays there, even with
