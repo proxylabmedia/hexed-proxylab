@@ -58,6 +58,16 @@ sync) and, for searching, one switch in your existing Google Script.
               "$other": { ".validate": false }
             }
           },
+          "shots": {
+            "$s": {
+              ".write": true,
+              ".validate": "!newData.exists() || newData.hasChildren(['by', 'to', 'at'])",
+              "by": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "to": { ".validate": "newData.isString() && newData.val().length <= 40" },
+              "at": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+              "$other": { ".validate": false }
+            }
+          },
           "cfg": {
             ".write": true,
             ".validate": "!newData.exists() || newData.hasChildren(['guests', 'owner'])",

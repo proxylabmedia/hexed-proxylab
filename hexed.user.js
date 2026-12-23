@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.7
+// @version      9.0.8
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11485,6 +11485,7 @@ function startHexed() {
     runHere('Welcome', partWelcome);
     runHere('Cinema', partCinema);
     runInPage('Look Tags', partLookTags);
+    runInPage('Shots', partShots);
     runHere('Looks', partLooks);
   };
   if (document.readyState === 'loading') {
@@ -11768,6 +11769,161 @@ function partAccess() {
 const LOOKS = { zombie: 'Zombie' };
 // In the page: put each avatar's look on it (the game keeps each avatar's
 // player on the element itself), and size the 😈 to the head.
+// ==========================================================================
+// Shots: wearing the gun, click a player and choose "Assassinate". Everyone
+// with Hexed in the pad sees the shot and the victim keel over for 3 seconds.
+// (This part runs in the page: the game's menu and avatars live there. The
+// Cinema part sends the shot to the others.)
+// ==========================================================================
+function partShots() {
+  const armed = () => { try { return localStorage.getItem('hexed_gun') === '1'; } catch (_) { return false; } };
+  const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n : ''; };
+  const DOWN_MS = 3400;
+  let downUntil = 0;
+  const css = document.createElement('style');
+  css.textContent = `
+    .hx-down { animation: hxDown ${DOWN_MS}ms cubic-bezier(.3,1.25,.5,1) both !important; transform-origin: 50% 96% !important; }
+    @keyframes hxDown {
+      0% { rotate: 0deg; filter: brightness(2.4) saturate(0); }
+      7% { filter: drop-shadow(0 0 7px #ff2a2a) brightness(1.2); }
+      13% { rotate: var(--hx-fall, -86deg); }
+      84% { rotate: var(--hx-fall, -86deg); filter: none; }
+      100% { rotate: 0deg; }
+    }
+    .mp-context button.hx-assassinate { font-weight: 800; }
+    @media (prefers-reduced-motion: reduce) { .hx-down { animation-duration: 1ms !important; } }`;
+  (document.head || document.documentElement).appendChild(css);
+
+  // "Assassinate" in the game's player menu (only while wearing the gun).
+  const addButton = (menu) => {
+    if (!armed() || menu.querySelector('.hx-assassinate')) return;
+    const name = (menu.getAttribute('aria-label') || '').trim();
+    if (!name) return;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mp-danger hx-assassinate';
+    b.textContent = 'Assassinate';
+    b.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (Date.now() < downUntil) return;               // can't shoot while you're down
+      document.dispatchEvent(new CustomEvent('hexed-shoot', { detail: JSON.stringify({ to: name }) }));
+      const x = menu.querySelector('.mp-close');
+      if (x) x.click();
+      if (menu.isConnected) menu.remove();
+    });
+    const buttons = [...menu.querySelectorAll(':scope > button')];
+    const whisper = buttons.find((x) => x.textContent.trim() === 'Whisper');
+    const firstDanger = buttons.find((x) => x.classList.contains('mp-danger'));
+    if (whisper) whisper.after(b); else if (firstDanger) firstDanger.before(b); else menu.append(b);
+  };
+  new MutationObserver((recs) => {
+    for (const r of recs) for (const n of r.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      if (n.matches('.mp-context[data-player]')) addButton(n);
+      else if (n.querySelector) n.querySelectorAll('.mp-context[data-player]').forEach(addButton);
+    }
+  }).observe(document.body, { childList: true, subtree: true });
+
+  // A player's avatar on screen, by name.
+  const avatar = (name) => {
+    const n = String(name || '').trim().toLowerCase();
+    if (!n) return null;
+    if (n === myName().toLowerCase()) return document.getElementById('player-visual');
+    const el = [...document.querySelectorAll('#furniture-layer .mp-remote')]
+      .find((r) => String((r._playerData || {}).name || '').trim().toLowerCase() === n);
+    return el ? (el._visual || el.querySelector('[data-mp-part="player-visual"]')) : null;
+  };
+  const centre = (v, fy) => { const r = v.getBoundingClientRect(); return r.width ? [r.left + r.width / 2, r.top + r.height * fy] : null; };
+
+  // The bang: a short burst of noise, made once.
+  let audio = null;
+  const bang = () => {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const len = Math.floor(audio.sampleRate * 0.28), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const src = audio.createBufferSource(), lp = audio.createBiquadFilter(), g = audio.createGain();
+      lp.type = 'lowpass'; lp.frequency.value = 1800; g.gain.value = 0.22;
+      src.buffer = buf; src.connect(lp); lp.connect(g); g.connect(audio.destination); src.start();
+    } catch (_) {}
+  };
+
+  // The shot: muzzle flash, tracer, impact, blood, and the victim keels over.
+  const draw = (from, to) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('data-html2canvas-ignore', 'true');
+    svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;overflow:visible;transition:opacity .28s ease-out;';
+    const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+    if (from) {
+      add('line', { x1: from[0], y1: from[1], x2: to[0], y2: to[1], stroke: '#fff3b0', 'stroke-width': 2.5, 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 4px #ffcf4a)' });
+      add('circle', { cx: from[0], cy: from[1], r: 9, fill: '#ffe27a', style: 'filter:drop-shadow(0 0 8px #ffb000)' });
+    }
+    const hit = add('circle', { cx: to[0], cy: to[1], r: 4, fill: 'none', stroke: '#ff3030', 'stroke-width': 3 });
+    (document.body || document.documentElement).appendChild(svg);
+    hit.animate([{ r: 4, opacity: 1 }, { r: 26, opacity: 0 }], { duration: 380, easing: 'ease-out' });
+    setTimeout(() => { svg.style.opacity = '0'; }, 140);
+    setTimeout(() => svg.remove(), 520);
+  };
+  // Blood: a spray of drops out of the victim, away from the shooter, then a
+  // pool spreading on the floor under them while they're down.
+  const blood = (from, to, target) => {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('data-html2canvas-ignore', 'true');
+    svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483645;overflow:visible;';
+    const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+    (document.body || document.documentElement).appendChild(svg);
+    const away = from && from[0] > to[0] ? -1 : 1;           // the side away from the shooter
+    for (let i = 0; i < 16; i++) {
+      const r = 1.6 + Math.random() * 3.2;
+      const drop = add('circle', { cx: to[0], cy: to[1], r, fill: i % 3 ? '#b3001b' : '#7a0010' });
+      const dx = away * (14 + Math.random() * 58), up = 10 + Math.random() * 34, fall = 18 + Math.random() * 46;
+      drop.animate([
+        { transform: 'translate(0,0)', opacity: 1 },
+        { transform: `translate(${dx * 0.55}px,${-up}px)`, opacity: 1, offset: 0.4 },
+        { transform: `translate(${dx}px,${fall}px)`, opacity: 0 }
+      ], { duration: 520 + Math.random() * 260, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+    }
+    if (target && target.parentElement) {
+      // The pool: on the floor in the room, just behind the avatar (so it spreads
+      // out from under the body), on the side they fall to.
+      const pool = document.createElement('div');
+      pool.setAttribute('data-html2canvas-ignore', 'true');
+      // Under the torso: the body pivots at its feet, so the torso lands about
+      // half its height out to the side.
+      const tw = target.offsetWidth || 1, th = target.offsetHeight || tw * 2;
+      const mid = 50 + away * (th * 0.42 / tw) * 100;
+      pool.style.cssText = `position:absolute;left:${mid}%;bottom:-1%;width:0;height:0;transform:translate(-50%,50%);` +
+        'border-radius:50%;background:radial-gradient(ellipse at 45% 40%,#a3001a 0%,#7d0012 62%,#5c000c 100%);opacity:.9;pointer-events:none;z-index:0;';
+      target.parentElement.insertBefore(pool, target);
+      pool.animate([{ width: '8%', height: '2%' }, { width: `${(th * 0.95 / tw) * 100}%`, height: '17%' }], { duration: 1200, delay: 380, easing: 'ease-out', fill: 'forwards' });
+      setTimeout(() => pool.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }), DOWN_MS - 450);
+      setTimeout(() => pool.remove(), DOWN_MS + 150);
+    }
+    setTimeout(() => svg.remove(), DOWN_MS + 200);
+  };
+  document.addEventListener('hexed-shot-show', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d) return;
+    const shooter = avatar(d.by), target = avatar(d.to);
+    const from = shooter && centre(shooter, 0.5), to = target && centre(target, 0.42);
+    bang();
+    if (to) {
+      draw(from, to);
+      blood(from, to, target);
+    }
+    if (target) {
+      // Falls away from the shooter.
+      target.style.setProperty('--hx-fall', from && to && from[0] > to[0] ? '-86deg' : '86deg');
+      target.classList.remove('hx-down'); void target.offsetWidth; target.classList.add('hx-down');
+      clearTimeout(target._hxDownTimer);
+      target._hxDownTimer = setTimeout(() => target.classList.remove('hx-down'), DOWN_MS + 50);
+    }
+    if (String(d.to).toLowerCase() === myName().toLowerCase()) downUntil = Date.now() + DOWN_MS;
+  });
+}
 function partLookTags() {
   const LOOKS_OK = /^zombie$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
@@ -13029,7 +13185,16 @@ function partCinema() {
     }
     toastEl.replaceChildren();
     if (typeof text === 'string') toastEl.textContent = text;
-    else {
+    else if (Array.isArray(text.parts)) {
+      // [[text, nameKey?], ...]: a part with a name key is drawn in that player's colour.
+      text.parts.forEach(([t, key]) => {
+        const span = document.createElement('span');
+        span.textContent = t;
+        const c = key && typeof window.__hexedNameColor === 'function' ? window.__hexedNameColor(key) : '';
+        if (c) span.style.color = c;
+        toastEl.append(span);
+      });
+    } else {
       const who = document.createElement('span');
       who.textContent = text.name;
       const c = typeof window.__hexedNameColor === 'function' && text.key ? window.__hexedNameColor(text.key) : '';
@@ -13049,6 +13214,48 @@ function partCinema() {
     else if (!a.playing && b.playing) say('resumed the video');
     else if (a.playing && !b.playing) say('paused the video');
   };
+  // ---- Assassinate (players wearing the gun) -------------------------------
+  // The page part "Shots" puts "Assassinate" in the game's player menu and draws
+  // the shot. This part sends it to everyone in the pad through the pad's own
+  // live connection (cinema/rooms/<pad>/shots: { by, to, at }), no extra
+  // connection, and shows other people's shots. Each shot deletes itself.
+  const shotsSeen = new Set();
+  let lastShotAt = 0, ownShot = null;
+  const showShot = (sh) => {
+    document.dispatchEvent(new CustomEvent('hexed-shot-show', { detail: JSON.stringify({ by: sh.by, to: sh.to }) }));
+    const me = String(myName()).toLowerCase();
+    const isMe = (n) => String(n).toLowerCase() === me;
+    toast({ parts: [[isMe(sh.by) ? 'You' : String(sh.by), sh.by], [' assassinated '], [isMe(sh.to) ? 'you' : String(sh.to), sh.to]] });
+  };
+  const shotPath = (id) => `/cinema/rooms/${room.key}/shots${id ? '/' + id : ''}.json`;
+  const handleShots = (first) => {
+    const shots = raw && raw.shots && typeof raw.shots === 'object' ? raw.shots : {};
+    const now = serverNow();
+    Object.entries(shots).forEach(([id, sh]) => {
+      if (shotsSeen.has(id) || !sh || typeof sh.by !== 'string' || typeof sh.to !== 'string' || typeof sh.at !== 'number') return;
+      shotsSeen.add(id);
+      if (now - sh.at > 60000) { if (room) req('DELETE', shotPath(id)).catch(() => {}); return; }    // a leftover: tidy it up
+      // Our own shot coming back: already shown.
+      if (ownShot && ownShot.by === sh.by && ownShot.to === sh.to && Date.now() - ownShot.t < 6000) { ownShot = null; return; }
+      if (!first && now - sh.at < 10000) showShot(sh);
+    });
+  };
+  document.addEventListener('hexed-shoot', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d || !d.to || !room) return;
+    const t = Date.now();
+    if (t - lastShotAt < 1500) return;                     // a short cooldown
+    lastShotAt = t;
+    const by = String(myName()).slice(0, 40), to = String(d.to).slice(0, 40);
+    ownShot = { by, to, t };
+    showShot({ by, to });
+    req('POST', shotPath(), { by, to, at: { '.sv': 'timestamp' } }).then((r) => {
+      if (!r || !r.name) return;
+      shotsSeen.add(r.name);
+      const key = room && room.key;
+      setTimeout(() => { if (key) req('DELETE', `/cinema/rooms/${key}/shots/${r.name}.json`).catch(() => {}); }, 8000);
+    }).catch((err) => log('shot not sent:', err.message));
+  });
   const setRaw = (data) => {
     const first = !loaded;
     loaded = true;
@@ -13056,6 +13263,7 @@ function partCinema() {
     const before = current;
     current = validState(raw && raw.play);
     if (!first) announce(before, current);
+    handleShots(first);
     mount = validMount(raw && raw.mount);
     if (!mount) { popped = false; normalView = false; }
     reconcile(); ui.refresh(); wall.update();
