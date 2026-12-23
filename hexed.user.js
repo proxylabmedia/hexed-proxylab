@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.14
+// @version      9.0.15
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11987,27 +11987,23 @@ function partBong() {
     ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // green
   ];
   const colourFor = (name) => { let h = 0; for (const ch of String(name || '').toLowerCase()) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h % COLOURS.length; };
-  // An original drawing, 48 x 112 units: a straight tube with a lipped
-  // mouthpiece, a smooth neck into a round globe on a flat foot, a metal stem
-  // and bowl on the side. One outline, so it reads as one piece of glass.
-  const OUTLINE = 'M17.5 9 L17.5 57 C17.5 62 13.5 64.5 10.5 67.5 C5 72.5 2.5 78.5 2.5 85.5 C2.5 95 8 102 14 104.5 L14 106.5 Q24 108.5 34 106.5 L34 104.5 C40 102 45.5 95 45.5 85.5 C45.5 78.5 43 72.5 37.5 67.5 C34.5 64.5 30.5 62 30.5 57 L30.5 9 Z';
+  // An original drawing, 48 x 112 units: a tube flaring at the neck into a
+  // round globe (one outline, one piece of glass), a metal stem and bowl on
+  // the side.
+  const OUTLINE = 'M17 7 Q17 4 20 4 L28 4 Q31 4 31 7 L31 58 C31 63 35 64.5 38 66.5 A21 21 0 1 1 10 66.5 C13 64.5 17 63 17 58 Z';
   const BONG = (c) => {
     const [a, b, m, d, rim] = COLOURS[c] || COLOURS[0], id = 'hxb' + c;
     return '<defs>' +
-      `<linearGradient id="${id}G" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="107"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset=".72" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>` +
-      `<linearGradient id="${id}S" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="46" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".28" stop-color="#000" stop-opacity="0"/><stop offset=".58" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>` +
-      `<radialGradient id="${id}R" cx=".36" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>` +
-      `<linearGradient id="${id}M" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe1e5"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>` +
-      `<g class="hxb-stem"><path d="M34 86 L44.5 74" stroke="url(#${id}M)" stroke-width="3.6" stroke-linecap="round"/><path d="M41 70.5 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#${id}M)" stroke="#55585e" stroke-width=".8"/><ellipse cx="45" cy="73" rx="3" ry="2.3" fill="#5e6b2e"/></g>` +
+      `<linearGradient id="${id}G" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="107"><stop offset="0" stop-color="${a}"/><stop offset=".45" stop-color="${b}"/><stop offset=".7" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient>` +
+      `<linearGradient id="${id}S" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="45" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>` +
+      `<linearGradient id="${id}M" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>` +
+      `<g class="hxb-stem"><path d="M33 84 L44 72" stroke="url(#${id}M)" stroke-width="4" stroke-linecap="round"/><path d="M40 69 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#${id}M)" stroke="#55585e" stroke-width=".8"/><ellipse cx="44" cy="71.5" rx="3" ry="2.4" fill="#5e6b2e"/></g>` +
       `<path d="${OUTLINE}" fill="url(#${id}G)"/>` +
-      `<path d="${OUTLINE}" fill="url(#${id}S)" stroke="${rim}" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round"/>` +
-      `<circle cx="24" cy="85.5" r="21" fill="url(#${id}R)"/>` +
-      // the mouthpiece lip
-      `<rect x="15.5" y="4" width="17" height="5.5" rx="2.2" fill="url(#${id}G)" stroke="${rim}" stroke-opacity=".6" stroke-width=".9"/>` +
-      `<ellipse cx="24" cy="4.6" rx="6.2" ry="1.6" fill="#1a0406" fill-opacity=".75"/>` +
+      `<path d="${OUTLINE}" fill="url(#${id}S)" stroke="${rim}" stroke-opacity=".55" stroke-width=".8"/>` +
+      '<ellipse cx="24" cy="4.6" rx="7" ry="1.9" fill="#3a0507"/>' +
       '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="20" cy="93" r="1.8"/><circle cx="27" cy="97" r="1.3"/><circle cx="23" cy="89" r="1.1"/><circle cx="29" cy="91" r="1.5"/></g>' +
-      '<path d="M10 82 Q12 73 19.5 69.5" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-      '<rect x="20" y="12" width="2.2" height="43" rx="1.1" fill="#fff" fill-opacity=".36"/>';
+      '<path d="M12 80 Q14 71 21 68" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<rect x="19.5" y="8" width="2.2" height="47" rx="1.1" fill="#fff" fill-opacity=".36"/>';
   };
   const SVG = (c) => `<svg viewBox="0 0 48 112" xmlns="http://www.w3.org/2000/svg">${BONG(c)}</svg>`;
 
@@ -12022,27 +12018,24 @@ function partBong() {
     .hx-bong-held.hx-back { z-index:-1; }            /* seen from behind: behind the body (and the gun) */
     .hx-bong-held > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
     .hx-holding { isolation:isolate; }
-    /* Your own red-eyes minute: the room sways and its colours drift, with a
-       pulsing tint round the edges. --hx-high (0..1) fades it in and out.
-       Only rotate/scale/translate and filter on the room, so the game's own
-       transforms are left alone. */
-    html.hx-high #game { animation: hxSway 9s ease-in-out infinite, hxHue 13s linear infinite; }
-    @keyframes hxSway {
-      0%, 100% { rotate: 0deg; scale: calc(1 + var(--hx-high) * .025); translate: 0 0; }
-      25% { rotate: calc(var(--hx-high) * 1.1deg); scale: calc(1 + var(--hx-high) * .045); translate: calc(var(--hx-high) * 10px) calc(var(--hx-high) * -6px); }
-      50% { rotate: calc(var(--hx-high) * -.6deg); scale: calc(1 + var(--hx-high) * .03); translate: calc(var(--hx-high) * -8px) calc(var(--hx-high) * 5px); }
-      75% { rotate: calc(var(--hx-high) * -1.2deg); scale: calc(1 + var(--hx-high) * .05); translate: calc(var(--hx-high) * 6px) calc(var(--hx-high) * 8px); }
-    }
-    @keyframes hxHue {
-      0%, 100% { filter: hue-rotate(0deg) saturate(calc(1 + var(--hx-high) * .7)) contrast(calc(1 + var(--hx-high) * .08)); }
-      33% { filter: hue-rotate(calc(var(--hx-high) * 22deg)) saturate(calc(1 + var(--hx-high) * 1.1)) contrast(calc(1 + var(--hx-high) * .1)) blur(calc(var(--hx-high) * .5px)); }
-      66% { filter: hue-rotate(calc(var(--hx-high) * -18deg)) saturate(calc(1 + var(--hx-high) * .9)) contrast(calc(1 + var(--hx-high) * .06)); }
-    }
-    #hx-high-fx { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:var(--hx-high, 0);
-      background: radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(160, 40, 200, .30) 78%, rgba(40, 0, 70, .55) 100%);
-      mix-blend-mode: screen; animation: hxPulse 4.5s ease-in-out infinite; }
-    @keyframes hxPulse { 0%, 100% { filter: hue-rotate(0deg); transform: scale(1); } 50% { filter: hue-rotate(140deg); transform: scale(1.06); } }
-    @media (prefers-reduced-motion: reduce) { html.hx-high #game { animation: hxHue 13s linear infinite; } #hx-high-fx { animation: none; } }
+    /* Your own high (20 s after the third hit): the room - not the menus -
+       sways and its colours go wild, with a pulsing tint at the edges. Fixed
+       steps (3 strengths) so the graphics card runs it, not the page. */
+    html.hx-high-1 #room-angle-scene, html.hx-high-2 #room-angle-scene, html.hx-high-3 #room-angle-scene { will-change: filter, rotate, scale, translate; }
+    html.hx-high-1 #room-angle-scene { animation: hxSway1 9s ease-in-out infinite, hxHue1 7s linear infinite; }
+    html.hx-high-2 #room-angle-scene { animation: hxSway2 9s ease-in-out infinite, hxHue2 7s linear infinite; }
+    html.hx-high-3 #room-angle-scene { animation: hxSway3 9s ease-in-out infinite, hxHue3 7s linear infinite; }
+    @keyframes hxSway1 { 0%,100% { rotate:0deg; scale:1.01; translate:0 0; } 25% { rotate:.4deg; scale:1.02; translate:4px -2px; } 50% { rotate:-.2deg; scale:1.012; translate:-3px 2px; } 75% { rotate:-.4deg; scale:1.022; translate:2px 3px; } }
+    @keyframes hxSway2 { 0%,100% { rotate:0deg; scale:1.02; translate:0 0; } 25% { rotate:.8deg; scale:1.035; translate:7px -4px; } 50% { rotate:-.4deg; scale:1.022; translate:-6px 4px; } 75% { rotate:-.8deg; scale:1.04; translate:4px 6px; } }
+    @keyframes hxSway3 { 0%,100% { rotate:0deg; scale:1.03; translate:0 0; } 25% { rotate:1.2deg; scale:1.05; translate:10px -6px; } 50% { rotate:-.6deg; scale:1.03; translate:-8px 5px; } 75% { rotate:-1.2deg; scale:1.055; translate:6px 8px; } }
+    @keyframes hxHue1 { 0%,100% { filter:hue-rotate(0deg) saturate(1.25); } 33% { filter:hue-rotate(25deg) saturate(1.45); } 66% { filter:hue-rotate(-20deg) saturate(1.35); } }
+    @keyframes hxHue2 { 0%,100% { filter:hue-rotate(0deg) saturate(1.5); } 33% { filter:hue-rotate(60deg) saturate(1.9); } 66% { filter:hue-rotate(-50deg) saturate(1.7); } }
+    @keyframes hxHue3 { 0%,100% { filter:hue-rotate(0deg) saturate(1.8); } 33% { filter:hue-rotate(110deg) saturate(2.4); } 66% { filter:hue-rotate(-90deg) saturate(2.1); } }
+    #hx-high-fx { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:0; transition:opacity 1.5s linear; will-change:opacity, transform;
+      background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(170, 40, 210, .28) 80%, rgba(40, 0, 80, .5) 100%);
+      animation: hxPulse 4s ease-in-out infinite; }
+    @keyframes hxPulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) { #room-angle-scene { animation-name: none !important; } #hx-high-fx { animation: none; } }
     .hxb-bubbles { opacity:0; }
     .hx-hit .hxb-bubbles { animation: hxbBub .35s linear 0.5s 4; }
     @keyframes hxbBub { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }`;
@@ -12288,7 +12281,7 @@ function partBong() {
   filters.innerHTML = fdefs;
   (document.body || document.documentElement).appendChild(filters);
   const tinted = new Set();      // eye pictures we've tinted
-  let highFx = null;
+  let highFx = null, highLevel = 0;
   const drawEyes = () => {
     const want = stonedSet(), now = new Set();
     for (const [n, end] of want) {
@@ -12301,17 +12294,23 @@ function partBong() {
       if (k) { now.add(eyes); tinted.add(eyes); }
     }
     for (const e of tinted) if (!now.has(e)) { if (e.style.filter.indexOf('hx-red-') >= 0) e.style.filter = ''; tinted.delete(e); }
-    // Your own screen, while your eyes are red.
-    const mine = want.get(String(myName()).toLowerCase());
-    const high = mine ? redness(mine) : 0, root = document.documentElement;
-    if (high > 0.01) {
-      root.style.setProperty('--hx-high', high.toFixed(3));
-      if (!root.classList.contains('hx-high')) root.classList.add('hx-high');
-      if (!highFx) { highFx = document.createElement('div'); highFx.id = 'hx-high-fx'; highFx.setAttribute('data-html2canvas-ignore', 'true'); }
-      if (!highFx.isConnected) (document.body || root).appendChild(highFx);
-    } else if (root.classList.contains('hx-high')) {
-      root.classList.remove('hx-high'); root.style.removeProperty('--hx-high');
-      if (highFx) highFx.remove();
+    // Your own screen: the high, 20 s from the third hit (ramps up 3 s, peaks,
+    // winds down from 12 s).
+    const mine = want.get(String(myName()).toLowerCase()), root = document.documentElement;
+    const since = mine ? 60000 - (mine - Date.now()) : -1;
+    const k = since < 0 || since > 20000 ? 0 : Math.min(1, since / 3000, (20000 - since) / 8000);
+    const level = k <= 0.02 ? 0 : k < 0.4 ? 1 : k < 0.75 ? 2 : 3;
+    if (level !== highLevel) {
+      root.classList.remove('hx-high-1', 'hx-high-2', 'hx-high-3');
+      if (level) root.classList.add('hx-high-' + level);
+      highLevel = level;
+    }
+    if (level && !highFx) { highFx = document.createElement('div'); highFx.id = 'hx-high-fx'; highFx.setAttribute('data-html2canvas-ignore', 'true'); }
+    if (highFx) {
+      if (level && !highFx.isConnected) (document.body || root).appendChild(highFx);
+      const op = level ? k.toFixed(2) : '0';
+      if (highFx.style.opacity !== op) highFx.style.opacity = op;
+      if (!level && highFx.isConnected && !mine) highFx.remove();
     }
     if (!filters.isConnected) (document.body || document.documentElement).appendChild(filters);
   };
