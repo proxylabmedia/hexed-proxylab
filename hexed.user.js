@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.17
+// @version      9.0.18
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12208,7 +12208,7 @@ function partBong() {
     svg.querySelector('.hxh-frame').setAttribute('transform', `translate(${fb.ox} ${fb.oy}) scale(${fb.ux} ${fb.uy})`);
     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
     let hand, tilt = 0;
-    const REST = [HAND[0] + 4, HAND[1] - 4];
+    const REST = [HAND[0] + 6, HAND[1] - 4];      // carried loosely by the neck, tipped out so the tube clears the elbow
     if (back) {
       // From behind: up in front of the face (the head and body hide it).
       hand = [CELL - REST[0] + 40 * e, REST[1] - 60 * e];
@@ -12216,7 +12216,7 @@ function partBong() {
       // The hand goes round the elbow with the forearm; the bong tips so its
       // mouthpiece lands on the mouth.
       hand = lerp2(REST, rot(HAND, ELBOW, CURL * e), Math.min(1, e * 4));
-      tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 9 * (1 - e);
+      tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 25 * (1 - e);
     }
     // Standing facing you it's in front of the body and arm; walking, the
     // swinging arm passes in front, so it's behind the body; raised for a hit it's in front, under
@@ -12282,10 +12282,9 @@ function partBong() {
   // graphics card's kind of change: turn, size, position, colour filter), on
   // a handful of elements. The menu and its button stay still (the game
   // keeps that button against the menu itself).
-  const FLOAT = ['room-angle-scene', 'top-hud'];
-  const pinOrigins = (on) => FLOAT.forEach((id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
+  const FLOAT = ['#room-angle-scene', '#top-hud', '.mp-chat'];   // the room, the top bar, the pad chat
+  const floaters = () => FLOAT.map((q) => document.querySelector(q)).filter(Boolean);
+  const pinOrigins = (on) => floaters().forEach((el) => {
     if (!on) {
       if (el.dataset.hxOrigin !== undefined) {
         el.style.transformOrigin = el.dataset.hxOrigin; delete el.dataset.hxOrigin;
@@ -12293,7 +12292,8 @@ function partBong() {
       }
       return;
     }
-    if (el.dataset.hxOrigin === undefined) el.dataset.hxOrigin = el.style.transformOrigin || '';
+    if (el.dataset.hxOrigin !== undefined) return;      // (already set: keep it, or it would jump)
+    el.dataset.hxOrigin = el.style.transformOrigin || '';
     const r = el.getBoundingClientRect();
     el.style.transformOrigin = `${(innerWidth / 2 - r.left).toFixed(1)}px ${(innerHeight / 2 - r.top).toFixed(1)}px`;
     el.style.willChange = 'rotate, scale, translate, filter';
@@ -12305,14 +12305,14 @@ function partBong() {
     const since = Date.now() - highStart;
     // In over 5 s, full until 12 s, out by 20 s.
     const A = since >= 20000 ? 0 : Math.min(smooth(since / 5000), smooth((20000 - since) / 8000));
-    if (A <= 0 && since > 1000) { stopHigh(); return; }
+    if (A <= 0 && since > 1000) { stopHigh(); return; }   // (A eases to exactly 0, so nothing moves when it stops)
     const t = since / 1000, w = (p) => Math.sin((2 * Math.PI * t) / p);
     const rot = A * (1.0 * w(9) + 0.25 * w(4.1)), sc = 1 + A * (0.03 + 0.012 * w(6.3));
     const tx = A * (9 * w(9.7) + 2 * w(3.3)), ty = A * (6 * w(7.4) + 1.5 * w(2.9));
     const sat = 1 + A * (0.4 + 0.12 * w(5.5)), con = 1 + A * 0.03;
-    FLOAT.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
+    // (A chat that opens during the high joins in.)
+    floaters().forEach((el) => {
+      if (el.dataset.hxOrigin === undefined) pinOrigins(true);
       el.style.rotate = rot.toFixed(3) + 'deg';
       el.style.scale = sc.toFixed(4);
       el.style.translate = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
