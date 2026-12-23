@@ -121,6 +121,7 @@
         ".validate": "!newData.exists() || newData.hasChildren(['name', 'a'])",
         "name": { ".validate": "newData.isString() && newData.val().length <= 40" },
         "a": { ".validate": "newData.isString() && newData.val().length <= 300" },
+        "f": { ".validate": "newData.isString() && newData.val().length <= 2000" },
         "$other": { ".validate": false }
       }
     },

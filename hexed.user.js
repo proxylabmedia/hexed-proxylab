@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.41
+// @version      9.0.42
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6139,7 +6139,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
 
   // Hexed's own pieces (the cinema TV and remote, the gun and its strap,
   // the looks picker, notices) are never page changes to restyle for.
-  const HEXED_OWN = '#hexed-cinema-wall, #hexed-cinema, #hexed-look-menu, .hx-gun, .hx-strap, .hexed-notice-host, #hx-blood-layer, .hx-rpet, [id^="mpp-"], [class^="mpp-"]';
+  const HEXED_OWN = '#hexed-cinema-wall, #hexed-cinema, #hexed-look-menu, .hx-gun, .hx-strap, .hexed-notice-host, #hx-blood-layer, .hx-rpet, .hx-rprop, [id^="mpp-"], [class^="mpp-"]';
   const isHexedOwn = (m) => {
     const t = m.target;
     if (!(t instanceof Element)) return Boolean(t && t.parentElement && t.parentElement.closest(HEXED_OWN));
@@ -13097,6 +13097,32 @@ requestAnimationFrame(tick);
  // Your pet, for everyone with Hexed (the Looks part sends it).
  let lastLook=null;
  setInterval(()=>{const p=active();const l=enabled&&p?JSON.stringify({i:p.id,c:p.color||'',a:p.accessory||'none',s:stage(p)}):'';if(l!==lastLook){lastLook=l;document.documentElement.dataset.hexedPet=l;}},1000);
+ // Your pet furniture (bed, bowl, ...): shared with the room it's in, so
+ // everyone with Hexed sees it there (even while you're away).
+ const rhash=k=>{let h=5381;for(const ch of String(k||''))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36);};
+ let lastFurn=null;
+ setInterval(()=>{const list=(state.furniture||[]).filter(i=>i&&i.room&&i.world&&Number.isFinite(i.world.u)&&Number.isFinite(i.world.v)).slice(0,24).map(i=>[i.id,rhash(i.room),+i.world.u.toFixed(4),+i.world.v.toFixed(4)]);
+  const f=list.length?JSON.stringify(list):'';if(f!==lastFurn){lastFurn=f;document.documentElement.dataset.hexedPetFurn=f;}},1500);
+ const props=new Map();let propSig='';
+ setInterval(()=>{
+  let all={};try{all=JSON.parse(document.documentElement.dataset.hexedPetsFurn||'{}')||{};}catch{}
+  const m=sceneMetrics(),key=roomKey(),here=key?rhash(key):'',me=myName();
+  const want=[];
+  if(m&&here)for(const [n,f] of Object.entries(all)){if(n===me)continue;let list=[];try{list=JSON.parse(f)||[];}catch{}
+   list.forEach((it,i)=>{if(Array.isArray(it)&&it[1]===here&&furniture.some(x=>x[0]===it[0]))want.push([n+'#'+i,it]);});}
+  const sig=JSON.stringify(want)+'|'+(m?m.layer.offsetWidth+'x'+m.layer.offsetHeight:'');
+  for(const [k,el] of props)if(!el.isConnected&&m)m.layer.append(el);
+  if(sig===propSig)return;propSig=sig;
+  const keep=new Set(want.map(w=>w[0]));for(const [k,el] of props)if(!keep.has(k)){el.remove();props.delete(k);}
+  for(const [k,it] of want){
+   const f=furniture.find(x=>x[0]===it[0]);let el=props.get(k);
+   if(!el){el=document.createElement('div');el.className='hx-rprop';el.setAttribute('data-html2canvas-ignore','true');el.title=f[1];el.style.cssText='position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0';el.innerHTML=furnitureArt(f);props.set(k,el);}
+   if(el.parentElement!==m.layer)m.layer.append(el);
+   const sc=propScale(m),w=100*sc,h=80*sc,x=it[2]*m.layer.offsetWidth,y=it[3]*m.layer.offsetHeight;
+   el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate(${x-w/2}px,${y-h*.9}px)`;
+   let z='';try{if(typeof window.getAvatarDepth==='function')z=String(window.getAvatarDepth(x,y,w,h)-4);}catch{}el.style.zIndex=z;
+  }
+ },700);
  // Other players' pets: drawn with the same art and animation, following their avatar.
  const pets=new Map();
  const fakeP=L=>({id:catalog.some(c=>c[0]===L.i)?L.i:'dog',color:/^#[0-9a-f]{6}$/i.test(L.c||'')?L.c:'',accessory:String(L.a||'none'),xp:L.s===2?950:L.s===1?450:0});
@@ -14561,17 +14587,28 @@ function partLooks() {
   let petsAll = {}, petSent = null;
   const showPets = () => {
     const out = {};
-    Object.values(petsAll || {}).forEach((v) => { if (v && typeof v.name === 'string' && typeof v.a === 'string') out[v.name.trim().toLowerCase()] = v.a; });
+    const furn = {};
+    Object.values(petsAll || {}).forEach((v) => {
+      if (!v || typeof v.name !== 'string') return;
+      const n = v.name.trim().toLowerCase();
+      if (typeof v.a === 'string' && v.a) out[n] = v.a;
+      if (typeof v.f === 'string' && v.f) furn[n] = v.f;
+    });
     document.documentElement.dataset.hexedPets = JSON.stringify(out);
+    document.documentElement.dataset.hexedPetsFurn = JSON.stringify(furn);
   };
   const sendPet = async () => {
-    const a = document.documentElement.dataset.hexedPet;
-    if (a === undefined || a === petSent) return;
+    const a = document.documentElement.dataset.hexedPet, f = document.documentElement.dataset.hexedPetFurn || '';
+    if (a === undefined) return;
+    const sig = a + '|' + f;
+    if (sig === petSent) return;
     const m = await whoAmI();
     if (!m) return;
-    petSent = a;
+    petSent = sig;
     const path = `/pets/${keyFor(m)}.json`;
-    (a ? req('PUT', path, { name: m.name.slice(0, 40), a: a.slice(0, 300) }) : req('DELETE', path))
+    const body = { name: m.name.slice(0, 40), a: a.slice(0, 300) };
+    if (f) body.f = f.slice(0, 2000);
+    (a || f ? req('PUT', path, body) : req('DELETE', path))
       .catch((e) => { petSent = null; console.warn('[Hexed] Pets:', e.message); });
   };
   setInterval(sendPet, 2000);
