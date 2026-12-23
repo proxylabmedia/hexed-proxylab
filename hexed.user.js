@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.33
+// @version      9.0.34
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11831,16 +11831,27 @@ function partShots() {
   const addButton = (menu) => {
     if (!armed() || menu.querySelector('.hx-assassinate')) return;
     const name = (menu.getAttribute('aria-label') || '').trim();
-    if (!name) return;
+    if (!name || name.toLowerCase() === myName().toLowerCase()) return;     // (never yourself)
+    const opened = performance.now();
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'mp-danger hx-assassinate';
     label(b);
     document.dispatchEvent(new CustomEvent('hexed-ammo-ask'));
+    // Only a real click of your own, made on purpose: not the click that
+    // opened the menu landing on it, and not a key press.
+    let pressed = false;
+    b.addEventListener('pointerdown', (e) => { pressed = e.isTrusted && performance.now() - opened > 350; });
     b.addEventListener('click', (e) => {
       e.preventDefault(); e.stopPropagation();
+      const ok = pressed && e.isTrusted && e.detail > 0;
+      pressed = false;
+      if (!ok) return;
       if (Date.now() < downUntil || ammo.left <= 0) return;   // down, or out of ammo
-      document.dispatchEvent(new CustomEvent('hexed-shoot', { detail: JSON.stringify({ to: name }) }));
+      // The player the menu is for now (the game can reuse one menu).
+      const to = (menu.getAttribute('aria-label') || '').trim();
+      if (!to || to !== name || to.toLowerCase() === myName().toLowerCase()) return;
+      document.dispatchEvent(new CustomEvent('hexed-shoot', { detail: JSON.stringify({ to }) }));
       const x = menu.querySelector('.mp-close');
       if (x) x.click();
       if (menu.isConnected) menu.remove();
@@ -12023,6 +12034,9 @@ function partShots() {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
     if (!d) return;
     const shooter = avatar(d.by), target = avatar(d.to);
+    // Only a shot from someone in this pad with you, at someone else.
+    if (!shooter || String(d.by).trim().toLowerCase() === String(d.to).trim().toLowerCase()) return;
+    document.dispatchEvent(new CustomEvent('hexed-shot-toast', { detail: e.detail }));
     const from = shooter && centre(shooter, 0.5), to = target && centre(target, 0.42);
     bang();
     if (to) {
@@ -12180,8 +12194,8 @@ function partBong() {
   // Carried: held by the neck at the side, the hand over it, off the floor.
   // A hit: the avatar's own forearm (with whatever sleeve it's wearing) bends
   // up at the elbow and brings the mouthpiece to the mouth.
-  const CELL = 295, MOUTH = [151, 115], ELBOW = [184, 182], HAND = [186, 214];
-  const SC = 0.84, GRIP = [24, 63], GRIP_HIT = [24, 56];                       // bong size; the neck (where it's held), in bong units
+  const CELL = 295, MOUTH = [147.5, 118], ELBOW = [184, 182], HAND = [186, 214];
+  const SC = 0.923, GRIP = [24, 63], GRIP_HIT = [24, 50.0];                       // bong size; the neck (where it's held), in bong units
   const CURL = 152;                                       // degrees the forearm turns at the elbow
   // Where the hand is in each walking frame (1-6), from the game's art,
   // relative to the standing frame.
@@ -13283,7 +13297,12 @@ function partLooks() {
                     }
                   }
                   const legs = !back && (kind === 'bottom' || kind === 'outfit') && v > 0.76 && v < 0.89 && Math.abs(u - 0.5) > 0.025;
-                  const chest = !back && (kind === 'top' || kind === 'outfit') && v > 0.49 && v < 0.6 && Math.abs(u - 0.5) < 0.12;
+                  // The chest: five bullet holes (the zombie was shot).
+                  const chest = false;
+                  if (!back && (kind === 'top' || kind === 'outfit') && v > 0.4 && v < 0.7 && Math.abs(u - 0.5) < 0.2) {
+                    const X = (u - 0.5) / 0.06, Y = (v - 0.545) / 0.06, rim = (noise(lx / 2.5, ly / 2.5, 17) - 0.5) * 0.5;
+                    if ([[-0.9, -0.4], [0.3, -0.6], [0.8, 0.3], [-0.3, 0.5], [1.3, -0.2]].some(([cx, cy]) => (X - cx) ** 2 + (Y - cy) ** 2 < 0.04 * (1 + rim))) { px[i + 3] = 0; continue; }
+                  }
                   if (!back && (kind === 'top' || kind === 'outfit')) {
                     // A rip in the sleeve, halfway down the arm (set in from
                     // the edge, so the arm shows through).
@@ -14143,12 +14162,15 @@ function partCinema() {
   // connection, and shows other people's shots. Each shot deletes itself.
   const shotsSeen = new Set();
   let lastShotAt = 0, ownShot = null;
-  const showShot = (sh) => {
-    document.dispatchEvent(new CustomEvent('hexed-shot-show', { detail: JSON.stringify({ by: sh.by, to: sh.to }) }));
+  const showShot = (sh) => document.dispatchEvent(new CustomEvent('hexed-shot-show', { detail: JSON.stringify({ by: sh.by, to: sh.to }) }));
+  // The page part says the shot is real (the shooter is here): the note.
+  document.addEventListener('hexed-shot-toast', (e) => {
+    let sh = null; try { sh = JSON.parse(e.detail); } catch (_) {}
+    if (!sh || typeof sh.by !== 'string' || typeof sh.to !== 'string') return;
     const me = String(myName()).toLowerCase();
     const isMe = (n) => String(n).toLowerCase() === me;
     toast({ parts: [[isMe(sh.by) ? 'You' : String(sh.by), sh.by], [' assassinated '], [isMe(sh.to) ? 'you' : String(sh.to), sh.to]] });
-  };
+  });
   const shotPath = (id) => `/cinema/rooms/${room.key}/shots${id ? '/' + id : ''}.json`;
   const handleShots = (first) => {
     const shots = raw && raw.shots && typeof raw.shots === 'object' ? raw.shots : {};
