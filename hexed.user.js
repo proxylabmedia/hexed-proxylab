@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.8
+// @version      9.0.9
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11781,15 +11781,11 @@ function partShots() {
   const DOWN_MS = 3400;
   let downUntil = 0;
   const css = document.createElement('style');
+  // The fall only rotates (cheap: the graphics card does it); the hit flash
+  // and blood are drawn on one canvas.
   css.textContent = `
     .hx-down { animation: hxDown ${DOWN_MS}ms cubic-bezier(.3,1.25,.5,1) both !important; transform-origin: 50% 96% !important; }
-    @keyframes hxDown {
-      0% { rotate: 0deg; filter: brightness(2.4) saturate(0); }
-      7% { filter: drop-shadow(0 0 7px #ff2a2a) brightness(1.2); }
-      13% { rotate: var(--hx-fall, -86deg); }
-      84% { rotate: var(--hx-fall, -86deg); filter: none; }
-      100% { rotate: 0deg; }
-    }
+    @keyframes hxDown { 0% { rotate: 0deg; } 13% { rotate: var(--hx-fall, -86deg); } 84% { rotate: var(--hx-fall, -86deg); } 100% { rotate: 0deg; } }
     .mp-context button.hx-assassinate { font-weight: 800; }
     @media (prefers-reduced-motion: reduce) { .hx-down { animation-duration: 1ms !important; } }`;
   (document.head || document.documentElement).appendChild(css);
@@ -11820,7 +11816,7 @@ function partShots() {
     for (const r of recs) for (const n of r.addedNodes) {
       if (n.nodeType !== 1) continue;
       if (n.matches('.mp-context[data-player]')) addButton(n);
-      else if (n.querySelector) n.querySelectorAll('.mp-context[data-player]').forEach(addButton);
+      else if (n.querySelector && n.firstElementChild) n.querySelectorAll('.mp-context[data-player]').forEach(addButton);
     }
   }).observe(document.body, { childList: true, subtree: true });
 
@@ -11835,75 +11831,104 @@ function partShots() {
   };
   const centre = (v, fy) => { const r = v.getBoundingClientRect(); return r.width ? [r.left + r.width / 2, r.top + r.height * fy] : null; };
 
-  // The bang: a short burst of noise, made once.
-  let audio = null;
+  // The bang: made once, then replayed (at most 3 at the same moment).
+  let audio = null, bangBuf = null, bangs = [];
   const bang = () => {
     try {
+      const now = performance.now();
+      bangs = bangs.filter((t) => now - t < 250);
+      if (bangs.length >= 3) return;
+      bangs.push(now);
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       if (audio.state === 'suspended') audio.resume();
-      const len = Math.floor(audio.sampleRate * 0.28), buf = audio.createBuffer(1, len, audio.sampleRate), d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      if (!bangBuf) {
+        const len = Math.floor(audio.sampleRate * 0.28);
+        bangBuf = audio.createBuffer(1, len, audio.sampleRate);
+        const d = bangBuf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      }
       const src = audio.createBufferSource(), lp = audio.createBiquadFilter(), g = audio.createGain();
       lp.type = 'lowpass'; lp.frequency.value = 1800; g.gain.value = 0.22;
-      src.buffer = buf; src.connect(lp); lp.connect(g); g.connect(audio.destination); src.start();
+      src.buffer = bangBuf; src.connect(lp); lp.connect(g); g.connect(audio.destination); src.start();
     } catch (_) {}
   };
 
-  // The shot: muzzle flash, tracer, impact, blood, and the victim keels over.
-  const draw = (from, to) => {
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('data-html2canvas-ignore', 'true');
-    svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;overflow:visible;transition:opacity .28s ease-out;';
-    const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
-    if (from) {
-      add('line', { x1: from[0], y1: from[1], x2: to[0], y2: to[1], stroke: '#fff3b0', 'stroke-width': 2.5, 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 4px #ffcf4a)' });
-      add('circle', { cx: from[0], cy: from[1], r: 9, fill: '#ffe27a', style: 'filter:drop-shadow(0 0 8px #ffb000)' });
+  // One canvas over the page for every shot's flash, tracer, impact and blood
+  // spray. Drawing on it doesn't change the page, so nothing else (themes,
+  // other scripts) reacts to a shot; it only animates while something shows.
+  let fx = null, g2 = null, raf = 0, items = [];
+  const canvas = () => {
+    if (!fx) {
+      fx = document.createElement('canvas');
+      fx.setAttribute('data-html2canvas-ignore', 'true');
+      fx.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;';
+      g2 = fx.getContext('2d');
     }
-    const hit = add('circle', { cx: to[0], cy: to[1], r: 4, fill: 'none', stroke: '#ff3030', 'stroke-width': 3 });
-    (document.body || document.documentElement).appendChild(svg);
-    hit.animate([{ r: 4, opacity: 1 }, { r: 26, opacity: 0 }], { duration: 380, easing: 'ease-out' });
-    setTimeout(() => { svg.style.opacity = '0'; }, 140);
-    setTimeout(() => svg.remove(), 520);
+    if (!fx.isConnected) (document.body || document.documentElement).appendChild(fx);
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+    if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
+    g2.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return g2;
   };
-  // Blood: a spray of drops out of the victim, away from the shooter, then a
-  // pool spreading on the floor under them while they're down.
-  const blood = (from, to, target) => {
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('data-html2canvas-ignore', 'true');
-    svg.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483645;overflow:visible;';
-    const add = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
-    (document.body || document.documentElement).appendChild(svg);
-    const away = from && from[0] > to[0] ? -1 : 1;           // the side away from the shooter
-    for (let i = 0; i < 16; i++) {
-      const r = 1.6 + Math.random() * 3.2;
-      const drop = add('circle', { cx: to[0], cy: to[1], r, fill: i % 3 ? '#b3001b' : '#7a0010' });
-      const dx = away * (14 + Math.random() * 58), up = 10 + Math.random() * 34, fall = 18 + Math.random() * 46;
-      drop.animate([
-        { transform: 'translate(0,0)', opacity: 1 },
-        { transform: `translate(${dx * 0.55}px,${-up}px)`, opacity: 1, offset: 0.4 },
-        { transform: `translate(${dx}px,${fall}px)`, opacity: 0 }
-      ], { duration: 520 + Math.random() * 260, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards' });
+  const frame = (t) => {
+    raf = 0;
+    const g = canvas();
+    g.clearRect(0, 0, innerWidth, innerHeight);
+    items = items.filter((it) => t - it.t0 < it.life);
+    for (const it of items) {
+      const k = (t - it.t0) / it.life;
+      if (it.kind === 'tracer') {
+        g.globalAlpha = 1 - k; g.strokeStyle = '#fff3b0'; g.lineWidth = 2.5; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(it.a[0], it.a[1]); g.lineTo(it.b[0], it.b[1]); g.stroke();
+        if (k < 0.5) { g.globalAlpha = 1 - k * 2; g.fillStyle = '#ffe27a'; g.beginPath(); g.arc(it.a[0], it.a[1], 9, 0, 7); g.fill(); }
+      } else if (it.kind === 'hit') {
+        g.globalAlpha = 1 - k; g.strokeStyle = '#ff3030'; g.lineWidth = 3;
+        g.beginPath(); g.arc(it.x, it.y, 4 + 22 * k, 0, 7); g.stroke();
+        if (k < 0.35) { g.globalAlpha = 0.45 * (1 - k / 0.35); g.fillStyle = '#ff1a1a'; g.beginPath(); g.arc(it.x, it.y, 26, 0, 7); g.fill(); }
+      } else if (it.kind === 'drop') {
+        const s = (t - it.t0) / 1000;
+        g.globalAlpha = Math.min(1, 2 * (1 - k)); g.fillStyle = it.c;
+        g.beginPath(); g.arc(it.x + it.vx * s, it.y + it.vy * s + 260 * s * s, it.r, 0, 7); g.fill();
+      }
     }
-    if (target && target.parentElement) {
-      // The pool: on the floor in the room, just behind the avatar (so it spreads
-      // out from under the body), on the side they fall to.
-      const pool = document.createElement('div');
-      pool.setAttribute('data-html2canvas-ignore', 'true');
-      // Under the torso: the body pivots at its feet, so the torso lands about
-      // half its height out to the side.
-      const tw = target.offsetWidth || 1, th = target.offsetHeight || tw * 2;
-      const mid = 50 + away * (th * 0.42 / tw) * 100;
-      pool.style.cssText = `position:absolute;left:${mid}%;bottom:-1%;width:0;height:0;transform:translate(-50%,50%);` +
-        'border-radius:50%;background:radial-gradient(ellipse at 45% 40%,#a3001a 0%,#7d0012 62%,#5c000c 100%);opacity:.9;pointer-events:none;z-index:0;';
-      target.parentElement.insertBefore(pool, target);
-      pool.animate([{ width: '8%', height: '2%' }, { width: `${(th * 0.95 / tw) * 100}%`, height: '17%' }], { duration: 1200, delay: 380, easing: 'ease-out', fill: 'forwards' });
-      setTimeout(() => pool.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 500, fill: 'forwards' }), DOWN_MS - 450);
-      setTimeout(() => pool.remove(), DOWN_MS + 150);
-    }
-    setTimeout(() => svg.remove(), DOWN_MS + 200);
+    g.globalAlpha = 1;
+    if (items.length) raf = requestAnimationFrame(frame);
+    else g.clearRect(0, 0, innerWidth, innerHeight);
   };
+  const play = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  // Lots of shots at once: the extras get fewer drops.
+  let recent = [];
+  const spray = (from, to) => {
+    const now = performance.now();
+    recent = recent.filter((t) => now - t < 600);
+    recent.push(now);
+    const drops = recent.length > 3 ? 4 : 12;
+    if (items.length > 220) return;
+    const away = from && from[0] > to[0] ? -1 : 1;
+    for (let i = 0; i < drops; i++) {
+      items.push({ kind: 'drop', t0: now, life: 650 + Math.random() * 250, x: to[0], y: to[1], r: 1.6 + Math.random() * 3,
+        vx: away * (40 + Math.random() * 120), vy: -(30 + Math.random() * 110), c: i % 3 ? '#b3001b' : '#7a0010' });
+    }
+  };
+  // The pool on the floor, just behind the avatar (one per avatar, reused).
+  const pool = (target, away) => {
+    if (!target || !target.parentElement) return;
+    let el = target._hxPool;
+    if (!el) {
+      el = target._hxPool = document.createElement('div');
+      el.setAttribute('data-html2canvas-ignore', 'true');
+    }
+    const tw = target.offsetWidth || 1, th = target.offsetHeight || tw * 2;
+    el.style.cssText = `position:absolute;left:${50 + away * (th * 0.42 / tw) * 100}%;bottom:-1%;width:0;height:0;transform:translate(-50%,50%);` +
+      'border-radius:50%;background:radial-gradient(ellipse at 45% 40%,#a3001a 0%,#7d0012 62%,#5c000c 100%);opacity:.9;pointer-events:none;z-index:0;';
+    if (el.parentElement !== target.parentElement || el.nextSibling !== target) target.parentElement.insertBefore(el, target);
+    el.getAnimations().forEach((a) => a.cancel());
+    el.animate([{ width: '8%', height: '2%' }, { width: `${(th * 0.95 / tw) * 100}%`, height: '17%' }], { duration: 1200, delay: 380, easing: 'ease-out', fill: 'forwards' });
+    el.animate([{ opacity: 0.9 }, { opacity: 0 }], { duration: 500, delay: DOWN_MS - 450, fill: 'forwards' });
+    clearTimeout(el._hxGone);
+    el._hxGone = setTimeout(() => el.remove(), DOWN_MS + 150);
+  };
+
   document.addEventListener('hexed-shot-show', (e) => {
     let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
     if (!d) return;
@@ -11911,15 +11936,20 @@ function partShots() {
     const from = shooter && centre(shooter, 0.5), to = target && centre(target, 0.42);
     bang();
     if (to) {
-      draw(from, to);
-      blood(from, to, target);
+      const now = performance.now();
+      if (from) items.push({ kind: 'tracer', t0: now, life: 300, a: from, b: to });
+      items.push({ kind: 'hit', t0: now, life: 400, x: to[0], y: to[1] });
+      spray(from, to);
+      play();
     }
     if (target) {
-      // Falls away from the shooter.
-      target.style.setProperty('--hx-fall', from && to && from[0] > to[0] ? '-86deg' : '86deg');
-      target.classList.remove('hx-down'); void target.offsetWidth; target.classList.add('hx-down');
+      const away = from && to && from[0] > to[0] ? -1 : 1;    // falls away from the shooter
+      target.style.setProperty('--hx-fall', away < 0 ? '-86deg' : '86deg');
+      target.classList.remove('hx-down');
+      requestAnimationFrame(() => target.classList.add('hx-down'));
       clearTimeout(target._hxDownTimer);
-      target._hxDownTimer = setTimeout(() => target.classList.remove('hx-down'), DOWN_MS + 50);
+      target._hxDownTimer = setTimeout(() => target.classList.remove('hx-down'), DOWN_MS + 80);
+      pool(target, away);
     }
     if (String(d.to).toLowerCase() === myName().toLowerCase()) downUntil = Date.now() + DOWN_MS;
   });
@@ -13271,6 +13301,20 @@ function partCinema() {
   const applyEvent = (path, data, merge) => {
     const parts = String(path || '/').split('/').filter(Boolean);
     if (!parts.length) { setRaw(merge && raw && data ? { ...raw, ...data } : data); return; }
+    // A shot (or a shot being deleted): only the shot list changes, so the TV
+    // isn't checked again, and nothing else is copied.
+    if (parts[0] === 'shots' && loaded) {
+      raw = raw && typeof raw === 'object' ? raw : {};
+      const shots = { ...(raw.shots || {}) };
+      if (parts.length === 1) { if (data === null) raw.shots = {}; else raw.shots = merge ? { ...shots, ...data } : data; }
+      else if (parts.length === 2) { if (data === null) delete shots[parts[1]]; else shots[parts[1]] = data; raw.shots = shots; }
+      else { setRawSlow(parts, data, merge); return; }
+      handleShots(false);
+      return;
+    }
+    setRawSlow(parts, data, merge);
+  };
+  const setRawSlow = (parts, data, merge) => {
     const next = JSON.parse(JSON.stringify(raw || {}));
     let o = next;
     for (let i = 0; i < parts.length - 1; i++) { if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
