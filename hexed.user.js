@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.12
+// @version      9.0.13
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11980,19 +11980,17 @@ function partBong() {
   // An original drawing: tall glass tube, a ring, and a round globe base, red
   // into orange, with a metal stem and bowl on the side. 48 x 112 units.
   const BONG = '<defs>' +
-    '<linearGradient id="hxbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8141c"/><stop offset=".5" stop-color="#d9261a"/><stop offset=".75" stop-color="#ec5a18"/><stop offset="1" stop-color="#f59b1d"/></linearGradient>' +
-    '<radialGradient id="hxbB" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ff8a3a"/><stop offset=".45" stop-color="#ef5a18"/><stop offset=".8" stop-color="#d22a17"/><stop offset="1" stop-color="#9e1012"/></radialGradient>' +
-    '<linearGradient id="hxbS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>' +
+    '<linearGradient id="hxbG" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="107"><stop offset="0" stop-color="#c3121b"/><stop offset=".45" stop-color="#d6241a"/><stop offset=".7" stop-color="#e94e18"/><stop offset="1" stop-color="#f7a01e"/></linearGradient>' +
+    '<linearGradient id="hxbS" gradientUnits="userSpaceOnUse" x1="3" y1="0" x2="45" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".6" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>' +
     '<linearGradient id="hxbM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8dade"/><stop offset="1" stop-color="#7c8088"/></linearGradient></defs>' +
     '<g class="hxb-stem"><path d="M33 84 L44 72" stroke="url(#hxbM)" stroke-width="4" stroke-linecap="round"/><path d="M40 69 l6 -2 3 5 -2 5 -6 1 -3 -5 z" fill="url(#hxbM)" stroke="#55585e" stroke-width=".8"/><ellipse cx="44" cy="71.5" rx="3" ry="2.4" fill="#5e6b2e"/></g>' +
-    '<rect x="17" y="4" width="14" height="56" rx="3" fill="url(#hxbG)"/><rect x="17" y="4" width="14" height="56" rx="3" fill="url(#hxbS)"/>' +
-    '<ellipse cx="24" cy="4.5" rx="8.5" ry="2.6" fill="#a50f15" stroke="#7d0a10" stroke-width="1"/><ellipse cx="24" cy="4.3" rx="5.5" ry="1.4" fill="#3a0507"/>' +
-    '<ellipse cx="24" cy="58" rx="11" ry="5" fill="url(#hxbG)"/><ellipse cx="24" cy="58" rx="11" ry="5" fill="url(#hxbS)"/>' +
-    '<circle cx="24" cy="85" r="21" fill="url(#hxbB)"/>' +
+    // One outline: tube, a smooth flare at the neck, the round globe.
+    '<path d="M17 7 Q17 4 20 4 L28 4 Q31 4 31 7 L31 58 C31 63 35 64.5 38 66.5 A21 21 0 1 1 10 66.5 C13 64.5 17 63 17 58 Z" fill="url(#hxbG)"/>' +
+    '<path d="M17 7 Q17 4 20 4 L28 4 Q31 4 31 7 L31 58 C31 63 35 64.5 38 66.5 A21 21 0 1 1 10 66.5 C13 64.5 17 63 17 58 Z" fill="url(#hxbS)" stroke="#7d0a10" stroke-opacity=".55" stroke-width=".8"/>' +
+    '<ellipse cx="24" cy="4.6" rx="7" ry="1.9" fill="#3a0507"/>' +
     '<g class="hxb-bubbles" fill="#fff" fill-opacity=".75"><circle cx="20" cy="93" r="1.8"/><circle cx="27" cy="97" r="1.3"/><circle cx="23" cy="89" r="1.1"/><circle cx="29" cy="91" r="1.5"/></g>' +
-    '<path d="M12 78 Q15 69 23 67" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-    '<rect x="19" y="7" width="2.4" height="48" rx="1.2" fill="#fff" fill-opacity=".38"/>' +
-    '<ellipse cx="24" cy="107" rx="13" ry="2.6" fill="#1b0b07"/>';
+    '<path d="M12 80 Q14 71 21 68" stroke="#fff" stroke-opacity=".5" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+    '<rect x="19.5" y="8" width="2.2" height="47" rx="1.1" fill="#fff" fill-opacity=".36"/>';
   const SVG = '<svg viewBox="0 0 48 112" xmlns="http://www.w3.org/2000/svg">' + BONG + '</svg>';
 
   const css = document.createElement('style');
@@ -12041,7 +12039,8 @@ function partBong() {
   let floor = null;
   const drawFloor = () => {
     const b = state.bong, host = layer();
-    if (!b || !host) { if (floor) floor.remove(); return; }
+    if (!b || !host || !state.pad) { if (floor) floor.remove(); return; }
+    if (floor) floor.style.visibility = document.querySelector('.mp-loading') && document.querySelector('.mp-loading').offsetParent !== null ? 'hidden' : '';
     if (!floor) {
       floor = document.createElement('div');
       floor.className = 'hx-bong-floor';
@@ -12049,7 +12048,7 @@ function partBong() {
       floor.innerHTML = SVG;
     }
     if (floor.parentElement !== host) host.appendChild(floor);
-    const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.46, w = h * 48 / 112;
+    const [lx, ly] = toLayer(b.x, b.y), h = avatarH() * 0.4, w = h * 48 / 112;
     floor.style.left = (lx - w / 2) + 'px'; floor.style.top = (ly - h) + 'px';
     floor.style.width = w + 'px'; floor.style.height = h + 'px';
     let z = 20;
@@ -12058,12 +12057,20 @@ function partBong() {
   };
 
   // ---- In someone's hand ----
-  // Points in the game's standing frame (295 x 295 units, from its body art):
-  // the right shoulder, the hand hanging at the hip, the hand raised to the
-  // chest, and the mouth.
-  const CELL = 295, SHOULDER = [180, 150], HAND_REST = [188, 214], HAND_UP = [157, 151], MOUTH = [151, 114];
-  const SC = 0.98, GRIP = [24, 40];                 // bong size, and where the hand holds it (bong units)
-  const UPPER = 34, FORE = 34;                      // arm lengths
+  // Points in the game's standing frame (295 x 295 units, from its body art).
+  // Carried: held by the neck at the side, the hand over it, off the floor.
+  // A hit: the avatar's own forearm (with whatever sleeve it's wearing) bends
+  // up at the elbow and brings the mouthpiece to the mouth.
+  const CELL = 295, MOUTH = [151, 115], ELBOW = [184, 182], HAND = [186, 214];
+  const SC = 0.68, GRIP = [24, 63];                       // bong size; the neck (where it's held), in bong units
+  const CURL = 152;                                       // degrees the forearm turns at the elbow
+  // The forearm and hand, in frame units (a little wider than the bare arm, for sleeves).
+  // Its elbow end is round, centred on the elbow, so it turns there without a seam.
+  const FOREARM = (() => {
+    const r = 14, pts = [];
+    for (let i = 0; i <= 12; i++) { const a = Math.PI + (Math.PI * i) / 12; pts.push([ELBOW[0] + r * Math.cos(a), ELBOW[1] + r * Math.sin(a)]); }
+    return pts.concat([[208, 200], [209, 226], [186, 228], [177, 224], [176.5, 206], [172, 192]]);
+  })();
   // Which way the avatar faces (frames 9 and up of the game's grid face away).
   const facingAway = (v) => {
     const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
@@ -12074,12 +12081,12 @@ function partBong() {
     if (!sz || !ps || sz.length < 2 || ps.length < 2) return false;
     const sw = +sz[0], sh = +sz[1], bx = +ps[0], by = +ps[1];
     if (!(sw > 0 && sh > 0)) return false;
-    const row = Math.round(-by / (sh / 3)), col = Math.floor((v.offsetWidth / 2 - bx) / (sw / 6));
+    const lx = pixi || !sp ? 0 : sp.offsetLeft;
+    const row = Math.round(-by / (sh / 3)), col = Math.floor((v.offsetWidth / 2 - lx - bx) / (sw / 6));
     return row * 6 + col >= 9;
   };
   // Where the game's current frame sits in the avatar box: origin and the size
-  // of one art unit, in the box's own pixels (from the sprite's background
-  // settings, the same numbers the game draws it with).
+  // of one art unit, in the box's own pixels.
   const frameBox = (v) => {
     const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
     const pixi = v.hasAttribute('data-pixi-frame') && v.style.getPropertyValue('--walk-frame');
@@ -12088,7 +12095,6 @@ function partBong() {
     const sz = String(size).match(/-?[\d.]+/g), ps = String(pos).match(/-?[\d.]+/g);
     const lx = pixi || !sp ? 0 : sp.offsetLeft, ly = pixi || !sp ? 0 : sp.offsetTop;
     if (!sz || !ps || sz.length < 2 || ps.length < 2 || !(+sz[0] > 0)) {
-      // Unknown: assume the frame fills the box, centred.
       const h = v.offsetHeight || 208, u = h / CELL;
       return { ox: (v.offsetWidth - CELL * u) / 2, oy: 0, ux: u, uy: u };
     }
@@ -12097,75 +12103,89 @@ function partBong() {
     return { ox: lx + bx + col * cw, oy: ly + by + row * ch, ux: cw / CELL, uy: ch / CELL };
   };
   const toBox = (fb, p) => [fb.ox + p[0] * fb.ux, fb.oy + p[1] * fb.uy];
-  // The avatar's own skin colour, read once per body picture.
-  const skins = new Map();
-  const skinOf = (v) => {
-    const sp = v.querySelector('#player-sprite, [data-mp-part="player-sprite"]');
-    const m = sp && /url\(["']?([^"')]+)["']?\)/.exec(sp.style.backgroundImage || getComputedStyle(sp).backgroundImage || '');
-    const url = m && m[1];
-    if (!url) return '#d39a68';
-    if (!skins.has(url)) {
-      skins.set(url, '#d39a68');
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const c = document.createElement('canvas'); c.width = c.height = 1;
-          const g = c.getContext('2d');
-          // Middle of the upper arm in the standing frame (top-left cell of the grid).
-          g.drawImage(img, (184 / 1774) * img.naturalWidth * (1774 / CELL / 6) * 0 + 184 * img.naturalWidth / 1774, 196 * img.naturalHeight / 887, 1, 1, 0, 0, 1, 1);
-          const d = g.getImageData(0, 0, 1, 1).data;
-          if (d[3] > 200) skins.set(url, `rgb(${d[0]},${d[1]},${d[2]})`);
-        } catch (_) {}
-      };
-      img.src = url;
-    }
-    return skins.get(url);
+  const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  const rot = (p, c, deg) => { const a = deg * Math.PI / 180, x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * Math.cos(a) - y * Math.sin(a), c[1] + x * Math.sin(a) + y * Math.cos(a)]; };
+  const isOurs = (el) => el.classList.contains('hx-bong-held') || el.classList.contains('hx-arm') || el.classList.contains('hx-red-eyes') || el.classList.contains('hx-gun') || el.classList.contains('hx-strap') || el.tagName === 'CANVAS' || el.tagName === 'STYLE';
+
+  // The avatar's forearm, copied from all its layers (body, clothes, ...):
+  // shown turned at the elbow while the real one is hidden.
+  const PROPS = ['position', 'left', 'top', 'right', 'bottom', 'width', 'height', 'display', 'z-index', 'transform', 'transform-origin',
+    'background-image', 'background-size', 'background-position', 'background-repeat', 'background-color', 'filter', 'margin', 'object-fit', 'image-rendering'];
+  const copyLook = (from, to) => {
+    const cs = getComputedStyle(from);
+    PROPS.forEach((k) => to.style.setProperty(k, cs.getPropertyValue(k)));
+    to.style.mask = ''; to.style.webkitMask = ''; to.style.transition = 'none'; to.style.animation = 'none';
+    // (some page styles would hide these copies: keep each part exactly as visible as the real one)
+    // (the game fades the body picture as it repaints it, and some page
+    // styles would hide these copies: the copy of the arm is always solid)
+    to.style.setProperty('opacity', '1', 'important'); to.style.setProperty('visibility', 'visible', 'important');
+    to.removeAttribute('id');
+    for (let i = 0; i < from.children.length && i < to.children.length; i++) copyLook(from.children[i], to.children[i]);
   };
-  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-  // The elbow for a hand at h (two-link arm, elbow bending out to the side).
-  const elbow = (s0, h) => {
-    const dx = h[0] - s0[0], dy = h[1] - s0[1], d = Math.min(Math.hypot(dx, dy), UPPER + FORE - 0.01);
-    const a = Math.atan2(dy, dx), b = Math.acos((UPPER * UPPER + d * d - FORE * FORE) / (2 * UPPER * d));
-    return [s0[0] + UPPER * Math.cos(a - b), s0[1] + UPPER * Math.sin(a - b)];
+  const polyCss = (fb, pts) => 'polygon(' + pts.map((p) => toBox(fb, p).map((n) => n.toFixed(1) + 'px').join(' ')).join(',') + ')';
+  const holeMask = (fb, layer, pts) => {
+    const W = layer.offsetWidth, H = layer.offsetHeight;
+    if (!W || !H) return '';
+    const d = pts.map((p, i) => { const q = toBox(fb, p); return (i ? 'L' : 'M') + (q[0] - layer.offsetLeft).toFixed(1) + ' ' + (q[1] - layer.offsetTop).toFixed(1); }).join(' ') + 'Z';
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${H}'><path fill-rule='evenodd' d='M-9999 -9999H9999V9999H-9999Z ${d}'/></svg>`;
+    return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") 0 0 / ${W}px ${H}px no-repeat`;
+  };
+  const armUp = (h) => {
+    const v = h.v, fb = frameBox(v);
+    const arm = document.createElement('div');
+    arm.className = 'hx-arm';
+    arm.setAttribute('data-html2canvas-ignore', 'true');
+    const e = toBox(fb, ELBOW);
+    arm.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:8;clip-path:${polyCss(fb, FOREARM)};transform-origin:${e[0]}px ${e[1]}px;`;
+    const hidden = [];
+    for (const layer of [...v.children]) {
+      if (isOurs(layer)) continue;
+      const c = layer.cloneNode(true);
+      copyLook(layer, c);
+      arm.appendChild(c);
+      const m = holeMask(fb, layer, FOREARM);
+      if (m) { layer.style.webkitMask = m; layer.style.mask = m; hidden.push(layer); }
+    }
+    v.appendChild(arm);
+    h.arm = { el: arm, hidden };
+  };
+  const armDown = (h) => {
+    if (!h.arm) return;
+    h.arm.hidden.forEach((l) => { l.style.webkitMask = ''; l.style.mask = ''; });
+    h.arm.el.remove();
+    h.arm = null;
   };
   // Everyone carrying a bong (by name): { el, v, lift }.
   const holds = new Map();
-  const NS = 'http://www.w3.org/2000/svg';
-  // Hide / show the game's own arm while the drawn one is up (that strip of
-  // the body pictures only).
-  const maskArm = (v, on, back) => {
-    const fb = frameBox(v);
-    const a = toBox(fb, [back ? CELL - 201 : 176, 144]), b = toBox(fb, [back ? CELL - 176 : 201, 228]);
-    for (const layer of v.children) {
-      if (layer.classList.contains('hx-bong-held') || layer.classList.contains('hx-gun') || layer.classList.contains('hx-strap') || layer.tagName === 'CANVAS') continue;
-      const L = a[0] - layer.offsetLeft, T = a[1] - layer.offsetTop;
-      const mask = on ? `linear-gradient(#000 0 0), linear-gradient(#000 0 0) ${L}px ${T}px / ${b[0] - a[0]}px ${b[1] - a[1]}px no-repeat` : '';
-      layer.style.webkitMask = mask; layer.style.mask = mask;
-      layer.style.webkitMaskComposite = on ? 'xor' : ''; layer.style.maskComposite = on ? 'exclude' : '';
-    }
-  };
-  // Draw the bong in the hand; t = how far the arm is raised (0 at the hip, 1 at the mouth).
+  // Draw the bong in the hand; h.lift: 0 carried at the side, 1 at the mouth.
   const pose = (h) => {
     const t = h.lift, v = h.v, back = facingAway(v);
-    h.el.classList.toggle('hx-back', back);
     const fb = frameBox(v), svg = h.el.firstChild;
     svg.setAttribute('viewBox', `0 0 ${v.offsetWidth || 1} ${v.offsetHeight || 1}`);
     svg.querySelector('.hxh-frame').setAttribute('transform', `translate(${fb.ox} ${fb.oy}) scale(${fb.ux} ${fb.uy})`);
-    const mx = (p) => (back ? [CELL - p[0], p[1]] : p);
     const e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-    const hand = mx(lerp(HAND_REST, HAND_UP, e)), tilt = (back ? 8 : -8) * e;
-    svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-GRIP[1]})`);
-    const arm = svg.querySelector('.hxh-arm'), show = t > 0.02 && !back;
-    arm.style.display = show ? '' : 'none';
-    if (show) {
-      const sh = mx(SHOULDER), el = elbow(sh, hand), skin = skinOf(v);
-      const d = `M${sh[0]} ${sh[1]} L${el[0]} ${el[1]} L${hand[0]} ${hand[1]}`;
-      arm.querySelector('.o').setAttribute('d', d);
-      const inner = arm.querySelector('.i'); inner.setAttribute('d', d); inner.setAttribute('stroke', skin);
-      const fist = arm.querySelector('.h'); fist.setAttribute('cx', hand[0]); fist.setAttribute('cy', hand[1]); fist.setAttribute('fill', skin);
+    let hand, tilt = 0;
+    const REST = [HAND[0] + 4, HAND[1] - 4];
+    if (back) {
+      // From behind: it comes up in front of the face, behind the head.
+      hand = [CELL - REST[0] + 22 * e, REST[1] - 62 * e];
+    } else {
+      // The hand goes round the elbow with the forearm; the bong tips so its
+      // mouthpiece lands on the mouth.
+      hand = lerp2(REST, rot(HAND, ELBOW, CURL * e), Math.min(1, e * 4));
+      tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 9 * (1 - e);
     }
-    if (show !== h.el._masked) { maskArm(v, show, back); h.el._masked = show; }
+    // At the side (and from behind) it's behind the body, so the hand is over
+    // its neck; raised in front, it's in front of the body, under the forearm.
+    const front = !back && e > 0.2;
+    h.el.classList.toggle('hx-back', !front);
+    svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-GRIP[1]})`);
+    if (!back && t > 0.001) {
+      if (!h.arm) armUp(h);
+      h.arm.el.style.transform = `rotate(${CURL * e}deg)`;
+    } else armDown(h);
   };
+  const NS = 'http://www.w3.org/2000/svg';
   // Who carries one: from everyone's saved looks (fx/<player>.bong).
   const carriers = () => {
     let L = null; try { L = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
@@ -12176,13 +12196,62 @@ function partBong() {
     Object.entries(L.names || {}).forEach(([n, e]) => { if (e && e.bong && n !== me) out.add(n); });   // (yours: from this game, not the saved copy)
     return out;
   };
+  // Stoned (3 hits): red eyes, for whoever it is.
+  // name -> when the red eyes end (60 s after the third hit).
+  const stonedSet = () => {
+    let L = null; try { L = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
+    const out = new Map(), now = Date.now(), me = String(myName()).toLowerCase();
+    if (!L) return out;
+    if (L.self && L.self.stoned > now && me) out.set(me, L.self.stoned);
+    Object.entries(L.names || {}).forEach(([n, e]) => { if (e && e.stoned > now && n !== me) out.set(n, e.stoned); });
+    return out;
+  };
+  // Fade in over 6 s, red, fade out over the last 12 s.
+  const redness = (end) => { const left = end - Date.now(), gone = 60000 - left; return Math.max(0, Math.min(1, gone / 6000, left / 12000)); };
+  const redEyes = new Map();   // name -> { el, v, key }
+  const drawEyes = () => {
+    const want = stonedSet();
+    for (const [n, r] of redEyes) if (!want.has(n) || visualOf(n) !== r.v) { r.el.remove(); redEyes.delete(n); }
+    for (const [n, end] of want) {
+      const v = visualOf(n);
+      const eyes = v && v.querySelector('#player-eyes, [data-mp-part="player-eyes"]');
+      if (!eyes) continue;
+      let r = redEyes.get(n);
+      if (!r) {
+        const el = document.createElement('div');
+        el.className = 'hx-red-eyes';
+        el.setAttribute('data-html2canvas-ignore', 'true');
+        r = { el, v, key: '' }; redEyes.set(n, r);
+      }
+      if (r.el.parentElement !== v) v.appendChild(r.el);
+      r.el.style.opacity = redness(end).toFixed(3);
+      const cs = getComputedStyle(eyes);
+      const key = [cs.backgroundImage, cs.backgroundSize, cs.backgroundPosition, eyes.offsetLeft, eyes.offsetTop, eyes.offsetWidth, eyes.offsetHeight, cs.zIndex, cs.transform].join('|');
+      if (key === r.key) continue;
+      r.key = key;
+      const st = r.el.style;
+      st.cssText = `position:absolute;pointer-events:none;left:${eyes.offsetLeft}px;top:${eyes.offsetTop}px;width:${eyes.offsetWidth}px;height:${eyes.offsetHeight}px;` +
+        `z-index:${cs.zIndex === 'auto' ? 4 : cs.zIndex};transform:${cs.transform};background:rgba(225,25,25,.62);mix-blend-mode:multiply;` +
+        `opacity:${redness(end).toFixed(3)};transition:opacity .45s linear;`;
+      for (const pre of ['webkitMask', 'mask']) {
+        st[pre + 'Image'] = cs.backgroundImage; st[pre + 'Size'] = cs.backgroundSize;
+        st[pre + 'Position'] = cs.backgroundPosition; st[pre + 'Repeat'] = 'no-repeat';
+      }
+    }
+  };
   const carryingMe = () => carriers().has(String(myName()).toLowerCase());
-  const letGo = (h) => { maskArm(h.v, false, false); h.v.classList.remove('hx-holding'); h.el.remove(); };
+  const letGo = (h) => { armDown(h); h.v.classList.remove('hx-holding'); h.el.remove(); };
+  const switching = () => { const l = document.querySelector('.mp-loading'); return Boolean(l && l.offsetParent !== null && getComputedStyle(l).visibility !== 'hidden'); };
   const drawHeld = () => {
+    const hide = switching();
+    for (const h of holds.values()) h.el.style.visibility = hide ? 'hidden' : '';
+    if (hide) return;
     const want = carriers();
     for (const [n, h] of holds) {
       const v = want.has(n) ? visualOf(n) : null;
-      if (v !== h.v || !h.el.isConnected) { letGo(h); holds.delete(n); }
+      if (!v || !v.isConnected) { if (!want.has(n)) { letGo(h); holds.delete(n); } continue; }   // (out of sight for now: kept, not rebuilt)
+      if (v !== h.v) { letGo(h); holds.delete(n); }
+      else if (!h.el.isConnected) v.appendChild(h.el);
     }
     for (const n of want) {
       if (holds.has(n)) { const h = holds.get(n); if (!h.anim) pose(h); continue; }
@@ -12191,10 +12260,7 @@ function partBong() {
       const el = document.createElement('div');
       el.className = 'hx-bong-held';
       el.setAttribute('data-html2canvas-ignore', 'true');
-      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG}</g>` +
-        '<g class="hxh-arm" style="display:none" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
-        '<path class="o" stroke="#3b2418" stroke-opacity=".55" stroke-width="15"/><path class="i" stroke-width="12.5"/>' +
-        '<circle class="h" r="7.5" stroke="#3b2418" stroke-opacity=".55" stroke-width="1.4"/></g></g></svg>';
+      el.innerHTML = `<svg xmlns="${NS}" preserveAspectRatio="none"><g class="hxh-frame"><g class="hxh-bong">${BONG}</g></g></svg>`;
       v.appendChild(el);
       v.classList.add('hx-holding');
       const h = { el, v, lift: 0, anim: false };
@@ -12202,14 +12268,14 @@ function partBong() {
       pose(h);
     }
   };
-  const draw = () => { drawFloor(); drawHeld(); };
+  const draw = () => { drawFloor(); drawHeld(); drawEyes(); };
 
   document.addEventListener('hexed-bong-state', (e) => {
     try { state = JSON.parse(e.detail) || state; } catch (_) {}
     draw();
   });
   // Someone picked one up or put it down (their saved looks changed).
-  new MutationObserver(() => drawHeld()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-hexed-looks'] });
+  new MutationObserver(() => { drawHeld(); drawEyes(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-hexed-looks'] });
   // Keep it in place as the room scrolls, zooms or people come and go, and
   // turned the right way as they walk (cheap).
   setInterval(draw, 400);
@@ -12257,11 +12323,13 @@ function partBong() {
       items.push(['Hit', hit]);
       // Put down: on the floor of the pad you're in (one bong per pad).
       if (state.pad && !b) items.push(['Put down', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1] }); }]);
+      else items.push([state.pad ? 'Put down (this pad has one already)' : 'Put down (in a pad only)', null]);
     } else if (state.mine && !b) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
     else if (state.mine && b) items.push(['Remove bong', () => act('remove')]);
     items.forEach(([label, fn]) => {
       const x = document.createElement('button');
       x.type = 'button'; x.className = 'hx-bong-btn'; x.textContent = label;
+      if (!fn) { x.disabled = true; x.style.opacity = '.55'; menu.appendChild(x); return; }
       x.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); fn(); closeMenu(); });
       menu.appendChild(x);
     });
@@ -12925,7 +12993,8 @@ function partLooks() {
     if (tatOn) body.tat = true;
     if (carrying) body.bong = true;
     if (carrying && puffAt) body.puff = { '.sv': 'timestamp' };
-    (mine || gunOn || tatOn || carrying ? req('PUT', path, body) : req('DELETE', path))
+    if (stoned > Date.now()) body.stoned = stoned;
+    (mine || gunOn || tatOn || carrying || stoned > Date.now() ? req('PUT', path, body) : req('DELETE', path))
       .catch((e) => console.warn('[Hexed] Looks:', e.message));
   };
 
@@ -12940,7 +13009,19 @@ function partLooks() {
     try { localStorage.setItem('hexed_bong', carrying ? '1' : '0'); } catch (_) {}
     show(); publish();
   });
-  document.addEventListener('hexed-puff-send', () => { if (carrying) { puffAt = Date.now(); publish(); } });
+  // Every third hit (within half an hour): red eyes for 60 seconds.
+  let stoned = 0;
+  try { stoned = Number(localStorage.getItem('hexed_stoned')) || 0; } catch (_) {}
+  document.addEventListener('hexed-puff-send', () => {
+    if (!carrying) return;
+    puffAt = Date.now();
+    let hits = [];
+    try { hits = JSON.parse(localStorage.getItem('hexed_hits') || '[]'); } catch (_) {}
+    hits = hits.filter((t) => puffAt - t < 30 * 60000).concat(puffAt).slice(-10);
+    if (hits.length >= 3) { stoned = puffAt + 60000; hits = []; }
+    try { localStorage.setItem('hexed_hits', JSON.stringify(hits)); localStorage.setItem('hexed_stoned', String(stoned)); } catch (_) {}
+    show(); publish();
+  });
   const puffSeen = {};
   let fxLoaded = false;
 
@@ -12950,7 +13031,7 @@ function partLooks() {
     const ids = {}, names = {}, self = String(myName()).trim().toLowerCase();
     Object.entries(fx || {}).forEach(([k, v]) => {
       if (!v) return;
-      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true, tat: v.tat === true, bong: v.bong === true };
+      const e = { look: LOOKS[v.look] ? v.look : '', gun: v.gun === true, tat: v.tat === true, bong: v.bong === true, stoned: typeof v.stoned === 'number' ? v.stoned : 0 };
       // A new hit by someone else: their smoke.
       if (typeof v.puff === 'number' && puffSeen[k] !== v.puff) {
         const fresh = fxLoaded && puffSeen[k] !== undefined || Date.now() - v.puff < 8000;
@@ -12958,12 +13039,12 @@ function partLooks() {
         if (fresh && v.name && String(v.name).trim().toLowerCase() !== self && Math.abs(Date.now() - v.puff) < 15000)
           document.dispatchEvent(new CustomEvent('hexed-puff-show', { detail: JSON.stringify({ by: String(v.name) }) }));
       } else if (puffSeen[k] === undefined) puffSeen[k] = typeof v.puff === 'number' ? v.puff : 0;
-      if (!e.look && !e.gun && !e.tat && !e.bong) return;
+      if (!e.look && !e.gun && !e.tat && !e.bong && !(e.stoned > Date.now())) return;
       if (k.indexOf('id_') === 0) ids[k.slice(3)] = e;
       if (v.name) names[String(v.name).trim().toLowerCase()] = e;
     });
     fxLoaded = true;
-    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn, tat: tatOn, bong: carrying }, ids, names });
+    document.documentElement.dataset.hexedLooks = JSON.stringify({ self: { look: mine, gun: gunOn, tat: tatOn, bong: carrying, stoned }, ids, names });
   };
   const listen = () => {
     try {
@@ -13129,7 +13210,7 @@ function partLooks() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
   show();
-  if (mine || gunOn || tatOn || carrying) publish();
+  if (mine || gunOn || tatOn || carrying || stoned > Date.now()) publish();
   listen();
 }
 
@@ -13763,7 +13844,14 @@ function partCinema() {
     if (d.action === 'place' && room.mine && !cur) put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).catch((err) => log('bong:', err.message));
     else if (d.action === 'remove' && room.mine && cur) gone().catch(() => {});
     else if (d.action === 'pickup' && cur) { carry(true); gone().catch(() => {}); }
-    else if (d.action === 'drop' && !cur) { carry(false); put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).catch((err) => log('bong:', err.message)); }
+    else if (d.action === 'drop' && !cur) {
+      // Out of your hand only once it's saved on the floor (else it stays with you).
+      put({ x: xy(d.x), y: xy(d.y), held: '', owner: room.owner }).then(() => carry(false)).catch((err) => {
+        log('bong:', err.message);
+        if (raw) delete raw.bong; sendBong();
+        toast("Couldn't put the bong down, try again");
+      });
+    }
   });
   const setRaw = (data) => {
     const first = !loaded;

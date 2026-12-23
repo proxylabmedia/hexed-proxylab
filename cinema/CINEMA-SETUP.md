@@ -108,6 +108,7 @@ sync) and, for searching, one switch in your existing Google Script.
         "tat": { ".validate": "newData.isBoolean()" },
         "bong": { ".validate": "newData.isBoolean()" },
         "puff": { ".validate": "newData.isNumber() && newData.val() <= now + 60000" },
+        "stoned": { ".validate": "newData.isNumber() && newData.val() <= now + 7200000" },
         "name": { ".validate": "newData.isString() && newData.val().length <= 40" },
         "$other": { ".validate": false }
       }
