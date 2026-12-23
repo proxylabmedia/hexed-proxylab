@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.16
+// @version      9.0.17
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12021,40 +12021,14 @@ function partBong() {
     .hx-bong-held.hx-back { z-index:-1; }            /* seen from behind: behind the body (and the gun) */
     .hx-bong-held > svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
     .hx-holding { isolation:isolate; }
-    #hx-high-fx, #hx-high-fx2 { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:0; transition:opacity .35s linear; will-change:opacity, transform; }
-    #hx-high-fx { background: radial-gradient(ellipse at 50% 50%, transparent 48%, rgba(160, 40, 200, .26) 78%, rgba(70, 10, 110, .5) 100%); animation: hxPulse 4.5s ease-in-out infinite; }
-    #hx-high-fx2 { display:none; }
-    #hx-high-fx2 > i { display:none; }
-    @keyframes hxPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-    @keyframes hxSwap { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    #hx-high-fx { position:fixed; inset:0; pointer-events:none; z-index:2147483644; opacity:0; will-change:opacity, transform;
+      background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(160, 40, 200, .22) 80%, rgba(70, 10, 110, .42) 100%); animation: hxPulse 5s ease-in-out infinite; }
+    @keyframes hxPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
     .hxb-bubbles { opacity:0; }
     .hx-hit .hxb-bubbles { animation: hxbBub .35s linear 0.5s 4; }
     @keyframes hxbBub { 0% { opacity:0; transform:translateY(4px); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-10px); } }`;
   (document.head || document.documentElement).appendChild(css);
-  // Your own high (20 s after the third hit): the room - not the menus -
-  // sways and its colours drift, with a pulsing tint round the edges. Ten
-  // fixed strengths (so the graphics card animates it, not the page); moving
-  // between them keeps the motion's place (a negative delay), so it never
-  // jumps.
-  const highCss = document.createElement('style');
-  let hk = '';
-  for (let L = 1; L <= 10; L++) {
-    const k = L / 10, f = (n) => +(n * k).toFixed(4);
-    hk += `@keyframes hxSway${L} { 0%, 100% { rotate: 0deg; scale: ${1 + f(.025)}; translate: 0 0; }` +
-      ` 25% { rotate: ${f(1.1)}deg; scale: ${1 + f(.045)}; translate: ${f(10)}px ${f(-6)}px; }` +
-      ` 50% { rotate: ${f(-.6)}deg; scale: ${1 + f(.03)}; translate: ${f(-8)}px ${f(5)}px; }` +
-      ` 75% { rotate: ${f(-1.2)}deg; scale: ${1 + f(.05)}; translate: ${f(6)}px ${f(8)}px; } }\n` +
-      // Colours only get more intense (saturation, contrast), no colour turning.
-      `@keyframes hxHue${L} { 0%, 100% { filter: saturate(${1 + f(.8)}) contrast(${1 + f(.08)}); }` +
-      ` 50% { filter: saturate(${1 + f(1.3)}) contrast(${1 + f(.12)}); } }\n` +
-      // The room and the cards on it float together, all turning about the
-      // same point on screen (set from JS), so the menu's button stays on the menu.
-      `html.hx-high-${L} :is(#room-angle-scene, #top-hud, #bottom-nav, #navigation-toggle) { will-change: filter, rotate, scale, translate; animation: hxSway${L} 9s ease-in-out infinite, hxHue${L} 13s ease-in-out infinite; animation-delay: var(--hx-phase, 0ms); }\n`;
-  }
-  hk += '#hx-high-fx2 { animation: hxPulse 4.5s ease-in-out infinite; } #hx-high-fx { animation: hxPulse 4.5s ease-in-out infinite; }\n' +
-    '@media (prefers-reduced-motion: reduce) { #room-angle-scene { rotate: none !important; scale: none !important; translate: none !important; } }';
-  highCss.textContent = hk;
-  (document.head || document.documentElement).appendChild(highCss);
+
 
   // Room coordinates (the game's 1920 x 1080 room picture) <-> the room layer.
   const layer = () => document.getElementById('furniture-layer');
@@ -12226,17 +12200,6 @@ function partBong() {
   };
   // Everyone carrying a bong (by name): { el, v, lift }.
   const holds = new Map();
-  // The arm and hand hanging at the side (standing frame), cut out of the bong.
-  const ARM_SIDE = [[171, 148], [183, 147], [192, 168], [198, 192], [200, 212], [196, 221], [186, 224], [178, 219], [176, 205], [173, 180]];
-  let cutKey = '', cutVal = '';
-  const armCut = (fb) => {
-    const key = [fb.ox, fb.oy, fb.ux, fb.uy].map((n) => n.toFixed(2)).join(',');
-    if (key === cutKey) return cutVal;
-    const d = ARM_SIDE.map((p, i) => { const q = toBox(fb, p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' ') + 'Z';
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='4000' height='4000'><path fill-rule='evenodd' d='M0 0H4000V4000H0Z ${d}'/></svg>`;
-    cutKey = key; cutVal = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}") 0 0 / 4000px 4000px no-repeat`;
-    return cutVal;
-  };
   // Draw the bong in the hand; h.lift: 0 carried at the side, 1 at the mouth.
   const pose = (h) => {
     const t = h.lift, v = h.v, fi = frameIndex(v), back = fi >= 9;
@@ -12255,14 +12218,12 @@ function partBong() {
       hand = lerp2(REST, rot(HAND, ELBOW, CURL * e), Math.min(1, e * 4));
       tilt = (Math.atan2(MOUTH[0] - hand[0], hand[1] - MOUTH[1]) * 180 / Math.PI) * e + 9 * (1 - e);
     }
-    // Standing facing you it's in front of the body, with the arm and hand
-    // cut out of it (so they're over it); walking, the swinging arm passes in
-    // front, so it's behind the body; raised for a hit it's in front, under
+    // Standing facing you it's in front of the body and arm; walking, the
+    // swinging arm passes in front, so it's behind the body; raised for a hit it's in front, under
     // the forearm; from behind, the body hides it.
     const walking = !back && fi > 0 && t <= 0.001;
     h.el.classList.toggle('hx-back', back || walking);
-    const cut = !back && !walking && t <= 0.001 ? armCut(fb) : '';
-    if (h._cut !== cut) { h.el.style.webkitMask = cut; h.el.style.mask = cut; h._cut = cut; }
+
     const gy = GRIP[1] + (GRIP_HIT[1] - GRIP[1]) * e;
     svg.querySelector('.hxh-bong').setAttribute('transform', `translate(${hand[0]} ${hand[1]}) rotate(${tilt}) scale(${SC}) translate(${-GRIP[0]} ${-gy})`);
     if (!back && t > 0.001) {
@@ -12314,19 +12275,69 @@ function partBong() {
   filters.innerHTML = fdefs;
   (document.body || document.documentElement).appendChild(filters);
   const tinted = new Set();      // eye pictures we've tinted
-  let highFx = null, highLevel = 0;
-  // Each floating part turns about the middle of the screen (in its own
-  // coordinates), so they all move as one picture.
-  const FLOAT = ['room-angle-scene', 'top-hud', 'bottom-nav', 'navigation-toggle'];
+  let highFx = null;
+  // Your own high (20 s after the third hit): the room and the top bar float
+  // and the colours get richer, easing in from where everything is, peaking,
+  // and easing back to exactly normal. Moved frame by frame (only the
+  // graphics card's kind of change: turn, size, position, colour filter), on
+  // a handful of elements. The menu and its button stay still (the game
+  // keeps that button against the menu itself).
+  const FLOAT = ['room-angle-scene', 'top-hud'];
   const pinOrigins = (on) => FLOAT.forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
-    if (!on) { if (el.dataset.hxOrigin !== undefined) { el.style.transformOrigin = el.dataset.hxOrigin; delete el.dataset.hxOrigin; } return; }
+    if (!on) {
+      if (el.dataset.hxOrigin !== undefined) {
+        el.style.transformOrigin = el.dataset.hxOrigin; delete el.dataset.hxOrigin;
+        el.style.rotate = ''; el.style.scale = ''; el.style.translate = ''; el.style.filter = ''; el.style.willChange = '';
+      }
+      return;
+    }
     if (el.dataset.hxOrigin === undefined) el.dataset.hxOrigin = el.style.transformOrigin || '';
     const r = el.getBoundingClientRect();
     el.style.transformOrigin = `${(innerWidth / 2 - r.left).toFixed(1)}px ${(innerHeight / 2 - r.top).toFixed(1)}px`;
+    el.style.willChange = 'rotate, scale, translate, filter';
   });
-  addEventListener('resize', () => { if (highLevel) { pinOrigins(false); pinOrigins(true); } });
+  let highStart = 0, highRaf = 0;
+  const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+  const highFrame = () => {
+    highRaf = 0;
+    const since = Date.now() - highStart;
+    // In over 5 s, full until 12 s, out by 20 s.
+    const A = since >= 20000 ? 0 : Math.min(smooth(since / 5000), smooth((20000 - since) / 8000));
+    if (A <= 0 && since > 1000) { stopHigh(); return; }
+    const t = since / 1000, w = (p) => Math.sin((2 * Math.PI * t) / p);
+    const rot = A * (1.0 * w(9) + 0.25 * w(4.1)), sc = 1 + A * (0.03 + 0.012 * w(6.3));
+    const tx = A * (9 * w(9.7) + 2 * w(3.3)), ty = A * (6 * w(7.4) + 1.5 * w(2.9));
+    const sat = 1 + A * (0.4 + 0.12 * w(5.5)), con = 1 + A * 0.03;
+    FLOAT.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.rotate = rot.toFixed(3) + 'deg';
+      el.style.scale = sc.toFixed(4);
+      el.style.translate = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
+      el.style.filter = `saturate(${sat.toFixed(3)}) contrast(${con.toFixed(3)})`;
+    });
+    if (highFx) highFx.style.opacity = (A * 0.85).toFixed(3);
+    highRaf = requestAnimationFrame(highFrame);
+  };
+  const stopHigh = () => {
+    if (highRaf) cancelAnimationFrame(highRaf);
+    highRaf = 0; highStart = 0;
+    pinOrigins(false);
+    if (highFx) highFx.remove();
+  };
+  const startHigh = (at) => {
+    if (highStart === at) return;
+    highStart = at;
+    pinOrigins(true);
+    if (!highFx) { highFx = document.createElement('div'); highFx.id = 'hx-high-fx'; highFx.setAttribute('data-html2canvas-ignore', 'true'); }
+    highFx.style.opacity = '0';
+    if (!highFx.isConnected) (document.body || document.documentElement).appendChild(highFx);
+    if (!highRaf) highRaf = requestAnimationFrame(highFrame);
+  };
+  addEventListener('resize', () => { if (highStart) { pinOrigins(false); pinOrigins(true); } });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) FLOAT.length = 1;
   const drawEyes = () => {
     const want = stonedSet(), now = new Set();
     for (const [n, end] of want) {
@@ -12339,33 +12350,9 @@ function partBong() {
       if (k) { now.add(eyes); tinted.add(eyes); }
     }
     for (const e of tinted) if (!now.has(e)) { if (e.style.filter.indexOf('hx-red-') >= 0) e.style.filter = ''; tinted.delete(e); }
-    // Your own screen: the high, 20 s from the third hit (up over 3 s, down
-    // from 12 s).
-    const mine = want.get(String(myName()).toLowerCase()), root = document.documentElement;
-    const since = mine ? 60000 - (mine - Date.now()) : -1;
-    const high = since < 0 || since > 20000 ? 0 : Math.min(1, since / 3000, (20000 - since) / 8000);
-    const level = high <= 0.02 ? 0 : Math.max(1, Math.round(high * 10));
-    if (level && !highLevel) pinOrigins(true);
-    if (!level && highLevel) pinOrigins(false);
-    if (level !== highLevel) {
-      if (highLevel) root.classList.remove('hx-high-' + highLevel);
-      if (level) { root.style.setProperty('--hx-phase', -Math.round(since) + 'ms'); root.classList.add('hx-high-' + level); }
-      else root.style.removeProperty('--hx-phase');
-      highLevel = level;
-    }
-    if (level && !highFx) {
-      highFx = [document.createElement('div'), document.createElement('div')];
-      highFx[0].id = 'hx-high-fx'; highFx[1].id = 'hx-high-fx2';
-      highFx.forEach((d) => d.setAttribute('data-html2canvas-ignore', 'true'));
-    }
-    if (highFx) {
-      highFx.forEach((d, i) => {
-        if (level && !d.isConnected && !i) (document.body || root).appendChild(d);
-        const op = (i ? 0 : level ? high : 0).toFixed(2);
-        if (d.style.opacity !== op) d.style.opacity = op;
-        if (!level && !mine && d.isConnected) d.remove();
-      });
-    }
+    // Your own screen: the high, from the third hit.
+    const mine = want.get(String(myName()).toLowerCase());
+    if (mine) { const at = mine - 60000; if (Date.now() - at < 20000) startHigh(at); }
     if (!filters.isConnected) (document.body || document.documentElement).appendChild(filters);
   };
   const carryingMe = () => carriers().has(String(myName()).toLowerCase());
