@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.23
+// @version      9.0.24
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12027,7 +12027,7 @@ function partBong() {
   // Colours: each player always gets the same one (from their name).
   const COLOURS = [
     ['#c3121b', '#d6241a', '#e94e18', '#f7a01e', '#7d0a10'],   // red into orange
-    ['#4a1488', '#6a24b8', '#8f45da', '#c18af2', '#2e0b57'],   // purple
+    ['#3a0f7a', '#4f1ca6', '#6a34d0', '#8a62ea', '#22074a'],   // purple (deep violet, no pink in it)
     ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // (was pink: shown green)
     ['#146a24', '#22913a', '#3fb553', '#a6e36e', '#0b3d14'],   // green
   ];
@@ -12571,7 +12571,15 @@ function partBong() {
       // No more bongs here than avatars: on the floor plus in hands here.
       const people = document.querySelectorAll('#player, #furniture-layer .mp-remote').length;
       const held = [...carriers().keys()].filter((n) => visualOf(n)).length;
-      if ((state.bongs || []).length + held < people) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1] }); }]);
+      // Colour: whichever of red, purple, green is least used here (ties: random).
+      const pickColour = () => {
+        const n = { 0: 0, 1: 0, 3: 0 };
+        (state.bongs || []).forEach((b) => { if (b.c in n) n[b.c]++; });
+        carriers().forEach((c, name) => { if (visualOf(name) && c in n) n[c]++; });
+        const least = Math.min(n[0], n[1], n[3]), opts = [0, 1, 3].filter((c) => n[c] === least);
+        return opts[Math.floor(Math.random() * opts.length)];
+      };
+      if ((state.bongs || []).length + held < people) items.push(['Place bong', () => { const p = here(); if (p) act('place', { x: p[0] + 34, y: p[1], c: pickColour() }); }]);
       else items.push([`Place bong (max ${people}: one per person here)`, null]);
       // Remove: the nearest one to you.
       const near = p0 && (state.bongs || []).map((b) => [Math.hypot(b.x - p0[0], b.y - p0[1]), b]).sort((a, b) => a[0] - b[0])[0];
@@ -14128,7 +14136,7 @@ function partCinema() {
       const next = { ...(raw.bongs || {}) }; delete next[id]; raw.bongs = next; sendBong();
       return req('DELETE', bongsPath(id));
     };
-    if (d.action === 'place' && room.mine) add({ x: xy(d.x), y: xy(d.y), c: colourOf(room.owner) }).catch((err) => log('bong:', err.message));
+    if (d.action === 'place' && room.mine) add({ x: xy(d.x), y: xy(d.y), c: d.c === 0 || d.c === 1 || d.c === 3 ? d.c : colourOf(room.owner) }).catch((err) => log('bong:', err.message));
     else if (d.action === 'remove' && room.mine && find(d.id)) take(d.id).catch(() => {});
     else if (d.action === 'pickup' && find(d.id)) { carry(true, find(d.id).c); take(d.id).catch(() => {}); }
     else if (d.action === 'drop') {
