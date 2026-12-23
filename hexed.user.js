@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.20
+// @version      9.0.21
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -198,6 +198,25 @@
    * 1. NIGHT SHIFT
    * ==================================================================== */
   function partNightShift() {
+// During your high (the room and the cards float), anything asking where a
+// floating part is gets its resting place, so the game's and Hexed's own
+// layout code (menu, its button, dance button) keep things where they are
+// instead of chasing the motion. Installed in this world and the page's.
+const hexedRectFix = () => {
+  const P = Element.prototype, orig = P.getBoundingClientRect;
+  if (!orig || orig.__hexedRest) return;
+  const atRest = function () {
+    const f = document.documentElement.dataset.hxHigh === '1' && this.closest ? this.closest('[data-hx-float]') : null;
+    if (!f) return orig.call(this);
+    const st = f.style, keep = [st.rotate, st.scale, st.translate];
+    st.rotate = 'none'; st.scale = 'none'; st.translate = 'none';
+    try { return orig.call(this); } finally { st.rotate = keep[0]; st.scale = keep[1]; st.translate = keep[2]; }
+  };
+  atRest.__hexedRest = true;
+  P.getBoundingClientRect = atRest;
+};
+try { hexedRectFix(); } catch (_) {}
+
 (() => {
   'use strict';
   // Only ever run on the game itself, even if a userscript manager is set to
@@ -11973,6 +11992,20 @@ function partShots() {
 // Put down (it stays where you put it). The Cinema part keeps it in Firebase.
 // ==========================================================================
 function partBong() {
+  // (the same resting-place answer as hexedRectFix, in the page's world)
+  (() => {
+    const P = Element.prototype, orig = P.getBoundingClientRect;
+    if (!orig || orig.__hexedRest) return;
+    const atRest = function () {
+      const f = document.documentElement.dataset.hxHigh === '1' && this.closest ? this.closest('[data-hx-float]') : null;
+      if (!f) return orig.call(this);
+      const st = f.style, keep = [st.rotate, st.scale, st.translate];
+      st.rotate = 'none'; st.scale = 'none'; st.translate = 'none';
+      try { return orig.call(this); } finally { st.rotate = keep[0]; st.scale = keep[1]; st.translate = keep[2]; }
+    };
+    atRest.__hexedRest = true;
+    P.getBoundingClientRect = atRest;
+  })();
   const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n : ''; };
   const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase() && String(a || '').trim() !== '';
   let state = { bongs: [], pad: false, mine: false };
@@ -12286,25 +12319,41 @@ function partBong() {
   // graphics card's kind of change: turn, size, position, colour filter), on
   // a handful of elements. The menu and its button stay still (the game
   // keeps that button against the menu itself).
-  const FLOAT = ['#room-angle-scene', '#top-hud', '.mp-chat'];   // the room, the top bar, the pad chat
-  const floaters = () => FLOAT.map((q) => document.querySelector(q)).filter(Boolean);
+  // The room; the game's whole UI layer as one piece (top cards, menu and its
+  // button stay locked together); the pad chat and the dance button (each on
+  // its own, in a layer of no size). All get the very same motion on screen.
+  // (The room itself is never moved: the game measures where it is to lay
+  // out the menu, so moving it made the menu jump. Everything in it moves.)
+  const FLOAT = ['#room-angle-scene > *', '#ui', '.mp-chat', '.mp-dance-button'];
+  const floaters = () => FLOAT.flatMap((q) => [...document.querySelectorAll(q)]).filter((el) => el.isConnected && el.getClientRects().length);
   // Each part's own turning point, on screen (measured once, untouched).
   const pins = new Map();
-  const pinOrigins = (on) => floaters().forEach((el) => {
-    if (!on) {
-      if (pins.has(el)) { el.style.rotate = ''; el.style.scale = ''; el.style.translate = ''; el.style.filter = ''; el.style.willChange = ''; pins.delete(el); }
-      return;
-    }
-    if (pins.has(el)) return;
-    const cs = getComputedStyle(el), o = String(cs.transformOrigin).split(' ').map(parseFloat);
-    // The box as laid out (without its own transform): its turning point
-    // doesn't move under that transform, so measure it with the transform off.
-    const keep = el.style.transform; el.style.transform = 'none';
-    const r = el.getBoundingClientRect();
-    el.style.transform = keep;
-    pins.set(el, [r.left + (o[0] || 0), r.top + (o[1] || 0)]);
-    el.style.willChange = 'rotate, scale, translate, filter';
-  });
+  const clearFloat = (el) => {
+    el.style.rotate = ''; el.style.scale = ''; el.style.translate = ''; el.style.filter = ''; el.style.willChange = '';
+    const t = pins.get(el); if (t) el.style.transition = t.transition;
+    el.removeAttribute('data-hx-float');
+    pins.delete(el);
+  };
+  // Where a part's turning point is on screen, measured with no motion on it
+  // (all set back within the same instant, so nothing is drawn meanwhile).
+  const measure = (el) => {
+    const keep = [el.style.transform, el.style.rotate, el.style.scale, el.style.translate];
+    el.style.transform = 'none'; el.style.rotate = 'none'; el.style.scale = 'none'; el.style.translate = 'none';
+    const r = el.getBoundingClientRect(), o = String(getComputedStyle(el).transformOrigin).split(' ').map(parseFloat);
+    [el.style.transform, el.style.rotate, el.style.scale, el.style.translate] = keep;
+    return [r.left + (o[0] || 0), r.top + (o[1] || 0)];
+  };
+  const pinOrigins = (on) => {
+    if (!on) { [...pins.keys()].forEach(clearFloat); return; }
+    floaters().forEach((el) => {
+      if (pins.has(el)) return;
+      const o = measure(el);
+      pins.set(el, { o, transition: el.style.transition });
+      el.setAttribute('data-hx-float', '');
+      el.style.transition = 'none';        // (no easing between frames: that's what makes things bounce)
+      el.style.willChange = 'rotate, scale, translate, filter';
+    });
+  };
   let highStart = 0, highRaf = 0;
   const smooth = (x) => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
   const highFrame = () => {
@@ -12319,10 +12368,10 @@ function partBong() {
     const sat = 1 + A * (0.4 + 0.12 * w(5.5)), con = 1 + A * 0.03;
     // (A chat that opens during the high joins in.)
     const cx = innerWidth / 2, cy = innerHeight / 2, ra = (rot * Math.PI) / 180, cos = Math.cos(ra), sin = Math.sin(ra);
-    floaters().forEach((el) => {
-      if (!pins.has(el)) pinOrigins(true);
-      const o = pins.get(el);
-      if (!o) return;
+    // Parts the game took away or replaced let go; new ones join.
+    for (const el of [...pins.keys()]) if (!el.isConnected) pins.delete(el);
+    pinOrigins(true);
+    pins.forEach(({ o }, el) => {
       // Turn and grow about the screen's middle: the same as turning about
       // the part's own point, then moving by (C - O) - R*S*(C - O).
       const dx = cx - o[0], dy = cy - o[1];
@@ -12338,19 +12387,22 @@ function partBong() {
   const stopHigh = () => {
     if (highRaf) cancelAnimationFrame(highRaf);
     highRaf = 0; highStart = 0;
+    delete document.documentElement.dataset.hxHigh;
     pinOrigins(false);
     if (highFx) highFx.remove();
   };
   const startHigh = (at) => {
     if (highStart === at) return;
     highStart = at;
+    document.documentElement.dataset.hxHigh = '1';
     pinOrigins(true);
     if (!highFx) { highFx = document.createElement('div'); highFx.id = 'hx-high-fx'; highFx.setAttribute('data-html2canvas-ignore', 'true'); }
     highFx.style.opacity = '0';
     if (!highFx.isConnected) (document.body || document.documentElement).appendChild(highFx);
     if (!highRaf) highRaf = requestAnimationFrame(highFrame);
   };
-  addEventListener('resize', () => { if (highStart) { pinOrigins(false); pinOrigins(true); } });
+  // A resize (phones send them constantly) re-measures in place; nothing snaps back.
+  addEventListener('resize', () => { if (highStart) pins.forEach((v, el) => { v.o = measure(el); }); });
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) FLOAT.length = 1;
   const drawEyes = () => {
     const want = stonedSet(), now = new Set();
