@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.2
+// @version      9.0.3
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub, Room Copier and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -7273,8 +7273,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   //    each player's picture. The game doesn't send the order (an opening roll
   //    decides it on the server), so it is learned by watching whose turn it
   //    is: whoever starts a round is 1st, the next player 2nd, and so on.
-  // 2) Dice being chosen sit in the tray as flat squares that fill their cell
-  //    (some browsers drew those small 3D dice as tiny round chips).
+  // (The dice tray is left exactly as the game draws it.)
   const farkleMemory = new Map();
   let farklePanel = null;
   let farkleQueued = false;
@@ -7283,11 +7282,6 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     farkleQueued = false;
     const panel = farklePanel;
     if (!panel || !panel.isConnected) return;
-    // Chosen dice in the tray: mark their face so CSS can show it flat.
-    panel.querySelectorAll('.fk-cell > .fk-choose').forEach((b) => {
-      const m = /,\s*(\d)\s*$/.exec(b.getAttribute('aria-label') || '');
-      if (m && b.getAttribute('data-mp-face') !== m[1]) b.setAttribute('data-mp-face', m[1]);
-    });
     const seats = Array.from(panel.querySelectorAll('.fk-roster > .fk-seat'));
     const names = seats.map((s) => ((s.querySelector('.fk-nametag') || {}).textContent || '').trim());
     const current = seats.findIndex((s) => s.classList.contains('fk-current'));
@@ -7491,18 +7485,6 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
       }
       #mp-farkle-panel .mp-fk-order.mp-fk-now { border-color: rgba(242, 201, 76, 0.9); }
-      /* Farkle: dice being chosen sit flat in the tray, filling their cell. */
-      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] { transform: none !important; }
-      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] .fk-tumble,
-      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] .fk-cube {
-        position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
-        transform: none !important; transform-style: flat !important; animation: none !important;
-      }
-      #mp-farkle-panel .fk-cell > .fk-choose[data-mp-face] .fk-cube > .fk-die { display: none !important; }
-      ${[1, 2, 3, 4, 5, 6].map((n) => `#mp-farkle-panel .fk-cell > .fk-choose[data-mp-face="${n}"] .fk-cube > .fk-die[data-face="${n}"]`).join(',\n      ')} {
-        display: grid !important; position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important;
-        transform: none !important; backface-visibility: visible !important;
-      }
       /* Community: the Nightclub picture fills its card edge to edge with
          square corners, so the outline sits right on the picture. */
       html body .mp-community-card img { object-fit: cover !important; border-radius: 0 !important; }
