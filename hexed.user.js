@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.56
+// @version      9.0.57
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8264,10 +8264,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   if (window.__hexedSpeed) return;
   window.__hexedSpeed = true;
   const KEY = 'hexed_speed';
-  const S = Object.assign({ fps: 0, quality: 'sharp', lighter: false, potato: false }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } })());
+  const S = Object.assign({ fps: 0, quality: 'sharp', lighter: false, potato: false, overlaps: false }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } })());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
   const QUALITY = { sharp: 0, balanced: 1.5, fast: 1 };
-  const eff = () => S.potato ? { fps: 30, quality: 'fast', lighter: true } : S;
+  const eff = () => S.potato ? { fps: 30, quality: 'fast', lighter: true, overlaps: !!S.overlaps } : S;
 
   // ---- 1. Frame-rate cap: animation frames are handed out at most `fps` times a second ----
   const nativeRAF = window.requestAnimationFrame.bind(window), nativeCAF = window.cancelAnimationFrame.bind(window);
@@ -8335,6 +8335,27 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
   setInterval(lighten, 700);
 
+  // ---- 3b. Simple overlaps: no per-move "which items hide this avatar" work. Avatars are drawn
+  // above every item and these cut-outs are what put them behind one, so with this on avatars
+  // always show in front of items. (Its own switch; Turbo leaves it as it is.) ----
+  const origOccluders = window.getAvatarOccluders;
+  if (typeof origOccluders === 'function') window.getAvatarOccluders = function () { return eff().overlaps ? [] : origOccluders.apply(this, arguments); };
+  let lastOverlaps = null;
+  const applyOverlaps = () => { const o = !!eff().overlaps; if (o === lastOverlaps) return; lastOverlaps = o; try { window.refreshAvatarWorldMasks && window.refreshAvatarWorldMasks(); } catch (_) {} };
+
+  // ---- 3c. The game's own reduced room effects: on whenever Shines or Object Animations are
+  // off (or Turbo is on), so the sparkle timers and the item animation loop really stop, rather
+  // than running hidden. A setting the player turned on themselves is never turned off by Hexed.
+  let hexedReduced = false;
+  const applyReduced = () => {
+    const fx = window.miPlanetRoomEffects; if (!fx || typeof fx.setReduced !== 'function') return;
+    const root = document.documentElement;
+    const want = !!S.potato || root.classList.contains('mp-perf-stop-shines') || root.classList.contains('mp-perf-stop-furniture-animations') || root.classList.contains('mp-perf-remove-objects');
+    if (want && !fx.reduced) { fx.setReduced(true); hexedReduced = true; }
+    else if (!want && fx.reduced && hexedReduced) { fx.setReduced(false); hexedReduced = false; }
+  };
+  setInterval(() => { applyReduced(); applyOverlaps(); }, 600);
+
   // ---- 4. Turbo mode: everything down at once (and no glass blur) ----
   const potatoCss = document.createElement('style');
   potatoCss.textContent = 'html.hx-potato *, html.hx-potato *::before, html.hx-potato *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }';
@@ -8351,6 +8372,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     fps: 'Frame rate: ' + (eff().fps ? eff().fps + ' fps' : 'Unlimited'),
     quality: 'Render quality: ' + ({ sharp: 'Sharp', balanced: 'Balanced', fast: 'Fast' })[eff().quality],
     lighter: 'Lighter avatars: ' + (eff().lighter ? 'On' : 'Off'),
+    overlaps: 'Simple overlaps: ' + (eff().overlaps ? 'On' : 'Off'),
     potato: 'Turbo mode: ' + (S.potato ? 'On' : 'Off'),
   });
   const css = document.createElement('style');
@@ -8368,12 +8390,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   const paint = () => {
     if (!built) return;
     const L = label();
-    for (const k of ['fps', 'quality', 'lighter', 'potato']) {
+    for (const k of ['fps', 'quality', 'lighter', 'overlaps', 'potato']) {
       const b = built[k]; if (!b) continue;
       if (b.textContent !== L[k]) b.textContent = L[k];
-      const saving = k === 'potato' ? S.potato : k === 'lighter' ? eff().lighter : k === 'fps' ? !!eff().fps : eff().quality !== 'sharp';
+      const saving = k === 'potato' ? S.potato : k === 'lighter' ? eff().lighter : k === 'overlaps' ? eff().overlaps : k === 'fps' ? !!eff().fps : eff().quality !== 'sharp';
       b.classList.toggle('killed', !!saving); b.classList.toggle('running', !saving);
-      b.disabled = S.potato && k !== 'potato';
+      b.disabled = S.potato && k !== 'potato' && k !== 'overlaps';
     }
   };
   const build = () => {
@@ -8381,7 +8403,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (!body || body.querySelector('.hx-speed-wrap')) return;
     const wrap = document.createElement('div'); wrap.className = 'hx-speed-wrap';
     const make = (k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-perf-toggle running'; wrap.appendChild(b); return b; };
-    built = { fps: make('fps'), quality: make('quality'), lighter: make('lighter'), potato: make('potato') };
+    built = { fps: make('fps'), quality: make('quality'), lighter: make('lighter'), overlaps: make('overlaps'), potato: make('potato') };
     // tiny menus for the two with choices
     let menu = null;
     const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
@@ -8396,7 +8418,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     built.fps.addEventListener('click', (e) => { e.stopPropagation(); openMenu('fps', built.fps); });
     built.quality.addEventListener('click', (e) => { e.stopPropagation(); openMenu('quality', built.quality); });
     built.lighter.addEventListener('click', (e) => { e.stopPropagation(); S.lighter = !S.lighter; save(); lighten(); paint(); });
-    built.potato.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); S.potato = !S.potato; save(); applyPotato(); lighten(); paint(); });
+    built.overlaps.addEventListener('click', (e) => { e.stopPropagation(); S.overlaps = !S.overlaps; save(); applyOverlaps(); paint(); });
+    built.potato.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); S.potato = !S.potato; save(); applyPotato(); lighten(); applyReduced(); applyOverlaps(); paint(); });
     document.addEventListener('pointerdown', (e) => { if (menu && !menu.contains(e.target) && !wrap.contains(e.target)) closeMenu(); }, true);
     const monitor = document.getElementById('mp-perf-monitor');
     body.insertBefore(wrap, monitor || null);
