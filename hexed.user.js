@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.54
+// @version      9.0.55
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -4154,7 +4154,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   const MP_AUTHOR_BANNER_TEXT = '🇺🇸 Made by PrøxyLAB';
 
   // shownFlag: each menu (theme panel, emoji menu) shows the banner once per login.
-  function showMPAuthorBanner(menuElement, shownFlag = '__MP_AUTHOR_BANNER_SHOWN__') {
+  function showMPAuthorBanner(menuElement, shownFlag = '__MP_AUTHOR_BANNER_SHOWN__') { return;   // (no "Made by" banner)
     if (!menuElement || document.getElementById('mp-author-credit-banner')) return;
     if (window[shownFlag]) return;
     window[shownFlag] = true;
@@ -7723,7 +7723,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   let bannerRestoreTimer = null;
   let bannerSavedState = null;
 
-  function showPerfAuthorBanner(titleElement) {
+  function showPerfAuthorBanner(titleElement) { return;   // (no "Made by" banner)
     if (!titleElement) return;
 
     bannerRunId += 1;
@@ -10036,7 +10036,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     }
   }
 
-  function showMPAuthorBanner(titleElement) {
+  function showMPAuthorBanner(titleElement) { return;   // (no "Made by" banner)
     if (!titleElement) return;
 
     clearAuthorBannerTimers(titleElement);
