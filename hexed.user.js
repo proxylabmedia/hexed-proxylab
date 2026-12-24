@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.64
+// @version      9.0.65
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12282,7 +12282,7 @@ function floorGoal(preferred,feet,m,t=0){
  return feet;
 }
 // (Hexed: out of your pocket it wanders the room on its own, resting now and then, until you call it.)
-let roamW=null,roamRest=0,roamPick=0,walkDir=null,roamPose='',roamPoseUntil=0,petW=60;
+let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,roamPose='',roamPoseUntil=0,petW=60;
 // Mostly chill: long rests (sometimes sitting or lying down), then a short stroll somewhere nearby.
 function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall');if(tv&&!tv.classList.contains('hc-normal'))out.push(tv.getBoundingClientRect());
  for(const n of document.querySelectorAll('#furniture-layer > .furniture')){const ty=n.dataset.itemType||'';let w=false;try{w=!!(ty&&window.isWallMountedFurniture?.(ty));}catch{}if(w)out.push(n.getBoundingClientRect());}return out;}
@@ -12513,8 +12513,9 @@ let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)can
 const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
 const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot(dx,dy);
-if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const spd=visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028);const step=Math.min(segment,dt*scale*spd);
- petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02&&(d>3||moving);bigTurn.wd=(bigTurn.wd||0)+step;bigTurn.sl=petW*scale*.7;}
+if(!visit&&!moving&&d<14&&!petWalking){walking=false;}   // (small leftovers: no sliding into place)
+else if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const spd=visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028);const step=Math.min(segment,dt*scale*spd);
+ petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02;bigTurn.wd=(bigTurn.wd||0)+step;bigTurn.sl=petW*scale*.7;}
 else{if(d<=1)petPosition={...goal};walking=false;walkDir=null;}
 if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){bypassUntil=t+2600;stuckFor=0;routePlan=null;}}else stuckFor=0;
 if(visit&&d>4&&!walking&&visit.phase==='approach'&&dt){visit.stuck=(visit.stuck||0)+dt;if(visit.stuck>6500){cancelVisit();message.textContent='Furniture cannot be reached. Try moving it onto open floor.';showBubble('Path blocked','!');}}else if(visit)visit.stuck=0;
@@ -12597,13 +12598,15 @@ function tick(t){
  if(moving){const hx=heading.endsWith('left')?-1:1,hy=heading.startsWith('front')?.5:-.5,hl=Math.hypot(hx,hy),back=r.width*.5+width*.6;
   point={x:feet.x-hx/hl*back+followSide*width*.12,y:feet.y-hy/hl*back};
   if(breadcrumb.length>3&&m){const trailing=toScreen(breadcrumb[Math.max(0,breadcrumb.length-4)],m);point.x=point.x*.6+trailing.x*.4;point.y=point.y*.6+trailing.y*.4;}}
+ // (Hexed: you stop and it's already close: it stays put, no shuffle to a new spot)
+ else if(petPosition&&routeMode==='follow'&&!visit&&dist(petPosition,feet)<r.width*.9+width*.9&&!(petPosition.y>feet.y+height*.05&&Math.abs(petPosition.x-feet.x)<r.width*.6))point={...petPosition};
  else point={x:feet.x+followSide*(r.width*.34+width*(BIG[active().id]?.5:.23)),y:feet.y-height*.16};
  point=floorGoal(point,feet,m,t);
  if(routeMode==='roam'&&m&&!visit){const g=roamGoal(t,m,feet,widthLocal,heightLocal);if(g)point=g;}
  if(routeMode==='stay'&&stayPoint)point=m?toScreen(stayPoint,m):stayPoint;
  previous=point;
  if(routeMode==='follow'&&moving&&dt&&Math.hypot(dx,dy)>.05){walkMs+=dt;if(walkMs>=15000){walkMs-=15000;record('walk',15);state.coins+=3;const evolved=gain(active(),5);save();if(!root.hidden&&['Care','Evolution','Journey'].includes(tab))render();message.textContent=evolved||'+5 XP · +3 coins for walking';showBubble('+5 XP','✦',1500);discoveryNotice();}}
- const before=petPosition?{...petPosition}:null;let {shown,walking}=advanceFurniture(t,dt,point,moving);
+ const before=petPosition?{...petPosition}:null;let {shown,walking}=advanceFurniture(t,dt,point,moving);petWalking=walking;
  if(m&&shown){const w0=toWorld(shown,m),fr=toWorld(feet,m);if(bodyOnFloor(w0,m,fr)||(floorWorld(w0,m,fr)&&before&&!bodyOnFloor(toWorld(before,m),m,fr)))lastFloorW=w0;else if(before){shown={...before};petPosition={...before};walking=false;}}   // (Hexed: stays on the floor: an off-floor step is simply not taken, no jump)
  // (Hexed: it faces the way it really goes, its back only when clearly going away; standing, it faces you and turns toward its owner)
  // (Hexed: it always faces the way its owner is walking: north-east, south-east, north-west or south-west, kept while you stand; its own way only when going to use furniture)
