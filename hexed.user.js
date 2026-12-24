@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.73
+// @version      9.0.74
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12121,7 +12121,7 @@ const DIR_IDX={'front':0,'front-left':1,'left':2,'back-left':3,'back':4,'back-ri
 // (Hexed: all 8 directions. The room is seen at a slant (floor squashed 2:1), so a step is turned back into
 // floor directions first; it only changes direction once clearly past the halfway angle, so no flicker.)
 const DIR8=['front','front-left','left','back-left','back','back-right','right','front-right'];
-function dir32(dx,dy,prev){const a=Math.atan2(dx,dy*2)*180/Math.PI;const raw=((Math.round(-a/11.25)%32)+32)%32;if(!Number.isInteger(prev))return raw;const diff=((a+prev*11.25)%360+540)%360-180;return Math.abs(diff)<8?prev:raw;}
+function dir32(dx,dy,prev){const a=Math.atan2(dx,dy*2)*180/Math.PI;const raw=((Math.round(-a/11.25)%32)+32)%32;if(!Number.isInteger(prev))return raw;const diff=((a+prev*11.25)%360+540)%360-180;return Math.abs(diff)<10?prev:raw;}
 const name32=i=>DIR8[Math.round(i/4)%8];
 function dir8(dx,dy,prev){const a=Math.atan2(dx,dy*2)*180/Math.PI;const raw=((Math.round(-a/45)%8)+8)%8;const pi=DIR_IDX[prev];
  if(pi===undefined)return DIR8[raw];const centre=-pi*45,diff=((a-centre)%360+540)%360-180;return Math.abs(diff)<30?prev:DIR8[raw];}
@@ -12307,17 +12307,18 @@ function floorGoal(preferred,feet,m,t=0){
 // hides it behind whatever stands in front of it and sorts it with players by where its body stands.)
 const PET_IN_MASK='position:absolute;display:block;left:var(--mp-mask-side,0px);top:var(--mp-mask-top,0px);width:calc(100% - 2 * var(--mp-mask-side,0px));height:calc(100% - var(--mp-mask-top,0px))';
 let petMask=null;
-let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,walkFrom=0,petSizeH=0,lastStepAt=-1e9,stuckTries=0,walkSide=0,stillSince=0,followGo=false,petHd=null,settle=false,petMoveDir=null,turnHold=0,petGoalD=0,lastRouteBlocked=false,lastWay=null,playLook=false,lookTimes=[],roamPose='',roamPoseUntil=0,petW=60;
+let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,walkFrom=0,petSizeH=0,lastStepAt=-1e9,stuckTries=0,walkSide=0,stillSince=0,followGo=false,petHd=null,settle=false,petMoveDir=null,turnHold=0,petGoalD=0,lastRouteBlocked=false,lastWay=null,playLook=false,lookTimes=[],lookBase=4,roamPose='',roamPoseUntil=0,petW=60;
 // Mostly chill: long rests (sometimes sitting or lying down), then a short stroll somewhere nearby.
 function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall');if(tv&&!tv.classList.contains('hc-normal'))out.push(tv.getBoundingClientRect());
  for(const n of document.querySelectorAll('#furniture-layer > .furniture')){const ty=n.dataset.itemType||'';let w=false;try{w=!!(ty&&window.isWallMountedFurniture?.(ty));}catch{}if(w)out.push(n.getBoundingClientRect());}return out;}
 function roamGoal(t,m,feet,pw,ph){
  const ref=toWorld(feet,m),here=petPosition?toWorld(petPosition,m):ref;
- if(roamW&&!roamRest&&dist(here,roamW)<8&&playLook){playLook=false;roamRest=t+9000+Math.random()*5000;roamPose='';lookTimes=[t+900,t+2600,t+4400,t+6400];}
+ if(roamW&&!roamRest&&dist(here,roamW)<8&&playLook){playLook=false;roamRest=t+9000+Math.random()*5000;roamPose='';lookBase=facing32;lookTimes=[[t+900,2],[t+2700,-3],[t+4600,1],[t+6400,0]];}
  if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+15000+Math.random()*30000;const r=Math.random();roamPose=r<.2?'sleep':'';roamPoseUntil=roamRest;}
  if(!roamW||(roamRest&&t>roamRest)||t>roamPick){
   const walls=wallRects();let pick=null;
-  for(let i=0;i<60&&!pick;i++){const a=Math.random()*Math.PI*2,rr=120+Math.random()*200,q={x:here.x+Math.cos(a)*rr,y:here.y+Math.sin(a)*rr*.6},sc=toScreen(q,m);
+  const hd=petHd!=null?petHd:-facing32*Math.PI/16;
+  for(let i=0;i<60&&!pick;i++){const ah=hd+(Math.random()-.5)*(i<40?2.2:6.28),rr=120+Math.random()*200,q={x:here.x+Math.sin(ah)*rr,y:here.y+Math.cos(ah)*rr*.5},sc=toScreen(q,m);   // (mostly ahead of it: no turning round to wander)
    if(!bodyOnFloor(q,m,ref)||fallbackBlocked(here===ref?sc:toScreen(here,m),sc,m,t))continue;
    const L=sc.x-pw*m.sx/2,R=sc.x+pw*m.sx/2,T=sc.y-ph*m.sy,B=sc.y;
    if(walls.some(w=>L<w.right&&R>w.left&&T<w.bottom&&B>w.top))continue;   // never in front of the TV or wall items
@@ -12544,13 +12545,19 @@ const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot
 // arc, slowing a little in a tight turn, never spinning on the spot. Stopping, it finishes its step so
 // its paws land in a standing pose.)
 const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;bigTurn.sl=petW*scale*.7;
-const wantGo=segment>1&&!(!visit&&!moving&&d<14&&!petWalking);
+const arriveR=visit?3:Math.max(6,petW*scale*.1);   // (close enough: it has arrived; no tiny circles round the spot)
+const wantGo=segment>1&&d>arriveR&&!(!visit&&!moving&&d<14&&!petWalking);
 if(wantGo){
  petMoveDir={x:dx/segment,y:dy/segment};petGoalD=d;settle=false;
  if(!petWalking){walkFrom=t;if(petHd==null||t-lastStepAt>400)petHd=-facing32*Math.PI/16;}
  const want=Math.atan2(dx,dy*2),diff=((want-petHd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
- const rate=(d<40||segment<30?5:3.4)*dt/1000;petHd+=Math.max(-rate,Math.min(rate,diff));
- const spd=(visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.35+(t-walkFrom)/600)*(Math.abs(diff)>1.6?.55:1);
+ const baseSpd=visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028);
+ if(!visit&&routeMode==='follow'&&Math.abs(diff)>1.9&&d<petW*scale*1.6&&!petWalking){walking=false;petGoalD=d;return {shown:petPosition,walking:false};}   // (a close spot behind it: it waits rather than spinning round)
+ // (Hexed: steering like an animal: the sharper the turn it needs to reach the spot, the more it slows,
+ // so it curves neatly onto it; never circling round it, never spinning on the spot)
+ const curv=(Math.abs(diff)>Math.PI/2?2:2*Math.sin(Math.abs(diff)))/Math.max(segment,1),wMax=2.4;
+ let spd=baseSpd*Math.min(1,.35+(t-walkFrom)/600);const need=spd*curv*1000;if(need>wMax)spd=Math.max(.012,wMax/(curv*1000));
+ const turnBy=Math.min(Math.abs(diff),Math.max(need>wMax?wMax:need,.5)*dt/1000);petHd+=Math.sign(diff)*turnBy;
  const vx=Math.sin(petHd),vy=Math.cos(petHd)/2,vl=Math.hypot(vx,vy)||1,step=Math.min(segment,dt*scale*spd);
  let nx=petPosition.x+vx/vl*step,ny=petPosition.y+vy/vl*step;
  if(frameWorld){const ok=(x,y)=>bodyOnFloor(toWorld({x,y},frameWorld),frameWorld,toWorld(petPosition,frameWorld));if(!ok(nx,ny)){const sx=petPosition.x+dx/segment*step,sy=petPosition.y+dy/segment*step;if(ok(sx,sy)){nx=sx;ny=sy;petHd+=Math.max(-.2,Math.min(.2,diff));}}}   // (a curved step that would leave the floor: the straight one instead, no freezing)
@@ -12670,7 +12677,7 @@ function tick(t){
  if(m&&shown){const w0=toWorld(shown,m),fr=toWorld(feet,m);if(bodyOnFloor(w0,m,fr)||(floorWorld(w0,m,fr)&&before&&!bodyOnFloor(toWorld(before,m),m,fr)))lastFloorW=w0;else if(before){shown={...before};petPosition={...before};walking=false;}}   // (Hexed: stays on the floor: an off-floor step is simply not taken, no jump)
  // (Hexed: it faces the way it really goes, its back only when clearly going away; standing, it faces you and turns toward its owner)
  // (Hexed: it always faces the way its owner is walking: north-east, south-east, north-west or south-west, kept while you stand; its own way only when going to use furniture)
- if(lookTimes.length&&!walking&&t>lookTimes[0]){lookTimes.shift();const o=DIR8.filter(d=>d!==facing&&Math.abs(((DIR_IDX[d]-(DIR_IDX[facing]??1))%8+12)%8-4)>=2);facing=o[Math.floor(Math.random()*o.length)];facing32=DIR_IDX[facing]*4;}   // (looking around: turns its head and body, one eighth at a time)
+ if(lookTimes.length&&!walking&&t>lookTimes[0][0]){const k=lookTimes.shift()[1];facing32=((lookBase+k)%32+32)%32;facing=name32(facing32);}   // (looking around: small glances either way, then back)   // (looking around: turns its head and body, one eighth at a time)
  if(walking&&petHd!=null&&!settle){facing32=dir32(Math.sin(petHd),Math.cos(petHd)/2,facing32);facing=name32(facing32);}   // (faces the way it is really walking)   // (faces where it's heading)   // (no flip-flopping on a straight line)
  if(m){
   const q=toWorld(shown,m);worldAnchor=q;
@@ -12829,19 +12836,21 @@ requestAnimationFrame(tick);
    if(L.r!==1&&isFinite(tx)){const minX=Math.max(aw*.5,28)+pw*.5+6;if(Math.abs(tx-fx)<minX*.85&&Math.abs(ty-fy)<pw*.4)tx=fx+(Math.sign(tx-fx)||e.ws||e.side||1)*minX;}   /* (never on top of its owner) */
    if(L.r===1&&typeof window.isOnFloor==='function'){   // roaming: it wanders the room on its own
     if(isFinite(e.rx)&&!e.rr&&isFinite(e.x)&&Math.hypot(e.rx-e.x,e.ry-e.y)<8)e.rr=t+15000+Math.random()*30000;
-    if(!isFinite(e.rx)||(e.rr&&t>e.rr)){const ox=isFinite(e.x)?e.x:fx,oy=isFinite(e.y)?e.y:fy;for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,rr=120+Math.random()*200,x=ox+Math.cos(a)*rr,y=oy+Math.sin(a)*rr*.6;if(onFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}if(!isFinite(e.rx)){e.rx=ox;e.ry=oy;}}
+    if(!isFinite(e.rx)||(e.rr&&t>e.rr)){const ox=isFinite(e.x)?e.x:fx,oy=isFinite(e.y)?e.y:fy,hd0=e.hd!=null?e.hd:-(e.d32||4)*Math.PI/16;for(let i=0;i<40;i++){const ah=hd0+(Math.random()-.5)*(i<28?2.2:6.28),rr=120+Math.random()*200,x=ox+Math.sin(ah)*rr,y=oy+Math.cos(ah)*rr*.5;if(onFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}if(!isFinite(e.rx)){e.rx=ox;e.ry=oy;}}
     if(isFinite(e.rx)){tx=e.rx;ty=e.ry;}
    }else{e.rx=NaN;e.rr=0;}
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
-   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy);let walking=d>3;
+   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy);let walking=d>Math.max(6,(Math.max(20,ah*.52)*big)*.1);
    if(!Number.isInteger(e.d32))e.d32=(DIR_IDX[e.dir]??1)*4;
    if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){   /* (steers into turns along a short arc, never spins on the spot) */
     if(!e.walking){e.wf=t;if(e.hd==null||t-(e.ls||0)>400)e.hd=-e.d32*Math.PI/16;}
-    const want=Math.atan2(dx,dy*2),df=((want-e.hd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,rate=(d<40?5:3.4)*dt/1000;e.hd+=Math.max(-rate,Math.min(rate,df));
-    const sp=Math.min(d,dt*(L.r===1?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.35+(t-(e.wf||t))/600)*(Math.abs(df)>1.6?.55:1)),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;
+    const want=Math.atan2(dx,dy*2),df=((want-e.hd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,bs=L.r===1?.08:Math.min(.32,.16+d*.0028);
+    if(L.r!==1&&Math.abs(df)>1.9&&d<pw*1.6&&!e.walking){walking=false;}else{
+    const cv=(Math.abs(df)>Math.PI/2?2:2*Math.sin(Math.abs(df)))/Math.max(d,1);let v=bs*Math.min(1,.35+(t-(e.wf||t))/600);const nd=v*cv*1000;if(nd>2.4)v=Math.max(.012,2.4/(cv*1000));e.hd+=Math.sign(df)*Math.min(Math.abs(df),Math.max(nd>2.4?2.4:nd,.5)*dt/1000);
+    const sp=Math.min(d,dt*v),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;
     let gx=nx,gy=ny;if(!onFloor(gx,gy)){gx=e.x+dx/d*sp;gy=e.y+dy/d*sp;e.hd+=Math.max(-.2,Math.min(.2,df));}
-    if(onFloor(gx,gy)){e.x=gx;e.y=gy;e.wd=(e.wd||0)+sp;e.ls=t;}else if(L.r===1){e.rx=NaN;}e.settle=false;e.d32=dir32(Math.sin(e.hd),Math.cos(e.hd)/2,e.d32);e.dir=name32(e.d32);}
+    if(onFloor(gx,gy)){e.x=gx;e.y=gy;e.wd=(e.wd||0)+sp;e.ls=t;}else if(L.r===1){e.rx=NaN;}e.settle=false;e.d32=dir32(Math.sin(e.hd),Math.cos(e.hd)/2,e.d32);e.dir=name32(e.d32);}}
    else if((e.walking||e.settle)&&e.hd!=null&&e.turn&&e.turn.sl>0){   /* (stopping: finishes its step so the paws land) */
     const b=BIG[e.p&&e.p.id],src=e.d32>16?32-e.d32:e.d32,nf=b&&b.neutral&&b.neutral[src];let ahead=Infinity;
     if(nf){const f=((e.wd||0)/e.turn.sl*20)%20;for(const n of nf)ahead=Math.min(ahead,((n-f)%20+20)%20);}e.settle=false;
