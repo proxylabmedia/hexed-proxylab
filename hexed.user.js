@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.51
+// @version      9.0.52
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11195,7 +11195,7 @@ function partShots() {
   let fx = null, g2 = null, raf = 0, items = [];
   const canvas = () => {
     if (!fx) {
-      fx = document.createElement('canvas');
+      fx = document.createElement('canvas'); fx.classList.add('hx-smoke');
       fx.setAttribute('data-html2canvas-ignore', 'true');
       fx.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483646;';
       g2 = fx.getContext('2d');
@@ -11402,6 +11402,8 @@ function partBong() {
   const css = document.createElement('style');
   css.textContent = `
     .hx-bong-floor { position:absolute; pointer-events:none; }
+    /* Editing a pad: no bongs anywhere (on the floor or in hands). */
+    body.room-editing .hx-bong-floor, body.room-editing .hx-bong-held, body.room-editing .hx-arm, body.room-editing .hx-gun, body.room-editing .hx-strap, body.room-editing #hx-blood-layer, body.room-editing #hx-high-fx, body.room-editing canvas.hx-smoke { display:none !important; }
     .hx-bong-floor::after { content:""; position:absolute; left:8%; right:8%; bottom:-2%; height:9%; border-radius:50%; background:rgba(0,0,0,.28); filter:blur(1px); z-index:-1; }
     .hx-bong-floor svg, .hx-bong-floor img { display:block; width:100%; height:100%; overflow:visible; pointer-events:none; user-select:none; }
     /* Held: one drawing over the whole avatar (the game's 295-unit frame), so
@@ -11987,7 +11989,7 @@ function partBong() {
       items.push(['Hit', hit]);
       const now = designOf(carriers().get(String(myName()).toLowerCase()));
       items.push(['Swap bong', () => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on: true, c: now ? 0 : 1 }) }))]);
-      if (state.pad) items.push(['Place bong', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
+      if (state.pad && state.mine) items.push(['Place bong', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
     }
     // The pad owner can clear the floor (only when there's more than one):
     // every bong on it is gone, and their owners can get a new one.
@@ -12011,7 +12013,7 @@ function partBong() {
   let fxB = null, gB = null, backNode = null;
   const canvas = () => {
     if (!fx) {
-      fx = document.createElement('canvas');
+      fx = document.createElement('canvas'); fx.classList.add('hx-smoke');
       fx.setAttribute('data-html2canvas-ignore', 'true');
       g2 = fx.getContext('2d');
     }
@@ -12025,7 +12027,7 @@ function partBong() {
     if (fx.width !== w || fx.height !== h) { fx.width = w; fx.height = h; }
     g2.setTransform(dpr, 0, 0, dpr, 0, 0);
     fx._w = W; fx._h = H;
-    if (!fxB) { fxB = document.createElement('canvas'); fxB.setAttribute('data-html2canvas-ignore', 'true'); gB = fxB.getContext('2d'); }
+    if (!fxB) { fxB = document.createElement('canvas'); fxB.classList.add('hx-smoke'); fxB.setAttribute('data-html2canvas-ignore', 'true'); gB = fxB.getContext('2d'); }
     if (host && fxB.parentElement !== host) host.appendChild(fxB);
     const bz = backNode && backNode.isConnected ? (parseInt(backNode.style.zIndex, 10) || 20) - 1 : -1;
     fxB.style.cssText = `position:${host ? 'absolute' : 'fixed'};left:0;top:0;width:${W}px;height:${H}px;pointer-events:none;z-index:${bz};`;
@@ -12930,13 +12932,16 @@ function partPreviewGuard() {
     try {
       const root = doc.documentElement;
       [...root.classList].forEach((c) => { if (/^mp-perf-/.test(c)) root.classList.remove(c); });
-      doc.querySelectorAll('#hexed-cinema-wall, #hexed-cinema, #hexed-cinema-wall-style').forEach((n) => n.remove());
+      doc.querySelectorAll('#hexed-cinema-wall, #hexed-cinema, #hexed-cinema-wall-style, .hx-bong-floor, .hx-bong-held, .hx-arm, .hx-gun, .hx-strap, #hx-blood-layer, #hx-high-fx').forEach((n) => n.remove());
     } catch (_) {}
   };
   const wrap = (fn) => {
     if (typeof fn !== 'function' || fn.__hexedWrapped) return fn;
     const wrapped = function (el, opts) {
       const o = Object.assign({}, opts || {});
+      // Bongs (and their smoke, blood) never go into a pad preview.
+      const theirIgnore = o.ignoreElements;
+      o.ignoreElements = function (node) { if (node && node.matches && node.matches('.hx-bong-floor, .hx-bong-held, .hx-arm, .hx-gun, .hx-strap, #hx-blood-layer, #hx-high-fx')) return true; return typeof theirIgnore === 'function' ? theirIgnore.apply(this, arguments) : false; };
       const theirs = o.onclone;
       o.onclone = function (doc, clone) { clean(doc); if (typeof theirs === 'function') return theirs.apply(this, arguments); };
       return fn.call(this, el, o);
@@ -13532,8 +13537,10 @@ function partCinema() {
   const bongsNow = () => {
     const out = [];
     const list = raw && raw.bongs && typeof raw.bongs === 'object' ? raw.bongs : {};
-    Object.entries(list).forEach(([id, b]) => { if (b && typeof b.x === 'number' && typeof b.y === 'number') out.push({ id, x: b.x, y: b.y, c: typeof b.c === 'number' ? b.c : colourOf(room && room.owner) }); });
-    const o = raw && raw.bong;
+    // Only the pad owner's own bong (o_<owner>) is shown: anything else written into the pad is ignored.
+    const ownerKey = room && room.owner ? bongKey(room.owner) : '';
+    Object.entries(list).forEach(([id, b]) => { if (id === ownerKey && b && typeof b.x === 'number' && typeof b.y === 'number') out.push({ id, x: b.x, y: b.y, c: typeof b.c === 'number' ? b.c : colourOf(room && room.owner) }); });
+    const o = null;   // (the old single-bong spot from 9.0.11-9.0.19: no longer shown)
     if (o && typeof o.x === 'number' && typeof o.y === 'number') {
       const m = /^c([0-3])$/.exec(String(o.held || ''));
       out.push({ id: '_old', x: o.x, y: o.y, c: m ? +m[1] : colourOf(o.owner) });
@@ -13620,6 +13627,7 @@ function partCinema() {
       take(d.id).catch(() => {});
       if (owned(d.id)) req('PUT', `/bongat/${d.id}.json`, 'held').catch(() => {});
     } else if (d.action === 'drop') {
+      if (!room.mine) { toast('You can only put your bong down in your own pad'); return; }
       let c = d.c;
       if (!(c >= 0 && c <= 3)) { try { c = JSON.parse(document.documentElement.dataset.hexedLooks || '{}').self.bongc; } catch (_) {} }
       const b = { x: xy(d.x), y: xy(d.y), c: col(c) };
