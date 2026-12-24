@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.67
+// @version      9.0.68
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12597,7 +12597,7 @@ function tick(t){
  if(sideWant&&sideWant!==followSide&&moving&&t-sideAt>900)followSide=sideWant;
  if(!petPosition)followSide=heading.endsWith('left')?1:-1;
  // Proportional feet-to-body scale in local units; scene transform handles camera pan/zoom.
- const hRaw=r.height/(m?.sy||1);petSizeH=petSizeH&&Math.abs(hRaw-petSizeH)<petSizeH*.5?petSizeH*.97+hRaw*.03:hRaw;const hLocal=petSizeH,widthLocal=petW=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6*(BIG[active().id].k||1):1),heightLocal=widthLocal*112/128;
+ const hRaw=r.height/(m?.sy||1);petSizeH=petSizeH&&Math.abs(hRaw-petSizeH)<petSizeH*.5?petSizeH*.97+hRaw*.03:hRaw;const hLocal=petSizeH,widthLocal=petW=Math.max(20,hLocal*.52)*(BIG[active().id]?1.6*(BIG[active().id].k||1):1),heightLocal=widthLocal*112/128;
  const width=widthLocal*(m?.sx||1),height=heightLocal*(m?.sy||1);
  // (Hexed: out of your way. Walking: it trails behind you, on the path you've just left. Standing:
  // a little behind you and to the side, never in front of you.)
@@ -12761,10 +12761,10 @@ requestAnimationFrame(tick);
    if(e.el.parentElement!==layer)layer.append(e.el);
    if(all[n]!==e.key){e.key=all[n];e.p=fakeP(L);e.drawn='';}
    const fx=r._roomLeft+aw/2,fy=r._roomTop+ah;
-   const bw=Math.max(56,Math.min(148,ah*.52))*(e.p&&BIG[e.p.id]?1.6*(BIG[e.p.id].k||1):1);
+   const bw=Math.max(20,ah*.52)*(e.p&&BIG[e.p.id]?1.6*(BIG[e.p.id].k||1):1);
    const onFloor=(x,y)=>{try{return typeof window.isOnFloor!=='function'||[[0,0],[-.4,0],[.4,0],[0,-.14],[0,.06]].every(([a,b])=>window.isOnFloor(x+a*bw,y+b*bw)!==false);}catch{return true;}};
    if(isFinite(e.lfx)){if(fx-e.lfx>1)e.side=-1;else if(fx-e.lfx<-1)e.side=1;}e.lfx=fx;   // trails behind them
-   const big=e.p&&BIG[e.p.id]?1.6*(BIG[e.p.id].k||1):1,pw=Math.max(56,Math.min(148,ah*.52))*big;
+   const big=e.p&&BIG[e.p.id]?1.6*(BIG[e.p.id].k||1):1,pw=Math.max(20,ah*.52)*big;
    e.vx=(e.vx||0)*.8+(isFinite(e.lfy)?fx-(e.pfx??fx):0)*.2;e.vy=(e.vy||0)*.8+(isFinite(e.lfy)?fy-e.lfy:0)*.2;e.pfx=fx;e.lfy=fy;
    const sp=Math.hypot(e.vx,e.vy);
    // out of the owner's way: walking, it trails behind them; standing, a little behind and to the side
@@ -12787,7 +12787,7 @@ requestAnimationFrame(tick);
    if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){if(!e.walking)e.wf=t;const sp=Math.min(d,dt*(L.r===1?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-(e.wf||t))/700));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;}else if(L.r===1){e.rx=NaN;}/* (never jumps: an off-floor step is not taken; a roamer picks a new spot) */}
    e.walking=walking;if(walking&&d>1.5)e.dir=dir8(dx,dy,e.dir);   /* (faces where it walks, not where its owner faces) */   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
-   const w=Math.max(56,Math.min(148,ah*.52))*big,h=w*112/128;
+   const w=Math.max(20,ah*.52)*big,h=w*112/128;
    e.el.style.width=w+'px';e.el.style.height=h+'px';
    {const L2=layer.getBoundingClientRect(),k=L2.width/(layer.offsetWidth||L2.width||1),S=Math.max(1,Math.min(5,Math.ceil(w*k*(window.devicePixelRatio||1)/128*2)/2));if(e.cv.width!==Math.round(128*S)){e.cv.width=Math.round(128*S);e.cv.height=Math.round(112*S);e.S=S;e.drawn='';}}
    e.el.style.transform=`translate(${e.x-w/2}px,${e.y-h*94/112}px)`;
