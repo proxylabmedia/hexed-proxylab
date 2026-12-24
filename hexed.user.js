@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.71
+// @version      9.0.72
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12113,7 +12113,10 @@ const BIG_BASE='https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/m
 const BIG={lion:{file:'lion32.webp'},wlion:{file:'wlion32.webp'},tiger:{file:'tiger32.webp',k:1.05},wtiger:{file:'wtiger32.webp'},leopard:{file:'leopard32.webp'},panther:{file:'panther32.webp'}};
 let BIG_STRIDE_MS=1250;const BIG_TURN_MS=110,TURN32_MS=BIG_TURN_MS/4;
 const bigTurn={idx:-1,at:0};
-const bigSheet=id=>{const b=BIG[id];if(!b)return null;if(!b.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{b.ready=true;try{thumbCache.clear();}catch{}try{paintKey='';}catch{}try{if(!root.hidden)render();}catch{}};im.src=BIG_BASE+b.file;b.img=im;}return b.ready?b.img:null;};
+const bigNeutral=(im)=>{try{const c=document.createElement('canvas');c.width=24;c.height=24;const g=c.getContext('2d',{willReadFrequently:true});const sig=(f,row)=>{g.clearRect(0,0,24,24);g.drawImage(im,f*220+20,row*180,180,180,0,0,24,24);const d=g.getImageData(0,0,24,24).data,o=[];for(let i=3;i<d.length;i+=4)o.push(d[i]);return o;};
+ const out=[];for(let src=0;src<=16;src++){const idle=sig(0,src*2+1),sc=[];for(let f=0;f<20;f++){const w=sig(f,src*2);let s=0;for(let i=0;i<w.length;i++)s+=Math.abs(w[i]-idle[i]);sc.push(s);}
+  const order=[...sc.keys()].sort((a,b)=>sc[a]-sc[b]),best=order[0],second=order.find(f=>Math.min(Math.abs(f-best),20-Math.abs(f-best))>=7&&sc[f]<sc[best]*1.6);out.push(second!=null?[best,second]:[best]);}return out;}catch{return null;}};
+const bigSheet=id=>{const b=BIG[id];if(!b)return null;if(!b.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{b.ready=true;b.neutral=bigNeutral(im);try{thumbCache.clear();}catch{}try{paintKey='';}catch{}try{if(!root.hidden)render();}catch{}};im.src=BIG_BASE+b.file;b.img=im;}return b.ready?b.img:null;};
 const DIR_IDX={'front':0,'front-left':1,'left':2,'back-left':3,'back':4,'back-right':5,'right':6,'front-right':7};
 // (Hexed: all 8 directions. The room is seen at a slant (floor squashed 2:1), so a step is turned back into
 // floor directions first; it only changes direction once clearly past the halfway angle, so no flicker.)
@@ -12134,12 +12137,17 @@ function drawBig(ctx,p,direction,mode,frame,turn){
  const act=mode==='walk'?'walk':mode==='sleep'?'sleep':(mode==='sit'||mode==='pet')?'sit':mode==='feed'?'eat':'idle';   // (Hexed: no head-down sniffing while idle: it stands and faces the way it stopped)
  // (Hexed: a smooth turn: each eighth of the turn fades from the last angle into the next)
  const fade=turn.prev!=null&&turn.prev!==turn.idx?Math.max(0,1-(now-(turn.st||0))/TURN32_MS):0;
+ // (Hexed: stopping: the last walking frame melts into the standing pose, which starts from its first frame)
+ if(turn.lastAct==='walk'&&act!=='walk'){turn.stopAt=now;turn.stopF=turn.lastF;}
+ if(act==='walk')turn.stopAt=0;turn.lastAct=act;
+ const melt=act!=='walk'&&turn.stopAt&&turn.stopF!=null?Math.max(0,1-(now-turn.stopAt)/220):0;
  const draws=fade>0?[[turn.idx,1],[turn.prev,fade]]:[[turn.idx,1]];
- for(const [i32,alpha] of draws){const mirror=i32>16;const src=mirror?32-i32:i32;     // 0 S .. 16 N; 17-31 are 15-1 mirrored
- let row,n,f;
- if(act==='walk'||act==='idle'){row=src*2+(act==='idle'?1:0);n=act==='walk'?20:12;
+ if(melt>0)draws.push([turn.idx,melt,turn.stopF]);
+ for(const [i32,alpha,wf] of draws){const mirror=i32>16;const src=mirror?32-i32:i32;     // 0 S .. 16 N; 17-31 are 15-1 mirrored
+ let row,n,f;const act2=wf!=null?'walk':act;
+ if(act2==='walk'||act2==='idle'){row=src*2+(act2==='idle'?1:0);n=act2==='walk'?20:12;
   // (Hexed: legs move with the ground actually covered: one full stride per ~70% of its length walked, no running in place)
-  if(act==='walk')f=(turn&&turn.sl>0?Math.floor((turn.wd||0)/turn.sl*20):Math.floor(now/(BIG_STRIDE_MS/20)))%20;else{const k=Math.floor(now/110)%(2*n-2);f=k<n?k:2*n-2-k;}}
+  if(wf!=null)f=wf;else if(act==='walk'){f=(turn&&turn.sl>0?Math.floor((turn.wd||0)/turn.sl*20):Math.floor(now/(BIG_STRIDE_MS/20)))%20;if(alpha===1)turn.lastF=f;}else{const k=Math.floor((now-(turn.stopAt||0))/110)%(2*n-2);f=k<n?k:2*n-2-k;}}
  else{const back=src>=8;row=34+(back?3:0)+(act==='sit'?0:act==='sleep'?1:2);n=act==='sit'?1:8;const k=Math.floor(now/160)%(2*n-1||1);f=n===1?0:(k<n?k:2*n-2-k);}
  ctx.save();ctx.globalAlpha=alpha;if(mirror){ctx.translate(128,0);ctx.scale(-1,1);}ctx.drawImage(img,f*220+20,row*180,180,180,0,1,128,128);ctx.restore();}
 }
@@ -12295,7 +12303,7 @@ function floorGoal(preferred,feet,m,t=0){
  return feet;
 }
 // (Hexed: out of your pocket it wanders the room on its own, resting now and then, until you call it.)
-let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,walkFrom=0,petSizeH=0,lastStepAt=-1e9,petMoveDir=null,turnHold=0,petGoalD=0,lastRouteBlocked=false,lastWay=null,playLook=false,lookTimes=[],roamPose='',roamPoseUntil=0,petW=60;
+let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,walkFrom=0,petSizeH=0,lastStepAt=-1e9,walkSide=0,petHd=null,settle=false,petMoveDir=null,turnHold=0,petGoalD=0,lastRouteBlocked=false,lastWay=null,playLook=false,lookTimes=[],roamPose='',roamPoseUntil=0,petW=60;
 // Mostly chill: long rests (sometimes sitting or lying down), then a short stroll somewhere nearby.
 function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall');if(tv&&!tv.classList.contains('hc-normal'))out.push(tv.getBoundingClientRect());
  for(const n of document.querySelectorAll('#furniture-layer > .furniture')){const ty=n.dataset.itemType||'';let w=false;try{w=!!(ty&&window.isWallMountedFurniture?.(ty));}catch{}if(w)out.push(n.getBoundingClientRect());}return out;}
@@ -12440,7 +12448,7 @@ function showBubble(text,icon='♡',duration=2300){
 }
 function makeQuick(){
  if(quickMenu)return;
- quickMenu=document.createElement('div');quickMenu.id='mpp-context';quickMenu.hidden=true;quickMenu.setAttribute('role','group');quickMenu.setAttribute('aria-label','Companion actions');document.body.append(quickMenu);
+ quickMenu=document.createElement('div');quickMenu.id='mpp-context';quickMenu.hidden=true;for(const c of ['hx-t','light','glass'])quickMenu.classList.toggle(c,root.classList.contains(c));quickMenu.style.setProperty('--hx-acc',root.style.getPropertyValue('--hx-acc')||'#F07818');quickMenu.style.setProperty('--hx-acc-text',root.style.getPropertyValue('--hx-acc-text')||'#fff');   /* (Hexed: in your theme from the very first frame) */quickMenu.setAttribute('role','group');quickMenu.setAttribute('aria-label','Companion actions');document.body.append(quickMenu);
  quickMenu.addEventListener('pointerdown',e=>e.stopPropagation());
  document.addEventListener('click',e=>{if(quickOpen&&!quickMenu.contains(e.target)&&!pet.contains(e.target))closeQuick();});
 }
@@ -12528,10 +12536,27 @@ let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)can
 const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
 const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot(dx,dy);
-if(!visit&&!moving&&d<14&&!petWalking){walking=t-lastStepAt<200;}   // (small leftovers: no sliding into place)
-else if(segment>1&&(()=>{petMoveDir={x:dx/segment,y:dy/segment};petGoalD=d;if(!petWalking&&t>=turnHold&&d>30){const want=dir32(dx,dy,facing32),k=Math.abs((((want-facing32)%32)+48)%32-16);if(k>=6){facing32=want;facing=name32(want);turnHold=t+k*TURN32_MS;}}return t>=turnHold;})()){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;if(!petWalking)walkFrom=t;const spd=(visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-walkFrom)/700);const step=Math.min(segment,dt*scale*spd);
- petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02;if(walking)lastStepAt=t;bigTurn.wd=(bigTurn.wd||0)+step;bigTurn.sl=petW*scale*.7;}
-else{if(d<=1)petPosition={...goal};walking=t-lastStepAt<200;walkDir=null;}   // (keeps its stride through a one-frame pause)
+// (Hexed: walks like an animal. It sets off the way it's facing and steers into turns along a short
+// arc, slowing a little in a tight turn, never spinning on the spot. Stopping, it finishes its step so
+// its paws land in a standing pose.)
+const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;bigTurn.sl=petW*scale*.7;
+const wantGo=segment>1&&!(!visit&&!moving&&d<14&&!petWalking);
+if(wantGo){
+ petMoveDir={x:dx/segment,y:dy/segment};petGoalD=d;settle=false;
+ if(!petWalking){walkFrom=t;if(petHd==null||t-lastStepAt>400)petHd=-facing32*Math.PI/16;}
+ const want=Math.atan2(dx,dy*2),diff=((want-petHd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+ const rate=(d<40||segment<30?9:3.4)*dt/1000;petHd+=Math.max(-rate,Math.min(rate,diff));
+ const spd=(visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.35+(t-walkFrom)/600)*(Math.abs(diff)>1.6?.55:1);
+ const vx=Math.sin(petHd),vy=Math.cos(petHd)/2,vl=Math.hypot(vx,vy)||1,step=Math.min(segment,dt*scale*spd);
+ petPosition.x+=vx/vl*step;petPosition.y+=vy/vl*step;walking=step>.02;if(walking)lastStepAt=t;bigTurn.wd=(bigTurn.wd||0)+step;
+}else if((petWalking||settle)&&petHd!=null&&bigTurn.sl>0){
+ const b=BIG[active().id],src=facing32>16?32-facing32:facing32,nf=b&&b.neutral&&b.neutral[src];let ahead=Infinity;
+ if(nf){const f=((bigTurn.wd||0)/bigTurn.sl*20)%20;for(const n of nf)ahead=Math.min(ahead,((n-f)%20+20)%20);}
+ walking=false;settle=false;
+ if(ahead>.35&&ahead<=6.5){const step=Math.min(ahead/20*bigTurn.sl,dt*scale*.07),vx=Math.sin(petHd),vy=Math.cos(petHd)/2,vl=Math.hypot(vx,vy)||1,nx=petPosition.x+vx/vl*step,ny=petPosition.y+vy/vl*step;
+  if(!frameWorld||bodyOnFloor(toWorld({x:nx,y:ny},frameWorld),frameWorld,toWorld(petPosition,frameWorld))){petPosition.x=nx;petPosition.y=ny;bigTurn.wd+=step;walking=true;settle=true;lastStepAt=t;}}
+}else walking=false;
+if(!walking&&d<=1)petPosition={...goal};
 if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){stuckFor=0;routePlan=null;routeAt=-Infinity;if(typeof window.findPlayerPath!=='function')bypassUntil=t+2600;}}else stuckFor=0;   // (stuck: it finds a new way round; it never walks through items)
 if(visit&&d>4&&!walking&&visit.phase==='approach'&&dt){visit.stuck=(visit.stuck||0)+dt;if(visit.stuck>6500){cancelVisit();message.textContent='Furniture cannot be reached. Try moving it onto open floor.';showBubble('Path blocked','!');}}else if(visit)visit.stuck=0;
 if(visit&&d<4){const v=visit;if(v.phase==='approach'){v.phase='use';v.p.lastAction=now();action=v.f[3];actionUntil=now()+v.duration+500;showBubble(v.f[1],v.f[3]==='Sleep'?'z':'♡',1700);message.textContent=`${v.p.name} is using ${v.f[1]}.`;}if(v.phase==='use'){v.elapsed+=dt;const amount=Math.min(v.f[5]-v.restored,v.f[5]*dt/v.duration);const before=v.p[v.f[4]];v.p[v.f[4]]=clamp(before+amount);v.restored+=amount;v.actual=(v.actual||0)+v.p[v.f[4]]-before;if(Math.floor(v.elapsed/1000)!==Math.floor((v.elapsed-dt)/1000))save();actionUntil=now()+500;if(v.elapsed>=v.duration){v.phase='return';action='';actionUntil=0;v.p.lastAction=now();let evolved='';if(v.actual>=5){state.coins+=10;record('use');evolved=gain(v.p,15);}save();render();message.textContent=evolved||`${v.p.name} finished using ${v.f[1]}.`;}}else if(v.phase==='return'){visit=null;}}
@@ -12609,30 +12634,35 @@ function tick(t){
  const width=widthLocal*(m?.sx||1),height=heightLocal*(m?.sy||1);
  // (Hexed: out of your way. Walking: it trails behind you, on the path you've just left. Standing:
  // a little behind you and to the side, never in front of you.)
+ if(!moving)walkSide=0;
  let point;
  if(moving){const hx=heading.endsWith('left')?-1:1,hy=heading.startsWith('front')?.5:-.5,hl=Math.hypot(hx,hy),back=r.width*.32+width*.42;
   // (Hexed: it waits where it is until you've walked past it and are a little way off, then follows
   // gently along the path you walked: it never cuts across to your other side.)
   if(petPosition&&!visit&&dist(petPosition,feet)<back*(petWalking?.85:1.15))point={...petPosition};   // (a gap between starting and stopping: no stop-start stutter)
-  else if(m&&breadcrumb.length){const fw=toWorld(feet,m),bw=back/(m.sx||1);let acc=dist(fw,breadcrumb.at(-1)),pick=null;
-   for(let i=breadcrumb.length-1;i>=0;i--){if(i<breadcrumb.length-1)acc+=dist(breadcrumb[i],breadcrumb[i+1]);if(acc>=bw){pick=breadcrumb[i];break;}}
-   point=toScreen(pick||breadcrumb[0],m);}
+  else if(m&&breadcrumb.length>2){
+   // (Hexed: walks alongside you, level with you on its own side, like a companion, not trailing behind)
+   const fw=toWorld(feet,m),a=breadcrumb.at(-1),b=breadcrumb[Math.max(0,breadcrumb.length-4)];let fx=a.x-b.x,fy=(a.y-b.y)*2;const fl=Math.hypot(fx,fy)||1;fx/=fl;fy/=fl;
+   if(!walkSide){const pw=petPosition?toWorld(petPosition,m):fw;walkSide=Math.sign(fx*((pw.y-fw.y)*2)-fy*(pw.x-fw.x))||followSide||1;}
+   const lat=(r.width*.42+width*.36)/(m.sx||1),lag=width*.06/(m.sx||1);
+   point=toScreen({x:fw.x-fy*walkSide*lat-fx*lag,y:fw.y+(fx*walkSide*lat-fy*lag)/2},m);}
   else point={x:feet.x-hx/hl*back+followSide*width*.12,y:feet.y-hy/hl*back};}
  // (Hexed: you stop and it's already close: it stays put, no shuffle to a new spot)
- else if(petPosition&&routeMode==='follow'&&!visit&&dist(petPosition,feet)<r.width*.36+width*.42&&!(petPosition.y>feet.y+height*.05&&Math.abs(petPosition.x-feet.x)<r.width*.6))point={...petPosition};
+ else if(petPosition&&routeMode==='follow'&&!visit&&dist(petPosition,feet)<r.width*.36+width*.42&&Math.abs(petPosition.y-feet.y)<height*.3&&!(petPosition.y>feet.y+height*.05&&Math.abs(petPosition.x-feet.x)<r.width*.6))point={...petPosition};   // (only if it's already level with you: never left hanging behind you)
  else{const side=petPosition?(Math.sign(petPosition.x-feet.x)||followSide):followSide;   // (the side it's already on: it never walks around you)
-  point={x:feet.x+side*(r.width*.26+width*(BIG[active().id]?.36:.2)),y:feet.y-height*.12};}
+  point={x:feet.x+side*(r.width*.3+width*(BIG[active().id]?.4:.22)),y:feet.y-height*.02};}   // (right beside you, level with your feet)
  point=floorGoal(point,feet,m,t);
  if(routeMode==='roam'&&m&&!visit){const g=roamGoal(t,m,feet,widthLocal,heightLocal);if(g)point=g;}
  if(routeMode==='stay'&&stayPoint)point=m?toScreen(stayPoint,m):stayPoint;
  previous=point;
  if(routeMode==='follow'&&moving&&dt&&Math.hypot(dx,dy)>.05){walkMs+=dt;if(walkMs>=15000){walkMs-=15000;record('walk',15);state.coins+=3;const evolved=gain(active(),5);save();if(!root.hidden&&['Care','Evolution','Journey'].includes(tab))render();message.textContent=evolved||'+5 XP · +3 coins for walking';showBubble('+5 XP','✦',1500);discoveryNotice();}}
- const before=petPosition?{...petPosition}:null;let {shown,walking}=advanceFurniture(t,dt,point,moving);petWalking=walking;
+ const before=petPosition?{...petPosition}:null;if(!petPosition&&m&&feet){const sp={x:feet.x+followSide*(r.width*.55+width*.45),y:feet.y-height*.04};petPosition=bodyOnFloor(toWorld(sp,m),m,toWorld(feet,m))?sp:{...feet};petHd=null;}   // (comes out beside you, then walks off)
+ let {shown,walking}=advanceFurniture(t,dt,point,moving);petWalking=walking;
  if(m&&shown){const w0=toWorld(shown,m),fr=toWorld(feet,m);if(bodyOnFloor(w0,m,fr)||(floorWorld(w0,m,fr)&&before&&!bodyOnFloor(toWorld(before,m),m,fr)))lastFloorW=w0;else if(before){shown={...before};petPosition={...before};walking=false;}}   // (Hexed: stays on the floor: an off-floor step is simply not taken, no jump)
  // (Hexed: it faces the way it really goes, its back only when clearly going away; standing, it faces you and turns toward its owner)
  // (Hexed: it always faces the way its owner is walking: north-east, south-east, north-west or south-west, kept while you stand; its own way only when going to use furniture)
  if(lookTimes.length&&!walking&&t>lookTimes[0]){lookTimes.shift();const o=DIR8.filter(d=>d!==facing&&Math.abs(((DIR_IDX[d]-(DIR_IDX[facing]??1))%8+12)%8-4)>=2);facing=o[Math.floor(Math.random()*o.length)];facing32=DIR_IDX[facing]*4;}   // (looking around: turns its head and body, one eighth at a time)
- if(walking&&petMoveDir&&t>=turnHold&&petGoalD>18){facing32=dir32(petMoveDir.x,petMoveDir.y,facing32);facing=name32(facing32);}   // (faces where it's heading)   // (no flip-flopping on a straight line)
+ if(walking&&petHd!=null&&!settle){facing32=dir32(Math.sin(petHd),Math.cos(petHd)/2,facing32);facing=name32(facing32);}   // (faces the way it is really walking)   // (faces where it's heading)   // (no flip-flopping on a straight line)
  if(m){
   const q=toWorld(shown,m);worldAnchor=q;
   if(pet.parentNode!==m.layer){m.layer.append(pet);pet.style.position='absolute';}
@@ -12783,9 +12813,10 @@ requestAnimationFrame(tick);
    e.trail=e.trail||[];if(!e.trail.length||Math.hypot(fx-e.trail.at(-1).x,fy-e.trail.at(-1).y)>12){e.trail.push({x:fx,y:fy});if(e.trail.length>36)e.trail.shift();}
    const here=isFinite(e.x)?Math.hypot(e.x-fx,e.y-fy):Infinity,back=aw*.32+pw*.42;
    let tx,ty;
-   if(sp>.4){if(here<back*(e.walking?.85:1.15)){tx=e.x;ty=e.y;}else{let acc=0,pick=e.trail[0];for(let i=e.trail.length-1;i>0;i--){acc+=Math.hypot(e.trail[i].x-e.trail[i-1].x,e.trail[i].y-e.trail[i-1].y);if(acc>=back){pick=e.trail[i-1];break;}}tx=pick.x;ty=pick.y;}}
-   else if(here<aw*.36+pw*.42){tx=e.x;ty=e.y;}
-   else{const sd=isFinite(e.x)?(Math.sign(e.x-fx)||e.side):e.side;tx=fx+sd*(aw*.26+(big>1?pw*.36:pw*.2));ty=fy-2-pw*.08;}
+   if(sp<=.4)e.ws=0;
+   if(sp>.4){if(here<back*(e.walking?.85:1.15)){tx=e.x;ty=e.y;}else{const A=e.trail.at(-1),B=e.trail[Math.max(0,e.trail.length-4)];let ux=A.x-B.x,uy=(A.y-B.y)*2;const ul=Math.hypot(ux,uy)||1;ux/=ul;uy/=ul;if(!e.ws)e.ws=Math.sign(ux*((e.y-fy)*2)-uy*(e.x-fx))||e.side||1;const lat=aw*.42+pw*.36,lag=pw*.06;tx=fx-uy*e.ws*lat-ux*lag;ty=fy+(ux*e.ws*lat-uy*lag)/2;}}   /* (walks alongside its owner) */
+   else if(here<aw*.36+pw*.42&&Math.abs(e.y-fy)<pw*.3){tx=e.x;ty=e.y;}
+   else{const sd=isFinite(e.x)?(Math.sign(e.x-fx)||e.side):e.side;tx=fx+sd*(aw*.3+(big>1?pw*.4:pw*.22));ty=fy-2;}
    if(L.r===1&&typeof window.isOnFloor==='function'){   // roaming: it wanders the room on its own
     if(isFinite(e.rx)&&!e.rr&&isFinite(e.x)&&Math.hypot(e.rx-e.x,e.ry-e.y)<8)e.rr=t+15000+Math.random()*30000;
     if(!isFinite(e.rx)||(e.rr&&t>e.rr)){const ox=isFinite(e.x)?e.x:fx,oy=isFinite(e.y)?e.y:fy;for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,rr=120+Math.random()*200,x=ox+Math.cos(a)*rr,y=oy+Math.sin(a)*rr*.6;if(onFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}if(!isFinite(e.rx)){e.rx=ox;e.ry=oy;}}
@@ -12793,11 +12824,18 @@ requestAnimationFrame(tick);
    }else{e.rx=NaN;e.rr=0;}
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
-   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
+   const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy);let walking=d>3;
    if(!Number.isInteger(e.d32))e.d32=(DIR_IDX[e.dir]??1)*4;
-   if(walking&&!e.walking&&d>30&&(!e.th||t>=e.th+200)){const want=dir32(dx,dy,e.d32),k=Math.abs((((want-e.d32)%32)+48)%32-16);if(k>=6){e.d32=want;e.dir=name32(want);e.th=t+k*TURN32_MS;}}
-   if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking&&!(e.th&&t<e.th)){if(!e.walking)e.wf=t;const sp=Math.min(d,dt*(L.r===1?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-(e.wf||t))/700));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;}else if(L.r===1){e.rx=NaN;}/* (never jumps: an off-floor step is not taken; a roamer picks a new spot) */}
-   e.walking=walking;if(walking&&d>18&&!(e.th&&t<e.th)){e.d32=dir32(dx,dy,e.d32);e.dir=name32(e.d32);}   /* (faces where it walks, not where its owner faces) */   // (faces the way its owner faces)
+   if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){   /* (steers into turns along a short arc, never spins on the spot) */
+    if(!e.walking){e.wf=t;if(e.hd==null||t-(e.ls||0)>400)e.hd=-e.d32*Math.PI/16;}
+    const want=Math.atan2(dx,dy*2),df=((want-e.hd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,rate=(d<40?9:3.4)*dt/1000;e.hd+=Math.max(-rate,Math.min(rate,df));
+    const sp=Math.min(d,dt*(L.r===1?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.35+(t-(e.wf||t))/600)*(Math.abs(df)>1.6?.55:1)),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;
+    if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;e.ls=t;}else if(L.r===1){e.rx=NaN;}e.settle=false;}
+   else if((e.walking||e.settle)&&e.hd!=null&&e.turn&&e.turn.sl>0){   /* (stopping: finishes its step so the paws land) */
+    const b=BIG[e.p&&e.p.id],src=e.d32>16?32-e.d32:e.d32,nf=b&&b.neutral&&b.neutral[src];let ahead=Infinity;
+    if(nf){const f=((e.wd||0)/e.turn.sl*20)%20;for(const n of nf)ahead=Math.min(ahead,((n-f)%20+20)%20);}e.settle=false;
+    if(ahead>.35&&ahead<=6.5){const sp=Math.min(ahead/20*e.turn.sl,dt*.07),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;walking=true;e.settle=true;}}}
+   e.walking=walking&&!e.settle;if(walking&&e.hd!=null&&!e.settle){e.d32=dir32(Math.sin(e.hd),Math.cos(e.hd)/2,e.d32);e.dir=name32(e.d32);}   /* (faces where it walks, not where its owner faces) */   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(20,ah*.52)*big,h=w*112/128;
    e.el.style.width=w+'px';e.el.style.height=h+'px';
@@ -16337,7 +16375,8 @@ function partUpdateCheck() {
   // reloading the game. Off: Update opens the install page as before.
   const updateButton = () => autoOn()
     ? { label: 'Update', onClick: () => location.reload(), reloads: true }
-    : { label: 'Update', onClick: () => window.open(INSTALL_URL, '_blank') };
+    : { label: 'Update', onClick: () => { pressedUpdate = true; window.open(INSTALL_URL, '_blank'); } };
+  let pressedUpdate = false;
   // Ask GitHub for the newest version. On load, only an update is shown;
   // from the menu ("Check for updates") there's always an answer.
   const check = (asked, lead = '', live = false) => GM_xmlhttpRequest({
@@ -16349,7 +16388,7 @@ function partUpdateCheck() {
       if (m && newer(m[1], RUNNING_VERSION)) {
         if (autoOn() && /==\/UserScript==/.test(text) && text.length < 6e6) gmSet(AUTO_CODE_KEY, text);
         notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), lead ? lead + ' · update available' : 'Update available',
-          'Hexed ' + m[1] + ' is out now. You have ' + RUNNING_VERSION + '.', updateButton(), asked, live);
+          'Hexed ' + m[1] + ' is out now. This tab is running ' + RUNNING_VERSION + (pressedUpdate ? ' (refresh the game to switch to the new one).' : '.'), updateButton(), asked, live);
       } else {
         // Up to date: no stored copy is needed once the installed one is as new.
         if (m && !newer(m[1], INSTALLED_VERSION)) gmSet(AUTO_CODE_KEY, '');
