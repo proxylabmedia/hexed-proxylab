@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.65
+// @version      9.0.66
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12133,6 +12133,7 @@ function drawBig(ctx,p,direction,mode,frame,turn){
 }
 const bigFrameKey=p=>BIG[p&&p.id]?Math.floor(performance.now()/40)+'|'+bigTurn.idx:'';
 function drawFrame(ctx,p,direction='front-left',mode='idle',frame=0,turn){
+ if(mode==='sit'||mode==='pet')mode='idle';   // (Hexed: pets never sit down)
  if(p&&BIG[p.id]){drawBig(ctx,p,direction,mode,frame,turn);return;}
  const [base,cream,kind]=palette[p.id]||palette.dog,fur=/^#[0-9a-f]{6}$/i.test(p.color)?p.color:base,ink=tone(fur,-.65),shade=tone(fur,-.26),highlight=tone(fur,.48),panda=kind==='panda',dark=panda?'#494651':shade,back=direction.startsWith('back'),right=direction.endsWith('right'),s=stage(p),phase=frame*Math.PI/4,walking=mode==='walk',sleep=mode==='sleep',sit=mode==='sit'||sleep,feed=mode==='feed'||mode==='sniff',play=mode==='play',bath=mode==='bathe',blink=(mode==='idle'||mode==='look')&&frame===6;
  const bob=walking?-Math.abs(Math.sin(phase))*2.8:play?-Math.abs(Math.sin(phase))*10:feed?Math.sin(phase)*(mode==='sniff'?1.8:3):Math.sin(phase)*.65;
@@ -12282,13 +12283,13 @@ function floorGoal(preferred,feet,m,t=0){
  return feet;
 }
 // (Hexed: out of your pocket it wanders the room on its own, resting now and then, until you call it.)
-let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,roamPose='',roamPoseUntil=0,petW=60;
+let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,walkFrom=0,petSizeH=0,lastStepAt=-1e9,roamPose='',roamPoseUntil=0,petW=60;
 // Mostly chill: long rests (sometimes sitting or lying down), then a short stroll somewhere nearby.
 function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall');if(tv&&!tv.classList.contains('hc-normal'))out.push(tv.getBoundingClientRect());
  for(const n of document.querySelectorAll('#furniture-layer > .furniture')){const ty=n.dataset.itemType||'';let w=false;try{w=!!(ty&&window.isWallMountedFurniture?.(ty));}catch{}if(w)out.push(n.getBoundingClientRect());}return out;}
 function roamGoal(t,m,feet,pw,ph){
  const ref=toWorld(feet,m),here=petPosition?toWorld(petPosition,m):ref;
- if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+15000+Math.random()*30000;const r=Math.random();roamPose=r<.3?'sit':r<.5?'sleep':'';roamPoseUntil=roamRest;}
+ if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+15000+Math.random()*30000;const r=Math.random();roamPose=r<.2?'sleep':'';roamPoseUntil=roamRest;}
  if(!roamW||(roamRest&&t>roamRest)||t>roamPick){
   const walls=wallRects();let pick=null;
   for(let i=0;i<60&&!pick;i++){const a=Math.random()*Math.PI*2,rr=120+Math.random()*200,q={x:here.x+Math.cos(a)*rr,y:here.y+Math.sin(a)*rr*.6},sc=toScreen(q,m);
@@ -12473,7 +12474,7 @@ function performCare(label,k,amount){
  p.lastAction=now();state.coins+=10;record('care');action=label;actionUntil=now()+4000;const evolved=gain(p,15);save();render();message.textContent=evolved||'+15 XP · +10 Pet Coins';showBubble(evolved?'Evolved!':'+15 XP',evolved?'✦':'♡');return true;
 }
 function updateIdle(t,walking){if(walking||visit||now()<actionUntil){idleAt=t+5500;idleMode='';return;}
- if(routeMode==='stay'){idleMode='sit';return;}
+ if(routeMode==='stay'){idleMode='';return;}
  if(routeMode==='roam'&&roamPose&&t<roamPoseUntil){idleMode=roamPose;return;}
  if(t<idleUntil)return;if(t<idleAt){idleMode='';return;}
  const p=active(),pattern=personalities[p.personality]?.idle||personalities.curious.idle;idleMode=pattern[idleIndex++%pattern.length];idleUntil=t+2000+Math.random()*1000;idleAt=t+7500+Math.random()*3500;
@@ -12513,10 +12514,10 @@ let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)can
 const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
 const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot(dx,dy);
-if(!visit&&!moving&&d<14&&!petWalking){walking=false;}   // (small leftovers: no sliding into place)
-else if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const spd=visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028);const step=Math.min(segment,dt*scale*spd);
- petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02;bigTurn.wd=(bigTurn.wd||0)+step;bigTurn.sl=petW*scale*.7;}
-else{if(d<=1)petPosition={...goal};walking=false;walkDir=null;}
+if(!visit&&!moving&&d<14&&!petWalking){walking=t-lastStepAt<200;}   // (small leftovers: no sliding into place)
+else if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;if(!petWalking)walkFrom=t;const spd=(visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-walkFrom)/700);const step=Math.min(segment,dt*scale*spd);
+ petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02;if(walking)lastStepAt=t;bigTurn.wd=(bigTurn.wd||0)+step;bigTurn.sl=petW*scale*.7;}
+else{if(d<=1)petPosition={...goal};walking=t-lastStepAt<200;walkDir=null;}   // (keeps its stride through a one-frame pause)
 if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){bypassUntil=t+2600;stuckFor=0;routePlan=null;}}else stuckFor=0;
 if(visit&&d>4&&!walking&&visit.phase==='approach'&&dt){visit.stuck=(visit.stuck||0)+dt;if(visit.stuck>6500){cancelVisit();message.textContent='Furniture cannot be reached. Try moving it onto open floor.';showBubble('Path blocked','!');}}else if(visit)visit.stuck=0;
 if(visit&&d<4){const v=visit;if(v.phase==='approach'){v.phase='use';v.p.lastAction=now();action=v.f[3];actionUntil=now()+v.duration+500;showBubble(v.f[1],v.f[3]==='Sleep'?'z':'♡',1700);message.textContent=`${v.p.name} is using ${v.f[1]}.`;}if(v.phase==='use'){v.elapsed+=dt;const amount=Math.min(v.f[5]-v.restored,v.f[5]*dt/v.duration);const before=v.p[v.f[4]];v.p[v.f[4]]=clamp(before+amount);v.restored+=amount;v.actual=(v.actual||0)+v.p[v.f[4]]-before;if(Math.floor(v.elapsed/1000)!==Math.floor((v.elapsed-dt)/1000))save();actionUntil=now()+500;if(v.elapsed>=v.duration){v.phase='return';action='';actionUntil=0;v.p.lastAction=now();let evolved='';if(v.actual>=5){state.coins+=10;record('use');evolved=gain(v.p,15);}save();render();message.textContent=evolved||`${v.p.name} finished using ${v.f[1]}.`;}}else if(v.phase==='return'){visit=null;}}
@@ -12590,17 +12591,23 @@ function tick(t){
  if(sideWant&&sideWant!==followSide&&moving&&t-sideAt>900)followSide=sideWant;
  if(!petPosition)followSide=heading.endsWith('left')?1:-1;
  // Proportional feet-to-body scale in local units; scene transform handles camera pan/zoom.
- const hLocal=r.height/(m?.sy||1),widthLocal=petW=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6*(BIG[active().id].k||1):1),heightLocal=widthLocal*112/128;
+ const hRaw=r.height/(m?.sy||1);petSizeH=petSizeH&&Math.abs(hRaw-petSizeH)<petSizeH*.5?petSizeH*.97+hRaw*.03:hRaw;const hLocal=petSizeH,widthLocal=petW=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6*(BIG[active().id].k||1):1),heightLocal=widthLocal*112/128;
  const width=widthLocal*(m?.sx||1),height=heightLocal*(m?.sy||1);
  // (Hexed: out of your way. Walking: it trails behind you, on the path you've just left. Standing:
  // a little behind you and to the side, never in front of you.)
  let point;
  if(moving){const hx=heading.endsWith('left')?-1:1,hy=heading.startsWith('front')?.5:-.5,hl=Math.hypot(hx,hy),back=r.width*.5+width*.6;
-  point={x:feet.x-hx/hl*back+followSide*width*.12,y:feet.y-hy/hl*back};
-  if(breadcrumb.length>3&&m){const trailing=toScreen(breadcrumb[Math.max(0,breadcrumb.length-4)],m);point.x=point.x*.6+trailing.x*.4;point.y=point.y*.6+trailing.y*.4;}}
+  // (Hexed: it waits where it is until you've walked past it and are a little way off, then follows
+  // gently along the path you walked: it never cuts across to your other side.)
+  if(petPosition&&!visit&&dist(petPosition,feet)<back*(petWalking?.85:1.15))point={...petPosition};   // (a gap between starting and stopping: no stop-start stutter)
+  else if(m&&breadcrumb.length){const fw=toWorld(feet,m),bw=back/(m.sx||1);let acc=dist(fw,breadcrumb.at(-1)),pick=null;
+   for(let i=breadcrumb.length-1;i>=0;i--){if(i<breadcrumb.length-1)acc+=dist(breadcrumb[i],breadcrumb[i+1]);if(acc>=bw){pick=breadcrumb[i];break;}}
+   point=toScreen(pick||breadcrumb[0],m);}
+  else point={x:feet.x-hx/hl*back+followSide*width*.12,y:feet.y-hy/hl*back};}
  // (Hexed: you stop and it's already close: it stays put, no shuffle to a new spot)
  else if(petPosition&&routeMode==='follow'&&!visit&&dist(petPosition,feet)<r.width*.9+width*.9&&!(petPosition.y>feet.y+height*.05&&Math.abs(petPosition.x-feet.x)<r.width*.6))point={...petPosition};
- else point={x:feet.x+followSide*(r.width*.34+width*(BIG[active().id]?.5:.23)),y:feet.y-height*.16};
+ else{const side=petPosition?(Math.sign(petPosition.x-feet.x)||followSide):followSide;   // (the side it's already on: it never walks around you)
+  point={x:feet.x+side*(r.width*.34+width*(BIG[active().id]?.5:.23)),y:feet.y-height*.16};}
  point=floorGoal(point,feet,m,t);
  if(routeMode==='roam'&&m&&!visit){const g=roamGoal(t,m,feet,widthLocal,heightLocal);if(g)point=g;}
  if(routeMode==='stay'&&stayPoint)point=m?toScreen(stayPoint,m):stayPoint;
@@ -12763,7 +12770,7 @@ requestAnimationFrame(tick);
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
-   if(d>420&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(L.r===1?.08:(.2+Math.min(.5,d*.004))));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;}else{e.x=tx;e.y=ty;}}
+   if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(L.r===1?.08:(.2+Math.min(.5,d*.004))));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;}else if(L.r===1){e.rx=NaN;}/* (never jumps: an off-floor step is not taken; a roamer picks a new spot) */}
    if(L.r===1){if(walking)e.dir=(dy<0?'back':'front')+'-'+(dx<0?'left':'right');}else if(/^(front|back)-(left|right)$/.test(r._direction||''))e.dir=r._direction;   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(56,Math.min(148,ah*.52))*big,h=w*112/128;
