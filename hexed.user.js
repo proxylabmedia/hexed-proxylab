@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.57
+// @version      9.0.58
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8432,6 +8432,36 @@ const idx = getPastelIndexForSpeaker(cleanKey);
 })();
   }
 
+  // The wall TV's layer in the room: above the wall items it overlaps
+  // (frames, clocks, mirrors...), still behind floor items and avatars.
+  // Runs in the page, where the game's own "is this a wall item" check lives.
+  function partTvLayer() {
+    const isWall = (n) => {
+      const type = n.dataset.itemType || (typeof getFurnitureCatalogType === 'function' ? getFurnitureCatalogType(n) : '');
+      if (!type) return null;                                  // not furniture (avatars, shadows...)
+      try { return typeof isWallMountedFurniture === 'function' ? !!isWallMountedFurniture(type) : null; } catch (_) { return null; }
+    };
+    let last = '';
+    setInterval(() => {
+      const tv = document.getElementById('hexed-cinema-wall');
+      if (!tv || tv.classList.contains('hc-normal') || !tv.parentElement) return;
+      const t = tv.getBoundingClientRect();
+      let lo = 10, hi = Infinity;
+      for (const n of tv.parentElement.children) {
+        if (n === tv || n.hidden) continue;
+        const z = parseInt(n.style.zIndex, 10);
+        if (!Number.isFinite(z)) continue;
+        const wall = isWall(n);
+        if (wall === null) continue;
+        const r = n.getBoundingClientRect();
+        if (r.right <= t.left || r.left >= t.right || r.bottom <= t.top || r.top >= t.bottom) continue;
+        if (wall) lo = Math.max(lo, z + 1); else hi = Math.min(hi, z);
+      }
+      const z = String(Math.max(1, Math.min(lo, hi - 1)));
+      if (z !== last || tv.style.zIndex !== z) { tv.style.zIndex = z; last = z; }
+    }, 700);
+  }
+
   /* ======================================================================
    * 3. GAME HUB
    * ==================================================================== */
@@ -10971,6 +11001,7 @@ function startHexed() {
   const startPageParts = () => {
     runInPage('Performance', partPerformance);
     runInPage('Speed', partSpeed);
+    runInPage('TV layer', partTvLayer);
     runInPage('Game Hub', partGameHub);
     runInPage('Preview Guard', partPreviewGuard);
     runHere('Typing Dots', partTypingDots);
