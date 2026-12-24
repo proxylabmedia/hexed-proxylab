@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.75
+// @version      9.0.76
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11420,13 +11420,19 @@ function partShots() {
     g2.setTransform(dpr, 0, 0, dpr, 0, 0);
     return g2;
   };
-  const frame = (t) => {
+  // (A shot's line can never stay stuck on screen: every frame is guarded, timed off one clock, and a
+  // safety timer wipes the layer once everything should have faded.)
+  let wipeTimer = 0;
+  const frame = () => {
     raf = 0;
-    const g = canvas();
+    const t = performance.now();
+    let g;
+    try {
+    g = canvas();
     g.clearRect(0, 0, innerWidth, innerHeight);
-    items = items.filter((it) => t - it.t0 < it.life);
+    items = items.filter((it) => t - it.t0 < it.life && t - it.t0 >= -50);
     for (const it of items) {
-      const k = (t - it.t0) / it.life;
+      const k = Math.max(0, Math.min(1, (t - it.t0) / it.life));
       if (it.kind === 'tracer') {
         g.globalAlpha = 1 - k; g.strokeStyle = '#fff3b0'; g.lineWidth = 2.5; g.lineCap = 'round';
         g.beginPath(); g.moveTo(it.a[0], it.a[1]); g.lineTo(it.b[0], it.b[1]); g.stroke();
@@ -11442,10 +11448,17 @@ function partShots() {
       }
     }
     g.globalAlpha = 1;
+    } catch (_) { items = []; try { g && g.clearRect(0, 0, innerWidth, innerHeight); } catch (__) {} }
     if (items.length) raf = requestAnimationFrame(frame);
-    else g.clearRect(0, 0, innerWidth, innerHeight);
+    else { try { g && g.clearRect(0, 0, innerWidth, innerHeight); } catch (_) {} }
   };
-  const play = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  const play = () => {
+    if (!raf) raf = requestAnimationFrame(frame);
+    clearTimeout(wipeTimer);
+    const left = items.reduce((m, it) => Math.max(m, it.t0 + it.life - performance.now()), 0);
+    wipeTimer = setTimeout(() => { items = items.filter((it) => performance.now() - it.t0 < it.life); if (!items.length && fx && g2) { try { g2.clearRect(0, 0, innerWidth, innerHeight); } catch (_) {} } else play(); }, left + 250);
+  };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && items.length) play(); });
   // Lots of shots at once: the extras get fewer drops.
   let recent = [];
   const spray = (from, to) => {
@@ -12316,11 +12329,13 @@ function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall'
 function roamGoal(t,m,feet,pw,ph){
  const ref=toWorld(feet,m),here=petPosition?toWorld(petPosition,m):ref;
  if(roamW&&!roamRest&&dist(here,roamW)<8&&playLook){playLook=false;roamRest=t+9000+Math.random()*5000;roamPose='';lookBase=facing32;lookTimes=[[t+900,2],[t+2700,-3],[t+4600,1],[t+6400,0]];}
- if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+15000+Math.random()*30000;const r=Math.random();roamPose=r<.2?'sleep':'';roamPoseUntil=roamRest;}
+ if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+(crowded(t,m)?25000+Math.random()*35000:15000+Math.random()*30000);const r=Math.random();roamPose=r<.2?'sleep':'';roamPoseUntil=roamRest;}
  if(!roamW||(roamRest&&t>roamRest)||t>roamPick){
   const walls=wallRects();let pick=null;
-  const hd=petHd!=null?petHd:-facing32*Math.PI/16;
-  for(let i=0;i<60&&!pick;i++){const ah=hd+(Math.random()-.5)*(i<40?2.2:6.28),rr=120+Math.random()*200,q={x:here.x+Math.sin(ah)*rr,y:here.y+Math.cos(ah)*rr*.5},sc=toScreen(q,m);   // (mostly ahead of it: no turning round to wander)
+  const hd=petHd!=null?petHd:-facing32*Math.PI/16,busy=crowded(t,m),pwS=pw*m.sx,phS=ph*m.sy;
+  for(let i=0;i<80&&!pick;i++){const ah=hd+(Math.random()-.5)*(i<50?2.2:6.28),rr=busy?60+Math.random()*90:120+Math.random()*200,q={x:here.x+Math.sin(ah)*rr,y:here.y+Math.cos(ah)*rr*.5},sc=toScreen(q,m);   // (mostly ahead of it: no turning round to wander)
+   if(busy&&dist(q,ref)>pw*2.5)continue;   // (a busy room: it stays close to you)
+   if(i<70&&!clearOfItems(sc,m,t,pwS,phS))continue;   // (keeps clear of furniture)
    if(!bodyOnFloor(q,m,ref)||fallbackBlocked(here===ref?sc:toScreen(here,m),sc,m,t))continue;
    const L=sc.x-pw*m.sx/2,R=sc.x+pw*m.sx/2,T=sc.y-ph*m.sy,B=sc.y;
    if(walls.some(w=>L<w.right&&R>w.left&&T<w.bottom&&B>w.top))continue;   // never in front of the TV or wall items
@@ -12376,6 +12391,16 @@ function updatePetMask(t,m,q,w,h){
 }
 // Fallback obstacle model (not game collision state): a conservative lower footprint
 // of visible floor furniture. Ignore common wall fixtures and rugs.
+// (Hexed: the whole picture of each item, to keep the pet clear of furniture, so it rarely has to tuck
+// behind or stand over things; and how busy the room is, to keep it calm and close in a crowd.)
+let itemRectCache={at:-1e9,list:[]},crowdCache={at:-1e9,v:false};
+function itemRects(t,m){
+ if(t-itemRectCache.at<700)return itemRectCache.list;const list=[];
+ for(const n of m.layer.querySelectorAll('.furniture')){const type=String(n.dataset?.itemType||'').toLowerCase();if(/rug|carpet|floor-cover|dance-floor|mat\b/.test(type))continue;
+  const r=n.getBoundingClientRect();if(r.width<8||r.height<8)continue;list.push({l:r.left,r:r.right,t:r.top,b:r.bottom});if(list.length>=150)break;}
+ itemRectCache={at:t,list};return list;}
+function clearOfItems(sc,m,t,pw,ph){const L=sc.x-pw*.42,R=sc.x+pw*.42,T=sc.y-ph*.8,B=sc.y+ph*.06;return !itemRects(t,m).some(o=>L<o.r&&R>o.l&&T<o.b&&B>o.t);}
+function crowded(t,m){if(t-crowdCache.at<1500)return crowdCache.v;const v=m.layer.querySelectorAll('.mp-remote').length>=5||m.layer.querySelectorAll('.furniture').length>=30;crowdCache={at:t,v};return v;}
 function localObstacles(t,m){
  if(!m)return [];if(obstacleCache.layer===m.layer&&t-obstacleCache.at<450)return obstacleCache.rects;
  const rects=[];
@@ -12667,6 +12692,8 @@ function tick(t){
  else if(petPosition&&routeMode==='follow'&&!visit&&Math.abs(petPosition.x-feet.x)>=(Math.max(r.width*.5,28)+width*.5+6)*.85&&dist(petPosition,feet)<(Math.max(r.width*.5,28)+width*.5+6)*1.7&&Math.abs(petPosition.y-feet.y)<height*.3&&!(petPosition.y>feet.y+height*.05&&Math.abs(petPosition.x-feet.x)<r.width*.6))point={...petPosition};   // (only if it's already level with you: never left hanging behind you)
  else{const side=petPosition?(Math.sign(petPosition.x-feet.x)||followSide):followSide;   // (the side it's already on: it never walks around you)
   point={x:feet.x+side*(Math.max(r.width*.5,28)+width*.5+6),y:feet.y-height*.02};}   // (right beside you, level with your feet)
+ // (Hexed: a spot beside you that would overlap furniture: your other side instead, if that's clear)
+ if(routeMode==='follow'&&!visit&&point&&m&&!clearOfItems(point,m,t,width,height)){const alt={x:feet.x*2-point.x,y:point.y};if(clearOfItems(alt,m,t,width,height)&&validScreen(alt,m,toWorld(feet,m))){point=alt;walkSide=-walkSide;}}
  // (Hexed: never on top of you: a clear gap from your body, wide enough for both of you)
  if(routeMode==='follow'&&!visit&&point){const minX=Math.max(r.width*.5,28)+width*.5+6;if(Math.abs(point.x-feet.x)<minX*.85&&Math.abs(point.y-feet.y)<height*.4)point={x:feet.x+(Math.sign(point.x-feet.x)||walkSide||followSide||1)*minX,y:point.y};}
  point=floorGoal(point,feet,m,t);
