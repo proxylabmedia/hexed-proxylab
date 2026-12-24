@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.59
+// @version      9.0.60
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -15024,7 +15024,7 @@ function partUpdateCheck() {
     GM_registerMenuCommand('Preview update notice', () => {
       const v = RUNNING_VERSION || '6.2';
       const next = v.replace(/(\d+)$/, (n) => String(+n + 1));
-      notice('hexed_notice_preview_' + Date.now(), 'Update available', 'A new update for Hexed 9.0 is out now.', {
+      notice('hexed_notice_preview_' + Date.now(), 'Update available', 'Hexed ' + next + ' is out now. You have ' + v + '.', {
         label: 'Update', onClick: () => {}
       }, true);
     });
@@ -15051,13 +15051,13 @@ function partUpdateCheck() {
       if (m && newer(m[1], RUNNING_VERSION)) {
         if (autoOn() && /==\/UserScript==/.test(text) && text.length < 6e6) gmSet(AUTO_CODE_KEY, text);
         notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), lead ? lead + ' · update available' : 'Update available',
-          'A new update for Hexed 9.0 is out now.', updateButton(), asked, live);
+          'Hexed ' + m[1] + ' is out now. You have ' + RUNNING_VERSION + '.', updateButton(), asked, live);
       } else {
         // Up to date: no stored copy is needed once the installed one is as new.
         if (m && !newer(m[1], INSTALLED_VERSION)) gmSet(AUTO_CODE_KEY, '');
         if (asked) {
           notice('hexed_notice_current_' + Date.now(), m ? (lead ? lead + ' · up to date' : 'Hexed is up to date') : 'Couldn’t check for updates',
-            m ? 'You have the newest Hexed 9.0.' : 'GitHub didn’t answer. Try again in a minute.', null, true);
+            m ? 'You have the newest Hexed, ' + RUNNING_VERSION + '.' : 'GitHub didn’t answer. Try again in a minute.', null, true);
         }
       }
     },
