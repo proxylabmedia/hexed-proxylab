@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.62
+// @version      9.0.63
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12110,7 +12110,7 @@ const atlasCache=new Map(),thumbCache=new Map();
 // SW and NW rows for sit (1), sleep (8) and eat (8).
 const BIG_BASE='https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/pets/';
 const BIG={lion:{file:'lion.webp'},wlion:{file:'wlion.webp'},tiger:{file:'tiger.webp'},wtiger:{file:'wtiger.webp'},leopard:{file:'leopard.webp'},panther:{file:'panther.webp'}};
-const BIG_STRIDE_MS=1250,BIG_TURN_MS=60;
+let BIG_STRIDE_MS=1250;const BIG_TURN_MS=60;
 const bigTurn={idx:-1,at:0};
 const bigSheet=id=>{const b=BIG[id];if(!b)return null;if(!b.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{b.ready=true;try{thumbCache.clear();}catch{}try{paintKey='';}catch{}try{if(!root.hidden)render();}catch{}};im.src=BIG_BASE+b.file;b.img=im;}return b.ready?b.img:null;};
 const DIR_IDX={'front-left':1,'back-left':3,'back-right':5,'front-right':7};
@@ -12260,8 +12260,14 @@ function floorWorld(p,m,reference){
 }
 // (Hexed: main rule, never off the floor: the game's own floor test too, on every step.)
 function gameFloor(p){return nativeCall('isOnFloor',p.x,p.y)!==false;}
+// The whole body on the floor: nose, tail end and both sides, not just the middle.
+function bodyOnFloor(q,m,ref){const w=petW;return [[0,0],[-.4,0],[.4,0],[0,-.14],[0,.06]].every(([a,b])=>floorWorld({x:q.x+a*w,y:q.y+b*w},m,ref));}
 function validScreen(p,m,ref){return !m||floorWorld(toWorld(p,m),m,ref);}
+// (Hexed: pets and pet furniture sort with the room's items by where they stand, like the game sorts
+// its own items: things in front of the pet cover it; it never draws over them.)
+function furnDepth(y){const r=nativeCall('roomDepthFromY',y);return Number.isFinite(r)?Math.max(WORLD_MIN_Z,Math.min(WORLD_MAX_Z,1000000000+Math.round(r)+10)):null;}
 function worldDepth(q,m,avatar,feet){
+ const fd=furnDepth(q.y);if(fd!==null)return fd;
  const d=nativeCall('getAvatarDepth',q.x,q.y,60,60,null,null);
  if(Number.isFinite(d))return Math.max(WORLD_MIN_Z,Math.min(WORLD_MAX_Z,Math.round(d)));
  const z=Number(avatar?.style?.zIndex)||1500000000;
@@ -12269,20 +12275,27 @@ function worldDepth(q,m,avatar,feet){
 }
 function floorGoal(preferred,feet,m,t=0){
  if(!m)return preferred;
- const ref=toWorld(feet,m),clear=p=>validScreen(p,m,ref)&&!fallbackBlocked(p,p,m,t);if(clear(preferred))return preferred;
+ const ref=toWorld(feet,m),clear=p=>bodyOnFloor(toWorld(p,m),m,ref)&&!fallbackBlocked(p,p,m,t);if(clear(preferred))return preferred;
  // Shrink the offset to the player's known position without inventing walkable space.
  for(const a of [.8,.6,.4,.2,0]){const p={x:feet.x+(preferred.x-feet.x)*a,y:feet.y+(preferred.y-feet.y)*a};if(clear(p))return p;}
  return feet;
 }
 // (Hexed: out of your pocket it wanders the room on its own, resting now and then, until you call it.)
-let roamW=null,roamRest=0,roamPick=0;
-function roamGoal(t,m,feet){
- const ref=toWorld(feet,m),here=petPosition?toWorld(petPosition,m):null;
- if(roamW&&here&&!roamRest&&dist(here,roamW)<6)roamRest=t+2500+Math.random()*6000;
+let roamW=null,roamRest=0,roamPick=0,walkDir=null,roamPose='',roamPoseUntil=0,petW=60;
+// Mostly chill: long rests (sometimes sitting or lying down), then a short stroll somewhere nearby.
+function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall');if(tv&&!tv.classList.contains('hc-normal'))out.push(tv.getBoundingClientRect());
+ for(const n of document.querySelectorAll('#furniture-layer > .furniture')){const ty=n.dataset.itemType||'';let w=false;try{w=!!(ty&&window.isWallMountedFurniture?.(ty));}catch{}if(w)out.push(n.getBoundingClientRect());}return out;}
+function roamGoal(t,m,feet,pw,ph){
+ const ref=toWorld(feet,m),here=petPosition?toWorld(petPosition,m):ref;
+ if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+15000+Math.random()*30000;const r=Math.random();roamPose=r<.3?'sit':r<.5?'sleep':'';roamPoseUntil=roamRest;}
  if(!roamW||(roamRest&&t>roamRest)||t>roamPick){
-  const W=m.layer.offsetWidth,H=m.layer.offsetHeight;let pick=null;
-  for(let i=0;i<40&&!pick;i++){const q={x:Math.random()*W,y:Math.random()*H},sc=toScreen(q,m);if(floorWorld(q,m,ref)&&!fallbackBlocked(sc,sc,m,t))pick=q;}
-  if(pick){roamW=pick;roamRest=0;roamPick=t+20000;}else if(!roamW)return null;
+  const walls=wallRects();let pick=null;
+  for(let i=0;i<60&&!pick;i++){const a=Math.random()*Math.PI*2,rr=70+Math.random()*190,q={x:here.x+Math.cos(a)*rr,y:here.y+Math.sin(a)*rr*.6},sc=toScreen(q,m);
+   if(!bodyOnFloor(q,m,ref)||fallbackBlocked(here===ref?sc:toScreen(here,m),sc,m,t))continue;
+   const L=sc.x-pw*m.sx/2,R=sc.x+pw*m.sx/2,T=sc.y-ph*m.sy,B=sc.y;
+   if(walls.some(w=>L<w.right&&R>w.left&&T<w.bottom&&B>w.top))continue;   // never in front of the TV or wall items
+   pick=q;}
+  if(pick){roamW=pick;roamRest=0;roamPick=t+40000;}else if(!roamW)return null;else{roamRest=t+8000;}
  }
  return toScreen(roamW,m);
 }
@@ -12379,7 +12392,8 @@ function moveWaypoint(t,from,goal,m,urgent=false){
  if(dist(from,goal)<3){routePlan=null;return goal;}
  const fq=toWorld(from,m),gq=toWorld(goal,m);
  if(routePlan&&dist(routePlan.goal,gq)>20)routePlan=null;
- if(routePlan){while(routePlan.points.length&&dist(fq,routePlan.points[0])<6)routePlan.points.shift();if(routePlan.points.length)return toScreen(routePlan.points[0],m);routePlan=null;}
+ if(routePlan){while(routePlan.points.length&&dist(fq,routePlan.points[0])<(routePlan.points.length>1?22:6))routePlan.points.shift();   // (cuts corners)
+ if(routePlan.points.length)return toScreen(routePlan.points[0],m);routePlan=null;}
  if(t-routeAt<320){return routeWait?from:goal;}
  routeAt=t;routeWait=0;
  const blocked=nativeBlocked(from,goal,m,t);
@@ -12428,7 +12442,7 @@ function decoratePet(){
  petLabel=pet.lastElementChild;petLabel.className='mpp-pet-label';petLabel.style.opacity='0';petLabel.style.transition='opacity .15s';
  petBubble=el('div','',pet);petBubble.className='mpp-pet-bubble';petBubble.hidden=true;bubbleUntil=0;
  petHit=document.createElement('button');petHit.type='button';petHit.className='mpp-pet-hit';petHit.title='Interact with '+active().name;petHit.setAttribute('aria-label',petHit.title);petHit.addEventListener('pointerdown',e=>{if(placing===null&&!picking)e.stopPropagation()});
- petHit.addEventListener('click',e=>{if(placing===null&&!picking){e.stopPropagation();toggleQuick()}});
+ petHit.addEventListener('click',e=>{if(placing===null&&!picking){e.stopPropagation();if(routeMode!=='follow'){petOut();setStay(false);closeQuick();}else toggleQuick()}});   // (Hexed: click it to call it)
  petHit.addEventListener('pointerenter',()=>{if(petLabel)petLabel.style.opacity='1'});
  petHit.addEventListener('pointerleave',()=>{if(petLabel)petLabel.style.opacity='0'});
  pet.append(petHit);closeQuick();maskKey='';maskAt=-Infinity;
@@ -12444,7 +12458,7 @@ function updateUI(t,moving){
   else{if(dockLauncher.parentNode!==document.body)document.body.append(dockLauncher);dockLauncher.className='mpp-fallback-launcher';}
   const hxAway=!!(!inRoom&&welcome&&!welcome.hidden&&welcome.getClientRects().length);dockLauncher.hidden=true;if(hxAway)root.hidden=true;
   if(petBubble&&!petBubble.hidden&&now()>bubbleUntil)petBubble.hidden=true;
-  if(petHit)petHit.style.pointerEvents=placing===null&&!picking&&!BIG[active().id]?'auto':'none';   // (big animals: clicks go through to the floor)
+  if(petHit)petHit.style.pointerEvents=placing===null&&!picking?'auto':'none';   // (big animals: clicks go through to the floor)
  }
  if(moving&&quickOpen)closeQuick();
  positionQuick();
@@ -12457,6 +12471,7 @@ function performCare(label,k,amount){
 }
 function updateIdle(t,walking){if(walking||visit||now()<actionUntil){idleAt=t+5500;idleMode='';return;}
  if(routeMode==='stay'){idleMode='sit';return;}
+ if(routeMode==='roam'&&roamPose&&t<roamPoseUntil){idleMode=roamPose;return;}
  if(t<idleUntil)return;if(t<idleAt){idleMode='';return;}
  const p=active(),pattern=personalities[p.personality]?.idle||personalities.curious.idle;idleMode=pattern[idleIndex++%pattern.length];idleUntil=t+2000+Math.random()*1000;idleAt=t+7500+Math.random()*3500;
  if(p.energy<28)idleMode='sleep';if(p.hunger<25)showBubble('Hungry','!');else if(p.energy<25)showBubble('Sleepy','z');else if(p.cleanliness<25)showBubble('Bath time','•');
@@ -12495,8 +12510,11 @@ let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)can
 const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
 const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot(dx,dy);
-if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const step=Math.min(segment,dt*scale*(visit?.22:Math.min(.42,.22+d*.0035)));petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02&&(d>3||moving);}
-else{if(d<=1)petPosition={...goal};walking=false;}
+if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const spd=visit?.12:routeMode==='roam'?.065:Math.min(.32,.16+d*.0028);const step=Math.min(segment,dt*scale*spd);
+ // (Hexed: smooth turns: it steers toward the next point instead of snapping to it)
+ const ux=dx/segment,uy=dy/segment,k=segment<10?1:Math.min(1,dt/320);if(!walkDir)walkDir={x:ux,y:uy};walkDir={x:walkDir.x*(1-k)+ux*k,y:walkDir.y*(1-k)+uy*k};const wl=Math.hypot(walkDir.x,walkDir.y)||1;
+ petPosition.x+=walkDir.x/wl*step;petPosition.y+=walkDir.y/wl*step;walking=step>.02&&(d>3||moving);BIG_STRIDE_MS=Math.round(Math.max(1250,Math.min(3600,1250*.32/spd)));}
+else{if(d<=1)petPosition={...goal};walking=false;walkDir=null;}
 if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){bypassUntil=t+2600;stuckFor=0;routePlan=null;}}else stuckFor=0;
 if(visit&&d>4&&!walking&&visit.phase==='approach'&&dt){visit.stuck=(visit.stuck||0)+dt;if(visit.stuck>6500){cancelVisit();message.textContent='Furniture cannot be reached. Try moving it onto open floor.';showBubble('Path blocked','!');}}else if(visit)visit.stuck=0;
 if(visit&&d<4){const v=visit;if(v.phase==='approach'){v.phase='use';v.p.lastAction=now();action=v.f[3];actionUntil=now()+v.duration+500;showBubble(v.f[1],v.f[3]==='Sleep'?'z':'♡',1700);message.textContent=`${v.p.name} is using ${v.f[1]}.`;}if(v.phase==='use'){v.elapsed+=dt;const amount=Math.min(v.f[5]-v.restored,v.f[5]*dt/v.duration);const before=v.p[v.f[4]];v.p[v.f[4]]=clamp(before+amount);v.restored+=amount;v.actual=(v.actual||0)+v.p[v.f[4]]-before;if(Math.floor(v.elapsed/1000)!==Math.floor((v.elapsed-dt)/1000))save();actionUntil=now()+500;if(v.elapsed>=v.duration){v.phase='return';action='';actionUntil=0;v.p.lastAction=now();let evolved='';if(v.actual>=5){state.coins+=10;record('use');evolved=gain(v.p,15);}save();render();message.textContent=evolved||`${v.p.name} finished using ${v.f[1]}.`;}}else if(v.phase==='return'){visit=null;}}
@@ -12570,7 +12588,7 @@ function tick(t){
  if(sideWant&&sideWant!==followSide&&moving&&t-sideAt>900)followSide=sideWant;
  if(!petPosition)followSide=heading.endsWith('left')?1:-1;
  // Proportional feet-to-body scale in local units; scene transform handles camera pan/zoom.
- const hLocal=r.height/(m?.sy||1),widthLocal=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6:1),heightLocal=widthLocal*112/128;
+ const hLocal=r.height/(m?.sy||1),widthLocal=petW=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6:1),heightLocal=widthLocal*112/128;
  const width=widthLocal*(m?.sx||1),height=heightLocal*(m?.sy||1);
  // (Hexed: out of your way. Walking: it trails behind you, on the path you've just left. Standing:
  // a little behind you and to the side, never in front of you.)
@@ -12580,12 +12598,12 @@ function tick(t){
   if(breadcrumb.length>3&&m){const trailing=toScreen(breadcrumb[Math.max(0,breadcrumb.length-4)],m);point.x=point.x*.6+trailing.x*.4;point.y=point.y*.6+trailing.y*.4;}}
  else point={x:feet.x+followSide*(r.width*.34+width*(BIG[active().id]?.5:.23)),y:feet.y-height*.16};
  point=floorGoal(point,feet,m,t);
- if(routeMode==='roam'&&m&&!visit){const g=roamGoal(t,m,feet);if(g)point=g;}
+ if(routeMode==='roam'&&m&&!visit){const g=roamGoal(t,m,feet,widthLocal,heightLocal);if(g)point=g;}
  if(routeMode==='stay'&&stayPoint)point=m?toScreen(stayPoint,m):stayPoint;
  previous=point;
  if(routeMode==='follow'&&moving&&dt&&Math.hypot(dx,dy)>.05){walkMs+=dt;if(walkMs>=15000){walkMs-=15000;record('walk',15);state.coins+=3;const evolved=gain(active(),5);save();if(!root.hidden&&['Care','Evolution','Journey'].includes(tab))render();message.textContent=evolved||'+5 XP · +3 coins for walking';showBubble('+5 XP','✦',1500);discoveryNotice();}}
  const before=petPosition?{...petPosition}:null;let {shown,walking}=advanceFurniture(t,dt,point,moving);
- if(m&&shown){const w0=toWorld(shown,m);if(floorWorld(w0,m,toWorld(feet,m)))lastFloorW=w0;else if(before){shown={...before};petPosition={...before};walking=false;}}   // (Hexed: stays on the floor: an off-floor step is simply not taken, no jump)
+ if(m&&shown){const w0=toWorld(shown,m),fr=toWorld(feet,m);if(bodyOnFloor(w0,m,fr)||(floorWorld(w0,m,fr)&&before&&!bodyOnFloor(toWorld(before,m),m,fr)))lastFloorW=w0;else if(before){shown={...before};petPosition={...before};walking=false;}}   // (Hexed: stays on the floor: an off-floor step is simply not taken, no jump)
  // (Hexed: it faces the way it really goes, its back only when clearly going away; standing, it faces you and turns toward its owner)
  // (Hexed: it always faces the way its owner is walking: north-east, south-east, north-west or south-west, kept while you stand; its own way only when going to use furniture)
  if(!visit&&routeMode!=='roam')facing=heading;else if(walking&&before&&dist(before,shown)>.6)facing=(shown.y<before.y-.1?'back':'front')+'-'+(shown.x<before.x?'left':'right');
@@ -12685,7 +12703,7 @@ requestAnimationFrame(tick);
    if(el.parentElement!==m.layer)m.layer.append(el);
    const sc=propScale(m),w=100*sc,h=80*sc,x=it[2]*m.layer.offsetWidth,y=it[3]*m.layer.offsetHeight;
    el.style.width=w+'px';el.style.height=h+'px';el.style.transform=`translate(${x-w/2}px,${y-h*.9}px)`;
-   let z='';try{if(typeof window.getAvatarDepth==='function')z=String(window.getAvatarDepth(x,y,w,h)-4);}catch{}el.style.zIndex=z;
+   let z='';try{if(typeof window.roomDepthFromY==='function')z=String(1000000000+Math.round(window.roomDepthFromY(y))+5);else if(typeof window.getAvatarDepth==='function')z=String(window.getAvatarDepth(x,y,w,h)-4);}catch{}el.style.zIndex=z;
   }
  },700);
  // Other players' pets: drawn with the same art and animation, following their avatar.
@@ -12708,7 +12726,8 @@ requestAnimationFrame(tick);
    if(e.el.parentElement!==layer)layer.append(e.el);
    if(all[n]!==e.key){e.key=all[n];e.p=fakeP(L);e.drawn='';}
    const fx=r._roomLeft+aw/2,fy=r._roomTop+ah;
-   const onFloor=(x,y)=>{try{return typeof window.isOnFloor!=='function'||window.isOnFloor(x,y)!==false;}catch{return true;}};
+   const bw=Math.max(56,Math.min(148,ah*.52))*(e.p&&BIG[e.p.id]?1.6:1);
+   const onFloor=(x,y)=>{try{return typeof window.isOnFloor!=='function'||[[0,0],[-.4,0],[.4,0],[0,-.14],[0,.06]].every(([a,b])=>window.isOnFloor(x+a*bw,y+b*bw)!==false);}catch{return true;}};
    if(isFinite(e.lfx)){if(fx-e.lfx>1)e.side=-1;else if(fx-e.lfx<-1)e.side=1;}e.lfx=fx;   // trails behind them
    const big=e.p&&BIG[e.p.id]?1.6:1,pw=Math.max(56,Math.min(148,ah*.52))*big;
    e.vx=(e.vx||0)*.8+(isFinite(e.lfy)?fx-(e.pfx??fx):0)*.2;e.vy=(e.vy||0)*.8+(isFinite(e.lfy)?fy-e.lfy:0)*.2;e.pfx=fx;e.lfy=fy;
@@ -12716,21 +12735,21 @@ requestAnimationFrame(tick);
    // out of the owner's way: walking, it trails behind them; standing, a little behind and to the side
    let tx,ty;if(sp>.4){const bk=aw*.5+pw*.6;tx=fx-e.vx/sp*bk;ty=fy-e.vy/sp*bk;}else{tx=fx+e.side*(aw*.55+(big>1?pw*.3:0));ty=fy-2-pw*.1;}
    if(L.r===1&&typeof window.isOnFloor==='function'){   // roaming: it wanders the room on its own
-    if(isFinite(e.rx)&&!e.rr&&isFinite(e.x)&&Math.hypot(e.rx-e.x,e.ry-e.y)<6)e.rr=t+2500+Math.random()*6000;
-    if(!isFinite(e.rx)||(e.rr&&t>e.rr)){for(let i=0;i<40;i++){const x=Math.random()*layer.offsetWidth,y=Math.random()*layer.offsetHeight;if(window.isOnFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}}
+    if(isFinite(e.rx)&&!e.rr&&isFinite(e.x)&&Math.hypot(e.rx-e.x,e.ry-e.y)<8)e.rr=t+15000+Math.random()*30000;
+    if(!isFinite(e.rx)||(e.rr&&t>e.rr)){const ox=isFinite(e.x)?e.x:fx,oy=isFinite(e.y)?e.y:fy;for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,rr=70+Math.random()*190,x=ox+Math.cos(a)*rr,y=oy+Math.sin(a)*rr*.6;if(onFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}if(!isFinite(e.rx)){e.rx=ox;e.ry=oy;}}
     if(isFinite(e.rx)){tx=e.rx;ty=e.ry;}
    }else{e.rx=NaN;e.rr=0;}
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
-   if(d>420&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(L.r===1?.12:(.2+Math.min(.5,d*.004))));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;}else{e.x=tx;e.y=ty;}}
+   if(d>420&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(L.r===1?.065:(.2+Math.min(.5,d*.004))));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;}else{e.x=tx;e.y=ty;}}
    if(L.r===1){if(walking)e.dir=(dy<0?'back':'front')+'-'+(dx<0?'left':'right');}else if(/^(front|back)-(left|right)$/.test(r._direction||''))e.dir=r._direction;   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(56,Math.min(148,ah*.52))*big,h=w*112/128;
    e.el.style.width=w+'px';e.el.style.height=h+'px';
    {const L2=layer.getBoundingClientRect(),k=L2.width/(layer.offsetWidth||L2.width||1),S=Math.max(1,Math.min(5,Math.ceil(w*k*(window.devicePixelRatio||1)/128*2)/2));if(e.cv.width!==Math.round(128*S)){e.cv.width=Math.round(128*S);e.cv.height=Math.round(112*S);e.S=S;e.drawn='';}}
    e.el.style.transform=`translate(${e.x-w/2}px,${e.y-h*94/112}px)`;
-   let z=r.style.zIndex||'';try{if(typeof window.getAvatarDepth==='function')z=String(window.getAvatarDepth(e.x,e.y,w,h));}catch{}
+   let z=r.style.zIndex||'';try{if(typeof window.roomDepthFromY==='function')z=String(1000000000+Math.round(window.roomDepthFromY(e.y))+10);else if(typeof window.getAvatarDepth==='function')z=String(window.getAvatarDepth(e.x,e.y,w,h));}catch{}
    if(e.el.style.zIndex!==z)e.el.style.zIndex=z;
    if(!e.turn)e.turn={idx:-1,at:0};const look=e.dir+'|'+(walking?'walk':'idle')+'|'+e.frame+'|'+(BIG[e.p.id]?Math.floor(t/40)+'|'+e.turn.idx:'');
    if(look!==e.drawn){e.drawn=look;const g=e.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.cv.width,e.cv.height);g.setTransform(e.S||2,0,0,e.S||2,0,0);try{drawFrame(g,e.p,e.dir,walking?'walk':'idle',e.frame,e.turn);}catch{}}
