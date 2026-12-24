@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.68
+// @version      9.0.69
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12288,7 +12288,7 @@ function floorGoal(preferred,feet,m,t=0){
  return feet;
 }
 // (Hexed: out of your pocket it wanders the room on its own, resting now and then, until you call it.)
-let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,walkFrom=0,petSizeH=0,lastStepAt=-1e9,playLook=false,lookTimes=[],roamPose='',roamPoseUntil=0,petW=60;
+let roamW=null,roamRest=0,roamPick=0,walkDir=null,petWalking=false,walkFrom=0,petSizeH=0,lastStepAt=-1e9,petMoveDir=null,turnHold=0,petGoalD=0,playLook=false,lookTimes=[],roamPose='',roamPoseUntil=0,petW=60;
 // Mostly chill: long rests (sometimes sitting or lying down), then a short stroll somewhere nearby.
 function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall');if(tv&&!tv.classList.contains('hc-normal'))out.push(tv.getBoundingClientRect());
  for(const n of document.querySelectorAll('#furniture-layer > .furniture')){const ty=n.dataset.itemType||'';let w=false;try{w=!!(ty&&window.isWallMountedFurniture?.(ty));}catch{}if(w)out.push(n.getBoundingClientRect());}return out;}
@@ -12441,7 +12441,7 @@ function toggleQuick(){
  quickOpen=true;quickMenu.hidden=false;quickMenu.replaceChildren();
  const p=active(),header=el('div','',quickMenu);header.className='mpp-quick-title';el('b',p.name,header);el('small',' · Lv '+level(p),header);
  const m=el('div','',quickMenu);m.className='mpp-quick-grid';
- for(const [label,fn] of [['Pet',()=>performCare('Pet','happiness',15)],['Feed',()=>performCare('Feed','hunger',25)],['Play',()=>{performCare('Play','happiness',25);petOut();cancelVisit();routeMode='roam';roamW=null;roamRest=0;roamPick=0;roamPose='';playLook=true;closeQuick();}],[routeMode==='stay'?'Follow':'Stay',()=>{setStay(routeMode!=='stay');showBubble(routeMode==='stay'?'Staying here':'Following','•');}],['Call',()=>{setStay(false);showBubble('Coming!','•');}],['Info',()=>togglePanel(true,'Care')],...(abilities[p.id]?[['Ability',()=>useAbility()]]:[])])btn(label,()=>{closeQuick();fn()},m);
+ for(const [label,fn] of [['Pet',()=>performCare('Pet','happiness',15)],['Feed',()=>performCare('Feed','hunger',25)],['Play',()=>{performCare('Play','happiness',25);petOut();cancelVisit();routeMode='roam';roamW=null;roamRest=0;roamPick=0;roamPose='';playLook=true;closeQuick();}],[routeMode==='stay'?'Follow':'Stay',()=>{setStay(routeMode!=='stay');showBubble(routeMode==='stay'?'Staying here':'Following','•');}],['Call',()=>{setStay(false);showBubble('Coming!','•');}],['Info',()=>togglePanel(true,'Adopt')],...(abilities[p.id]?[['Ability',()=>useAbility()]]:[])])btn(label,()=>{closeQuick();fn()},m);
  positionQuick();
 }
 function positionQuick(){if(!quickOpen||!quickMenu||!petPosition)return;const r=pet.getBoundingClientRect(),w=quickMenu.offsetWidth||216,h=quickMenu.offsetHeight||128;
@@ -12521,7 +12521,7 @@ const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
 const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot(dx,dy);
 if(!visit&&!moving&&d<14&&!petWalking){walking=t-lastStepAt<200;}   // (small leftovers: no sliding into place)
-else if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;if(!petWalking)walkFrom=t;const spd=(visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-walkFrom)/700);const step=Math.min(segment,dt*scale*spd);
+else if(segment>1&&(()=>{petMoveDir={x:dx/segment,y:dy/segment};petGoalD=d;if(!petWalking&&t>=turnHold&&d>30){const want=dir8(dx,dy,facing),k=Math.abs(((DIR_IDX[want]-(DIR_IDX[facing]??1))%8+12)%8-4);const steps=k;if(steps>=2){facing=want;turnHold=t+steps*80;}}return t>=turnHold;})()){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;if(!petWalking)walkFrom=t;const spd=(visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-walkFrom)/700);const step=Math.min(segment,dt*scale*spd);
  petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02;if(walking)lastStepAt=t;bigTurn.wd=(bigTurn.wd||0)+step;bigTurn.sl=petW*scale*.7;}
 else{if(d<=1)petPosition={...goal};walking=t-lastStepAt<200;walkDir=null;}   // (keeps its stride through a one-frame pause)
 if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){bypassUntil=t+2600;stuckFor=0;routePlan=null;}}else stuckFor=0;
@@ -12624,7 +12624,7 @@ function tick(t){
  // (Hexed: it faces the way it really goes, its back only when clearly going away; standing, it faces you and turns toward its owner)
  // (Hexed: it always faces the way its owner is walking: north-east, south-east, north-west or south-west, kept while you stand; its own way only when going to use furniture)
  if(lookTimes.length&&!walking&&t>lookTimes[0]){lookTimes.shift();const o=DIR8.filter(d=>d!==facing&&Math.abs(((DIR_IDX[d]-(DIR_IDX[facing]??1))%8+12)%8-4)>=2);facing=o[Math.floor(Math.random()*o.length)];}   // (looking around: turns its head and body, one eighth at a time)
- if(walking&&before&&dist(before,shown)>.6)facing=dir8(shown.x-before.x,shown.y-before.y,facing);   // (no flip-flopping on a straight line)
+ if(walking&&petMoveDir&&t>=turnHold&&petGoalD>18)facing=dir8(petMoveDir.x,petMoveDir.y,facing);   // (faces where it's heading)   // (no flip-flopping on a straight line)
  if(m){
   const q=toWorld(shown,m);worldAnchor=q;
   if(pet.parentNode!==m.layer){m.layer.append(pet);pet.style.position='absolute';}
@@ -12644,6 +12644,8 @@ requestAnimationFrame(tick);
 (()=>{
  const myName=()=>{const el=document.getElementById('hud-player-name');const n=el&&el.textContent.trim();return n&&n!=='Player'?n.toLowerCase():'';};
  document.addEventListener('hexed-pets-open',()=>togglePanel(true));
+ document.addEventListener('hexed-pets-toggle',()=>{if(enabled)toggle.click();else petOut();});
+ setInterval(()=>{const v=enabled?'1':'';if(document.documentElement.dataset.hexedPetOut!==v)document.documentElement.dataset.hexedPetOut=v;},400);
  // The panel in your Hexed theme: Charcoal, White or Glass, with your accent.
  const P='#mpp-companion-panel.hx-t',Q='#mpp-context.hx-t';
  const tcss=document.createElement('style');tcss.id='hx-pets-theme';
@@ -12784,8 +12786,9 @@ requestAnimationFrame(tick);
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
-   if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){if(!e.walking)e.wf=t;const sp=Math.min(d,dt*(L.r===1?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-(e.wf||t))/700));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;}else if(L.r===1){e.rx=NaN;}/* (never jumps: an off-floor step is not taken; a roamer picks a new spot) */}
-   e.walking=walking;if(walking&&d>1.5)e.dir=dir8(dx,dy,e.dir);   /* (faces where it walks, not where its owner faces) */   // (faces the way its owner faces)
+   if(walking&&!e.walking&&d>30&&(!e.th||t>=e.th+200)){const want=dir8(dx,dy,e.dir),k=Math.abs(((DIR_IDX[want]-(DIR_IDX[e.dir]??1))%8+12)%8-4);if(k>=2){e.dir=want;e.th=t+k*80;}}
+   if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking&&!(e.th&&t<e.th)){if(!e.walking)e.wf=t;const sp=Math.min(d,dt*(L.r===1?.08:Math.min(.32,.16+d*.0028))*Math.min(1,.3+(t-(e.wf||t))/700));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;}else if(L.r===1){e.rx=NaN;}/* (never jumps: an off-floor step is not taken; a roamer picks a new spot) */}
+   e.walking=walking;if(walking&&d>18)e.dir=dir8(dx,dy,e.dir);   /* (faces where it walks, not where its owner faces) */   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(20,ah*.52)*big,h=w*112/128;
    e.el.style.width=w+'px';e.el.style.height=h+'px';
@@ -14308,10 +14311,11 @@ function partLooks() {
       b.onclick = (e) => { e.stopPropagation(); pick(what); };
       menu.appendChild(b);
     });
-    // Pets: opens the pets journal.
+    // Pets: an on/off switch. On: your pet comes out (and wanders until you call it). Off: put away.
     const pb = document.createElement('button');
     pb.type = 'button'; pb.textContent = 'Pets';
-    pb.onclick = (e) => { e.stopPropagation(); close(); document.dispatchEvent(new CustomEvent('hexed-pets-open')); };
+    if (document.documentElement.dataset.hexedPetOut === '1') pb.classList.add('on');
+    pb.onclick = (e) => { e.stopPropagation(); close(); document.dispatchEvent(new CustomEvent('hexed-pets-toggle')); };
     menu.appendChild(pb);
     menu.style.left = Math.max(150, Math.min(innerWidth - 150, x)) + 'px';
     menu.style.top = Math.max(70, y) + 'px';
