@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.61
+// @version      9.0.62
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12098,6 +12098,8 @@ const bind=root.querySelector('[data-bind]'),toggle=root.querySelector('[data-to
 const pet=document.createElement('div');pet.id='mpp-local-companion';pet.setAttribute('role','group');pet.setAttribute('aria-label','Your local companion');pet.style.cssText='position:fixed;left:0;top:0;width:66px;height:60px;pointer-events:none;z-index:2147483645;display:none;will-change:transform';document.body.append(pet);const observations=[];
 let action='',actionUntil=0;function gain(p,amount){const before=stage(p);p.xp+=amount;const after=stage(p);if(after>before){state.coins+=after*100;art();action='Evolve';actionUntil=now()+5000;return `Evolved into ${stages[after]}! +${after*100} bonus coins`;}return '';}// Original illustrated companion sprites. Logical frame: 128 × 112, foot anchor (64,94).
 const DIRECTIONS=['front-left','front-right','back-left','back-right'];
+// (Hexed: editing a pad, no pets or pet furniture at all: other players' or your own.)
+{const st=document.createElement('style');st.setAttribute('data-html2canvas-ignore','true');st.textContent='body.room-editing .hx-rpet,body.room-editing .hx-rprop,body.room-editing #mpp-local-companion,body.room-editing [class^="mpp-world"],body.room-editing [class*=" mpp-world"]{display:none!important}';(document.head||document.documentElement).append(st);}
 const palette={lion:['#c99a56','#efd9b0','cat'],wlion:['#efe4cf','#fbf6ea','cat'],tiger:['#d57a2a','#f3ebde','cat'],wtiger:['#efebe3','#fbf9f4','cat'],leopard:['#cca35d','#f0e5cf','cat'],panther:['#2a252b','#332e34','cat'],dog:['#bd845a','#fce5c6','hound'],cat:['#929eb4','#f6e9dd','cat'],rabbit:['#dcb8bf','#fff2e7','rabbit'],fox:['#d5753e','#fff0cf','fox'],bear:['#9d7661','#eac6a4','bear'],panda:['#eae5dc','#fff9ed','panda'],dragon:['#947ec8','#d8e7ef','dragon'],star:['#65aac7','#e6f7ee','fox'],solar:['#da8b35','#ffdf85','bird'],lunar:['#626cad','#dbd5f9','dragon'],spirit:['#d9b7de','#fff3ed','kitsune'],voidwolf:['#596274','#bbcae3','wolf'],aurora:['#7ba69a','#d6e8c6','stag']};
 function tone(hex,a){return '#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*(1-Math.abs(a))+(a>0?255:0)*Math.abs(a)).toString(16).padStart(2,'0')).join('');}
 const atlasCache=new Map(),thumbCache=new Map();
@@ -12231,7 +12233,7 @@ function animate(t,moving){const a=now()<actionUntil?action.toLowerCase():'';con
 // No game inventory class, game-owned nodes, network calls, or player commands are used.
 const WORLD_MIN_Z=1, WORLD_MAX_Z=2147483000;
 let frameWorld=null, propNodes=[], priorCamera=null, worldAnchor=null, lastAvatarWorld=null, breadcrumb=[], routePlan=null, routeAt=-Infinity;
-let routeMode='follow', stayPoint=null, routeWait=0, maskAt=-Infinity, maskKey='', worldMode='fallback';
+let routeMode='roam', stayPoint=null, routeWait=0, maskAt=-Infinity, maskKey='', worldMode='fallback';
 const finitePoint=p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y);
 const toWorld=(p,m)=>({x:(p.x-m.r.left)/m.sx,y:(p.y-m.r.top)/m.sy});
 const toScreen=(p,m)=>({x:m.r.left+p.x*m.sx,y:m.r.top+p.y*m.sy});
@@ -12249,13 +12251,15 @@ function floorWorld(p,m,reference){
  // when the native avatar's current feet are inside it; otherwise don't guess a floor.
  const cache=floorCache;
  if(cache&&cache.layer===m.layer&&cache.w===m.layer.offsetWidth&&cache.h===m.layer.offsetHeight&&cache.room===observedRoom&&cache.community===!!window.miPlanetCommunityActive){
-  return !cache.poly||polygonInside(p,cache.poly);
+  return (!cache.poly||polygonInside(p,cache.poly))&&gameFloor(p);
  }
  let g=window.miPlanetCommunityActive?null:nativeCall('getMiPlanetEditGridCorners'),poly=null;
  if(g){const raw=[g.top,g.right,g.bottom,g.left];if(raw.every(finitePoint)){const variants=[raw,raw.map(q=>toWorld(q,m))];poly=variants.find(a=>reference&&polygonInside(reference,a))||null;}}
  floorCache={layer:m.layer,w:m.layer.offsetWidth,h:m.layer.offsetHeight,room:observedRoom,community:!!window.miPlanetCommunityActive,poly};
- return !poly||polygonInside(p,poly);
+ return (!poly||polygonInside(p,poly))&&gameFloor(p);
 }
+// (Hexed: main rule, never off the floor: the game's own floor test too, on every step.)
+function gameFloor(p){return nativeCall('isOnFloor',p.x,p.y)!==false;}
 function validScreen(p,m,ref){return !m||floorWorld(toWorld(p,m),m,ref);}
 function worldDepth(q,m,avatar,feet){
  const d=nativeCall('getAvatarDepth',q.x,q.y,60,60,null,null);
@@ -12270,7 +12274,19 @@ function floorGoal(preferred,feet,m,t=0){
  for(const a of [.8,.6,.4,.2,0]){const p={x:feet.x+(preferred.x-feet.x)*a,y:feet.y+(preferred.y-feet.y)*a};if(clear(p))return p;}
  return feet;
 }
-function resetWorld(){priorCamera=null;worldAnchor=null;lastAvatarWorld=null;breadcrumb=[];routePlan=null;routeAt=-Infinity;routeWait=0;stayPoint=null;routeMode='follow';floorCache=null;obstacleCache={at:-Infinity,layer:null,rects:[]};maskKey='';maskAt=-Infinity;}
+// (Hexed: out of your pocket it wanders the room on its own, resting now and then, until you call it.)
+let roamW=null,roamRest=0,roamPick=0;
+function roamGoal(t,m,feet){
+ const ref=toWorld(feet,m),here=petPosition?toWorld(petPosition,m):null;
+ if(roamW&&here&&!roamRest&&dist(here,roamW)<6)roamRest=t+2500+Math.random()*6000;
+ if(!roamW||(roamRest&&t>roamRest)||t>roamPick){
+  const W=m.layer.offsetWidth,H=m.layer.offsetHeight;let pick=null;
+  for(let i=0;i<40&&!pick;i++){const q={x:Math.random()*W,y:Math.random()*H},sc=toScreen(q,m);if(floorWorld(q,m,ref)&&!fallbackBlocked(sc,sc,m,t))pick=q;}
+  if(pick){roamW=pick;roamRest=0;roamPick=t+20000;}else if(!roamW)return null;
+ }
+ return toScreen(roamW,m);
+}
+function resetWorld(){priorCamera=null;worldAnchor=null;lastAvatarWorld=null;breadcrumb=[];routePlan=null;routeAt=-Infinity;routeWait=0;stayPoint=null;routeMode='roam';roamW=null;floorCache=null;obstacleCache={at:-Infinity,layer:null,rects:[]};maskKey='';maskAt=-Infinity;}
 function positionFurniture(item,m=frameWorld){
  const r=roomCanvas()?.getBoundingClientRect();if(!r)return null;
  if(m&&item.world&&Number.isFinite(item.world.u)&&Number.isFinite(item.world.v)){
@@ -12387,6 +12403,7 @@ const pawIcon='<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true
 function togglePanel(show,which){if(!show||which&&which!=='Training')stopTrial();root.hidden=!show;if(show){if(which)tab=which;render();closeQuick();}if(dockLauncher)dockLauncher.setAttribute('aria-expanded',String(show));}
 function closeQuick(){quickOpen=false;if(quickMenu)quickMenu.hidden=true;}
 function showBubble(text,icon='♡',duration=2300){
+ return;   // (Hexed: no pop-ups above the pet)
  if(!petBubble)return;petBubble.textContent=icon+' '+text;petBubble.hidden=false;bubbleUntil=now()+duration;
 }
 function makeQuick(){
@@ -12473,7 +12490,7 @@ let petPosition=null,autoCheck=0;const durations={bed:10000,bowl:6500,toy:7500,b
 function furnitureUse(item,automatic=false){const f=furniture.find(x=>x[0]===item.id),p=active();if(!f||!enabled||!usable(target)||!roomKey()||!furnitureHere(item)||visit)return;if(now()-p.lastAction<5000)return;const r=roomCanvas()?.getBoundingClientRect();if(!r)return;if(!automatic&&routeMode==='stay')setStay(false);routePlan=null;routeWait=0;visit={item,p,f,phase:'approach',elapsed:0,restored:0,duration:durations[item.id]||8000};message.textContent=`${p.name} is walking to ${f[1]}.`;}
 function cancelVisit(){if(visit){visit=null;routePlan=null;routeWait=0;action='';actionUntil=0;save();}}
 let stuckFor=0,bypassUntil=0;
-function advanceFurniture(t,dt,point,moving){let walking=false; if(!petPosition)petPosition={...point};if(visit&&(moving||visit.p!==active()||!furnitureHere(visit.item)))cancelVisit();if(!visit&&routeMode==='follow'&&!moving&&t>autoCheck&&roomKey()){autoCheck=t+3000;const p=active(),r=roomCanvas()?.getBoundingClientRect();if(r&&now()-p.lastAction>30000){const options=state.furniture.filter(furnitureHere).map(i=>({i,f:furniture.find(f=>f[0]===i.id),d:dist(positionFurniture(i)||point,point)})).filter(o=>o.f&&p[o.f[4]]<65&&o.d<450).sort((a,b)=>p[a.f[4]]-p[b.f[4]]||a.d-b.d);if(options.length)furnitureUse(options[0].i,true);}}
+function advanceFurniture(t,dt,point,moving){let walking=false; if(!petPosition)petPosition={...point};if(visit&&(moving||visit.p!==active()||!furnitureHere(visit.item)))cancelVisit();if(!visit&&routeMode!=='stay'&&!moving&&t>autoCheck&&roomKey()){autoCheck=t+3000;const p=active(),r=roomCanvas()?.getBoundingClientRect();if(r&&now()-p.lastAction>30000){const options=state.furniture.filter(furnitureHere).map(i=>({i,f:furniture.find(f=>f[0]===i.id),d:dist(positionFurniture(i)||point,point)})).filter(o=>o.f&&p[o.f[4]]<65&&o.d<450).sort((a,b)=>p[a.f[4]]-p[b.f[4]]||a.d-b.d);if(options.length)furnitureUse(options[0].i,true);}}
 let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)cancelVisit();else if(visit.phase!=='return'){const offsets={bed:[0,-22],bowl:[24,-8],toy:[22,-10],bath:[0,-22],house:[0,-15],post:[0,-42]};const [x,y]=offsets[visit.item.id]||[0,-15];const pos=positionFurniture(visit.item);const scale=propScale(frameWorld);if(pos)goal={x:pos.x+x*scale*(frameWorld?.sx||1),y:pos.y+y*scale*(frameWorld?.sy||1)};}}
 const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
@@ -12493,7 +12510,7 @@ const m=sceneMetrics(),ar=gameAvatar()?.getBoundingClientRect(),p={x:e.clientX,y
 if(!validScreen(p,m,ref)){message.textContent='Choose a position on the room floor.';return;}
 const item=state.furniture[placing];placing=null;if(!item)return;Object.assign(item,{room:roomKey(),roomOwner:roomOwner(),x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});if(m){const q=toWorld(p,m);item.world={u:q.x/m.layer.offsetWidth,v:q.y/m.layer.offsetHeight};}else delete item.world;save();drawFurniture();render();message.textContent='Furniture placed.'},true);let lastFurnitureLayout='';setInterval(()=>{checkRoom();const r=roomCanvas()?.getBoundingClientRect();const m=sceneMetrics();const sig=JSON.stringify([roomKey(),roomOwner(),m?.layer.offsetWidth||r?.width,m?.layer.offsetHeight||r?.height,m?null:r?.left,m?null:r?.top]);if(sig!==lastFurnitureLayout){lastFurnitureLayout=sig;drawFurniture()}},300);
 
-let tab='Care';function render(){root.setAttribute('data-view',tab);content.replaceChildren();const p=active();decay(p);const summary=el('div','');summary.className='mpp-item mpp-active-summary';const icon=el('div','',summary);icon.innerHTML=sprite(p);const identity=el('div','',summary);el('b',p.name,identity);el('div',`Lv ${level(p)} · Rank ${rank()}`,identity);el('small',`${Math.floor(state.coins)} Pet Coins · ${progress().shards} Stardust`,identity);for(const b of root.querySelectorAll('.mpp-tabs button'))b.setAttribute('aria-selected',String(b.textContent===tab));if(tab==='Care'){for(const k of ['hunger','happiness','energy','cleanliness']){const d=el('div','',content);d.className='mpp-stat';el('strong',k[0].toUpperCase()+k.slice(1),d);el('span',Math.round(p[k])+'%',d);const bar=el('div','',d);bar.className='mpp-bar';const i=el('i','',bar);i.style.width=p[k]+'%';}el('small',`XP ${p.xp%100}/100`);const row=el('div','');row.className='mpp-actions';for(const [label,k,amount] of [['Feed','hunger',25],['Pet','happiness',15],['Play','happiness',25],['Sleep','energy',35],['Bathe','cleanliness',35]])btn(label,()=>performCare(label,k,amount),row);btn('Jump',()=>{action='Jump';actionUntil=now()+2500},row,level(p)<2);btn('Sit',()=>{action='Sit';actionUntil=now()+4000},row,level(p)<3);btn(routeMode==='stay'?'Follow me':'Stay here',()=>{setStay(routeMode!=='stay');render();showBubble(routeMode==='stay'?'Staying here':'Following','•')},row);btn('Call pet',()=>{setStay(false);petOut();render();showBubble('Coming!','•')},row);el('small','Jump unlocks at Lv 2; Sit at Lv 3. Click your pet for quick actions.');}else if(tab==='Personality'){personalityMenu();}else if(tab==='Trail'){discoveriesMenu();}else if(tab==='Training'){trainingMenu();}else if(tab==='Expeditions'){expeditionMenu();}else if(tab==='Backups'){backupMenu();}else if(tab==='Sanctuary'){sanctuaryMenu();gardenMenu();}else if(tab==='Abilities'){abilityMenu();}else if(tab==='Furniture'){furnitureMenu();}else if(tab==='Evolution'){el('h3',stages[stage(p)]+' stage');const row=el('div','');row.className='mpp-item';for(let i=0;i<3;i++){const tile=el('div','',row);tile.style.cssText='text-align:center;flex:1;opacity:'+(stage(p)>=i?1:.5);const preview=el('div','',tile);preview.innerHTML=sprite({...p,xp:[0,400,900][i]});el('b',stages[i],tile);el('div',stage(p)>=i?'Unlocked':'Lv '+[1,5,10][i],tile);}const next=stage(p)===0?400:900;el('p',stage(p)===2?'Fully evolved!':`${next-p.xp} XP until ${stages[stage(p)+1]}`);const bar=el('div','');bar.className='mpp-bar';const fill=el('i','',bar);fill.style.width=(stage(p)===2?100:Math.min(100,(p.xp-(stage(p)===1?400:0))/(stage(p)===1?500:400)*100))+'%';el('p','Care for your pet or walk together to earn XP. Evolution is automatic.');}else if(tab==='Eggs'){eggMenu();}else if(tab==='Journey'){journeyMenu();}else if(tab==='Adopt'||tab==='Collection'){collectionMenu(tab==='Adopt');}else{const field=(label,type,value,change)=>{const l=el('label',label);l.className='mpp-field';const i=document.createElement('input');i.type=type;i.value=value;i.maxLength=24;i.onchange=()=>change(i.value);l.append(i);};field('Name ','text',p.name,v=>{p.name=v.trim().slice(0,24)||catalog.find(c=>c[0]===p.id)[1];save();art();render()});field('Fur color ','color',p.color||catalog.find(c=>c[0]===p.id)[3],v=>{p.color=v;save();art()});btn('Reset color',()=>{p.color='';save();art();render()});const l=el('label','Accessory ');l.className='mpp-field';const s=document.createElement('select');for(const [v,min] of [['none',1],['collar',1],['bow',2],['crown',4]]){const o=document.createElement('option');o.value=v;o.textContent=v+(min>1?' (Lv '+min+')':'');o.disabled=level(p)<min;s.append(o)}s.value=p.accessory;s.onchange=()=>{p.accessory=s.value;save();art()};l.append(s);el('p','Pets and progression are stored on this browser only.');btn('Export save backup',saveBackup);}save();}
+let tab='Care';function render(){root.setAttribute('data-view',tab);content.replaceChildren();const p=active();decay(p);const summary=el('div','');summary.className='mpp-item mpp-active-summary';const icon=el('div','',summary);icon.innerHTML=sprite(p);const identity=el('div','',summary);el('b',p.name,identity);el('div',`Lv ${level(p)} · Rank ${rank()}`,identity);el('small',`${Math.floor(state.coins)} Pet Coins · ${progress().shards} Stardust`,identity);for(const b of root.querySelectorAll('.mpp-tabs button'))b.setAttribute('aria-selected',String(b.textContent===tab));if(tab==='Care'){for(const k of ['hunger','happiness','energy','cleanliness']){const d=el('div','',content);d.className='mpp-stat';el('strong',k[0].toUpperCase()+k.slice(1),d);el('span',Math.round(p[k])+'%',d);const bar=el('div','',d);bar.className='mpp-bar';const i=el('i','',bar);i.style.width=p[k]+'%';}el('small',`XP ${p.xp%100}/100`);const row=el('div','');row.className='mpp-actions';for(const [label,k,amount] of [['Feed','hunger',25],['Pet','happiness',15],['Play','happiness',25],['Sleep','energy',35],['Bathe','cleanliness',35]])btn(label,()=>performCare(label,k,amount),row);btn('Jump',()=>{action='Jump';actionUntil=now()+2500},row,level(p)<2);btn('Sit',()=>{action='Sit';actionUntil=now()+4000},row,level(p)<3);btn(routeMode==='stay'?'Follow me':'Stay here',()=>{setStay(routeMode!=='stay');render();showBubble(routeMode==='stay'?'Staying here':'Following','•')},row);btn('Call pet',()=>{petOut();setStay(false);render();showBubble('Coming!','•')},row);el('small','Jump unlocks at Lv 2; Sit at Lv 3. Click your pet for quick actions.');}else if(tab==='Personality'){personalityMenu();}else if(tab==='Trail'){discoveriesMenu();}else if(tab==='Training'){trainingMenu();}else if(tab==='Expeditions'){expeditionMenu();}else if(tab==='Backups'){backupMenu();}else if(tab==='Sanctuary'){sanctuaryMenu();gardenMenu();}else if(tab==='Abilities'){abilityMenu();}else if(tab==='Furniture'){furnitureMenu();}else if(tab==='Evolution'){el('h3',stages[stage(p)]+' stage');const row=el('div','');row.className='mpp-item';for(let i=0;i<3;i++){const tile=el('div','',row);tile.style.cssText='text-align:center;flex:1;opacity:'+(stage(p)>=i?1:.5);const preview=el('div','',tile);preview.innerHTML=sprite({...p,xp:[0,400,900][i]});el('b',stages[i],tile);el('div',stage(p)>=i?'Unlocked':'Lv '+[1,5,10][i],tile);}const next=stage(p)===0?400:900;el('p',stage(p)===2?'Fully evolved!':`${next-p.xp} XP until ${stages[stage(p)+1]}`);const bar=el('div','');bar.className='mpp-bar';const fill=el('i','',bar);fill.style.width=(stage(p)===2?100:Math.min(100,(p.xp-(stage(p)===1?400:0))/(stage(p)===1?500:400)*100))+'%';el('p','Care for your pet or walk together to earn XP. Evolution is automatic.');}else if(tab==='Eggs'){eggMenu();}else if(tab==='Journey'){journeyMenu();}else if(tab==='Adopt'||tab==='Collection'){collectionMenu(tab==='Adopt');}else{const field=(label,type,value,change)=>{const l=el('label',label);l.className='mpp-field';const i=document.createElement('input');i.type=type;i.value=value;i.maxLength=24;i.onchange=()=>change(i.value);l.append(i);};field('Name ','text',p.name,v=>{p.name=v.trim().slice(0,24)||catalog.find(c=>c[0]===p.id)[1];save();art();render()});field('Fur color ','color',p.color||catalog.find(c=>c[0]===p.id)[3],v=>{p.color=v;save();art()});btn('Reset color',()=>{p.color='';save();art();render()});const l=el('label','Accessory ');l.className='mpp-field';const s=document.createElement('select');for(const [v,min] of [['none',1],['collar',1],['bow',2],['crown',4]]){const o=document.createElement('option');o.value=v;o.textContent=v+(min>1?' (Lv '+min+')':'');o.disabled=level(p)<min;s.append(o)}s.value=p.accessory;s.onchange=()=>{p.accessory=s.value;save();art()};l.append(s);el('p','Pets and progression are stored on this browser only.');btn('Export save backup',saveBackup);}save();}
 for(const name of ['Care','Adopt','Eggs','Collection','Journey','Evolution','Style','Furniture','Personality','Trail','Training','Expeditions','Sanctuary','Abilities','Backups'])btn(name,()=>{if(name!=='Training')stopTrial();tab=name;render()},root.querySelector('.mpp-tabs'));setupLauncher();art();render();setInterval(()=>{state.pets.forEach(decay);save();if(tab==='Care')render()},60000);
 setInterval(()=>{
  if(root.hidden||tab!=='Expeditions')return;
@@ -12515,9 +12532,9 @@ let manualTarget=null,trackRoom=null,lastFeet=null,lastRenderStatus='',lastRoomP
 function statusSet(s){if(lastRenderStatus!==s){status.textContent=s;lastRenderStatus=s;}}
 function resetTracking(){previous=null;lastFeet=null;petPosition=null;lastTick=0;lastMotion=-Infinity;resetWorld();closeQuick();}
 bind.onclick=()=>{placing=null;picking=true;statusSet('Click the torso of YOUR avatar. Manual fallback only.');};
-toggle.onclick=()=>{enabled=!enabled;toggle.textContent=enabled?'Hide pet':'Show pet';if(!enabled){cancelVisit();closeQuick();}else resetTracking();};
+toggle.onclick=()=>{enabled=!enabled;toggle.textContent=enabled?'Hide pet':'Show pet';if(!enabled){cancelVisit();closeQuick();}else{resetTracking();routeMode='roam';roamW=null;}};
 // (Hexed: no pet is out when you log on. It comes out only when you choose one: Show pet, Equip or Call pet.)
-function petOut(){if(enabled)return;enabled=true;toggle.textContent='Hide pet';resetTracking();}
+function petOut(){if(enabled)return;enabled=true;toggle.textContent='Hide pet';resetTracking();routeMode='roam';roamW=null;}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeQuick();if(picking){picking=false;statusSet('Avatar selection canceled.');}else if(placing===null&&!root.hidden)togglePanel(false);}});
 let lastFloorW=null,faceMx=0,faceMy=0,faceAt=0,sideWant=0,sideAt=0;
 function tick(t){
@@ -12542,7 +12559,7 @@ function tick(t){
  const dx=lastFeet?feet.x-lastFeet.x:0,dy=lastFeet?feet.y-lastFeet.y:0;
  const worldDelta=lastAvatarWorld?dist(lastAvatarWorld,local):0;
  const teleported=worldDelta>Math.max(190,(r.height/(m?.sy||1))*2.3);
- if(teleported){petPosition=null;worldAnchor=null;routePlan=null;breadcrumb=[];cancelVisit();stayPoint=null;routeMode='follow';}
+ if(teleported){petPosition=null;worldAnchor=null;routePlan=null;breadcrumb=[];cancelVisit();stayPoint=null;routeMode='roam';roamW=null;}
  if(Math.hypot(dx,dy)>.26&&!teleported){lastMotion=t;if(!s||!DIRECTIONS.includes(s.direction))facing=(dy<-.15?'back':'front')+'-'+(dx<0?'left':'right');}
  const heading=s&&DIRECTIONS.includes(s.direction)?s.direction:facing;
  const moving=(!!s?.moving||(!s&&t-lastMotion<125))&&!document.hidden&&!teleported;
@@ -12563,6 +12580,7 @@ function tick(t){
   if(breadcrumb.length>3&&m){const trailing=toScreen(breadcrumb[Math.max(0,breadcrumb.length-4)],m);point.x=point.x*.6+trailing.x*.4;point.y=point.y*.6+trailing.y*.4;}}
  else point={x:feet.x+followSide*(r.width*.34+width*(BIG[active().id]?.5:.23)),y:feet.y-height*.16};
  point=floorGoal(point,feet,m,t);
+ if(routeMode==='roam'&&m&&!visit){const g=roamGoal(t,m,feet);if(g)point=g;}
  if(routeMode==='stay'&&stayPoint)point=m?toScreen(stayPoint,m):stayPoint;
  previous=point;
  if(routeMode==='follow'&&moving&&dt&&Math.hypot(dx,dy)>.05){walkMs+=dt;if(walkMs>=15000){walkMs-=15000;record('walk',15);state.coins+=3;const evolved=gain(active(),5);save();if(!root.hidden&&['Care','Evolution','Journey'].includes(tab))render();message.textContent=evolved||'+5 XP · +3 coins for walking';showBubble('+5 XP','✦',1500);discoveryNotice();}}
@@ -12570,7 +12588,7 @@ function tick(t){
  if(m&&shown){const w0=toWorld(shown,m);if(floorWorld(w0,m,toWorld(feet,m)))lastFloorW=w0;else if(before){shown={...before};petPosition={...before};walking=false;}}   // (Hexed: stays on the floor: an off-floor step is simply not taken, no jump)
  // (Hexed: it faces the way it really goes, its back only when clearly going away; standing, it faces you and turns toward its owner)
  // (Hexed: it always faces the way its owner is walking: north-east, south-east, north-west or south-west, kept while you stand; its own way only when going to use furniture)
- if(!visit)facing=heading;else if(walking&&before&&dist(before,shown)>.6)facing=(shown.y<before.y-.1?'back':'front')+'-'+(shown.x<before.x?'left':'right');
+ if(!visit&&routeMode!=='roam')facing=heading;else if(walking&&before&&dist(before,shown)>.6)facing=(shown.y<before.y-.1?'back':'front')+'-'+(shown.x<before.x?'left':'right');
  if(m){
   const q=toWorld(shown,m);worldAnchor=q;
   if(pet.parentNode!==m.layer){m.layer.append(pet);pet.style.position='absolute';}
@@ -12643,7 +12661,7 @@ requestAnimationFrame(tick);
  applyTheme();setInterval(applyTheme,1000);
  // Your pet, for everyone with Hexed (the Looks part sends it).
  let lastLook=null;
- setInterval(()=>{const p=active();const l=enabled&&p?JSON.stringify({i:p.id,c:p.color||'',a:p.accessory||'none',s:stage(p)}):'';if(l!==lastLook){lastLook=l;document.documentElement.dataset.hexedPet=l;}},1000);
+ setInterval(()=>{const p=active();const l=enabled&&p?JSON.stringify({i:p.id,c:p.color||'',a:p.accessory||'none',s:stage(p),r:routeMode==='roam'?1:0}):'';if(l!==lastLook){lastLook=l;document.documentElement.dataset.hexedPet=l;}},1000);
  // Your pet furniture (bed, bowl, ...): shared with the room it's in, so
  // everyone with Hexed sees it there (even while you're away).
  const rhash=k=>{let h=5381;for(const ch of String(k||''))h=((h*33)^ch.charCodeAt(0))>>>0;return h.toString(36);};
@@ -12697,11 +12715,16 @@ requestAnimationFrame(tick);
    const sp=Math.hypot(e.vx,e.vy);
    // out of the owner's way: walking, it trails behind them; standing, a little behind and to the side
    let tx,ty;if(sp>.4){const bk=aw*.5+pw*.6;tx=fx-e.vx/sp*bk;ty=fy-e.vy/sp*bk;}else{tx=fx+e.side*(aw*.55+(big>1?pw*.3:0));ty=fy-2-pw*.1;}
+   if(L.r===1&&typeof window.isOnFloor==='function'){   // roaming: it wanders the room on its own
+    if(isFinite(e.rx)&&!e.rr&&isFinite(e.x)&&Math.hypot(e.rx-e.x,e.ry-e.y)<6)e.rr=t+2500+Math.random()*6000;
+    if(!isFinite(e.rx)||(e.rr&&t>e.rr)){for(let i=0;i<40;i++){const x=Math.random()*layer.offsetWidth,y=Math.random()*layer.offsetHeight;if(window.isOnFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}}
+    if(isFinite(e.rx)){tx=e.rx;ty=e.ry;}
+   }else{e.rx=NaN;e.rr=0;}
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
-   if(d>420){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(.2+Math.min(.5,d*.004)));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;}else{e.x=tx;e.y=ty;}}
-   if(/^(front|back)-(left|right)$/.test(r._direction||''))e.dir=r._direction;   // (faces the way its owner faces)
+   if(d>420&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(L.r===1?.12:(.2+Math.min(.5,d*.004))));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;}else{e.x=tx;e.y=ty;}}
+   if(L.r===1){if(walking)e.dir=(dy<0?'back':'front')+'-'+(dx<0?'left':'right');}else if(/^(front|back)-(left|right)$/.test(r._direction||''))e.dir=r._direction;   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(56,Math.min(148,ah*.52))*big,h=w*112/128;
    e.el.style.width=w+'px';e.el.style.height=h+'px';
