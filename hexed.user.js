@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.63
+// @version      9.0.64
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12109,7 +12109,7 @@ const atlasCache=new Map(),thumbCache=new Map();
 // S, SW, W, NW, N (east side mirrored) each a walk row (20, one stride) and an idle row (12), then
 // SW and NW rows for sit (1), sleep (8) and eat (8).
 const BIG_BASE='https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/main/pets/';
-const BIG={lion:{file:'lion.webp'},wlion:{file:'wlion.webp'},tiger:{file:'tiger.webp'},wtiger:{file:'wtiger.webp'},leopard:{file:'leopard.webp'},panther:{file:'panther.webp'}};
+const BIG={lion:{file:'lion.webp'},wlion:{file:'wlion.webp'},tiger:{file:'tiger.webp',k:1.05},wtiger:{file:'wtiger.webp'},leopard:{file:'leopard.webp'},panther:{file:'panther.webp'}};
 let BIG_STRIDE_MS=1250;const BIG_TURN_MS=60;
 const bigTurn={idx:-1,at:0};
 const bigSheet=id=>{const b=BIG[id];if(!b)return null;if(!b.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{b.ready=true;try{thumbCache.clear();}catch{}try{paintKey='';}catch{}try{if(!root.hidden)render();}catch{}};im.src=BIG_BASE+b.file;b.img=im;}return b.ready?b.img:null;};
@@ -12126,7 +12126,8 @@ function drawBig(ctx,p,direction,mode,frame,turn){
  let i8=turn.idx,mirror=i8>4;const src=mirror?8-i8:i8;     // 0 S .. 4 N; 5-7 are 3-1 mirrored
  let row,n,f;
  if(act==='walk'||act==='idle'){row=src*2+(act==='idle'?1:0);n=act==='walk'?20:12;
-  if(act==='walk')f=Math.floor(now/(BIG_STRIDE_MS/20))%20;else{const k=Math.floor(now/110)%(2*n-2);f=k<n?k:2*n-2-k;}}
+  // (Hexed: legs move with the ground actually covered: one full stride per ~70% of its length walked, no running in place)
+  if(act==='walk')f=(turn&&turn.sl>0?Math.floor((turn.wd||0)/turn.sl*20):Math.floor(now/(BIG_STRIDE_MS/20)))%20;else{const k=Math.floor(now/110)%(2*n-2);f=k<n?k:2*n-2-k;}}
  else{const back=src>=3;row=10+(back?3:0)+(act==='sit'?0:act==='sleep'?1:2);n=act==='sit'?1:8;const k=Math.floor(now/160)%(2*n-1||1);f=n===1?0:(k<n?k:2*n-2-k);}
  ctx.save();if(mirror){ctx.translate(128,0);ctx.scale(-1,1);}ctx.drawImage(img,f*220+20,row*180,180,180,0,1,128,128);ctx.restore();
 }
@@ -12290,7 +12291,7 @@ function roamGoal(t,m,feet,pw,ph){
  if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+15000+Math.random()*30000;const r=Math.random();roamPose=r<.3?'sit':r<.5?'sleep':'';roamPoseUntil=roamRest;}
  if(!roamW||(roamRest&&t>roamRest)||t>roamPick){
   const walls=wallRects();let pick=null;
-  for(let i=0;i<60&&!pick;i++){const a=Math.random()*Math.PI*2,rr=70+Math.random()*190,q={x:here.x+Math.cos(a)*rr,y:here.y+Math.sin(a)*rr*.6},sc=toScreen(q,m);
+  for(let i=0;i<60&&!pick;i++){const a=Math.random()*Math.PI*2,rr=120+Math.random()*200,q={x:here.x+Math.cos(a)*rr,y:here.y+Math.sin(a)*rr*.6},sc=toScreen(q,m);
    if(!bodyOnFloor(q,m,ref)||fallbackBlocked(here===ref?sc:toScreen(here,m),sc,m,t))continue;
    const L=sc.x-pw*m.sx/2,R=sc.x+pw*m.sx/2,T=sc.y-ph*m.sy,B=sc.y;
    if(walls.some(w=>L<w.right&&R>w.left&&T<w.bottom&&B>w.top))continue;   // never in front of the TV or wall items
@@ -12392,7 +12393,9 @@ function moveWaypoint(t,from,goal,m,urgent=false){
  if(dist(from,goal)<3){routePlan=null;return goal;}
  const fq=toWorld(from,m),gq=toWorld(goal,m);
  if(routePlan&&dist(routePlan.goal,gq)>20)routePlan=null;
- if(routePlan){while(routePlan.points.length&&dist(fq,routePlan.points[0])<(routePlan.points.length>1?22:6))routePlan.points.shift();   // (cuts corners)
+ if(routePlan){while(routePlan.points.length&&dist(fq,routePlan.points[0])<6)routePlan.points.shift();
+ // (Hexed: rounded corners: near a turn it already heads part-way to the next point; straight lines, so no circling)
+ if(routePlan.points.length>1){const a=routePlan.points[0],b=routePlan.points[1],dd=dist(fq,a);if(dd<34){const k=1-dd/34;return toScreen({x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k},m);}}
  if(routePlan.points.length)return toScreen(routePlan.points[0],m);routePlan=null;}
  if(t-routeAt<320){return routeWait?from:goal;}
  routeAt=t;routeWait=0;
@@ -12510,10 +12513,8 @@ let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)can
 const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
 const dx=waypoint.x-petPosition.x,dy=waypoint.y-petPosition.y,segment=Math.hypot(dx,dy);
-if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const spd=visit?.12:routeMode==='roam'?.065:Math.min(.32,.16+d*.0028);const step=Math.min(segment,dt*scale*spd);
- // (Hexed: smooth turns: it steers toward the next point instead of snapping to it)
- const ux=dx/segment,uy=dy/segment,k=segment<10?1:Math.min(1,dt/320);if(!walkDir)walkDir={x:ux,y:uy};walkDir={x:walkDir.x*(1-k)+ux*k,y:walkDir.y*(1-k)+uy*k};const wl=Math.hypot(walkDir.x,walkDir.y)||1;
- petPosition.x+=walkDir.x/wl*step;petPosition.y+=walkDir.y/wl*step;walking=step>.02&&(d>3||moving);BIG_STRIDE_MS=Math.round(Math.max(1250,Math.min(3600,1250*.32/spd)));}
+if(segment>1){const scale=frameWorld?Math.sqrt(frameWorld.sx*frameWorld.sy):1;const spd=visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028);const step=Math.min(segment,dt*scale*spd);
+ petPosition.x+=dx/segment*step;petPosition.y+=dy/segment*step;walking=step>.02&&(d>3||moving);bigTurn.wd=(bigTurn.wd||0)+step;bigTurn.sl=petW*scale*.7;}
 else{if(d<=1)petPosition={...goal};walking=false;walkDir=null;}
 if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){bypassUntil=t+2600;stuckFor=0;routePlan=null;}}else stuckFor=0;
 if(visit&&d>4&&!walking&&visit.phase==='approach'&&dt){visit.stuck=(visit.stuck||0)+dt;if(visit.stuck>6500){cancelVisit();message.textContent='Furniture cannot be reached. Try moving it onto open floor.';showBubble('Path blocked','!');}}else if(visit)visit.stuck=0;
@@ -12528,8 +12529,8 @@ const m=sceneMetrics(),ar=gameAvatar()?.getBoundingClientRect(),p={x:e.clientX,y
 if(!validScreen(p,m,ref)){message.textContent='Choose a position on the room floor.';return;}
 const item=state.furniture[placing];placing=null;if(!item)return;Object.assign(item,{room:roomKey(),roomOwner:roomOwner(),x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});if(m){const q=toWorld(p,m);item.world={u:q.x/m.layer.offsetWidth,v:q.y/m.layer.offsetHeight};}else delete item.world;save();drawFurniture();render();message.textContent='Furniture placed.'},true);let lastFurnitureLayout='';setInterval(()=>{checkRoom();const r=roomCanvas()?.getBoundingClientRect();const m=sceneMetrics();const sig=JSON.stringify([roomKey(),roomOwner(),m?.layer.offsetWidth||r?.width,m?.layer.offsetHeight||r?.height,m?null:r?.left,m?null:r?.top]);if(sig!==lastFurnitureLayout){lastFurnitureLayout=sig;drawFurniture()}},300);
 
-let tab='Care';function render(){root.setAttribute('data-view',tab);content.replaceChildren();const p=active();decay(p);const summary=el('div','');summary.className='mpp-item mpp-active-summary';const icon=el('div','',summary);icon.innerHTML=sprite(p);const identity=el('div','',summary);el('b',p.name,identity);el('div',`Lv ${level(p)} · Rank ${rank()}`,identity);el('small',`${Math.floor(state.coins)} Pet Coins · ${progress().shards} Stardust`,identity);for(const b of root.querySelectorAll('.mpp-tabs button'))b.setAttribute('aria-selected',String(b.textContent===tab));if(tab==='Care'){for(const k of ['hunger','happiness','energy','cleanliness']){const d=el('div','',content);d.className='mpp-stat';el('strong',k[0].toUpperCase()+k.slice(1),d);el('span',Math.round(p[k])+'%',d);const bar=el('div','',d);bar.className='mpp-bar';const i=el('i','',bar);i.style.width=p[k]+'%';}el('small',`XP ${p.xp%100}/100`);const row=el('div','');row.className='mpp-actions';for(const [label,k,amount] of [['Feed','hunger',25],['Pet','happiness',15],['Play','happiness',25],['Sleep','energy',35],['Bathe','cleanliness',35]])btn(label,()=>performCare(label,k,amount),row);btn('Jump',()=>{action='Jump';actionUntil=now()+2500},row,level(p)<2);btn('Sit',()=>{action='Sit';actionUntil=now()+4000},row,level(p)<3);btn(routeMode==='stay'?'Follow me':'Stay here',()=>{setStay(routeMode!=='stay');render();showBubble(routeMode==='stay'?'Staying here':'Following','•')},row);btn('Call pet',()=>{petOut();setStay(false);render();showBubble('Coming!','•')},row);el('small','Jump unlocks at Lv 2; Sit at Lv 3. Click your pet for quick actions.');}else if(tab==='Personality'){personalityMenu();}else if(tab==='Trail'){discoveriesMenu();}else if(tab==='Training'){trainingMenu();}else if(tab==='Expeditions'){expeditionMenu();}else if(tab==='Backups'){backupMenu();}else if(tab==='Sanctuary'){sanctuaryMenu();gardenMenu();}else if(tab==='Abilities'){abilityMenu();}else if(tab==='Furniture'){furnitureMenu();}else if(tab==='Evolution'){el('h3',stages[stage(p)]+' stage');const row=el('div','');row.className='mpp-item';for(let i=0;i<3;i++){const tile=el('div','',row);tile.style.cssText='text-align:center;flex:1;opacity:'+(stage(p)>=i?1:.5);const preview=el('div','',tile);preview.innerHTML=sprite({...p,xp:[0,400,900][i]});el('b',stages[i],tile);el('div',stage(p)>=i?'Unlocked':'Lv '+[1,5,10][i],tile);}const next=stage(p)===0?400:900;el('p',stage(p)===2?'Fully evolved!':`${next-p.xp} XP until ${stages[stage(p)+1]}`);const bar=el('div','');bar.className='mpp-bar';const fill=el('i','',bar);fill.style.width=(stage(p)===2?100:Math.min(100,(p.xp-(stage(p)===1?400:0))/(stage(p)===1?500:400)*100))+'%';el('p','Care for your pet or walk together to earn XP. Evolution is automatic.');}else if(tab==='Eggs'){eggMenu();}else if(tab==='Journey'){journeyMenu();}else if(tab==='Adopt'||tab==='Collection'){collectionMenu(tab==='Adopt');}else{const field=(label,type,value,change)=>{const l=el('label',label);l.className='mpp-field';const i=document.createElement('input');i.type=type;i.value=value;i.maxLength=24;i.onchange=()=>change(i.value);l.append(i);};field('Name ','text',p.name,v=>{p.name=v.trim().slice(0,24)||catalog.find(c=>c[0]===p.id)[1];save();art();render()});field('Fur color ','color',p.color||catalog.find(c=>c[0]===p.id)[3],v=>{p.color=v;save();art()});btn('Reset color',()=>{p.color='';save();art();render()});const l=el('label','Accessory ');l.className='mpp-field';const s=document.createElement('select');for(const [v,min] of [['none',1],['collar',1],['bow',2],['crown',4]]){const o=document.createElement('option');o.value=v;o.textContent=v+(min>1?' (Lv '+min+')':'');o.disabled=level(p)<min;s.append(o)}s.value=p.accessory;s.onchange=()=>{p.accessory=s.value;save();art()};l.append(s);el('p','Pets and progression are stored on this browser only.');btn('Export save backup',saveBackup);}save();}
-for(const name of ['Care','Adopt','Eggs','Collection','Journey','Evolution','Style','Furniture','Personality','Trail','Training','Expeditions','Sanctuary','Abilities','Backups'])btn(name,()=>{if(name!=='Training')stopTrial();tab=name;render()},root.querySelector('.mpp-tabs'));setupLauncher();art();render();setInterval(()=>{state.pets.forEach(decay);save();if(tab==='Care')render()},60000);
+let tab='Adopt';function render(){root.setAttribute('data-view',tab);content.replaceChildren();const p=active();decay(p);const summary=el('div','');summary.className='mpp-item mpp-active-summary';const icon=el('div','',summary);icon.innerHTML=sprite(p);const identity=el('div','',summary);el('b',p.name,identity);el('div',`Lv ${level(p)} · Rank ${rank()}`,identity);el('small',`${Math.floor(state.coins)} Pet Coins · ${progress().shards} Stardust`,identity);for(const b of root.querySelectorAll('.mpp-tabs button'))b.setAttribute('aria-selected',String(b.textContent===tab));if(tab==='Care'){for(const k of ['hunger','happiness','energy','cleanliness']){const d=el('div','',content);d.className='mpp-stat';el('strong',k[0].toUpperCase()+k.slice(1),d);el('span',Math.round(p[k])+'%',d);const bar=el('div','',d);bar.className='mpp-bar';const i=el('i','',bar);i.style.width=p[k]+'%';}el('small',`XP ${p.xp%100}/100`);const row=el('div','');row.className='mpp-actions';for(const [label,k,amount] of [['Feed','hunger',25],['Pet','happiness',15],['Play','happiness',25],['Sleep','energy',35],['Bathe','cleanliness',35]])btn(label,()=>performCare(label,k,amount),row);btn('Jump',()=>{action='Jump';actionUntil=now()+2500},row,level(p)<2);btn('Sit',()=>{action='Sit';actionUntil=now()+4000},row,level(p)<3);btn(routeMode==='stay'?'Follow me':'Stay here',()=>{setStay(routeMode!=='stay');render();showBubble(routeMode==='stay'?'Staying here':'Following','•')},row);btn('Call pet',()=>{petOut();setStay(false);render();showBubble('Coming!','•')},row);el('small','Jump unlocks at Lv 2; Sit at Lv 3. Click your pet for quick actions.');}else if(tab==='Personality'){personalityMenu();}else if(tab==='Trail'){discoveriesMenu();}else if(tab==='Training'){trainingMenu();}else if(tab==='Expeditions'){expeditionMenu();}else if(tab==='Backups'){backupMenu();}else if(tab==='Sanctuary'){sanctuaryMenu();gardenMenu();}else if(tab==='Abilities'){abilityMenu();}else if(tab==='Furniture'){furnitureMenu();}else if(tab==='Evolution'){el('h3',stages[stage(p)]+' stage');const row=el('div','');row.className='mpp-item';for(let i=0;i<3;i++){const tile=el('div','',row);tile.style.cssText='text-align:center;flex:1;opacity:'+(stage(p)>=i?1:.5);const preview=el('div','',tile);preview.innerHTML=sprite({...p,xp:[0,400,900][i]});el('b',stages[i],tile);el('div',stage(p)>=i?'Unlocked':'Lv '+[1,5,10][i],tile);}const next=stage(p)===0?400:900;el('p',stage(p)===2?'Fully evolved!':`${next-p.xp} XP until ${stages[stage(p)+1]}`);const bar=el('div','');bar.className='mpp-bar';const fill=el('i','',bar);fill.style.width=(stage(p)===2?100:Math.min(100,(p.xp-(stage(p)===1?400:0))/(stage(p)===1?500:400)*100))+'%';el('p','Care for your pet or walk together to earn XP. Evolution is automatic.');}else if(tab==='Eggs'){eggMenu();}else if(tab==='Journey'){journeyMenu();}else if(tab==='Adopt'||tab==='Collection'){collectionMenu(tab==='Adopt');}else{const field=(label,type,value,change)=>{const l=el('label',label);l.className='mpp-field';const i=document.createElement('input');i.type=type;i.value=value;i.maxLength=24;i.onchange=()=>change(i.value);l.append(i);};field('Name ','text',p.name,v=>{p.name=v.trim().slice(0,24)||catalog.find(c=>c[0]===p.id)[1];save();art();render()});field('Fur color ','color',p.color||catalog.find(c=>c[0]===p.id)[3],v=>{p.color=v;save();art()});btn('Reset color',()=>{p.color='';save();art();render()});const l=el('label','Accessory ');l.className='mpp-field';const s=document.createElement('select');for(const [v,min] of [['none',1],['collar',1],['bow',2],['crown',4]]){const o=document.createElement('option');o.value=v;o.textContent=v+(min>1?' (Lv '+min+')':'');o.disabled=level(p)<min;s.append(o)}s.value=p.accessory;s.onchange=()=>{p.accessory=s.value;save();art()};l.append(s);el('p','Pets and progression are stored on this browser only.');btn('Export save backup',saveBackup);}save();}
+for(const name of ['Adopt','Care','Eggs','Collection','Journey','Evolution','Style','Furniture','Personality','Trail','Training','Expeditions','Sanctuary','Abilities','Backups'])btn(name,()=>{if(name!=='Training')stopTrial();tab=name;render()},root.querySelector('.mpp-tabs'));setupLauncher();art();render();setInterval(()=>{state.pets.forEach(decay);save();if(tab==='Care')render()},60000);
 setInterval(()=>{
  if(root.hidden||tab!=='Expeditions')return;
  const a=expeditions().active;if(!a)return;
@@ -12588,7 +12589,7 @@ function tick(t){
  if(sideWant&&sideWant!==followSide&&moving&&t-sideAt>900)followSide=sideWant;
  if(!petPosition)followSide=heading.endsWith('left')?1:-1;
  // Proportional feet-to-body scale in local units; scene transform handles camera pan/zoom.
- const hLocal=r.height/(m?.sy||1),widthLocal=petW=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6:1),heightLocal=widthLocal*112/128;
+ const hLocal=r.height/(m?.sy||1),widthLocal=petW=Math.max(56,Math.min(148,hLocal*.52))*(BIG[active().id]?1.6*(BIG[active().id].k||1):1),heightLocal=widthLocal*112/128;
  const width=widthLocal*(m?.sx||1),height=heightLocal*(m?.sy||1);
  // (Hexed: out of your way. Walking: it trails behind you, on the path you've just left. Standing:
  // a little behind you and to the side, never in front of you.)
@@ -12643,7 +12644,11 @@ requestAnimationFrame(tick);
  ${P} .mpp-bar{background:#151515;border-color:#000}
  ${P} .mpp-bar i{background:var(--hx-acc)}
  ${P} input,${P} select{background:#1b1b1b;color:#fff;border:1px solid #000}
- ${Q}{background:#242424!important;border-color:#000!important}
+ ${Q}{background:#242424!important;border:1px solid #000!important;box-shadow:0 0 0 1px #3a3a3a inset,0 12px 30px rgba(0,0,0,.5)!important;color:#fff!important;border-radius:10px!important}
+ ${Q} .mpp-btn{border-radius:7px}
+ ${Q} .mpp-btn:disabled{opacity:.45}
+ ${Q} .mpp-quick-title{color:var(--hx-acc-text,#fff)}
+ ${Q} small,${Q} p{color:#b5b5b5}
  ${P}.light{background:#fff!important;border-color:#cfcfcf!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;color:#242424!important}
  ${P}.light .mpp-head{background:#f3f3f3;border-color:#d8d8d8;color:#242424}
  ${P}.light .mpp-btn,${Q}.light .mpp-btn{background:#ececec;color:#242424;border-color:#c4c4c4}
@@ -12654,7 +12659,10 @@ requestAnimationFrame(tick);
  ${P}.light .mpp-body h3{color:#242424}
  ${P}.light .mpp-bar{background:#e6e6e6;border-color:#cfcfcf}
  ${P}.light input,${P}.light select{background:#fff;color:#242424;border-color:#c4c4c4}
- ${Q}.light{background:#fff!important;border-color:#cfcfcf!important}
+ ${Q}.light{background:#fff!important;border-color:#cfcfcf!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;color:#242424!important}
+ ${Q}.light .mpp-btn:hover:not(:disabled){background:#ececec;border-color:#c4c4c4}
+ ${Q}.light .mpp-quick-title{color:#242424}
+ ${Q}.light small,${Q}.light p{color:#666}
  ${P}.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%);border-color:#000!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;color:#fff!important;text-shadow:0 0 3px rgba(0,0,0,.75)}
  ${P}.glass .mpp-head{background:rgba(255,255,255,.12);border-color:rgba(0,0,0,.35)}
  ${P}.glass .mpp-btn,${Q}.glass .mpp-btn{background:rgba(255,255,255,.16);border-color:#000;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
@@ -12663,7 +12671,17 @@ requestAnimationFrame(tick);
  ${P}.glass .mpp-item small,${P}.glass .mpp-body p,${P}.glass [data-status],${P}.glass [data-message]{color:#f0f0f0}
  ${P}.glass .mpp-bar{background:rgba(0,0,0,.3);border-color:#000}
  ${P}.glass input,${P}.glass select{background:rgba(0,0,0,.25);color:#fff;border-color:#000}
- ${Q}.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:#000!important}
+ ${Q}.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:#000!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;color:#fff!important}
+ ${Q}.glass .mpp-quick-title,${Q}.glass small,${Q}.glass p{color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
+ #mpp-companion-panel .mpp-body{max-height:min(32vh,320px)!important}   /* (Hexed: half as tall) */
+ /* (Hexed: the animals first: tabs on one scrolling row on top, the list right under it, the avatar buttons last) */
+ #mpp-companion-panel .mpp-body{display:flex;flex-direction:column}
+ #mpp-companion-panel .mpp-body>.mpp-tabs{order:0;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:4px;flex:none;padding-bottom:4px;scrollbar-width:thin}
+ #mpp-companion-panel .mpp-body>.mpp-tabs>*{flex:none!important;width:auto!important;padding:4px 9px!important;font-size:12px!important}
+ #mpp-companion-panel .mpp-body>[data-content]{order:1}
+ #mpp-companion-panel .mpp-body>[data-message]{order:2}
+ #mpp-companion-panel .mpp-body>.mpp-actions{order:3;margin-top:8px}
+ #mpp-companion-panel .mpp-body>[data-status]{order:4}
  .mpp-world-prop,.mpp-world-prop:hover,.mpp-world-prop:focus{background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}`;
  document.head.appendChild(tcss);
  let themeSig='';
@@ -12673,7 +12691,7 @@ requestAnimationFrame(tick);
    const presets={orange:'#F07818',red:'#E04848',blue:'#6AA8E8',green:'#2EA043',purple:'#8B5CF6',pink:'#E07AA5',amber:'#D98A1C',charcoal:'#5a5a5a'};
    acc=st.mode==='custom'&&/^#[0-9a-f]{6}$/i.test(st.customHex||'')?st.customHex:(presets[st.presetKey]||acc);
    mode=st.backgroundMode==='light'||st.backgroundMode==='white'?'light':st.backgroundMode==='glass'?'glass':'';}catch{}
-  const sig=acc+'|'+mode;if(sig===themeSig&&root.classList.contains('hx-t'))return;themeSig=sig;
+  const sig=acc+'|'+mode;const ctx=document.getElementById('mpp-context');if(sig===themeSig&&root.classList.contains('hx-t')&&(!ctx||ctx.classList.contains('hx-t')))return;themeSig=sig;
   for(const el of [root,document.getElementById('mpp-context')]){if(!el)continue;el.classList.add('hx-t');el.classList.toggle('light',mode==='light');el.classList.toggle('glass',mode==='glass');el.style.setProperty('--hx-acc',acc);el.style.setProperty('--hx-acc-text',mode==='light'?'#242424':'#fff');}
  };
  applyTheme();setInterval(applyTheme,1000);
@@ -12726,23 +12744,23 @@ requestAnimationFrame(tick);
    if(e.el.parentElement!==layer)layer.append(e.el);
    if(all[n]!==e.key){e.key=all[n];e.p=fakeP(L);e.drawn='';}
    const fx=r._roomLeft+aw/2,fy=r._roomTop+ah;
-   const bw=Math.max(56,Math.min(148,ah*.52))*(e.p&&BIG[e.p.id]?1.6:1);
+   const bw=Math.max(56,Math.min(148,ah*.52))*(e.p&&BIG[e.p.id]?1.6*(BIG[e.p.id].k||1):1);
    const onFloor=(x,y)=>{try{return typeof window.isOnFloor!=='function'||[[0,0],[-.4,0],[.4,0],[0,-.14],[0,.06]].every(([a,b])=>window.isOnFloor(x+a*bw,y+b*bw)!==false);}catch{return true;}};
    if(isFinite(e.lfx)){if(fx-e.lfx>1)e.side=-1;else if(fx-e.lfx<-1)e.side=1;}e.lfx=fx;   // trails behind them
-   const big=e.p&&BIG[e.p.id]?1.6:1,pw=Math.max(56,Math.min(148,ah*.52))*big;
+   const big=e.p&&BIG[e.p.id]?1.6*(BIG[e.p.id].k||1):1,pw=Math.max(56,Math.min(148,ah*.52))*big;
    e.vx=(e.vx||0)*.8+(isFinite(e.lfy)?fx-(e.pfx??fx):0)*.2;e.vy=(e.vy||0)*.8+(isFinite(e.lfy)?fy-e.lfy:0)*.2;e.pfx=fx;e.lfy=fy;
    const sp=Math.hypot(e.vx,e.vy);
    // out of the owner's way: walking, it trails behind them; standing, a little behind and to the side
    let tx,ty;if(sp>.4){const bk=aw*.5+pw*.6;tx=fx-e.vx/sp*bk;ty=fy-e.vy/sp*bk;}else{tx=fx+e.side*(aw*.55+(big>1?pw*.3:0));ty=fy-2-pw*.1;}
    if(L.r===1&&typeof window.isOnFloor==='function'){   // roaming: it wanders the room on its own
     if(isFinite(e.rx)&&!e.rr&&isFinite(e.x)&&Math.hypot(e.rx-e.x,e.ry-e.y)<8)e.rr=t+15000+Math.random()*30000;
-    if(!isFinite(e.rx)||(e.rr&&t>e.rr)){const ox=isFinite(e.x)?e.x:fx,oy=isFinite(e.y)?e.y:fy;for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,rr=70+Math.random()*190,x=ox+Math.cos(a)*rr,y=oy+Math.sin(a)*rr*.6;if(onFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}if(!isFinite(e.rx)){e.rx=ox;e.ry=oy;}}
+    if(!isFinite(e.rx)||(e.rr&&t>e.rr)){const ox=isFinite(e.x)?e.x:fx,oy=isFinite(e.y)?e.y:fy;for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,rr=120+Math.random()*200,x=ox+Math.cos(a)*rr,y=oy+Math.sin(a)*rr*.6;if(onFloor(x,y)){e.rx=x;e.ry=y;e.rr=0;break;}}if(!isFinite(e.rx)){e.rx=ox;e.ry=oy;}}
     if(isFinite(e.rx)){tx=e.rx;ty=e.ry;}
    }else{e.rx=NaN;e.rr=0;}
    if(!onFloor(tx,ty)){let ok=false;for(const a of [.8,.6,.4,.2,0]){const x=fx+(tx-fx)*a,y=fy+(ty-fy)*a;if(onFloor(x,y)){tx=x;ty=y;ok=true;break;}}if(!ok){tx=fx;ty=fy;}}   // never off the floor
    if(!isFinite(e.x)){e.x=tx;e.y=ty;}
    const dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy),walking=d>3;
-   if(d>420&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(L.r===1?.065:(.2+Math.min(.5,d*.004))));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;}else{e.x=tx;e.y=ty;}}
+   if(d>420&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){const sp=Math.min(d,dt*(L.r===1?.08:(.2+Math.min(.5,d*.004))));const nx=e.x+dx/d*sp,ny=e.y+dy/d*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;}else{e.x=tx;e.y=ty;}}
    if(L.r===1){if(walking)e.dir=(dy<0?'back':'front')+'-'+(dx<0?'left':'right');}else if(/^(front|back)-(left|right)$/.test(r._direction||''))e.dir=r._direction;   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(56,Math.min(148,ah*.52))*big,h=w*112/128;
@@ -12752,7 +12770,7 @@ requestAnimationFrame(tick);
    let z=r.style.zIndex||'';try{if(typeof window.roomDepthFromY==='function')z=String(1000000000+Math.round(window.roomDepthFromY(e.y))+10);else if(typeof window.getAvatarDepth==='function')z=String(window.getAvatarDepth(e.x,e.y,w,h));}catch{}
    if(e.el.style.zIndex!==z)e.el.style.zIndex=z;
    if(!e.turn)e.turn={idx:-1,at:0};const look=e.dir+'|'+(walking?'walk':'idle')+'|'+e.frame+'|'+(BIG[e.p.id]?Math.floor(t/40)+'|'+e.turn.idx:'');
-   if(look!==e.drawn){e.drawn=look;const g=e.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.cv.width,e.cv.height);g.setTransform(e.S||2,0,0,e.S||2,0,0);try{drawFrame(g,e.p,e.dir,walking?'walk':'idle',e.frame,e.turn);}catch{}}
+   if(look!==e.drawn){e.drawn=look;const g=e.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.cv.width,e.cv.height);g.setTransform(e.S||2,0,0,e.S||2,0,0);try{e.turn.wd=e.wd||0;e.turn.sl=w*.7;drawFrame(g,e.p,e.dir,walking?'walk':'idle',e.frame,e.turn);}catch{}}
   }
   for(const [n,e] of pets)if(!seen.has(n)){e.el.remove();pets.delete(n);}
  };
