@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.58
+// @version      9.0.59
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8446,18 +8446,21 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       const tv = document.getElementById('hexed-cinema-wall');
       if (!tv || tv.classList.contains('hc-normal') || !tv.parentElement) return;
       const t = tv.getBoundingClientRect();
-      let lo = 10, hi = Infinity;
+      let lo = 10;
       for (const n of tv.parentElement.children) {
         if (n === tv || n.hidden) continue;
         const z = parseInt(n.style.zIndex, 10);
         if (!Number.isFinite(z)) continue;
         const wall = isWall(n);
-        if (wall === null) continue;
+        if (!wall) continue;                                   // only wall items matter
         const r = n.getBoundingClientRect();
         if (r.right <= t.left || r.left >= t.right || r.bottom <= t.top || r.top >= t.bottom) continue;
-        if (wall) lo = Math.max(lo, z + 1); else hi = Math.min(hi, z);
+        lo = Math.max(lo, z + 1);
       }
-      const z = String(Math.max(1, Math.min(lo, hi - 1)));
+      // Always above the wall items it overlaps. The game layers by how low an
+      // item stands (and its depth setting), so a wall item can rank above a
+      // floor item; the TV must not drop under the wall item because of that.
+      const z = String(lo);
       if (z !== last || tv.style.zIndex !== z) { tv.style.zIndex = z; last = z; }
     }, 700);
   }
