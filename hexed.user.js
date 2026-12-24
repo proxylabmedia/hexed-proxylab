@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.74
+// @version      9.0.75
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12144,14 +12144,16 @@ function drawBig(ctx,p,direction,mode,frame,turn){
  const draws=fade>0?[[turn.idx,1],[turn.prev,fade]]:[[turn.idx,1]];
  if(melt>0)draws.push([turn.idx,melt,turn.stopF]);
  for(const [i32,alpha,wf] of draws){const mirror=i32>16;const src=mirror?32-i32:i32;     // 0 S .. 16 N; 17-31 are 15-1 mirrored
- let row,n,f;const act2=wf!=null?'walk':act;
+ let row,n,f,blend=null;const act2=wf!=null?'walk':act;
  if(act2==='walk'||act2==='idle'){row=src*2+(act2==='idle'?1:0);n=act2==='walk'?20:12;
   // (Hexed: legs move with the ground actually covered: one full stride per ~70% of its length walked, no running in place)
-  if(wf!=null)f=wf;else if(act==='walk'){f=(turn&&turn.sl>0?Math.floor((turn.wd||0)/turn.sl*20):Math.floor(now/(BIG_STRIDE_MS/20)))%20;if(alpha===1)turn.lastF=f;}else{const k=Math.floor((now-(turn.stopAt||0))/110)%(2*n-2);f=k<n?k:2*n-2-k;}}
+  if(wf!=null)f=wf;else if(act==='walk'){const fp=((turn&&turn.ph!=null?turn.ph:turn&&turn.sl>0?(turn.wd||0)/turn.sl*20:now/(BIG_STRIDE_MS/20))%20+20)%20;f=Math.floor(fp);if(alpha===1){turn.lastF=f;blend=[(f+1)%20,fp-f];}}else{const kp=((now-(turn.stopAt||0))/140)%(2*n-2),k=Math.floor(kp),pp=k<n?k:2*n-2-k,nk=(k+1)%(2*n-2),np=nk<n?nk:2*n-2-nk;f=pp;if(alpha===1)blend=[np,kp-k];}}
  else{const back=src>=8;row=34+(back?3:0)+(act==='sit'?0:act==='sleep'?1:2);n=act==='sit'?1:8;const k=Math.floor(now/160)%(2*n-1||1);f=n===1?0:(k<n?k:2*n-2-k);}
- ctx.save();ctx.globalAlpha=alpha;if(mirror){ctx.translate(128,0);ctx.scale(-1,1);}ctx.drawImage(img,f*220+20,row*180,180,180,0,1,128,128);ctx.restore();}
+ ctx.save();ctx.globalAlpha=alpha;if(mirror){ctx.translate(128,0);ctx.scale(-1,1);}ctx.drawImage(img,f*220+20,row*180,180,180,0,1,128,128);
+ if(blend&&blend[1]>.04){ctx.globalAlpha=alpha*blend[1];ctx.drawImage(img,blend[0]*220+20,row*180,180,180,0,1,128,128);}   // (Hexed: the next leg frame blends in: fluid paws, no stepping)
+ ctx.restore();blend=null;}
 }
-const bigFrameKey=p=>BIG[p&&p.id]?Math.floor(performance.now()/40)+'|'+bigTurn.idx:'';
+const bigFrameKey=p=>BIG[p&&p.id]?String(performance.now()):'';   // (big animals redraw every frame)
 function drawFrame(ctx,p,direction='front-left',mode='idle',frame=0,turn){
  if(mode==='sit'||mode==='pet')mode='idle';   // (Hexed: pets never sit down)
  if(p&&BIG[p.id]){drawBig(ctx,p,direction,mode,frame,turn);return;}
@@ -12551,23 +12553,23 @@ if(wantGo){
  petMoveDir={x:dx/segment,y:dy/segment};petGoalD=d;settle=false;
  if(!petWalking){walkFrom=t;if(petHd==null||t-lastStepAt>400)petHd=-facing32*Math.PI/16;}
  const want=Math.atan2(dx,dy*2),diff=((want-petHd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
- const baseSpd=visit?.12:routeMode==='roam'?.08:Math.min(.32,.16+d*.0028);
+ const baseSpd=visit?.1:routeMode==='roam'?.075:Math.min(.24,.13+d*.0022);   // (a walk, never a run)
  if(!visit&&routeMode==='follow'&&Math.abs(diff)>1.9&&d<petW*scale*1.6&&!petWalking){walking=false;petGoalD=d;return {shown:petPosition,walking:false};}   // (a close spot behind it: it waits rather than spinning round)
  // (Hexed: steering like an animal: the sharper the turn it needs to reach the spot, the more it slows,
  // so it curves neatly onto it; never circling round it, never spinning on the spot)
  const curv=(Math.abs(diff)>Math.PI/2?2:2*Math.sin(Math.abs(diff)))/Math.max(segment,1),wMax=2.4;
- let spd=baseSpd*Math.min(1,.35+(t-walkFrom)/600);const need=spd*curv*1000;if(need>wMax)spd=Math.max(.012,wMax/(curv*1000));
+ let spd=baseSpd*Math.min(1,.3+(t-walkFrom)/900);const need=spd*curv*1000;if(need>wMax)spd=Math.max(.012,wMax/(curv*1000));
  const turnBy=Math.min(Math.abs(diff),Math.max(need>wMax?wMax:need,.5)*dt/1000);petHd+=Math.sign(diff)*turnBy;
  const vx=Math.sin(petHd),vy=Math.cos(petHd)/2,vl=Math.hypot(vx,vy)||1,step=Math.min(segment,dt*scale*spd);
  let nx=petPosition.x+vx/vl*step,ny=petPosition.y+vy/vl*step;
  if(frameWorld){const ok=(x,y)=>bodyOnFloor(toWorld({x,y},frameWorld),frameWorld,toWorld(petPosition,frameWorld));if(!ok(nx,ny)){const sx=petPosition.x+dx/segment*step,sy=petPosition.y+dy/segment*step;if(ok(sx,sy)){nx=sx;ny=sy;petHd+=Math.max(-.2,Math.min(.2,diff));}}}   // (a curved step that would leave the floor: the straight one instead, no freezing)
- petPosition.x=nx;petPosition.y=ny;walking=step>.02;facing32=dir32(Math.sin(petHd),Math.cos(petHd)/2,facing32);facing=name32(facing32);if(walking)lastStepAt=t;bigTurn.wd=(bigTurn.wd||0)+step;
+ petPosition.x=nx;petPosition.y=ny;walking=step>.02;facing32=dir32(Math.sin(petHd),Math.cos(petHd)/2,facing32);facing=name32(facing32);if(walking)lastStepAt=t;bigTurn.sl=petW*scale*(.6+.4*Math.min(1,spd/.24));bigTurn.ph=((bigTurn.ph||0)+step/bigTurn.sl*20)%20;   // (longer strides when quicker, not faster legs; the leg cycle never jumps)
 }else if((petWalking||settle)&&petHd!=null&&bigTurn.sl>0){
  const b=BIG[active().id],src=facing32>16?32-facing32:facing32,nf=b&&b.neutral&&b.neutral[src];let ahead=Infinity;
- if(nf){const f=((bigTurn.wd||0)/bigTurn.sl*20)%20;for(const n of nf)ahead=Math.min(ahead,((n-f)%20+20)%20);}
+ if(nf){const f=(bigTurn.ph||0)%20;for(const n of nf)ahead=Math.min(ahead,((n-f)%20+20)%20);}
  walking=false;settle=false;
  if(ahead>.35&&ahead<=6.5){const step=Math.min(ahead/20*bigTurn.sl,dt*scale*.07),vx=Math.sin(petHd),vy=Math.cos(petHd)/2,vl=Math.hypot(vx,vy)||1,nx=petPosition.x+vx/vl*step,ny=petPosition.y+vy/vl*step;
-  if(!frameWorld||bodyOnFloor(toWorld({x:nx,y:ny},frameWorld),frameWorld,toWorld(petPosition,frameWorld))){petPosition.x=nx;petPosition.y=ny;bigTurn.wd+=step;walking=true;settle=true;lastStepAt=t;}}
+  if(!frameWorld||bodyOnFloor(toWorld({x:nx,y:ny},frameWorld),frameWorld,toWorld(petPosition,frameWorld))){petPosition.x=nx;petPosition.y=ny;bigTurn.ph=((bigTurn.ph||0)+step/bigTurn.sl*20)%20;walking=true;settle=true;lastStepAt=t;}}
 }else walking=false;
 if(!walking&&d<=1)petPosition={...goal};
 if(!visit&&d>30&&!walking&&dt){stuckFor+=dt;if(stuckFor>1100){stuckFor=0;routePlan=null;routeAt=-Infinity;stuckTries++;if(typeof window.findPlayerPath!=='function'||stuckTries>=2){bypassUntil=t+1800;stuckTries=0;}}}else{stuckFor=0;if(walking)stuckTries=0;}   // (no way round found twice: it walks straight out, still kept behind what's in front of it)   // (stuck: it finds a new way round; it never walks through items)
@@ -12803,7 +12805,7 @@ requestAnimationFrame(tick);
  let t0=0,allRaw='',all={};
  const step=t=>{
   requestAnimationFrame(step);
-  if(t-t0<32)return;const dt=Math.min(300,t-t0||32);t0=t;   // (30 updates a second: smooth walking)
+  if(t-t0<12)return;const dt=Math.min(300,t-t0||16);t0=t;   // (every frame: fluid walking)
   const raw=document.documentElement.dataset.hexedPets||'{}';if(raw!==allRaw){allRaw=raw;try{all=JSON.parse(raw)||{};}catch{all={};}}
   const layer=document.getElementById('furniture-layer'),me=myName(),seen=new Set();
   if(layer&&Object.keys(all).length)for(const r of layer.querySelectorAll('.mp-remote')){
@@ -12845,16 +12847,16 @@ requestAnimationFrame(tick);
    if(!Number.isInteger(e.d32))e.d32=(DIR_IDX[e.dir]??1)*4;
    if(d>900&&L.r!==1){e.x=tx;e.y=ty;}else if(walking){   /* (steers into turns along a short arc, never spins on the spot) */
     if(!e.walking){e.wf=t;if(e.hd==null||t-(e.ls||0)>400)e.hd=-e.d32*Math.PI/16;}
-    const want=Math.atan2(dx,dy*2),df=((want-e.hd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,bs=L.r===1?.08:Math.min(.32,.16+d*.0028);
+    const want=Math.atan2(dx,dy*2),df=((want-e.hd)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,bs=L.r===1?.075:Math.min(.24,.13+d*.0022);
     if(L.r!==1&&Math.abs(df)>1.9&&d<pw*1.6&&!e.walking){walking=false;}else{
-    const cv=(Math.abs(df)>Math.PI/2?2:2*Math.sin(Math.abs(df)))/Math.max(d,1);let v=bs*Math.min(1,.35+(t-(e.wf||t))/600);const nd=v*cv*1000;if(nd>2.4)v=Math.max(.012,2.4/(cv*1000));e.hd+=Math.sign(df)*Math.min(Math.abs(df),Math.max(nd>2.4?2.4:nd,.5)*dt/1000);
-    const sp=Math.min(d,dt*v),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;
+    const cv=(Math.abs(df)>Math.PI/2?2:2*Math.sin(Math.abs(df)))/Math.max(d,1);let v=bs*Math.min(1,.3+(t-(e.wf||t))/900);const nd=v*cv*1000;if(nd>2.4)v=Math.max(.012,2.4/(cv*1000));e.hd+=Math.sign(df)*Math.min(Math.abs(df),Math.max(nd>2.4?2.4:nd,.5)*dt/1000);
+    e.lv=v;const sp=Math.min(d,dt*v),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;
     let gx=nx,gy=ny;if(!onFloor(gx,gy)){gx=e.x+dx/d*sp;gy=e.y+dy/d*sp;e.hd+=Math.max(-.2,Math.min(.2,df));}
-    if(onFloor(gx,gy)){e.x=gx;e.y=gy;e.wd=(e.wd||0)+sp;e.ls=t;}else if(L.r===1){e.rx=NaN;}e.settle=false;e.d32=dir32(Math.sin(e.hd),Math.cos(e.hd)/2,e.d32);e.dir=name32(e.d32);}}
+    if(onFloor(gx,gy)){e.x=gx;e.y=gy;e.ph=((e.ph||0)+sp/(pw*(.6+.4*Math.min(1,v/.24)))*20)%20;e.ls=t;}else if(L.r===1){e.rx=NaN;}e.settle=false;e.d32=dir32(Math.sin(e.hd),Math.cos(e.hd)/2,e.d32);e.dir=name32(e.d32);}}
    else if((e.walking||e.settle)&&e.hd!=null&&e.turn&&e.turn.sl>0){   /* (stopping: finishes its step so the paws land) */
     const b=BIG[e.p&&e.p.id],src=e.d32>16?32-e.d32:e.d32,nf=b&&b.neutral&&b.neutral[src];let ahead=Infinity;
-    if(nf){const f=((e.wd||0)/e.turn.sl*20)%20;for(const n of nf)ahead=Math.min(ahead,((n-f)%20+20)%20);}e.settle=false;
-    if(ahead>.35&&ahead<=6.5){const sp=Math.min(ahead/20*e.turn.sl,dt*.07),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.wd=(e.wd||0)+sp;walking=true;e.settle=true;}}}
+    if(nf){const f=(e.ph||0)%20;for(const n of nf)ahead=Math.min(ahead,((n-f)%20+20)%20);}e.settle=false;
+    if(ahead>.35&&ahead<=6.5){const sp=Math.min(ahead/20*e.turn.sl,dt*.07),vx=Math.sin(e.hd),vy=Math.cos(e.hd)/2,vl=Math.hypot(vx,vy)||1,nx=e.x+vx/vl*sp,ny=e.y+vy/vl*sp;if(onFloor(nx,ny)){e.x=nx;e.y=ny;e.ph=((e.ph||0)+sp/e.turn.sl*20)%20;walking=true;e.settle=true;}}}
    e.walking=walking&&!e.settle;if(walking&&e.hd!=null&&!e.settle){e.d32=dir32(Math.sin(e.hd),Math.cos(e.hd)/2,e.d32);e.dir=name32(e.d32);}   /* (faces where it walks, not where its owner faces) */   // (faces the way its owner faces)
    e.ft+=dt;if(e.ft>(walking?85:170)){e.ft=0;e.frame=(e.frame+1)%8;}
    const w=Math.max(20,ah*.52)*big,h=w*112/128;
@@ -12863,8 +12865,8 @@ requestAnimationFrame(tick);
    e.el.style.transform=`translate(${e.x-w/2}px,${e.y-h*94/112}px)`;
    let z=r.style.zIndex||'';try{if(typeof window.getAvatarDepth==='function')z=String(Math.round(window.getAvatarDepth(e.x,e.y,w,h*94/112,null,e.el)));}catch{}
    if(e.el.style.zIndex!==z)e.el.style.zIndex=z;
-   if(!e.turn)e.turn={idx:-1,at:0};const look=e.dir+'|'+(walking?'walk':'idle')+'|'+e.frame+'|'+(BIG[e.p.id]?Math.floor(t/40)+'|'+e.turn.idx:'');
-   if(look!==e.drawn){e.drawn=look;const g=e.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.cv.width,e.cv.height);g.setTransform(e.S||2,0,0,e.S||2,0,0);try{e.turn.wd=e.wd||0;e.turn.sl=w*.7;e.turn.want32=e.d32;drawFrame(g,e.p,e.dir,walking?'walk':'idle',e.frame,e.turn);}catch{}}
+   if(!e.turn)e.turn={idx:-1,at:0};const look=e.dir+'|'+(walking?'walk':'idle')+'|'+e.frame+'|'+(BIG[e.p.id]?String(t):'');
+   if(look!==e.drawn){e.drawn=look;const g=e.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.cv.width,e.cv.height);g.setTransform(e.S||2,0,0,e.S||2,0,0);try{e.turn.ph=e.ph||0;e.turn.sl=w*(.6+.4*Math.min(1,(e.lv||0)/.24));e.turn.want32=e.d32;drawFrame(g,e.p,e.dir,walking?'walk':'idle',e.frame,e.turn);}catch{}}
   }
   for(const [n,e] of pets)if(!seen.has(n)){e.el.remove();pets.delete(n);}
  };
