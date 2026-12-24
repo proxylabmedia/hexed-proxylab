@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.53
+// @version      9.0.54
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11450,8 +11450,15 @@ function partBong() {
 
   // ---- On the floor (as many as people put down) ----
   const floors = new Map();     // id -> element
+  // Who's here (bong keys): you, the pad's owner and everyone in the room; only their bongs show.
+  const keyOf = (n) => { const k = String(n || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 60); return k ? 'o_' + k : ''; };
+  const presentKeys = () => {
+    const out = new Set([state.owner, state.me, keyOf(myName())].filter(Boolean));
+    document.querySelectorAll('#furniture-layer .mp-remote').forEach((r) => { const k = keyOf((r._playerData || {}).name); if (k) out.add(k); });
+    return out;
+  };
   const drawFloor = () => {
-    const host = layer(), list = state.pad && host ? state.bongs || [] : [];
+    const host = layer(), here = presentKeys(), list = state.pad && host ? (state.bongs || []).filter((b) => here.has(b.id)) : [];
     const loading = document.querySelector('.mp-loading'), hide = Boolean(loading && loading.offsetParent !== null);
     const keep = new Set(list.map((b) => b.id));
     for (const [id, el] of floors) if (!keep.has(id)) { el.remove(); floors.delete(id); }
@@ -11989,7 +11996,7 @@ function partBong() {
       items.push(['Hit', hit]);
       const now = designOf(carriers().get(String(myName()).toLowerCase()));
       items.push(['Swap bong', () => document.dispatchEvent(new CustomEvent('hexed-carry', { detail: JSON.stringify({ on: true, c: now ? 0 : 1 }) }))]);
-      if (state.pad && state.mine) items.push(['Place bong', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
+      if (state.pad) items.push(['Place bong', () => { const p = here(); if (p) act('drop', { x: p[0] + 34, y: p[1], c: carriers().get(String(myName()).toLowerCase()) }); }]);
     }
     // The pad owner can clear the floor (only when there's more than one):
     // every bong on it is gone, and their owners can get a new one.
@@ -13537,9 +13544,8 @@ function partCinema() {
   const bongsNow = () => {
     const out = [];
     const list = raw && raw.bongs && typeof raw.bongs === 'object' ? raw.bongs : {};
-    // Only the pad owner's own bong (o_<owner>) is shown: anything else written into the pad is ignored.
-    const ownerKey = room && room.owner ? bongKey(room.owner) : '';
-    Object.entries(list).forEach(([id, b]) => { if (id === ownerKey && b && typeof b.x === 'number' && typeof b.y === 'number') out.push({ id, x: b.x, y: b.y, c: typeof b.c === 'number' ? b.c : colourOf(room && room.owner) }); });
+    // Players' own bongs only (o_<name>); the page shows just the owner's and those of people here.
+    Object.entries(list).forEach(([id, b]) => { if (/^o_/.test(id) && b && typeof b.x === 'number' && typeof b.y === 'number') out.push({ id, x: b.x, y: b.y, c: typeof b.c === 'number' ? b.c : colourOf(room && room.owner) }); });
     const o = null;   // (the old single-bong spot from 9.0.11-9.0.19: no longer shown)
     if (o && typeof o.x === 'number' && typeof o.y === 'number') {
       const m = /^c([0-3])$/.exec(String(o.held || ''));
@@ -13548,8 +13554,22 @@ function partCinema() {
     return out;
   };
   let bongSig = '';
+  // Your bong left in someone else's pad comes back to you once you're not there (left, or
+  // logged out and back): it goes off that floor, and Bong gets it out again. In your own pads
+  // it stays where you put it.
+  const myPads = new Set(store.get('hexed_my_pads') || []);
+  const bongHome = () => {
+    if (room && room.mine && !myPads.has(room.key)) { myPads.add(room.key); store.set('hexed_my_pads', [...myPads].slice(-20)); }
+    const mine = bongKey(myName());
+    if (!mine) return;
+    req('GET', `/bongat/${mine}.json`).then((at) => {
+      if (!at || at === 'held' || (room && at === room.key) || myPads.has(at)) return;
+      return Promise.all([req('DELETE', `/cinema/rooms/${at}/bongs/${mine}.json`), req('DELETE', `/bongat/${mine}.json`)]);
+    }).catch(() => {});
+  };
+  setTimeout(bongHome, 4000);
   const sendBong = () => {
-    const detail = JSON.stringify({ bongs: room ? bongsNow() : [], pad: Boolean(room && loaded), mine: Boolean(room && room.mine) });
+    const detail = JSON.stringify({ bongs: room ? bongsNow() : [], pad: Boolean(room && loaded), mine: Boolean(room && room.mine), owner: room && room.owner ? bongKey(room.owner) : '', me: bongKey(myName()) });
     if (detail === bongSig) return;
     bongSig = detail;
     document.dispatchEvent(new CustomEvent('hexed-bong-state', { detail }));
@@ -13627,7 +13647,6 @@ function partCinema() {
       take(d.id).catch(() => {});
       if (owned(d.id)) req('PUT', `/bongat/${d.id}.json`, 'held').catch(() => {});
     } else if (d.action === 'drop') {
-      if (!room.mine) { toast('You can only put your bong down in your own pad'); return; }
       let c = d.c;
       if (!(c >= 0 && c <= 3)) { try { c = JSON.parse(document.documentElement.dataset.hexedLooks || '{}').self.bongc; } catch (_) {} }
       const b = { x: xy(d.x), y: xy(d.y), c: col(c) };
@@ -14629,7 +14648,7 @@ function partCinema() {
     // Leaving a pad (the owner too) stops the video for that player only; it
     // keeps playing for everyone still there.
     room = r;
-    if (changed) { log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); sendBong(); }
+    if (changed) { bongHome(); log('pad:', r ? `${r.title} (${r.owner})${r.mine ? ' · yours' : ''}` : 'none'); player.unload(); subscribe(); sendBong(); }
     else { current = validState(raw && raw.play); mount = validMount(raw && raw.mount); }
     wall.update(); ui.refresh();
   };
