@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.55
+// @version      9.0.56
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8255,6 +8255,161 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   }
 
   /* ======================================================================
+   * 2b. SPEED (in the lightning panel): frame-rate cap, render quality for
+   * the mini-games, lighter avatar pictures, and Turbo mode (all at once).
+   * ==================================================================== */
+  function partSpeed() {
+(() => {
+  'use strict';
+  if (window.__hexedSpeed) return;
+  window.__hexedSpeed = true;
+  const KEY = 'hexed_speed';
+  const S = Object.assign({ fps: 0, quality: 'sharp', lighter: false, potato: false }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } })());
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+  const QUALITY = { sharp: 0, balanced: 1.5, fast: 1 };
+  const eff = () => S.potato ? { fps: 30, quality: 'fast', lighter: true } : S;
+
+  // ---- 1. Frame-rate cap: animation frames are handed out at most `fps` times a second ----
+  const nativeRAF = window.requestAnimationFrame.bind(window), nativeCAF = window.cancelAnimationFrame.bind(window);
+  const capWindow = (w, raf, caf) => {
+    if (w.__hexedCap) return; w.__hexedCap = true;
+    let q = new Map(), id = 0, last = 0, pumping = false;
+    const pump = (t) => {
+      pumping = false;
+      const fps = eff().fps;
+      if (!fps) { const run = q; q = new Map(); run.forEach((cb) => { try { cb(t); } catch (e) { setTimeout(() => { throw e; }); } }); return; }
+      if (t - last >= 1000 / fps - 2) { last = t; const run = q; q = new Map(); run.forEach((cb) => { try { cb(t); } catch (e) { setTimeout(() => { throw e; }); } }); }
+      if (q.size && !pumping) { pumping = true; raf(pump); }
+    };
+    w.requestAnimationFrame = function (cb) { const n = ++id; q.set(n, cb); if (!pumping) { pumping = true; raf(pump); } return n; };
+    w.cancelAnimationFrame = function (n) { q.delete(n); };
+  };
+  capWindow(window, nativeRAF, nativeCAF);
+
+  // ---- 2. Render quality: games draw their canvases for a screen this sharp at most ----
+  const dprDesc = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio') || Object.getOwnPropertyDescriptor(Window.prototype, 'devicePixelRatio');
+  const readDpr = (w) => { try { return dprDesc && dprDesc.get ? dprDesc.get.call(w) : (w.__hexedRealDpr || 1); } catch (_) { return 1; } };
+  const capDpr = (w) => {
+    if (w.__hexedDpr) return; w.__hexedDpr = true;
+    w.__hexedRealDpr = readDpr(w);
+    try { Object.defineProperty(w, 'devicePixelRatio', { configurable: true, get() { const real = readDpr(w) || w.__hexedRealDpr || 1, q = QUALITY[eff().quality] || 0; return q ? Math.min(real, q) : real; } }); } catch (_) {}
+  };
+  capDpr(window);
+  const nudge = (w) => { try { w.dispatchEvent(new w.Event('resize')); } catch (_) {} };
+  // The mini-games' frames (same site): the same frame cap and sharpness.
+  const frames = () => [...document.querySelectorAll('iframe')].map((f) => { try { return f.contentWindow && f.contentWindow.document ? f.contentWindow : null; } catch (_) { return null; } }).filter(Boolean);
+  const hookFrames = () => frames().forEach((w) => { try { capWindow(w, w.requestAnimationFrame.bind(w), w.cancelAnimationFrame.bind(w)); capDpr(w); } catch (_) {} });
+  setInterval(hookFrames, 1000);
+  document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IFRAME') setTimeout(() => { hookFrames(); frames().forEach(nudge); }, 50); }, true);
+  const applyQuality = () => { try { if (window.miPlanetRuntime) window.miPlanetRuntime.canvasDpr = QUALITY[eff().quality] || 3; } catch (_) {} nudge(window); hookFrames(); frames().forEach(nudge); };
+
+  // ---- 3. Lighter avatars: each avatar picture sheet shrunk once to the size it's shown at ----
+  const small = new Map(), ours = new Set(), busy = new Set();
+  const LAYERS = '#player-visual > *, #furniture-layer .mp-remote [data-mp-part="player-visual"] > *';
+  const urlOf = (bg) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(bg || ''); return m ? m[1] : ''; };
+  const lighten = () => {
+    const on = eff().lighter, dpr = readDpr(window) || 1;
+    for (const el of document.querySelectorAll(LAYERS)) {
+      if (el.hasAttribute('data-hx-z') || el.tagName === 'CANVAS') continue;       // (zombie pictures and dance canvases: left alone)
+      const cur = urlOf(el.style.backgroundImage);
+      if (!on) { if (cur && ours.has(cur) && el.dataset.hxBig) { el.style.backgroundImage = `url("${el.dataset.hxBig}")`; delete el.dataset.hxBig; } continue; }
+      if (!cur) continue;
+      const src = ours.has(cur) ? el.dataset.hxBig : cur;
+      if (!src || /^(blob|data):/.test(src) && !ours.has(cur)) continue;
+      const sz = String(el.style.backgroundSize || getComputedStyle(el).backgroundSize).match(/([\d.]+)px\s+([\d.]+)px/);
+      if (!sz) continue;
+      const w = Math.max(1, Math.round(+sz[1] * dpr)), h = Math.max(1, Math.round(+sz[2] * dpr)), key = src + '|' + w + 'x' + h;
+      const done = small.get(key);
+      if (done) { if (cur !== done) { el.dataset.hxBig = src; el.style.backgroundImage = `url("${done}")`; } continue; }
+      if (busy.has(key)) continue;
+      busy.add(key);
+      const im = new Image(); im.crossOrigin = 'anonymous';
+      im.onload = () => { try { if (im.naturalWidth <= w * 1.15) { small.set(key, src); busy.delete(key); return; }   // (already small: as it is)
+          const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, w, h);
+          c.toBlob((b) => { busy.delete(key); if (!b) return; const u = URL.createObjectURL(b); ours.add(u); small.set(key, u);
+            if (small.size > 80) { const [k0, u0] = small.entries().next().value; small.delete(k0); if (ours.has(u0)) { ours.delete(u0); setTimeout(() => URL.revokeObjectURL(u0), 30000); } } }, 'image/png');
+        } catch (_) { busy.delete(key); small.set(key, src); } };
+      im.onerror = () => { busy.delete(key); small.set(key, src); };
+      im.src = src;
+    }
+  };
+  setInterval(lighten, 700);
+
+  // ---- 4. Turbo mode: everything down at once (and no glass blur) ----
+  const potatoCss = document.createElement('style');
+  potatoCss.textContent = 'html.hx-potato *, html.hx-potato *::before, html.hx-potato *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }';
+  (document.head || document.documentElement).appendChild(potatoCss);
+  const perfButton = (id) => document.getElementById(id);
+  const applyPotato = () => {
+    document.documentElement.classList.toggle('hx-potato', !!S.potato);
+    if (S.potato) ['mp-perf-stop-shadows', 'mp-perf-stop-shines', 'mp-perf-stop-animations'].forEach((id) => { const b = perfButton(id); if (b && !b.classList.contains('killed') && !b.disabled) b.click(); });
+    applyQuality();
+  };
+
+  // ---- the buttons, in the lightning panel ----
+  const label = () => ({
+    fps: 'Frame rate: ' + (eff().fps ? eff().fps + ' fps' : 'Unlimited'),
+    quality: 'Render quality: ' + ({ sharp: 'Sharp', balanced: 'Balanced', fast: 'Fast' })[eff().quality],
+    lighter: 'Lighter avatars: ' + (eff().lighter ? 'On' : 'Off'),
+    potato: 'Turbo mode: ' + (S.potato ? 'On' : 'Off'),
+  });
+  const css = document.createElement('style');
+  css.textContent = `
+    #mp-perf-panel .hx-speed-wrap { position: relative; display: grid; gap: 6px; }
+    #mp-perf-panel .hx-speed-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; display: grid; gap: 4px; padding: 5px; border-radius: 8px;
+      background: #191a1c; border: 1px solid #414348; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
+    #mp-perf-panel .hx-speed-menu[hidden] { display: none; }
+    #mp-perf-panel .hx-speed-menu button { all: unset; box-sizing: border-box; padding: 6px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #eaf5ff; cursor: pointer; text-align: center; background: #242629; border: 1px solid #36383b; }
+    #mp-perf-panel .hx-speed-menu button:hover { filter: brightness(1.2); }
+    #mp-perf-panel .hx-speed-menu button.on { background: #123c63; border-color: #3998ff; }`;
+  (document.head || document.documentElement).appendChild(css);
+  const OPTIONS = { fps: [[0, 'Unlimited'], [60, '60 fps'], [45, '45 fps'], [30, '30 fps']], quality: [['sharp', 'Sharp'], ['balanced', 'Balanced'], ['fast', 'Fast']] };
+  let built = null;
+  const paint = () => {
+    if (!built) return;
+    const L = label();
+    for (const k of ['fps', 'quality', 'lighter', 'potato']) {
+      const b = built[k]; if (!b) continue;
+      if (b.textContent !== L[k]) b.textContent = L[k];
+      const saving = k === 'potato' ? S.potato : k === 'lighter' ? eff().lighter : k === 'fps' ? !!eff().fps : eff().quality !== 'sharp';
+      b.classList.toggle('killed', !!saving); b.classList.toggle('running', !saving);
+      b.disabled = S.potato && k !== 'potato';
+    }
+  };
+  const build = () => {
+    const body = document.getElementById('mp-perf-body');
+    if (!body || body.querySelector('.hx-speed-wrap')) return;
+    const wrap = document.createElement('div'); wrap.className = 'hx-speed-wrap';
+    const make = (k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-perf-toggle running'; wrap.appendChild(b); return b; };
+    built = { fps: make('fps'), quality: make('quality'), lighter: make('lighter'), potato: make('potato') };
+    // tiny menus for the two with choices
+    let menu = null;
+    const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
+    const openMenu = (k, anchor) => {
+      const was = menu && menu.dataset.k === k; closeMenu(); if (was) return;
+      menu = document.createElement('div'); menu.className = 'hx-speed-menu'; menu.dataset.k = k;
+      for (const [v, t] of OPTIONS[k]) { const o = document.createElement('button'); o.type = 'button'; o.textContent = t; if (S[k] === v) o.classList.add('on');
+        o.addEventListener('click', (e) => { e.stopPropagation(); S[k] = v; save(); closeMenu(); if (k === 'quality') applyQuality(); paint(); }); menu.appendChild(o); }
+      menu.style.top = (anchor.offsetTop + anchor.offsetHeight + 4) + 'px';
+      wrap.appendChild(menu);
+    };
+    built.fps.addEventListener('click', (e) => { e.stopPropagation(); openMenu('fps', built.fps); });
+    built.quality.addEventListener('click', (e) => { e.stopPropagation(); openMenu('quality', built.quality); });
+    built.lighter.addEventListener('click', (e) => { e.stopPropagation(); S.lighter = !S.lighter; save(); lighten(); paint(); });
+    built.potato.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); S.potato = !S.potato; save(); applyPotato(); lighten(); paint(); });
+    document.addEventListener('pointerdown', (e) => { if (menu && !menu.contains(e.target) && !wrap.contains(e.target)) closeMenu(); }, true);
+    const monitor = document.getElementById('mp-perf-monitor');
+    body.insertBefore(wrap, monitor || null);
+    paint();
+  };
+  setInterval(() => { build(); paint(); }, 800);
+  build();
+  applyQuality();
+  if (S.potato) setTimeout(applyPotato, 2500);
+})();
+  }
+
+  /* ======================================================================
    * 3. GAME HUB
    * ==================================================================== */
   function partGameHub() {
@@ -10792,6 +10947,7 @@ function startHexed() {
   runHere('Night Shift', partNightShift);
   const startPageParts = () => {
     runInPage('Performance', partPerformance);
+    runInPage('Speed', partSpeed);
     runInPage('Game Hub', partGameHub);
     runInPage('Preview Guard', partPreviewGuard);
     runHere('Typing Dots', partTypingDots);
