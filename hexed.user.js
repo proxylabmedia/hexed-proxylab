@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.93
+// @version      9.0.94
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13679,11 +13679,11 @@ function partLookTags() {
     '<rect x="136" y="21" width="6" height="2.2" rx="1.1"/><rect x="145" y="21" width="6" height="2.2" rx="1.1"/><rect x="154" y="21" width="6" height="2.2" rx="1.1"/><rect x="163" y="21" width="6" height="2.2" rx="1.1"/></g>' +
     // gas block + front sight, thin barrel, flash hider
     '<rect x="178" y="16" width="5" height="6.5" fill="#25272b"/><path d="M178.6 16 L179.6 7 L182 7 L182.6 16 Z" fill="#1f2124"/>' +
-    '<rect x="183" y="17.6" width="51" height="3" fill="url(#hxgB)"/><rect x="233" y="16.4" width="11" height="5.4" rx=".6" fill="url(#hxgB)"/>' +
-    '<path d="M236 16.4V18.4M239 16.4V18.4M242 16.4V18.4" stroke="#0a0b0c" stroke-width=".6"/>' +
+    '<rect x="183" y="17.6" width="47" height="3" fill="url(#hxgB)"/><rect x="229" y="16.4" width="11" height="5.4" rx=".6" fill="url(#hxgB)"/>' +
+    '<path d="M232 16.4V18.4M235 16.4V18.4M238 16.4V18.4" stroke="#0a0b0c" stroke-width=".6"/>' +
     '</g>' +
     // soft highlights
-    '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 14.6 L43 17.4" stroke="#5c6066"/><path d="M184 18 H233" stroke="#6c7076"/></g></svg>';
+    '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 14.6 L43 17.4" stroke="#5c6066"/><path d="M184 18 H229" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="38.9" y1="111.2" x2="46.1" y2="105.8"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
     // From the shoulder steeply across the chest, down to hand height, ending
@@ -14003,7 +14003,7 @@ function partLookTags() {
     return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, kb));
   };
   // The face's two streaks, in eye units (as in the standing face paint).
-  const M_WHITE = [174, 173, 169];                        // (eye whites, as when standing)
+  const M_WHITE = [164, 160, 153];                        // (eye whites, as when standing)
   const M_STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
   const mPoses = new Map();
   // A Militant's dance pose. The whole avatar is painted by where it is (head,
@@ -14405,7 +14405,7 @@ function partLooks() {
     const G = [80 + 12 * t, 94 + 12 * t, 58 + 10 * t], D = [30, 36, 28];   // the outfit's mid green
     return G.map((v, i) => v + (D[i] - v) * dark);
   };
-  const EYE_WHITE = [174, 173, 169];
+  const EYE_WHITE = [164, 160, 153];
   // Body paint (neck, arms, hands): the face's green with the streaks'
   // dark and brown fading through it in soft patches.
   const bodyPaint = (x, y, s, L) => {
