@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.79
+// @version      9.0.80
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14110,7 +14110,7 @@ function partLooks() {
       background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14.4 72.7 L34.4 86.7'/><path d='M18.4 70.7 L16.4 79.7 M24.4 74.7 L21.4 83.7 M30.4 78.7 L27.4 87.7'/></g></svg>") center / 100% 100% no-repeat; }
     /* Militant: every piece of clothing in green camo (camo copies of the
        pictures, made once by Hexed) and green war paint over the whole face. */
-    ${PARTS('militant', ['sprite', 'top', 'bottom', 'outfit', 'shoes', 'hat', 'mask', 'neck'])}[data-hx-z],
+    ${PARTS('militant', ['sprite', 'expression', 'top', 'bottom', 'outfit', 'shoes', 'hat', 'mask', 'neck'])}[data-hx-z],
     :is(#player.hx-look-militant, .mp-remote.hx-look-militant) .avatar-stacked-hat[data-hx-z] { background-image: var(--hx-zimg) !important; }
     /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
     :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"])::before { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%;
@@ -14263,7 +14263,7 @@ function partLooks() {
     return job;
   };
   // ---- Militant pictures: worn clothes recoloured into woodland camo ----
-  const MPART = { sprite: 'face', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
+  const MPART = { sprite: 'face', expression: 'faceLow', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
   // Woodland camo with rounded, natural blobs: sand-sage, olive, dark
   // olive, near-black, and brown.
   const camoAt = (x, y, s, more = 0) => {
@@ -14311,10 +14311,11 @@ function partLooks() {
   // (0,0 = between the eyes, 1 = the distance between them), as seen on
   // screen. One goes down from top left to bottom right through the right
   // eye, the other runs parallel under the left eye.
-  const STREAKS = [[-0.221, -1.566, 1.221, 1.549], [-1.418, -1.025, -0.041, 1.959]];
+  // (Through the eye: near-black. On the cheek: the outfit's brown.)
+  const STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
   const STREAK_CORE = 0.09, STREAK_FADE = 0.49;
   const camoify = (url, mode, eyesUrl) => {
-    const face = mode === 'face', boots = mode === 'boots', hat = mode === 'hat' || mode === 'whole';
+    const low = mode === 'faceLow', face = mode === 'face' || low, boots = mode === 'boots', hat = mode === 'hat' || mode === 'whole';
     const key = mode + '|' + url + '|' + (eyesUrl || '');
     if (mCache.has(key)) return mCache.get(key);
     const job = new Promise((resolve) => {
@@ -14348,7 +14349,22 @@ function partLooks() {
                   const t = Math.max(0, Math.min(1, ((X - q[0]) * dx + (Y - q[1]) * dy) / (dx * dx + dy * dy)));
                   return Math.hypot(X - (q[0] + t * dx), Y - (q[1] + t * dy));
                 };
-                const skinAt = (i) => px[i + 3] > 0 && isSkin(px[i], px[i + 1], px[i + 2]);
+                // The mouth picture also draws the lower face and chin in skin
+                // colour: only that skin is painted, never the mouth itself
+                // (judged against the picture's own skin tone).
+                let ref = null;
+                if (low) {
+                  let sr = 0, sg = 0, sb = 0, sn = 0;
+                  for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200 && isSkin(px[i], px[i + 1], px[i + 2])) { sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++; }
+                  if (sn) { const R = sr / sn, G = sg / sn, B = sb / sn, L = 0.3 * R + 0.59 * G + 0.11 * B; ref = { rg: (R - G) / L, gb: (G - B) / L, L }; }
+                }
+                const skinAt = (i) => {
+                  if (px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) return false;
+                  if (!low) return true;
+                  if (!ref) return false;
+                  const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+                  return L > ref.L * 0.72 && L < ref.L * 1.2 && Math.hypot((px[i] - px[i + 1]) / L - ref.rg, (px[i + 1] - px[i + 2]) / L - ref.gb) < 0.09;
+                };
                 for (let f = 0; f < 18; f++) {
                   const x0 = Math.round((f % 6) * cw), y0 = Math.round(Math.floor(f / 6) * ch);
                   const x1 = Math.min(w, Math.round(x0 + cw)), rows = Math.floor(ch * 0.75);
@@ -14360,14 +14376,17 @@ function partLooks() {
                     const y = y0 + ly; if (y >= h) break;
                     for (let x = x0; x < x1; x++) if (skinAt((y * w + x) * 4)) cnt[ly]++;
                   }
-                  let top = cnt.findIndex((n2) => n2 >= 2);
-                  if (top < 0) continue;
-                  let best = top, maxC = 0;
-                  for (let ly = top; ly < Math.min(rows, top + ch * 0.4); ly++) if (cnt[ly] > maxC) { maxC = cnt[ly]; best = ly; }
-                  let chin = best;
-                  while (chin < rows - 1 && cnt[chin] >= maxC * 0.55) chin++;
-                  let stop = chin;
-                  while (stop < rows - 1 && stop < chin + maxC * 0.45 && cnt[stop] > 0 && cnt[stop] < maxC * 0.8) stop++;
+                  let top = cnt.findIndex((n2) => n2 >= 2), chin, stop;
+                  if (low) { top = 0; chin = Math.floor(ch * 0.6); stop = rows - 1; }   // (mouth picture: all of its skin)
+                  else {
+                    if (top < 0) continue;
+                    let best = top, maxC = 0;
+                    for (let ly = top; ly < Math.min(rows, top + ch * 0.4); ly++) if (cnt[ly] > maxC) { maxC = cnt[ly]; best = ly; }
+                    chin = best;
+                    while (chin < rows - 1 && cnt[chin] >= maxC * 0.55) chin++;
+                    stop = chin;
+                    while (stop < rows - 1 && stop < chin + maxC * 0.45 && cnt[stop] > 0 && cnt[stop] < maxC * 0.8) stop++;
+                  }
                   // The eyes in this frame (none from behind: plain green there).
                   let eye = null;
                   if (E && E.w === w && E.h === h) {
@@ -14393,11 +14412,11 @@ function partLooks() {
                       const t = noise(x / (s * 1.8), y / (s * 1.8), 61);
                       let col = [84 + 4 * t, 98 + 4 * t, 62 + 3 * t];                    // the outfit's mid green (smooth)
                       if (eye) {
-                        // As seen on screen the avatar is the mirror of its picture.
-                        const X = -(x - eye.mx) / eye.D, Y = (y - eye.my) / eye.D;
-                        let dk = 0;
-                        for (const q of STREAKS) dk = Math.max(dk, 1 - sm(STREAK_CORE, STREAK_CORE + STREAK_FADE, segD(X, Y, q)));
-                        col = col.map((v, j) => v + ([30, 36, 28][j] - v) * dk);
+                        const X = (x - eye.mx) / eye.D, Y = (y - eye.my) / eye.D;
+                        for (const q of STREAKS) {
+                          const dk = 1 - sm(STREAK_CORE, STREAK_CORE + STREAK_FADE, segD(X, Y, q));
+                          if (dk > 0) col = col.map((v, j) => v + (q[4][j] - v) * dk);
+                        }
                       }
                       const fsh = Math.max(0.62, Math.min(1.2, L / 180));
                       px[i] = Math.min(255, col[0] * fsh); px[i + 1] = Math.min(255, col[1] * fsh); px[i + 2] = Math.min(255, col[2] * fsh);
@@ -14457,7 +14476,7 @@ function partLooks() {
       const eyesSrc = eyesL ? urlOf(eyesL[0].style.backgroundImage) : '';
       layers.forEach(([l, part]) => {
         const src = urlOf(l.style.backgroundImage);
-        const eyesFor = MPART[part] === 'face' ? eyesSrc : '';
+        const eyesFor = MPART[part] === 'face' || MPART[part] === 'faceLow' ? eyesSrc : '';
         // Hair and eyes stay as they are (a zombie copy is dropped).
         if (!src || (!MPART[part] && part !== 'stackedHat')) {
           if (l.hasAttribute('data-hx-z')) l.removeAttribute('data-hx-z');
@@ -14467,7 +14486,7 @@ function partLooks() {
         if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant' && (l.dataset.hxEyes || '') === eyesFor) return;
         l.dataset.hxSrc = src; l.dataset.hxLook = 'militant'; l.dataset.hxEyes = eyesFor;
         l.removeAttribute('data-hx-z');
-        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '').then((out) => {
+        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : MPART[part] === 'faceLow' ? 'faceLow' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '').then((out) => {
           if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant' || (l.dataset.hxEyes || '') !== eyesFor) return;
           l.style.setProperty('--hx-zimg', `url("${out}")`);
           l.setAttribute('data-hx-z', '');
