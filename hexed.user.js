@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.97
+// @version      9.0.98
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13702,6 +13702,11 @@ function partGame() {
   const ZOMBIE_HP = [30, 30, 30, 115, 170, 170, 170, 140, 140, 115, 115, 115];
   const zombieHp = (m) => ZOMBIE_HP[Math.min(ZOMBIE_HP.length - 1, Math.max(1, m))];
   const staggerBy = (m) => (m < 2 ? 99 : Math.max(2, m - 1)), biteTime = (m) => (m <= 2 ? 1600 : 900), STAGGER = 600;
+  // Who can start a game, by name in the game (anyone can join one). Add names
+  // here, or empty the list to let everybody: const STARTERS = [];
+  const STARTERS = ['Austin'];
+  const canStart = () => !STARTERS.length || STARTERS.some((n) => low(n) === low(myName()));
+  document.documentElement.dataset.hexedGameStarters = JSON.stringify(STARTERS);
   const COOLDOWN = 450, BITE_EVERY = 5000, COUNTDOWN = 3000, NPC_RUN = 2600, GONE = 20000;
   const MODES = {
     ffa: { name: 'Free-for-all', min: 2, time: 480000, about: 'Everyone against everyone. 15 shots to go down, and one health package to fight over. Last one standing wins.' },
@@ -13744,6 +13749,7 @@ function partGame() {
   };
   const record = (id) => ({ name: myName(), game: id, team: '', hp: HP, max: HP, kills: 0, deaths: 0 });
   const create = (mode) => {
+    if (!canStart()) return;
     if (!myName() || !S.room) return;
     const id = Math.random().toString(36).slice(2, 12);
     panelOpen = true; me = null; dropped = '';
@@ -14183,7 +14189,7 @@ function partGame() {
     // What to show, and only redrawn when it changes.
     let view = '';
     if (denied && panelOpen) view = 'denied';
-    else if (picking && !lobby && !(i && i.state === 'on')) view = 'pick';
+    else if (picking && canStart() && !lobby && !(i && i.state === 'on')) view = 'pick';
     else if (lobby && inIt && panelOpen) view = 'lobby';
     else if (lobby && inIt) view = 'waiting';
     else if (lobby && dropped !== i.id) view = 'ask';
@@ -14225,7 +14231,7 @@ function partGame() {
       const team = i.win === 'Militants' || i.win === 'Zombies', p = panel(i.win === 'Draw' ? 'It’s a draw' : i.win === 'Nobody' ? 'Nobody won' : low(i.win) === low(myName()) && !team ? 'You won!' : `${i.win} ${team ? 'win' : 'wins'}!`), row = $('div', 'hxg-row');
       const best = all.map((q) => [q.name, kills[low(q.name)] || 0]).filter((q) => q[1]).sort((a, b) => b[1] - a[1]).slice(0, 5);
       if (best.length) { const list = $('div', 'hxg-list'); best.forEach(([n, c]) => list.append($('span', '', `${n}: ${c}`))); p.append($('p', '', 'Took out the most'), list); }
-      row.append(btn('Play again', 'go', () => create(i.mode)), btn('Close', '', () => { panelOpen = false; }));
+      row.append(...(canStart() ? [btn('Play again', 'go', () => create(i.mode))] : []), btn('Close', '', () => { panelOpen = false; }));
       p.append(row);
     }
     if (lines.length && i && i.state !== 'lobby' && (m || inIt)) { const f = $('div', 'hxg-feed'); lines.forEach((l) => f.append($('div', '', l.text))); topEl.append(f); }
@@ -15669,7 +15675,10 @@ function partLooks() {
     gb.type = 'button'; gb.className = 'wide'; gb.textContent = game.state === 'lobby' && !game.in ? 'Join ' + game.mode : game.state === 'on' && !game.in ? 'Game on: join the next one' : 'Game';
     if (game.state) gb.classList.add('on');
     gb.onclick = (e) => { e.stopPropagation(); close(); document.dispatchEvent(new CustomEvent('hexed-game-open')); };
-    menu.appendChild(gb);
+    // (Only those who can start one see it, until there is a game to join.)
+    let starters = []; try { starters = JSON.parse(document.documentElement.dataset.hexedGameStarters || '[]'); } catch (_) {}
+    const hud = document.getElementById('hud-player-name'), mineName = ((hud && hud.textContent) || '').trim().toLowerCase();
+    if (game.state || !starters.length || starters.some((n) => n.toLowerCase() === mineName)) menu.appendChild(gb);
     [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn]].forEach(([what, label, on]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
