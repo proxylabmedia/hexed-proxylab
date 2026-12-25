@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.90
+// @version      9.0.91
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14003,6 +14003,7 @@ function partLookTags() {
     return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, kb));
   };
   // The face's two streaks, in eye units (as in the standing face paint).
+  const M_WHITE = [180, 176, 169];                        // (eye whites, as when standing)
   const M_STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
   const mPoses = new Map();
   // A Militant's dance pose. The whole avatar is painted by where it is (head,
@@ -14040,48 +14041,74 @@ function partLookTags() {
     const cx = sn ? sx / sn : W / 2;
     const tints = (list) => [].concat(...list.map((o) => (o.shades || [o]).map(tint)));
     const near = (list, a, b) => { let d = 9; for (const [p, q] of list) d = Math.min(d, Math.hypot(a - p, b - q)); return d; };
-    const T = { skin: tints([skin]), hair: refs.hair ? tints([refs.hair]) : [], eyes: refs.eyes ? tints([refs.eyes]) : [], wear: tints(refs.wear), cloth: tints(refs.cloth) };
-    // 1. What is each pixel?  1 skin, 2 hair, 3 hat, 4 clothes, 5 shoes, 6 iris, 0 leave
-    const kind = new Uint8Array(W * H), lum = new Float32Array(W * H), sum = {}, eye = [];
+    const T = { skin: tints([skin]), hair: refs.hair ? tints([refs.hair]) : [], wear: tints(refs.wear), cloth: tints(refs.cloth) };
+    // 1. The eyes: the two small patches of white on the face (not the wide
+    // fur of a hat). All that isn't skin around them is eye.
+    const lum = new Float32Array(W * H), white = new Uint8Array(W * H), boxes = [null, null];
     for (let i = 0, p = 0; p < W * H; i += 4, p++) {
-      if (px[i + 3] < 30) continue;
-      const R = px[i], G = px[i + 1], B = px[i + 2], L = lum[p] = 0.3 * R + 0.59 * G + 0.11 * B;
-      if (L < 28) continue;                                            // outlines stay
-      const x = p % W, y = (p - x) / W, a = (R - G) / L, b = (G - B) / L, sat = Math.max(R, G, B) - Math.min(R, G, B);
+      const R = px[i], G = px[i + 1], B = px[i + 2];
+      lum[p] = 0.3 * R + 0.59 * G + 0.11 * B;
+      const x = p % W, y = (p - x) / W;
+      if (!back && px[i + 3] > 200 && lum[p] > 165 && Math.max(R, G, B) - Math.min(R, G, B) < 36 && Math.abs(x - cx) < h * 0.17 && y > top + h * 0.16 && y < top + h * 0.42) white[p] = 1;
+    }
+    for (let p = 0; p < W * H; p++) {
+      if (white[p] !== 1) continue;
+      let x0 = W, x1 = 0, y0 = H, y1 = 0, n = 0; const todo = [p]; white[p] = 2;
+      while (todo.length) {
+        const q = todo.pop(), x = q % W, y = (q - x) / W; n++;
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+        for (const t of [x > 0 ? q - 1 : q, x < W - 1 ? q + 1 : q, q - W, q + W]) if (t >= 0 && t < W * H && white[t] === 1) { white[t] = 2; todo.push(t); }
+      }
+      if (n < 3 || x1 - x0 > h * 0.12 || y1 - y0 > h * 0.1) continue;
+      const e = (x0 + x1) / 2 < cx ? 0 : 1, o = boxes[e];
+      boxes[e] = o ? [Math.min(o[0], x0), Math.min(o[1], y0), Math.max(o[2], x1), Math.max(o[3], y1)] : [x0, y0, x1, y1];
+    }
+    const pad = Math.max(1, h * 0.012);
+    const inEye = (x, y) => boxes.some((o) => {
+      if (!o) return false;
+      const ex = (x - (o[0] + o[2]) / 2) / ((o[2] - o[0]) / 2 + pad * 1.5), ey = (y - (o[1] + o[3]) / 2) / ((o[3] - o[1]) / 2 + pad * 1.5);
+      return ex * ex + ey * ey < 1.25;
+    });
+    // 2. What is each pixel?  1 skin, 2 hair, 3 hat, 4 clothes, 5 shoes,
+    // 6 iris, 8 outline, 9 eye white
+    const kind = new Uint8Array(W * H), sum = {};
+    for (let i = 0, p = 0; p < W * H; i += 4, p++) {
+      if (px[i + 3] === 0) continue;
+      const R = px[i], G = px[i + 1], B = px[i + 2], L = lum[p];
+      const x = p % W, y = (p - x) / W, l = Math.max(L, 1), a = (R - G) / l, b = (G - B) / l, sat = Math.max(R, G, B) - Math.min(R, G, B);
       const ds = near(T.skin, a, b), dh = near(T.hair, a, b);
       let k;
-      if (y > chin) {
+      if (L < 28) k = 8;                                               // outlines
+      else if (y > chin) {
         k = ds < 0.08 && L > skin.L * 0.55 && L < skin.L * 1.15 ? 1 : dh < 0.06 && dh < near(T.cloth, a, b) && y < top + h * 0.62 ? 2 : y > feet ? 5 : 4;
+      } else if (!back && inEye(x, y) && !(ds < 0.12 && L > skin.L * 0.72)) {
+        k = sat < 40 && L > 130 ? 9 : 6;
       } else {
-        const face = Math.abs(x - cx) < h * 0.15 && y > top + h * 0.2 && y < top + h * 0.38;
-        if (!back && face && sat < 34 && L > 170) k = 0;                // whites and shine of the eyes
-        else if (!back && face && sat >= 18 && near(T.eyes, a, b) < 0.16 && near(T.eyes, a, b) < ds) { k = 6; eye.push(x, y); }
-        else {
-          const dw = near(T.wear, a, b), dc = near(T.cloth, a, b) + 0.06, m = Math.min(ds, dh, dw, dc);
-          k = m > 0.45 ? 0 : m === ds ? 1 : m === dw ? 3 : m === dh ? 2 : 4;
-        }
+        const dw = near(T.wear, a, b), dc = near(T.cloth, a, b) + 0.06, m = Math.min(ds, dh, dw, dc);
+        // (Dark, strongly coloured: the hat's or hair's own edge.)
+        k = L < 60 && m > 0.2 ? 8 : m === ds ? 1 : m === dw ? 3 : m === dh ? 2 : 4;
       }
       kind[p] = k;
       const q = k === 4 && y > waist ? 7 : k, o = sum[q] || (sum[q] = [0, 0]);
       o[0] += L; o[1]++;
     }
     const mean = (q, d) => sum[q] && sum[q][1] ? Math.max(30, sum[q][0] / sum[q][1]) : d;
-    // 2. The eyes in this pose, for the streaks (or where they normally are).
+    // 3. The eyes' places, for the streaks (or where they normally are).
     let E = { x: cx, y: top + h * 0.29, d: h * 0.126 };
-    const l = [0, 0, 0], rr = [0, 0, 0];
-    for (let i = 0; i < eye.length; i += 2) { const o = eye[i] < cx ? l : rr; o[0] += eye[i]; o[1] += eye[i + 1]; o[2]++; }
-    if (l[2] > 5 && rr[2] > 5) {
-      const d = rr[0] / rr[2] - l[0] / l[2];
-      if (d > h * 0.08 && d < h * 0.2) E = { x: (rr[0] / rr[2] + l[0] / l[2]) / 2, y: (l[1] / l[2] + rr[1] / rr[2]) / 2, d };
+    if (boxes[0] && boxes[1]) {
+      const [l, r] = boxes, d = (r[0] + r[2] - l[0] - l[2]) / 2;
+      if (d > h * 0.08 && d < h * 0.2) E = { x: (l[0] + l[2] + r[0] + r[2]) / 4, y: (l[1] + l[3] + r[1] + r[3]) / 4, d };
     }
     const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    // 3. Paint.
+    // 4. Paint.
     for (let p = 0, i = 0; p < W * H; p++, i += 4) {
       const k = kind[p];
       if (!k) continue;
       const x = p % W, y = (p - x) / W, L = lum[p], ux = (x - cx) / s + 17, uy = (y - top) / s + 1.2;
       let col, f;
-      if (k === 1) {
+      if (k === 8) { col = [255, 247, 224]; f = L / 255; }
+      else if (k === 9) { col = M_WHITE; f = L / 255; }
+      else if (k === 1) {
         col = [86, 100, 63]; f = Math.max(0.62, Math.min(1.2, L / 180));
         if (!back && y <= chin) {
           const X = (x - E.x) / E.d, Y = (y - E.y) / E.d;
@@ -14372,6 +14399,7 @@ function partLooks() {
     const G = [80 + 12 * t, 94 + 12 * t, 58 + 10 * t], D = [30, 36, 28];   // the outfit's mid green
     return G.map((v, i) => v + (D[i] - v) * dark);
   };
+  const EYE_WHITE = [180, 176, 169];
   // Body paint (neck, arms, hands): the face's green with the streaks'
   // dark and brown fading through it in soft patches.
   const bodyPaint = (x, y, s, L) => {
@@ -14555,7 +14583,12 @@ function partLooks() {
             for (let i = 0; i < px.length; i += 4) if (pick(i)) { sum += 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; n++; }
             const m = n ? Math.max(20, sum / n) : 80, T = eyes ? [60, 71, 38] : [42, 37, 32];
             for (let i = 0; i < px.length; i += 4) {
-              if (!pick(i)) continue;
+              if (!pick(i)) {
+                // The whites: a dimmer off-white, so they don't glow against the paint.
+                const l = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+                if (eyes && px[i + 3] >= 30 && l > 110) EYE_WHITE.forEach((v, j) => { px[i + j] = v * l / 255; });
+                continue;
+              }
               const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], k = Math.pow(Math.max(0.2, Math.min(2.2, L / m)), eyes ? 1 : 0.9);
               px[i] = Math.min(255, T[0] * k); px[i + 1] = Math.min(255, T[1] * k); px[i + 2] = Math.min(255, T[2] * k);
             }
@@ -14596,7 +14629,9 @@ function partLooks() {
             for (let x = 0; x < w; x++, i += 4) {
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-              if (L < 28) continue;                                    // outlines stay
+              // Outlines stay dark, but lose the cloth's own colour (a red cap has
+              // a dark red edge that would show round the camo).
+              if (L < 28 || (hat && L < 60 && isSkin(r, gg, b))) { px[i] = L; px[i + 1] = L * 0.97; px[i + 2] = L * 0.88; continue; }
               if (!boots && isSkin(r, gg, b)) {
                 // Skin showing in a clothes picture gets the same green paint.
                 if (!hat && !whole) { const o = bodyPaint(x % cw, ly, s, L); px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2]; }
