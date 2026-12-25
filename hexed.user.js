@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.98
+// @version      9.0.99
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12358,18 +12358,18 @@ function wallRects(){const out=[],tv=document.getElementById('hexed-cinema-wall'
 function roamGoal(t,m,feet,pw,ph){
  const ref=toWorld(feet,m),here=petPosition?toWorld(petPosition,m):ref;
  if(roamW&&!roamRest&&dist(here,roamW)<8&&playLook){playLook=false;roamRest=t+9000+Math.random()*5000;roamPose='';lookBase=facing32;lookTimes=[[t+900,2],[t+2700,-3],[t+4600,1],[t+6400,0]];}
- if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+(crowded(t,m)?25000+Math.random()*35000:15000+Math.random()*30000);const r=Math.random();roamPose=r<.2?'sleep':'';roamPoseUntil=roamRest;}
+ if(roamW&&!roamRest&&dist(here,roamW)<8){roamRest=t+(crowded(t,m)?25000+Math.random()*35000:30000+Math.random()*45000);roamPose='';roamPoseUntil=roamRest;}   // (Hexed: it rests, but never randomly drops asleep; real sleep only when its energy is low)
  if(!roamW||(roamRest&&t>roamRest)||t>roamPick){
   const walls=wallRects();let pick=null;
-  const hd=petHd!=null?petHd:-facing32*Math.PI/16,busy=crowded(t,m),pwS=pw*m.sx,phS=ph*m.sy;
-  for(let i=0;i<80&&!pick;i++){const ah=hd+(Math.random()-.5)*(i<50?2.2:6.28),rr=busy?60+Math.random()*90:120+Math.random()*200,q={x:here.x+Math.sin(ah)*rr,y:here.y+Math.cos(ah)*rr*.5},sc=toScreen(q,m);   // (mostly ahead of it: no turning round to wander)
+  const base=Math.random()*Math.PI*2,busy=crowded(t,m),pwS=pw*m.sx,phS=ph*m.sy;
+  for(let i=0;i<80&&!pick;i++){const ah=base+(Math.random()-.5)*(i<40?1.6:6.28),rr=busy?60+Math.random()*90:100+Math.random()*170,q={x:here.x+Math.sin(ah)*rr,y:here.y+Math.cos(ah)*rr*.5},sc=toScreen(q,m);   // (a fresh direction for each stroll, not locked to the way it faces, so it doesn't keep curving the same way and walk in circles)
    if(busy&&dist(q,ref)>pw*2.5)continue;   // (a busy room: it stays close to you)
    if(i<70&&!clearOfItems(sc,m,t,pwS,phS))continue;   // (keeps clear of furniture)
    if(!bodyOnFloor(q,m,ref)||fallbackBlocked(here===ref?sc:toScreen(here,m),sc,m,t))continue;
    const L=sc.x-pw*m.sx/2,R=sc.x+pw*m.sx/2,T=sc.y-ph*m.sy,B=sc.y;
    if(walls.some(w=>L<w.right&&R>w.left&&T<w.bottom&&B>w.top))continue;   // never in front of the TV or wall items
    pick=q;}
-  if(pick){roamW=pick;roamRest=0;roamPick=t+40000;}else if(!roamW)return null;else{roamRest=t+8000;}
+  if(pick){roamW=pick;roamRest=0;roamPick=t+60000;}else if(!roamW)return null;else{roamRest=t+8000;}
  }
  return toScreen(roamW,m);
 }
