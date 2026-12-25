@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.84
+// @version      9.0.85
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14110,7 +14110,7 @@ function partLooks() {
       background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none' fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%232e3b1f' stroke-opacity='.85' stroke-width='1.6'><path d='M80 66 L73 74 L78 82 L74 90'/><path d='M14.4 72.7 L34.4 86.7'/><path d='M18.4 70.7 L16.4 79.7 M24.4 74.7 L21.4 83.7 M30.4 78.7 L27.4 87.7'/></g></svg>") center / 100% 100% no-repeat; }
     /* Militant: every piece of clothing in green camo (camo copies of the
        pictures, made once by Hexed) and green war paint over the whole face. */
-    ${PARTS('militant', ['sprite', 'expression', 'top', 'bottom', 'outfit', 'shoes', 'hat', 'mask', 'neck'])}[data-hx-z],
+    ${PARTS('militant', ['sprite', 'expression', 'hair', 'facialHair', 'eyes', 'top', 'bottom', 'outfit', 'shoes', 'hat', 'mask', 'neck'])}[data-hx-z],
     :is(#player.hx-look-militant, .mp-remote.hx-look-militant) .avatar-stacked-hat[data-hx-z] { background-image: var(--hx-zimg) !important; }
     /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
     :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"])::before { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%;
@@ -14263,7 +14263,7 @@ function partLooks() {
     return job;
   };
   // ---- Militant pictures: worn clothes recoloured into woodland camo ----
-  const MPART = { sprite: 'face', expression: 'faceLow', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
+  const MPART = { sprite: 'face', expression: 'faceLow', hair: 'hair', facialHair: 'hair', eyes: 'eyes', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
   // Woodland camo with rounded, natural blobs: sand-sage, olive, dark
   // olive, near-black, and brown.
   const camoAt = (x, y, s, more = 0) => {
@@ -14291,6 +14291,18 @@ function partLooks() {
     const t = noise(x / (s * 1.8), y / (s * 1.8), 61);                 // a little life in the green
     const G = [80 + 12 * t, 94 + 12 * t, 58 + 10 * t], D = [30, 36, 28];   // the outfit's mid green
     return G.map((v, i) => v + (D[i] - v) * dark);
+  };
+  // Body paint (neck, arms, hands): the face's green with the streaks'
+  // dark and brown fading through it in soft patches.
+  const bodyPaint = (x, y, s, L) => {
+    const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+    const dk = sm(0.4, 0.68, noise(x / (s * 3.5), y / (s * 3.5), 101)) * 0.8;
+    const br = sm(0.4, 0.68, noise(x / (s * 3.5) + 19, y / (s * 3.5) + 7, 103)) * 0.75;
+    let c = [84, 98, 62];
+    c = c.map((v, j) => v + ([88, 70, 48][j] - v) * br);
+    c = c.map((v, j) => v + ([30, 36, 28][j] - v) * dk);
+    const f = Math.max(0.62, Math.min(1.2, L / 180));
+    return [c[0] * f, c[1] * f, c[2] * f];
   };
   const mCache = new Map();
   // A picture's pixels (the eyes picture, to find where each frame's eyes are).
@@ -14333,7 +14345,7 @@ function partLooks() {
           // too, unless its picture is a single frame.) Hats get a smaller
           // pattern so their black and brown show.
           const whole = mode === 'whole';
-          const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34) * (hat ? 0.7 : 1);
+          const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34);
           // Average brightness of the cloth, so its folds and shading carry over.
           let sum = 0, n = 0;
           if (face) {
@@ -14439,8 +14451,8 @@ function partLooks() {
                     const ly = y % ch;
                     for (let x = 0; x < w; x++, i += 4) {
                       if (done[i >> 2] || px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
-                      const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], fsh = Math.max(0.62, Math.min(1.2, L / 180));
-                      px[i] = 84 * fsh; px[i + 1] = 98 * fsh; px[i + 2] = 62 * fsh;
+                      const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], o = bodyPaint(x % cw, ly, s, L);
+                      px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2];
                     }
                   }
                 }
@@ -14448,6 +14460,27 @@ function partLooks() {
                 c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
               } catch (e) { console.warn('[Hexed] Looks: face paint', e.message); resolve(''); }
             });
+            return;
+          }
+          if (mode === 'hair' || mode === 'eyes') {
+            // Hair: near-black. Eyes: the coloured part (iris) olive green; whites,
+            // lashes and highlights stay. Each keeps its own light and shade.
+            const eyes = mode === 'eyes';
+            const pick = (i) => {
+              if (px[i + 3] < 30) return false;
+              const R = px[i], G = px[i + 1], B = px[i + 2], L = 0.3 * R + 0.59 * G + 0.11 * B;
+              if (!eyes) return L > 14;
+              return L >= 36 && L <= 190 && Math.max(R, G, B) - Math.min(R, G, B) >= 12;
+            };
+            for (let i = 0; i < px.length; i += 4) if (pick(i)) { sum += 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; n++; }
+            const m = n ? Math.max(20, sum / n) : 80, T = eyes ? [60, 71, 38] : [42, 37, 32];
+            for (let i = 0; i < px.length; i += 4) {
+              if (!pick(i)) continue;
+              const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], k = Math.pow(Math.max(0.2, Math.min(2.2, L / m)), eyes ? 1 : 0.9);
+              px[i] = Math.min(255, T[0] * k); px[i + 1] = Math.min(255, T[1] * k); px[i + 2] = Math.min(255, T[2] * k);
+            }
+            g.putImageData(im, 0, 0);
+            c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
             return;
           }
           for (let i = 0; i < px.length; i += 4) {
@@ -14465,14 +14498,11 @@ function partLooks() {
               if (L < 28) continue;                                    // outlines stay
               if (!boots && isSkin(r, gg, b)) {
                 // Skin showing in a clothes picture gets the same green paint.
-                if (!hat && !whole) {
-                  const fsh = Math.max(0.62, Math.min(1.2, L / 180));
-                  px[i] = 84 * fsh; px[i + 1] = 98 * fsh; px[i + 2] = 62 * fsh;
-                }
+                if (!hat && !whole) { const o = bodyPaint(x % cw, ly, s, L); px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2]; }
                 continue;
               }
               // Shoes: dark boots. Everything else: camo.
-              const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, s, hat ? 0.05 : 0), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
+              const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, s), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
               px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
             }
           }
@@ -14506,7 +14536,7 @@ function partLooks() {
       layers.forEach(([l, part]) => {
         const src = urlOf(l.style.backgroundImage);
         const eyesFor = MPART[part] === 'face' || MPART[part] === 'faceLow' ? eyesSrc : '';
-        // Hair and eyes stay as they are (a zombie copy is dropped).
+        // Parts Militant doesn't change stay as they are (a zombie copy is dropped).
         if (!src || (!MPART[part] && part !== 'stackedHat')) {
           if (l.hasAttribute('data-hx-z')) l.removeAttribute('data-hx-z');
           if (l.dataset.hxLook) { delete l.dataset.hxLook; delete l.dataset.hxSrc; }
@@ -14515,7 +14545,7 @@ function partLooks() {
         if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant' && (l.dataset.hxEyes || '') === eyesFor) return;
         l.dataset.hxSrc = src; l.dataset.hxLook = 'militant'; l.dataset.hxEyes = eyesFor;
         l.removeAttribute('data-hx-z');
-        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : MPART[part] === 'faceLow' ? 'faceLow' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '').then((out) => {
+        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : MPART[part] === 'faceLow' ? 'faceLow' : MPART[part] === 'hair' ? 'hair' : MPART[part] === 'eyes' ? 'eyes' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '').then((out) => {
           if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant' || (l.dataset.hxEyes || '') !== eyesFor) return;
           l.style.setProperty('--hx-zimg', `url("${out}")`);
           l.setAttribute('data-hx-z', '');
