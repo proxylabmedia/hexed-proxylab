@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.82
+// @version      9.0.83
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14025,7 +14025,7 @@ function partLookTags() {
         for (const [a, b2] of hairTints) dh = Math.min(dh, Math.hypot(rg - a, gb - b2));
         for (const [[a, b2], l] of worn) { const d = Math.hypot(rg - a, gb - b2); if (d < dw) { dw = d; wL = l; } }
         const x = (i / 4) % c.width, y = Math.floor(i / 4 / c.width);
-        if (y < c.height * 0.5 && ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
+        if (ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
           const col = [86, 100, 64], f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
           px[i] = Math.min(255, r + (col[0] * f - r) * al); px[i + 1] = Math.min(255, gg + (col[1] * f - gg) * al); px[i + 2] = Math.min(255, b + (col[2] * f - b) * al);
           continue;
@@ -14358,6 +14358,7 @@ function partLooks() {
                   for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200 && isSkin(px[i], px[i + 1], px[i + 2])) { sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++; }
                   if (sn) { const R = sr / sn, G = sg / sn, B = sb / sn, L = 0.3 * R + 0.59 * G + 0.11 * B; ref = { rg: (R - G) / L, gb: (G - B) / L, L }; }
                 }
+                const done = new Uint8Array(w * h);            // pixels already given face paint
                 const skinAt = (i) => {
                   if (px[i + 3] === 0) return false;
                   const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
@@ -14426,6 +14427,20 @@ function partLooks() {
                       }
                       const fsh = Math.max(0.62, Math.min(1.2, L / 180));
                       px[i] = Math.min(255, col[0] * fsh); px[i + 1] = Math.min(255, col[1] * fsh); px[i + 2] = Math.min(255, col[2] * fsh);
+                      done[i >> 2] = 1;
+                    }
+                  }
+                }
+                // The rest of the body (neck, arms, hands, legs): the same green
+                // paint, all over. (Only the head picture; the mouth picture has
+                // nothing below the face.)
+                if (!low) {
+                  for (let y = 0, i = 0; y < h; y++) {
+                    const ly = y % ch;
+                    for (let x = 0; x < w; x++, i += 4) {
+                      if (done[i >> 2] || px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
+                      const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], fsh = Math.max(0.62, Math.min(1.2, L / 180));
+                      px[i] = 84 * fsh; px[i + 1] = 98 * fsh; px[i + 2] = 62 * fsh;
                     }
                   }
                 }
@@ -14438,7 +14453,7 @@ function partLooks() {
           for (let i = 0; i < px.length; i += 4) {
             if (px[i + 3] < 40) continue;
             const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-            if (L < 28 || isSkin(r, gg, b)) continue;
+            if (L < 28 || (!hat && isSkin(r, gg, b))) continue;
             sum += L; n++;
           }
           const mean = n ? Math.max(30, sum / n) : 128;
@@ -14448,10 +14463,10 @@ function partLooks() {
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
               if (L < 28) continue;                                    // outlines stay
-              if (!boots && isSkin(r, gg, b)) {
-                // Skin in a clothes picture: up at the neck and chin it gets the
-                // face's green (as Zombie does); arms and hands stay skin.
-                if (!hat && !whole && ly / ch < 0.55) {
+              // (Hats: everything is camo, the white fur trim and pompom too.)
+              if (!boots && !hat && isSkin(r, gg, b)) {
+                // Skin showing in a clothes picture gets the same green paint.
+                if (!hat && !whole) {
                   const fsh = Math.max(0.62, Math.min(1.2, L / 180));
                   px[i] = 84 * fsh; px[i + 1] = 98 * fsh; px[i + 2] = 62 * fsh;
                 }
