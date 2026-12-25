@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.88
+// @version      9.0.89
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14280,7 +14280,13 @@ function partLooks() {
       let m = mix([92, 100, 70], [120, 122, 96], 1 - sm(0.38, 0.48, a));
       m = mix(m, [70, 76, 54], sm(0.52, 0.62, a));
       m = mix(m, [84, 72, 54], sm(0.58, 0.68, b));
-      return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, b));
+      // The black: the same camo's black, taken from another part of the pattern
+      // so it sits at the hat's edges (front top, lower back, brim tip).
+      const kx = x + -25.697 * s, ky = y + -49.693 * s;
+      const KX = kx + (noise(kx / (s * 3), ky / (s * 3), 95) - 0.5) * s * 3.5, KY = ky + (noise(kx / (s * 3) + 23, ky / (s * 3) + 11, 97) - 0.5) * s * 3.5;
+      const kb = (noise((KX * 0.5 - KY * 0.87) / (s * 1.9) + 57, (KX * 0.87 + KY * 0.5) / (s * 1.9) + 13, 47) +
+        noise((KX * 0.87 + KY * 0.5) / (s * 2.3), (-KX * 0.5 + KY * 0.87) / (s * 2.3), 53)) * 0.5;
+      return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, kb));
     }
     let c = mix([86, 100, 64], [128, 128, 98], 1 - sm(0.4, 0.46, a));      // olive -> sand-sage
     c = mix(c, [58, 62, 42], sm(0.54, 0.6, a));                             // -> dark olive
