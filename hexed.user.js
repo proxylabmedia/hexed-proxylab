@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.92
+// @version      9.0.93
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13652,7 +13652,7 @@ function partBong() {
 function partLookTags() {
   const LOOKS_OK = /^(zombie|militant)$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
-  const GUN = '<svg viewBox="0 0 240 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
+  const GUN = '<svg viewBox="0 0 250 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".5" stop-color="#2f3135"/><stop offset="1" stop-color="#1d1e21"/></linearGradient>' +
     '<linearGradient id="hxgP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36383b"/><stop offset="1" stop-color="#18191b"/></linearGradient>' +
     '<linearGradient id="hxgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c3f43"/><stop offset="1" stop-color="#131416"/></linearGradient></defs>' +
@@ -13679,11 +13679,11 @@ function partLookTags() {
     '<rect x="136" y="21" width="6" height="2.2" rx="1.1"/><rect x="145" y="21" width="6" height="2.2" rx="1.1"/><rect x="154" y="21" width="6" height="2.2" rx="1.1"/><rect x="163" y="21" width="6" height="2.2" rx="1.1"/></g>' +
     // gas block + front sight, thin barrel, flash hider
     '<rect x="178" y="16" width="5" height="6.5" fill="#25272b"/><path d="M178.6 16 L179.6 7 L182 7 L182.6 16 Z" fill="#1f2124"/>' +
-    '<rect x="183" y="17.6" width="34" height="3" fill="url(#hxgB)"/><rect x="216" y="16.4" width="11" height="5.4" rx=".6" fill="url(#hxgB)"/>' +
-    '<path d="M219 16.4V18.4M222 16.4V18.4M225 16.4V18.4" stroke="#0a0b0c" stroke-width=".6"/>' +
+    '<rect x="183" y="17.6" width="51" height="3" fill="url(#hxgB)"/><rect x="233" y="16.4" width="11" height="5.4" rx=".6" fill="url(#hxgB)"/>' +
+    '<path d="M236 16.4V18.4M239 16.4V18.4M242 16.4V18.4" stroke="#0a0b0c" stroke-width=".6"/>' +
     '</g>' +
     // soft highlights
-    '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 14.6 L43 17.4" stroke="#5c6066"/><path d="M184 18 H216" stroke="#6c7076"/></g></svg>';
+    '<g fill="none" stroke-linecap="round" stroke-width=".6" opacity=".5"><path d="M63 14.4 H131" stroke="#8b9097"/><path d="M133 14.3 H177" stroke="#80868d"/><path d="M9 14.6 L43 17.4" stroke="#5c6066"/><path d="M184 18 H233" stroke="#6c7076"/></g></svg>';
   const STRAP = '<svg viewBox="0 0 120 228" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgS" gradientUnits="userSpaceOnUse" x1="38.9" y1="111.2" x2="46.1" y2="105.8"><stop offset="0" stop-color="#2b2a24"/><stop offset=".5" stop-color="#3f3d33"/><stop offset="1" stop-color="#25241f"/></linearGradient></defs>' +
     // From the shoulder steeply across the chest, down to hand height, ending
@@ -14224,8 +14224,8 @@ function partLooks() {
     /* The gun: slung on the back at 30 degrees, muzzle down, behind the body
        (or over the back when facing away), with its sling across the body. */
     .hx-armed { isolation: isolate; }
-    .hx-armed > .hx-gun { position: absolute; left: 40%; top: 58%; width: 130%; aspect-ratio: 240 / 55; z-index: -1;
-      transform: translate(-50%, -50%) rotate(60deg); pointer-events: none; }
+    .hx-armed > .hx-gun { position: absolute; left: 40%; top: 58%; width: 135.417%; aspect-ratio: 250 / 55; z-index: -1;
+      transform: translate(-50%, -50%) rotate(60deg) translateX(2%); pointer-events: none; }
     .hx-armed > .hx-strap { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
     .hx-armed.hx-back > .hx-strap { z-index: 39; }
     .hx-armed.hx-sit > .hx-strap { transform-origin: 35% 47%; transform: translateY(5%) scale(.9); }
