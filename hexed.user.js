@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.80
+// @version      9.0.81
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14359,11 +14359,15 @@ function partLooks() {
                   if (sn) { const R = sr / sn, G = sg / sn, B = sb / sn, L = 0.3 * R + 0.59 * G + 0.11 * B; ref = { rg: (R - G) / L, gb: (G - B) / L, L }; }
                 }
                 const skinAt = (i) => {
-                  if (px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) return false;
-                  if (!low) return true;
-                  if (!ref) return false;
+                  if (px[i + 3] === 0) return false;
                   const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
-                  return L > ref.L * 0.72 && L < ref.L * 1.2 && Math.hypot((px[i] - px[i + 1]) / L - ref.rg, (px[i + 1] - px[i + 2]) / L - ref.gb) < 0.09;
+                  if (!low) return isSkin(px[i], px[i + 1], px[i + 2]) || (px[i + 3] < 230 && L > 60 && px[i] > px[i + 2] + 8);
+                  if (!ref || L < 20) return false;
+                  // Skin, its lighter and darker shades, and the soft, half
+                  // see-through edge pixels along the chin. Not the mouth.
+                  const d = Math.hypot((px[i] - px[i + 1]) / L - ref.rg, (px[i + 1] - px[i + 2]) / L - ref.gb);
+                  if (px[i + 3] < 230) return d < 0.2 && L > ref.L * 0.45;
+                  return L > ref.L * 0.6 && L < ref.L * 1.45 && d < 0.12;
                 };
                 for (let f = 0; f < 18; f++) {
                   const x0 = Math.round((f % 6) * cw), y0 = Math.round(Math.floor(f / 6) * ch);
@@ -14724,7 +14728,7 @@ function partLooks() {
       else if (st.backgroundMode === 'glass') menu.classList.add('glass');
     } catch (_) {}
     menu.style.setProperty('--hx-acc', acc);
-    [['zombie', 'Zombie', mine === 'zombie'], ['militant', 'Militant', mine === 'militant'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn]].forEach(([what, label, on]) => {
+    [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn]].forEach(([what, label, on]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
       if (on) b.classList.add('on');
@@ -14733,10 +14737,16 @@ function partLooks() {
     });
     // Pets: an on/off switch. On: your pet comes out (and wanders until you call it). Off: put away.
     const pb = document.createElement('button');
-    pb.type = 'button'; pb.textContent = 'Pets'; pb.classList.add('wide');
+    pb.type = 'button'; pb.textContent = 'Pets';
     if (document.documentElement.dataset.hexedPetOut === '1') pb.classList.add('on');
     pb.onclick = (e) => { e.stopPropagation(); close(); document.dispatchEvent(new CustomEvent('hexed-pets-toggle')); };
     menu.appendChild(pb);
+    // Militant: under the others, same size.
+    const mb = document.createElement('button');
+    mb.type = 'button'; mb.textContent = 'Militant';
+    if (mine === 'militant') mb.classList.add('on');
+    mb.onclick = (e) => { e.stopPropagation(); pick('militant'); };
+    menu.appendChild(mb);
     menu.style.left = Math.max(150, Math.min(innerWidth - 150, x)) + 'px';
     menu.style.top = Math.max(70, y) + 'px';
     document.body.appendChild(menu);
