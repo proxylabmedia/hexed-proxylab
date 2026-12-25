@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.77
+// @version      9.0.78
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14025,8 +14025,8 @@ function partLookTags() {
         for (const [a, b2] of hairTints) dh = Math.min(dh, Math.hypot(rg - a, gb - b2));
         for (const [[a, b2], l] of worn) { const d = Math.hypot(rg - a, gb - b2); if (d < dw) { dw = d; wL = l; } }
         const x = (i / 4) % c.width, y = Math.floor(i / 4 / c.width);
-        if (y < c.height * 0.42 && ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
-          const col = mFace(x, y, s), f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
+        if (y < c.height * 0.5 && ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
+          const col = mFace(c.width - x, y, s), f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
           px[i] = Math.min(255, r + (col[0] * f - r) * al); px[i + 1] = Math.min(255, gg + (col[1] * f - gg) * al); px[i + 2] = Math.min(255, b + (col[2] * f - b) * al);
           continue;
         }
@@ -14266,7 +14266,7 @@ function partLooks() {
   const MPART = { sprite: 'face', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
   // Woodland camo with rounded, natural blobs: sand-sage, olive, dark
   // olive, near-black, and brown.
-  const camoAt = (x, y, s) => {
+  const camoAt = (x, y, s, more = 0) => {
     // Warped and turned, so the blobs are organic (never square).
     const X = x + (noise(x / (s * 3), y / (s * 3), 95) - 0.5) * s * 3.5, Y = y + (noise(x / (s * 3) + 23, y / (s * 3) + 11, 97) - 0.5) * s * 3.5;
     const U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
@@ -14277,8 +14277,8 @@ function partLooks() {
     const mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
     let c = mix([86, 100, 64], [128, 128, 98], 1 - sm(0.4, 0.46, a));      // olive -> sand-sage
     c = mix(c, [58, 62, 42], sm(0.54, 0.6, a));                             // -> dark olive
-    c = mix(c, [88, 70, 48], sm(0.6, 0.66, b));                             // -> brown
-    return mix(c, [34, 32, 27], 1 - sm(0.33, 0.38, b));                       // -> near-black
+    c = mix(c, [88, 70, 48], sm(0.6, 0.66, b + more));                             // -> brown
+    return mix(c, [34, 32, 27], 1 - sm(0.33, 0.38, b - more));                       // -> near-black
   };
   // War paint: green over the whole face, fading into broad dark bands
   // that run diagonally (forehead, over an eye, down the cheek, across the
@@ -14294,7 +14294,7 @@ function partLooks() {
   };
   const mCache = new Map();
   const camoify = (url, mode) => {
-    const whole = mode === 'whole', face = mode === 'face';
+    const face = mode === 'face', boots = mode === 'boots', hat = mode === 'hat' || mode === 'whole';
     const key = mode + '|' + url;
     if (mCache.has(key)) return mCache.get(key);
     const job = new Promise((resolve) => {
@@ -14308,8 +14308,11 @@ function partLooks() {
           g.drawImage(img, 0, 0);
           const im = g.getImageData(0, 0, w, h), px = im.data;
           // The 6 x 3 frame grid: the pattern sits in the same place in every
-          // frame, so it doesn't swim while walking. (Stacked hats: one picture.)
-          const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34);
+          // frame, so it doesn't flash while walking. (A stacked hat is a grid
+          // too, unless its picture is a single frame.) Hats get a smaller
+          // pattern so their black and brown show.
+          const whole = mode === 'whole';
+          const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34) * (hat ? 0.7 : 1);
           // Average brightness of the cloth, so its folds and shading carry over.
           let sum = 0, n = 0;
           if (face) {
@@ -14319,10 +14322,10 @@ function partLooks() {
             for (let y = 0, i = 0; y < h; y++) {
               const ly = y % ch, v = ly / ch;
               for (let x = 0; x < w; x++, i += 4) {
-                if (px[i + 3] === 0 || v > 0.4) continue;
+                if (px[i + 3] === 0 || v > 0.5) continue;
                 const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
                 if (!isSkin(r, gg, b)) continue;
-                const col = faceAt(x % cw, ly, s), f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
+                const col = faceAt(cw - (x % cw), ly, s), f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
                 px[i] = Math.min(255, r + (col[0] * f - r) * al); px[i + 1] = Math.min(255, gg + (col[1] * f - gg) * al); px[i + 2] = Math.min(255, b + (col[2] * f - b) * al);
               }
             }
@@ -14343,7 +14346,8 @@ function partLooks() {
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
               if (L < 28 || isSkin(r, gg, b)) continue;               // outlines and bare skin stay
-              const col = camoAt(x % cw, ly, s), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
+              // Shoes: dark boots. Everything else: camo.
+              const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, s, hat ? 0.05 : 0), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
               px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
             }
           }
@@ -14364,6 +14368,14 @@ function partLooks() {
         ? [...document.querySelectorAll('#player-visual > [id^="player-"]')].map((l) => [l, l.id.slice(7)])
         : [...av.querySelectorAll('[data-mp-part="player-visual"] > [data-mp-part^="player-"]')].map((l) => [l, l.dataset.mpPart.slice(7)]);
       av.querySelectorAll('.avatar-stacked-hat').forEach((l) => layers.push([l, 'stackedHat']));
+      // Is this picture the game's frame grid (drawn several times wider than
+      // the element, then shifted frame by frame)? Then the camo must follow
+      // the grid, or it flashes while walking.
+      const isGrid = (l) => {
+        const bs = String(getComputedStyle(l).backgroundSize || ''), m = bs.match(/-?[\d.]+/g);
+        if (!m) return true;
+        return /%/.test(bs) ? +m[0] >= 300 : +m[0] >= 3 * (l.offsetWidth || 1);
+      };
       layers.forEach(([l, part]) => {
         const src = urlOf(l.style.backgroundImage);
         // Hair and eyes stay as they are (a zombie copy is dropped).
@@ -14375,7 +14387,7 @@ function partLooks() {
         if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant') return;
         l.dataset.hxSrc = src; l.dataset.hxLook = 'militant';
         l.removeAttribute('data-hx-z');
-        camoify(new URL(src, location.href).href, part === 'stackedHat' ? 'whole' : MPART[part] === 'face' ? 'face' : 'grid').then((out) => {
+        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid').then((out) => {
           if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant') return;
           l.style.setProperty('--hx-zimg', `url("${out}")`);
           l.setAttribute('data-hx-z', '');
