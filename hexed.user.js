@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.87
+// @version      9.0.88
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14266,7 +14266,7 @@ function partLooks() {
   const MPART = { sprite: 'face', expression: 'faceLow', hair: 'hair', facialHair: 'hair', eyes: 'eyes', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
   // Woodland camo with rounded, natural blobs: sand-sage, olive, dark
   // olive, near-black, and brown.
-  const camoAt = (x, y, s, more = 0) => {
+  const camoAt = (x, y, s, more = 0, muted = false) => {
     // Warped and turned, so the blobs are organic (never square).
     const X = x + (noise(x / (s * 3), y / (s * 3), 95) - 0.5) * s * 3.5, Y = y + (noise(x / (s * 3) + 23, y / (s * 3) + 11, 97) - 0.5) * s * 3.5;
     const U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
@@ -14275,6 +14275,13 @@ function partLooks() {
     // (The face paint's sage, olive and dark brown, shifted a little, so they match without being the same.)
     const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
     const mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
+    if (muted) {
+      // Hats: muted woodland. The same shapes, softer colours and edges.
+      let m = mix([92, 100, 70], [120, 122, 96], 1 - sm(0.38, 0.48, a));
+      m = mix(m, [70, 76, 54], sm(0.52, 0.62, a));
+      m = mix(m, [84, 72, 54], sm(0.58, 0.68, b));
+      return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, b));
+    }
     let c = mix([86, 100, 64], [128, 128, 98], 1 - sm(0.4, 0.46, a));      // olive -> sand-sage
     c = mix(c, [58, 62, 42], sm(0.54, 0.6, a));                             // -> dark olive
     c = mix(c, [88, 70, 48], sm(0.6, 0.66, b + more));                             // -> brown
@@ -14502,7 +14509,7 @@ function partLooks() {
                 continue;
               }
               // Shoes: dark boots. Everything else: camo.
-              const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, s), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
+              const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, hat ? s * 1.07 : s, 0, hat), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
               px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
             }
           }
