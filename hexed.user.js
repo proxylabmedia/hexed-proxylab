@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.83
+// @version      9.0.84
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14453,7 +14453,7 @@ function partLooks() {
           for (let i = 0; i < px.length; i += 4) {
             if (px[i + 3] < 40) continue;
             const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-            if (L < 28 || (!hat && isSkin(r, gg, b))) continue;
+            if (L < 28 || isSkin(r, gg, b)) continue;
             sum += L; n++;
           }
           const mean = n ? Math.max(30, sum / n) : 128;
@@ -14463,8 +14463,7 @@ function partLooks() {
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
               if (L < 28) continue;                                    // outlines stay
-              // (Hats: everything is camo, the white fur trim and pompom too.)
-              if (!boots && !hat && isSkin(r, gg, b)) {
+              if (!boots && isSkin(r, gg, b)) {
                 // Skin showing in a clothes picture gets the same green paint.
                 if (!hat && !whole) {
                   const fsh = Math.max(0.62, Math.min(1.2, L / 180));
