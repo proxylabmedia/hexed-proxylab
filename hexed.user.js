@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.81
+// @version      9.0.82
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14411,8 +14411,10 @@ function partLooks() {
                     const y = y0 + ly; if (y >= h) break;
                     for (let x = x0; x < x1; x++) {
                       const i = (y * w + x) * 4;
-                      if (!skinAt(i)) continue;
                       const rr = px[i], gg = px[i + 1], bb = px[i + 2], L = 0.3 * rr + 0.59 * gg + 0.11 * bb;
+                      // The head picture: every pixel of the head, like Zombie
+                      // (only the dark outline stays). The mouth picture: its skin.
+                      if (low ? !skinAt(i) : (px[i + 3] === 0 || L < 45)) continue;
                       const t = noise(x / (s * 1.8), y / (s * 1.8), 61);
                       let col = [84 + 4 * t, 98 + 4 * t, 62 + 3 * t];                    // the outfit's mid green (smooth)
                       if (eye) {
@@ -14445,7 +14447,16 @@ function partLooks() {
             for (let x = 0; x < w; x++, i += 4) {
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-              if (L < 28 || (!boots && isSkin(r, gg, b))) continue;   // outlines (and bare skin, except on boots) stay
+              if (L < 28) continue;                                    // outlines stay
+              if (!boots && isSkin(r, gg, b)) {
+                // Skin in a clothes picture: up at the neck and chin it gets the
+                // face's green (as Zombie does); arms and hands stay skin.
+                if (!hat && !whole && ly / ch < 0.55) {
+                  const fsh = Math.max(0.62, Math.min(1.2, L / 180));
+                  px[i] = 84 * fsh; px[i + 1] = 98 * fsh; px[i + 2] = 62 * fsh;
+                }
+                continue;
+              }
               // Shoes: dark boots. Everything else: camo.
               const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, s, hat ? 0.05 : 0), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
               px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
