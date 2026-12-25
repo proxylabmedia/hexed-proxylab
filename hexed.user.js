@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.94
+// @version      9.0.95
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14005,6 +14005,28 @@ function partLookTags() {
   // The face's two streaks, in eye units (as in the standing face paint).
   const M_WHITE = [164, 160, 153];                        // (eye whites, as when standing)
   const M_STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
+  // Dark areas that are wide (shadows and folds of dark cloth), not thin
+  // outlines: 0..1 for each pixel, soft at the edges. dark: 1 = a dark pixel.
+  const mWide = (dark, w, h, r) => {
+    // How much of the neighbourhood is dark (two box blurs, so it is smooth): a
+    // thin line fills little of it, a wide area nearly all.
+    let a = Float32Array.from(dark);
+    for (const [n, m, st, ln] of [[h, w, 1, w], [w, h, w, 1], [h, w, 1, w], [w, h, w, 1]]) {
+      const o = new Float32Array(w * h), q = 1 / (2 * r + 1);
+      for (let k = 0; k < n; k++) {
+        const b = k * ln; let c = 0;
+        for (let i = -r; i < m; i++) {
+          if (i + r < m) c += a[b + (i + r) * st];
+          if (i - r - 1 >= 0) c -= a[b + (i - r - 1) * st];
+          if (i >= 0) o[b + i * st] = c * q;
+        }
+      }
+      a = o;
+    }
+    const out = new Float32Array(w * h);
+    for (let p = 0; p < w * h; p++) if (dark[p]) { const k = Math.max(0, Math.min(1, (a[p] - 0.42) / 0.26)); out[p] = k * k * (3 - 2 * k); }
+    return out;
+  };
   const mPoses = new Map();
   // A Militant's dance pose. The whole avatar is painted by where it is (head,
   // body, feet), so nothing keeps its normal colours: below the chin all that
@@ -14092,6 +14114,17 @@ function partLookTags() {
       const q = k === 4 && y > waist ? 7 : k, o = sum[q] || (sum[q] = [0, 0]);
       o[0] += L; o[1]++;
     }
+    // Wide dark areas belong to what is around them (hat, hair or clothes).
+    const shade = {}, dark = new Uint8Array(W * H);
+    for (let p = 0; p < W * H; p++) { const x = p % W; if (kind[p] === 8 && lum[p] < 28 && raw.data[p * 4 + 3] > 200 && !inEye(x, (p - x) / W)) dark[p] = 1; }
+    const wide = mWide(dark, W, H, Math.max(2, Math.round(s * 0.2)));
+    let front = [];
+    for (let p = W; p < W * H - W; p++) if (kind[p] >= 2 && kind[p] <= 5 && [p - 1, p + 1, p - W, p + W].some((t) => wide[t] > 0)) front.push(p);
+    while (front.length) {
+      const next = [];
+      for (const p of front) for (const t of [p - 1, p + 1, p - W, p + W]) if (t >= 0 && t < W * H && kind[t] === 8 && wide[t] > 0) { kind[t] = kind[p]; shade[t] = 1; next.push(t); }
+      front = next;
+    }
     // The outer edges of the skin below the chin in each row (the hands).
     const lo = {}, hi = {};
     for (let p = 0; p < W * H; p++) if (kind[p] === 1) { const x = p % W, y = (p - x) / W; if (y > chin) { if (!(y in lo)) lo[y] = x; hi[y] = x; } }
@@ -14132,6 +14165,11 @@ function partLookTags() {
       else {
         col = k === 5 ? [42, 36, 30] : k === 3 ? mHat(ux / 1.07, uy / 1.07) : mCamo(ux, uy, 1);
         f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean(k === 4 && y > waist ? 7 : k, 128)));
+      }
+      if (shade[p]) {
+        const o = [L, L * 0.97, L * 0.88], f2 = f * (0.72 + 0.28 * Math.min(1, L / 28));
+        for (let j = 0; j < 3; j++) px[i + j] = o[j] + (col[j] * f2 - o[j]) * wide[p];
+        continue;
       }
       px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
     }
@@ -14405,6 +14443,28 @@ function partLooks() {
     const G = [80 + 12 * t, 94 + 12 * t, 58 + 10 * t], D = [30, 36, 28];   // the outfit's mid green
     return G.map((v, i) => v + (D[i] - v) * dark);
   };
+  // Dark areas that are wide (shadows and folds of dark cloth), not thin
+  // outlines: 0..1 for each pixel, soft at the edges. dark: 1 = a dark pixel.
+  const wideDark = (dark, w, h, r) => {
+    // How much of the neighbourhood is dark (two box blurs, so it is smooth): a
+    // thin line fills little of it, a wide area nearly all.
+    let a = Float32Array.from(dark);
+    for (const [n, m, st, ln] of [[h, w, 1, w], [w, h, w, 1], [h, w, 1, w], [w, h, w, 1]]) {
+      const o = new Float32Array(w * h), q = 1 / (2 * r + 1);
+      for (let k = 0; k < n; k++) {
+        const b = k * ln; let c = 0;
+        for (let i = -r; i < m; i++) {
+          if (i + r < m) c += a[b + (i + r) * st];
+          if (i - r - 1 >= 0) c -= a[b + (i - r - 1) * st];
+          if (i >= 0) o[b + i * st] = c * q;
+        }
+      }
+      a = o;
+    }
+    const out = new Float32Array(w * h);
+    for (let p = 0; p < w * h; p++) if (dark[p]) { const k = Math.max(0, Math.min(1, (a[p] - 0.42) / 0.26)); out[p] = k * k * (3 - 2 * k); }
+    return out;
+  };
   const EYE_WHITE = [164, 160, 153];
   // Body paint (neck, arms, hands): the face's green with the streaks'
   // dark and brown fading through it in soft patches.
@@ -14637,6 +14697,20 @@ function partLooks() {
               off[k] = a && b ? [a[0] / a[2] - b[0] / b[2], a[1] / a[2] - b[1] / b[2]] : [0, 0];
             }
           }
+          // Wide dark areas of the cloth get camo too (in shadow); the outlines and
+          // the rim along the picture's own edge stay dark.
+          let wide = null;
+          if (!boots) {
+            const dark = new Uint8Array(w * h); let dn = 0;
+            const rim = Math.max(1, Math.round(s * 0.16));
+            for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
+              const i = p * 4;
+              if (px[i + 3] < 200 || 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] >= 28) continue;
+              if (x < rim || y < rim || x >= w - rim || y >= h - rim || px[i - rim * 4 + 3] < 100 || px[i + rim * 4 + 3] < 100 || px[i - rim * w * 4 + 3] < 100 || px[i + rim * w * 4 + 3] < 100) continue;
+              dark[p] = 1; dn++;
+            }
+            if (dn) wide = wideDark(dark, w, h, Math.max(2, Math.round(s * 0.2)));
+          }
           const hatAt = (x, y) => {
             const o = off[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))] || [0, 0];
             return camoAt(x % cw - o[0], y % ch - o[1], s * 1.07, 0, true);
@@ -14648,7 +14722,15 @@ function partLooks() {
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
               // Outlines stay dark, but lose the cloth's own colour (a red cap has
               // a dark red edge that would show round the camo).
-              if (L < 28 || (hat && L < 60 && isSkin(r, gg, b))) { px[i] = L; px[i + 1] = L * 0.97; px[i + 2] = L * 0.88; continue; }
+              if (L < 28 || (hat && L < 60 && isSkin(r, gg, b))) {
+                px[i] = L; px[i + 1] = L * 0.97; px[i + 2] = L * 0.88;
+                const wd = wide ? wide[i >> 2] : 0;
+                if (wd > 0) {
+                  const c2 = hat ? hatAt(x, y) : camoAt(x % cw, ly, s), f2 = (0.35 + 0.65 * Math.max(0.5, Math.min(1.4, 28 / mean))) * (0.72 + 0.28 * Math.min(1, L / 28));
+                  for (let j = 0; j < 3; j++) px[i + j] += (c2[j] * f2 - px[i + j]) * wd;
+                }
+                continue;
+              }
               if (!boots && isSkin(r, gg, b)) {
                 // Skin showing in a clothes picture gets the same green paint.
                 if (!hat && !whole) { const o = bodyPaint(x % cw, ly, s, L); px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2]; }
