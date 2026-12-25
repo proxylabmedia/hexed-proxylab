@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.95
+// @version      9.0.96
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14126,8 +14126,20 @@ function partLookTags() {
       front = next;
     }
     // The outer edges of the skin below the chin in each row (the hands).
-    const lo = {}, hi = {};
-    for (let p = 0; p < W * H; p++) if (kind[p] === 1) { const x = p % W, y = (p - x) / W; if (y > chin) { if (!(y in lo)) lo[y] = x; hi[y] = x; } }
+    // (Only small pieces of skin, which are hands; a bare body is left alone.)
+    const lo = {}, hi = {}, hands = new Uint8Array(W * H), seen = new Uint8Array(W * H);
+    for (let p = Math.ceil(chin) * W; p < W * H; p++) {
+      if (kind[p] !== 1 || seen[p]) continue;
+      const part = [p]; seen[p] = 1;
+      for (let i = 0; i < part.length; i++) {
+        const q = part[i], x = q % W;
+        for (const t of [x > 0 ? q - 1 : q, x < W - 1 ? q + 1 : q, q - W, q + W]) if (t >= chin * W && t < W * H && kind[t] === 1 && !seen[t]) { seen[t] = 1; part.push(t); }
+      }
+      if (part.length < s * s * 9) for (const q of part) {
+        const x = q % W, y = (q - x) / W; hands[q] = 1;
+        if (x < cx) lo[y] = Math.min(y in lo ? lo[y] : W, x); else hi[y] = Math.max(y in hi ? hi[y] : 0, x);
+      }
+    }
     const mean = (q, d) => sum[q] && sum[q][1] ? Math.max(30, sum[q][0] / sum[q][1]) : d;
     // 3. The eyes' places, for the streaks (or where they normally are).
     let E = { x: cx, y: top + h * 0.29, d: h * 0.126 };
@@ -14146,20 +14158,32 @@ function partLookTags() {
       else if (k === 9) { col = M_WHITE; f = L / 255; }
       else if (k === 1) {
         col = [86, 100, 63]; f = Math.max(0.62, Math.min(1.2, L / 180));
-        if (!back && y <= chin) {
+        // The face's streaks above the chin, the body's paint below, eased into each other.
+        const nk = sm(chin - s * 0.6, chin + s * 1.6, y);
+        let body = col;
+        if (nk > 0) {
+          // (The same two streaks, carried on down from the face.)
+          const n = ((x - E.x) * 0.907 - (y - E.y) * 0.42) / s;
+          for (const [at, q] of [[1.92, [30, 36, 28]], [-3.6, [88, 70, 48]], [-9.12, [30, 36, 28]], [-14.64, [88, 70, 48]]]) {
+            const d = 1 - sm(0.38, 2.45, Math.abs(n - at));
+            if (d > 0) body = body.map((v, j) => v + (q[j] - v) * d);
+          }
+          // Hands: black on the outer half of the left one, brown on the right one.
+          if (hands[p]) {
+            body = [84, 98, 62];
+            const right = x >= cx, dk = (1 - sm(0.35, 1.75, (right ? hi[y] - x : x - lo[y]) / s)) * 0.85;
+            body = body.map((v, j) => v + ((right ? [88, 70, 48] : [30, 36, 28])[j] - v) * dk);
+          }
+        }
+        if (!back && nk < 1) {
           const X = (x - E.x) / E.d, Y = (y - E.y) / E.d;
           for (const q of M_STREAKS) {
             const dx = q[2] - q[0], dy = q[3] - q[1], t = Math.max(0, Math.min(1, ((X - q[0]) * dx + (Y - q[1]) * dy) / (dx * dx + dy * dy)));
             const dk = 1 - sm(0.09, 0.58, Math.hypot(X - q[0] - t * dx, Y - q[1] - t * dy));
             if (dk > 0) col = col.map((v, j) => v + (q[4][j] - v) * dk);
           }
-        } else if (y > chin) {
-          col = col.map((v, j) => v + ([88, 70, 48][j] - v) * sm(0.4, 0.68, mNoise(ux / 3.5 + 19, uy / 3.5 + 7, 103)) * 0.75);
-          col = col.map((v, j) => v + ([30, 36, 28][j] - v) * sm(0.4, 0.68, mNoise(ux / 3.5, uy / 3.5, 101)) * 0.8);
-          // Hands: black on the outer half of the left one, brown on the right one.
-          const right = x > cx, dk = (1 - sm(0.35, 1.75, (right ? hi[y] - x : x - lo[y]) / s)) * 0.85;
-          col = col.map((v, j) => v + ((right ? [88, 70, 48] : [30, 36, 28])[j] - v) * dk);
         }
+        if (nk > 0) col = col.map((v, j) => v + (body[j] - v) * nk);
       } else if (k === 2) { col = [42, 37, 32]; f = Math.pow(Math.max(0.2, Math.min(2.2, L / mean(2, 80))), 0.9); }
       else if (k === 6) { col = [60, 71, 38]; f = Math.max(0.2, Math.min(2.2, L / mean(6, 80))); }
       else {
@@ -14466,15 +14490,17 @@ function partLooks() {
     return out;
   };
   const EYE_WHITE = [164, 160, 153];
-  // Body paint (neck, arms, hands): the face's green with the streaks'
-  // dark and brown fading through it in soft patches.
+  // Body paint (neck, arms, hands, legs): the face's green with its two streaks
+  // carried on over the body: same slant, width and fade, near-black and brown
+  // in turn.
   const bodyPaint = (x, y, s, L) => {
     const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    const dk = sm(0.4, 0.68, noise(x / (s * 3.5), y / (s * 3.5), 101)) * 0.8;
-    const br = sm(0.4, 0.68, noise(x / (s * 3.5) + 19, y / (s * 3.5) + 7, 103)) * 0.75;
     let c = [84, 98, 62];
-    c = c.map((v, j) => v + ([88, 70, 48][j] - v) * br);
-    c = c.map((v, j) => v + ([30, 36, 28][j] - v) * dk);
+    const n = (x * 0.907 - y * 0.42) / s;
+    [[12.85, [30, 36, 28]], [7.33, [88, 70, 48]], [1.81, [30, 36, 28]], [-3.71, [88, 70, 48]]].forEach(([at, q]) => {
+      const d = 1 - sm(0.38, 2.45, Math.abs(n - at));
+      if (d > 0) c = c.map((v, j) => v + (q[j] - v) * d);
+    });
     const f = Math.max(0.62, Math.min(1.2, L / 180));
     return [c[0] * f, c[1] * f, c[2] * f];
   };
@@ -14612,6 +14638,8 @@ function partLooks() {
                         }
                       }
                       const fsh = Math.max(0.62, Math.min(1.2, L / 180));
+                      const nk = low ? 0 : sm(chin - s * 0.4, Math.max(stop, chin + s), ly);
+                      if (nk > 0) { const o = bodyPaint(x % cw, ly, s, L); col = col.map((v, j) => v + (o[j] / fsh - v) * nk); }
                       px[i] = Math.min(255, col[0] * fsh); px[i + 1] = Math.min(255, col[1] * fsh); px[i + 2] = Math.min(255, col[2] * fsh);
                       done[i >> 2] = 1;
                     }
@@ -14621,21 +14649,25 @@ function partLooks() {
                 // paint, all over. (Only the head picture; the mouth picture has
                 // nothing below the face.)
                 if (!low) {
-                  // The hand on the right: brown on its outer half, fading into the
-                  // green (the other hand has the black). Measured from the hand's
-                  // outer edge in each row, so it goes along as the arm swings.
-                  const handRow = (ly) => ly > s * 22 && ly < s * 29, edge = {};
+                  // The hands: green, with black on the outer half of the left one and
+                  // brown on the right one. Measured from the hand's outer edge in
+                  // each row, so it goes along as the arm swings.
+                  const handRow = (ly) => ly > s * 22 && ly < s * 29, edge = {}, edgeL = {};
                   for (let y = 0; y < h; y++) if (handRow(y % ch)) for (let x = 0, i = y * w * 4; x < w; x++, i += 4) {
-                    if (px[i + 3] > 100 && isSkin(px[i], px[i + 1], px[i + 2])) edge[y * 6 + Math.min(5, Math.floor(x / cw))] = x;
+                    if (px[i + 3] > 100 && isSkin(px[i], px[i + 1], px[i + 2])) { const k = y * 6 + Math.min(5, Math.floor(x / cw)); edge[k] = x; if (!(k in edgeL)) edgeL[k] = x; }
                   }
                   for (let y = 0, i = 0; y < h; y++) {
                     const ly = y % ch, hand = handRow(ly);
                     for (let x = 0; x < w; x++, i += 4) {
                       if (done[i >> 2] || px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
                       const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], o = bodyPaint(x % cw, ly, s, L);
-                      if (hand && x % cw > cw * 0.54) {
-                        const br = (1 - sm(0.35, 1.75, (edge[y * 6 + Math.min(5, Math.floor(x / cw))] - x) / s)) * 0.85, k = Math.max(0.62, Math.min(1.2, L / 180));
-                        [88, 70, 48].forEach((v, j) => { o[j] += (v * k - o[j]) * br; });
+                      if (hand && Math.abs(x % cw - cw / 2) > cw * 0.04) {
+                        // (Only the hand, out past the hip, eased in and out: no
+                        // cut across bare arms, hips or legs.)
+                        const right = x % cw > cw / 2, e = (right ? edge : edgeL)[y * 6 + Math.min(5, Math.floor(x / cw))], u = ly / s, d = Math.abs(e - x) / s;
+                        const on = sm(22.2, 24, u) * (1 - sm(26.6, 28.4, u)) * sm(3.4, 4.4, Math.abs((e % cw) / s - 17)) * sm(2.7, 3.7, Math.abs((x % cw) / s - 17)) * (1 - sm(1.9, 2.7, d));
+                        const br = (1 - sm(0.35, 1.75, d)) * 0.85, k = Math.max(0.62, Math.min(1.2, L / 180)), q = right ? [88, 70, 48] : [30, 36, 28];
+                        [84, 98, 62].forEach((v, j) => { o[j] += ((v + (q[j] - v) * br) * k - o[j]) * on; });
                       }
                       px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2];
                     }
