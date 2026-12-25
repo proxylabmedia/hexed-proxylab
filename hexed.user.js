@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.99
+// @version      9.0.100
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14507,7 +14507,8 @@ function partLookTags() {
       worn: worn.filter(Boolean),
       wear: ['hat', 'mask'].map((part) => layerSrc(root, part)).concat(hats).filter(Boolean).map((src) => readRef(src, [0, 0, 6, 3])).filter(Boolean),
       cloth: ['top', 'outfit', 'neck', 'bottom'].map((part) => layerSrc(root, part)).filter(Boolean).map((src) => readRef(src, [0, 0, 6, 3])).filter(Boolean),
-      wornPending: worn.some((w) => !w)
+      wornPending: worn.some((w) => !w),
+      masked: Boolean(layerSrc(root, 'mask'))
     };
   };
   // Zombie colours for a dance pose: each pixel is judged as this avatar's
@@ -14695,6 +14696,7 @@ function partLookTags() {
         for (const t of [x > 0 ? q - 1 : q, x < W - 1 ? q + 1 : q, q - W, q + W]) if (t >= 0 && t < W * H && white[t] === 1) { white[t] = 2; todo.push(t); }
       }
       if (n < 3 || x1 - x0 > h * 0.12 || y1 - y0 > h * 0.1) continue;
+      if (Math.abs((x0 + x1) / 2 - cx) < h * 0.03 && y0 > top + h * 0.33) continue;   // (in the middle, below the eyes: teeth)
       const e = (x0 + x1) / 2 < cx ? 0 : 1, o = boxes[e];
       boxes[e] = o ? [Math.min(o[0], x0), Math.min(o[1], y0), Math.max(o[2], x1), Math.max(o[3], y1)] : [x0, y0, x1, y1];
     }
@@ -14718,6 +14720,8 @@ function partLookTags() {
         k = ds < 0.08 && L > skin.L * 0.55 && L < skin.L * 1.15 ? 1 : dh < 0.06 && dh < near(T.cloth, a, b) && y < top + h * 0.62 ? 2 : y > feet ? 5 : 4;
       } else if (!back && inEye(x, y) && !(ds < 0.12 && L > skin.L * 0.72)) {
         k = sat < 40 && L > 130 ? 9 : 6;
+      } else if (!back && !refs.masked && Math.abs(x - cx) < h * 0.085 && y > top + h * 0.34 && y < chin - s * 0.8 && ds > 0.1 && (a > 0.1 || (sat < 40 && L > 140))) {
+        k = a > 0.1 ? 10 : 11;                                         // the mouth: lips, teeth
       } else {
         const dw = near(T.wear, a, b), dc = near(T.cloth, a, b) + 0.06, m = Math.min(ds, dh, dw, dc);
         // (Dark, strongly coloured: the hat's or hair's own edge.)
@@ -14764,11 +14768,12 @@ function partLookTags() {
     // 4. Paint.
     for (let p = 0, i = 0; p < W * H; p++, i += 4) {
       const k = kind[p];
-      if (!k) continue;
+      if (!k || k === 11) continue;                                    // (teeth stay as they are)
       const x = p % W, y = (p - x) / W, L = lum[p], ux = (x - cx) / s + 17, uy = (y - top) / s + 1.2;
       let col, f;
       if (k === 8) { col = [255, 247, 224]; f = L / 255; }
       else if (k === 9) { col = M_WHITE; f = L / 255; }
+      else if (k === 10) { col = [86, 100, 63]; f = Math.max(0.62, Math.min(1.2, skin.L / 180)) * ((sum[10] ? sum[10][1] : 0) < s * s * 3 ? 0.5 : 0.8) * Math.max(0.4, Math.min(1.35, L / mean(10, 120))); }
       else if (k === 1) {
         col = [86, 100, 63]; f = Math.max(0.62, Math.min(1.2, L / 180));
         // The face's streaks above the chin, the body's paint below, eased into each other.
@@ -15177,24 +15182,42 @@ function partLooks() {
                 // The mouth picture also draws the lower face and chin in skin
                 // colour: only that skin is painted, never the mouth itself
                 // (judged against the picture's own skin tone).
-                let ref = null;
+                let ref = null, bare = false;
                 if (low) {
                   let sr = 0, sg = 0, sb = 0, sn = 0;
                   for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200 && isSkin(px[i], px[i + 1], px[i + 2])) { sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++; }
                   if (sn) { const R = sr / sn, G = sg / sn, B = sb / sn, L = 0.3 * R + 0.59 * G + 0.11 * B; ref = { rg: (R - G) / L, gb: (G - B) / L, L }; }
+                  bare = sn < s * s * 400;                    // (a picture of just the lips, no chin)
                 }
                 const done = new Uint8Array(w * h);            // pixels already given face paint
                 const skinAt = (i) => {
                   if (px[i + 3] === 0) return false;
                   const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
                   if (!low) return isSkin(px[i], px[i + 1], px[i + 2]) || (px[i + 3] < 230 && L > 60 && px[i] > px[i + 2] + 8);
-                  if (!ref || L < 20) return false;
+                  if (!ref || bare || L < 20) return false;
                   // Skin, its lighter and darker shades, and the soft, half
                   // see-through edge pixels along the chin. Not the mouth.
                   const d = Math.hypot((px[i] - px[i + 1]) / L - ref.rg, (px[i + 1] - px[i + 2]) / L - ref.gb);
                   if (px[i + 3] < 230) return d < 0.2 && L > ref.L * 0.45;
                   return L > ref.L * 0.6 && L < ref.L * 1.45 && d < 0.12;
                 };
+                // Lips: the paint's green, a little darker than the face so they
+                // still show. By how red a pixel is, so teeth stay exactly as they are.
+                let lipL = 0, lipN = 0;
+                if (low) for (let i = 0; i < px.length; i += 4) {
+                  const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+                  if (px[i + 3] > 200 && L >= 30 && (px[i] - px[i + 1]) / L > 0.16 && !skinAt(i)) { lipL += L; lipN++; }
+                }
+                lipL = lipN ? lipL / lipN : 120;
+                // (Full lips a little darker than the face; a thin mouth line, darker, so it can be seen.)
+                const lipF = Math.max(0.62, Math.min(1.2, (ref && !bare ? ref.L : 180) / 180)) * (lipN / 9 < s * s * 3 ? 0.5 : 0.8);
+                const lips = (i) => {
+                  const R = px[i], G = px[i + 1], B = px[i + 2], L = 0.3 * R + 0.59 * G + 0.11 * B;
+                  if (px[i + 3] === 0 || L < 30) return;
+                  const k = sm(0.07, 0.16, (R - G) / L), f = lipF * Math.max(0.4, Math.min(1.35, L / lipL));
+                  [84, 98, 62].forEach((v, j) => { px[i + j] += (v * f - px[i + j]) * k; });
+                };
+                const necks = new Array(18).fill(ch * 0.45);   // where the body starts in each frame
                 for (let f = 0; f < 18; f++) {
                   const x0 = Math.round((f % 6) * cw), y0 = Math.round(Math.floor(f / 6) * ch);
                   const x1 = Math.min(w, Math.round(x0 + cw)), rows = Math.floor(ch * 0.75);
@@ -15217,6 +15240,7 @@ function partLooks() {
                     stop = chin;
                     while (stop < rows - 1 && stop < chin + maxC * 0.45 && cnt[stop] > 0 && cnt[stop] < maxC * 0.8) stop++;
                   }
+                  necks[f] = stop;
                   // The eyes in this frame (none from behind: plain green there).
                   let eye = null;
                   if (E && E.w === w && E.h === h) {
@@ -15240,7 +15264,8 @@ function partLooks() {
                       const rr = px[i], gg = px[i + 1], bb = px[i + 2], L = 0.3 * rr + 0.59 * gg + 0.11 * bb;
                       // The head picture: every pixel of the head, like Zombie
                       // (only the dark outline stays). The mouth picture: its skin.
-                      if (low ? !skinAt(i) : (px[i + 3] === 0 || L < 45)) continue;
+                      if (low && !skinAt(i)) { lips(i); continue; }
+                      if (!low && (px[i + 3] === 0 || L < 45)) continue;
                       const t = noise(x / (s * 1.8), y / (s * 1.8), 61);
                       let col = [84 + 4 * t, 98 + 4 * t, 62 + 3 * t];                    // the outfit's mid green (smooth)
                       if (eye) {
@@ -15262,6 +15287,46 @@ function partLooks() {
                 // paint, all over. (Only the head picture; the mouth picture has
                 // nothing below the face.)
                 if (!low) {
+                  // Underwear (drawn in this picture, on the body): the clothes' camo.
+                  // It is what isn't skin below the neck: light or coloured cloth, and
+                  // wide dark areas; never the thin dark outlines.
+                  const cloth = new Uint8Array(w * h), darkC = new Uint8Array(w * h);
+                  let sr = 0, sg = 0, sb = 0, sn = 0, cs = 0, cn = 0;
+                  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+                    if (px[i + 3] < 200 || done[i >> 2] || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
+                    sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++;
+                  }
+                  const sL = sn ? (0.3 * sr + 0.59 * sg + 0.11 * sb) / sn : 180, sGB = sn ? (sg - sb) / sn / sL : 0.18;
+                  const lightAt = Math.max(60, Math.min(120, sL * 0.6));
+                  for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
+                    const i = p * 4;
+                    if (px[i + 3] < 200 || done[p] || y % ch <= necks[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))]) continue;
+                    const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+                    // (Pink cloth can pass for skin: it has far less yellow in it than this avatar's own skin.)
+                    const skin = isSkin(px[i], px[i + 1], px[i + 2]) && (px[i + 1] - px[i + 2]) / L > sGB - 0.09;
+                    if (skin) continue;
+                    if (L >= lightAt) { cloth[p] = 1; cs += L; cn++; } else darkC[p] = 1;
+                  }
+                  const box = Math.max(2, Math.round(s * 0.45)), all = cloth.map((v, p) => v | darkC[p]);
+                  const wideC = cn || darkC.some(Boolean) ? wideDark(all, w, h, box) : null;
+                  if (wideC) {
+                    // Grown out to the cloth's own edge, so no light rim is left.
+                    let core = new Uint8Array(w * h), any = false;
+                    for (let p = 0; p < w * h; p++) if (wideC[p] > 0.5) { core[p] = 1; any = true; }
+                    for (let n2 = 0; any && n2 < box * 2; n2++) {
+                      const nx = core.slice();
+                      for (let p = w; p < w * h - w; p++) if (!core[p] && cloth[p] && (core[p - 1] || core[p + 1] || core[p - w] || core[p + w])) nx[p] = 1;
+                      core = nx;
+                    }
+                    const m = cn ? Math.max(60, cs / cn) : 60;
+                    for (let y = 0, p = 0; any && y < h; y++) for (let x = 0; x < w; x++, p++) {
+                      if (!core[p]) continue;
+                      const i = p * 4, L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+                      const col = camoAt(x % cw, y % ch, s), f = cloth[p] ? 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / m)) : 0.6 + 0.2 * Math.min(1, L / 60);
+                      px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
+                      done[p] = 1;
+                    }
+                  }
                   // The hands: green, with black on the outer half of the left one and
                   // brown on the right one. Measured from the hand's outer edge in
                   // each row, so it goes along as the arm swings.
