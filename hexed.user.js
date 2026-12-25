@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.86
+// @version      9.0.87
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14266,7 +14266,7 @@ function partLooks() {
   const MPART = { sprite: 'face', expression: 'faceLow', hair: 'hair', facialHair: 'hair', eyes: 'eyes', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
   // Woodland camo with rounded, natural blobs: sand-sage, olive, dark
   // olive, near-black, and brown.
-  const camoAt = (x, y, s, more = 0, noBrown = false) => {
+  const camoAt = (x, y, s, more = 0) => {
     // Warped and turned, so the blobs are organic (never square).
     const X = x + (noise(x / (s * 3), y / (s * 3), 95) - 0.5) * s * 3.5, Y = y + (noise(x / (s * 3) + 23, y / (s * 3) + 11, 97) - 0.5) * s * 3.5;
     const U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
@@ -14277,7 +14277,7 @@ function partLooks() {
     const mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
     let c = mix([86, 100, 64], [128, 128, 98], 1 - sm(0.4, 0.46, a));      // olive -> sand-sage
     c = mix(c, [58, 62, 42], sm(0.54, 0.6, a));                             // -> dark olive
-    if (!noBrown) c = mix(c, [88, 70, 48], sm(0.6, 0.66, b + more));                             // -> brown
+    c = mix(c, [88, 70, 48], sm(0.6, 0.66, b + more));                             // -> brown
     return mix(c, [34, 32, 27], 1 - sm(0.33, 0.38, b - more));                       // -> near-black
   };
   // War paint: green over the whole face, fading into broad dark bands
@@ -14345,7 +14345,7 @@ function partLooks() {
           // too, unless its picture is a single frame.) Hats get a smaller
           // pattern so their black and brown show.
           const whole = mode === 'whole';
-          const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34) * (hat ? 1.25 : 1);   // (hats: the clothes' camo, blobs a little bigger)
+          const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34);
           // Average brightness of the cloth, so its folds and shading carry over.
           let sum = 0, n = 0;
           if (face) {
@@ -14496,9 +14496,7 @@ function partLooks() {
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
               if (L < 28) continue;                                    // outlines stay
-              // (Hats: skin-like darker shades, such as a Santa hat's shadowed
-              // red, are cloth too; only the bright fur and pompom stay.)
-              if (!boots && isSkin(r, gg, b) && !(hat && L < 150)) {
+              if (!boots && isSkin(r, gg, b)) {
                 // Skin showing in a clothes picture gets the same green paint.
                 if (!hat && !whole) { const o = bodyPaint(x % cw, ly, s, L); px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2]; }
                 continue;
