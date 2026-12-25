@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.91
+// @version      9.0.92
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14003,7 +14003,7 @@ function partLookTags() {
     return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, kb));
   };
   // The face's two streaks, in eye units (as in the standing face paint).
-  const M_WHITE = [180, 176, 169];                        // (eye whites, as when standing)
+  const M_WHITE = [174, 173, 169];                        // (eye whites, as when standing)
   const M_STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
   const mPoses = new Map();
   // A Militant's dance pose. The whole avatar is painted by where it is (head,
@@ -14092,6 +14092,9 @@ function partLookTags() {
       const q = k === 4 && y > waist ? 7 : k, o = sum[q] || (sum[q] = [0, 0]);
       o[0] += L; o[1]++;
     }
+    // The outer edges of the skin below the chin in each row (the hands).
+    const lo = {}, hi = {};
+    for (let p = 0; p < W * H; p++) if (kind[p] === 1) { const x = p % W, y = (p - x) / W; if (y > chin) { if (!(y in lo)) lo[y] = x; hi[y] = x; } }
     const mean = (q, d) => sum[q] && sum[q][1] ? Math.max(30, sum[q][0] / sum[q][1]) : d;
     // 3. The eyes' places, for the streaks (or where they normally are).
     let E = { x: cx, y: top + h * 0.29, d: h * 0.126 };
@@ -14120,6 +14123,9 @@ function partLookTags() {
         } else if (y > chin) {
           col = col.map((v, j) => v + ([88, 70, 48][j] - v) * sm(0.4, 0.68, mNoise(ux / 3.5 + 19, uy / 3.5 + 7, 103)) * 0.75);
           col = col.map((v, j) => v + ([30, 36, 28][j] - v) * sm(0.4, 0.68, mNoise(ux / 3.5, uy / 3.5, 101)) * 0.8);
+          // Hands: black on the outer half of the left one, brown on the right one.
+          const right = x > cx, dk = (1 - sm(0.35, 1.75, (right ? hi[y] - x : x - lo[y]) / s)) * 0.85;
+          col = col.map((v, j) => v + ((right ? [88, 70, 48] : [30, 36, 28])[j] - v) * dk);
         }
       } else if (k === 2) { col = [42, 37, 32]; f = Math.pow(Math.max(0.2, Math.min(2.2, L / mean(2, 80))), 0.9); }
       else if (k === 6) { col = [60, 71, 38]; f = Math.max(0.2, Math.min(2.2, L / mean(6, 80))); }
@@ -14399,7 +14405,7 @@ function partLooks() {
     const G = [80 + 12 * t, 94 + 12 * t, 58 + 10 * t], D = [30, 36, 28];   // the outfit's mid green
     return G.map((v, i) => v + (D[i] - v) * dark);
   };
-  const EYE_WHITE = [180, 176, 169];
+  const EYE_WHITE = [174, 173, 169];
   // Body paint (neck, arms, hands): the face's green with the streaks'
   // dark and brown fading through it in soft patches.
   const bodyPaint = (x, y, s, L) => {
@@ -14555,11 +14561,22 @@ function partLooks() {
                 // paint, all over. (Only the head picture; the mouth picture has
                 // nothing below the face.)
                 if (!low) {
+                  // The hand on the right: brown on its outer half, fading into the
+                  // green (the other hand has the black). Measured from the hand's
+                  // outer edge in each row, so it goes along as the arm swings.
+                  const handRow = (ly) => ly > s * 22 && ly < s * 29, edge = {};
+                  for (let y = 0; y < h; y++) if (handRow(y % ch)) for (let x = 0, i = y * w * 4; x < w; x++, i += 4) {
+                    if (px[i + 3] > 100 && isSkin(px[i], px[i + 1], px[i + 2])) edge[y * 6 + Math.min(5, Math.floor(x / cw))] = x;
+                  }
                   for (let y = 0, i = 0; y < h; y++) {
-                    const ly = y % ch;
+                    const ly = y % ch, hand = handRow(ly);
                     for (let x = 0; x < w; x++, i += 4) {
                       if (done[i >> 2] || px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
                       const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], o = bodyPaint(x % cw, ly, s, L);
+                      if (hand && x % cw > cw * 0.54) {
+                        const br = (1 - sm(0.35, 1.75, (edge[y * 6 + Math.min(5, Math.floor(x / cw))] - x) / s)) * 0.85, k = Math.max(0.62, Math.min(1.2, L / 180));
+                        [88, 70, 48].forEach((v, j) => { o[j] += (v * k - o[j]) * br; });
+                      }
                       px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2];
                     }
                   }
