@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.96
+// @version      9.0.97
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6138,7 +6138,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
 
   // Hexed's own pieces (the cinema TV and remote, the gun and its strap,
   // the looks picker, notices) are never page changes to restyle for.
-  const HEXED_OWN = '#hexed-cinema-wall, #hexed-cinema, #hexed-look-menu, .hx-gun, .hx-strap, .hexed-notice-host, #hx-blood-layer, .hx-rpet, .hx-rprop, [id^="mpp-"], [class^="mpp-"]';
+  const HEXED_OWN = '#hexed-game, #hexed-cinema-wall, #hexed-cinema, #hexed-look-menu, .hx-gun, .hx-strap, .hexed-notice-host, #hx-blood-layer, .hx-rpet, .hx-rprop, [id^="mpp-"], [class^="mpp-"]';
   const isHexedOwn = (m) => {
     const t = m.target;
     if (!(t instanceof Element)) return Boolean(t && t.parentElement && t.parentElement.closest(HEXED_OWN));
@@ -11012,6 +11012,7 @@ function startHexed() {
     runHere('Cinema', partCinema);
     runInPage('Look Tags', partLookTags);
     runInPage('Shots', partShots);
+    runInPage('Game', partGame);
     runInPage('Bong', partBong);
     runInPage('Pets', partPets);
     runHere('Looks', partLooks);
@@ -11330,6 +11331,7 @@ function partShots() {
 
   // "Assassinate" in the game's player menu (only while wearing the gun).
   const addButton = (menu) => {
+    try { const g = JSON.parse(document.documentElement.dataset.hexedGame || '{}'); if (g.state === 'on' && g.in) return; } catch (_) {}
     if (!armed() || menu.querySelector('.hx-assassinate')) return;
     const name = (menu.getAttribute('aria-label') || '').trim();
     if (!name || name.toLowerCase() === myName().toLowerCase()) return;     // (never yourself)
@@ -11573,6 +11575,33 @@ function partShots() {
       downUntil = Date.now() + DOWN_MS;
       // Shot: you stop where you are, and can't walk (or sit) until you're back up.
       try { if (typeof stopPlayer === 'function') stopPlayer(); } catch (_) {}
+    }
+  });
+  // A game's shots and bites: the same tracer, blood and bang, but you only go
+  // down when you're out.
+  document.addEventListener('hexed-game-fx', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d) return;
+    const shooter = avatar(d.by), target = avatar(d.to), self = d.by === d.to;
+    const from = !self && shooter && centre(shooter, 0.5), to = target && centre(target, 0.42), t = performance.now();
+    if (d.kind === 'shot' && !d.quiet) bang();
+    if (to && items.length < 260) {
+      if (d.kind === 'shot' && from) items.push({ kind: 'tracer', t0: t, life: 220, a: from, b: to });
+      if (d.kind !== 'turn') items.push({ kind: 'hit', t0: t, life: 300, x: to[0], y: to[1] });
+      const drops = d.kind === 'shot' ? 3 : 12;
+      for (let i = 0; i < drops; i++) items.push({ kind: 'drop', t0: t, life: 500 + Math.random() * 250, x: to[0], y: to[1], r: 1.4 + Math.random() * 2.4,
+        vx: (Math.random() - 0.5) * 190, vy: -(30 + Math.random() * 110), c: d.kind === 'turn' ? (i % 2 ? '#7da04a' : '#566f33') : i % 3 ? '#b3001b' : '#7a0010' });
+      play();
+    }
+    if (d.kind === 'die' && target) {
+      const away = from && to && from[0] > to[0] ? -1 : 1;
+      target.style.setProperty('--hx-fall', away < 0 ? '-86deg' : '86deg');
+      target.classList.remove('hx-down');
+      requestAnimationFrame(() => target.classList.add('hx-down'));
+      clearTimeout(target._hxDownTimer);
+      target._hxDownTimer = setTimeout(() => target.classList.remove('hx-down'), DOWN_MS + 80);
+      pool(target, away);
+      if (String(d.to).toLowerCase() === myName().toLowerCase()) { downUntil = Date.now() + DOWN_MS; try { if (typeof stopPlayer === 'function') stopPlayer(); } catch (_) {} }
     }
   });
   // While you're down: clicks and taps on the room don't move you (menus,
@@ -13649,6 +13678,579 @@ function partBong() {
     if (!raf) raf = requestAnimationFrame(frame);
   });
 }
+// ==========================================================================
+// Games for players with Hexed in the same pad (started from the menu you get
+// when you click yourself):
+//   Free-for-all            everyone against everyone, last one standing
+//   Militants vs Zombies    two teams, split down the middle
+//   Infected                all Militants; a zombie runs in and bites one of
+//                           them, and whoever it bites hunts the rest
+// Everyone who joins gets a health bar. This part runs in the page (the avatars
+// live there); the Cinema part carries it over the pad's live connection:
+//   cinema/rooms/<pad>/game: { info, npc (or the health package), players/<player>, hits/<hit> }
+// Each player's own game keeps that player's health; whoever is first in the
+// list of players here ends the round.
+// ==========================================================================
+function partGame() {
+  const HP = 15, ZOMBIE_HEAL = 1.6;                      // (heal per second)
+  // Infected, balanced with simulated rounds for 3 to 14 players so that both
+  // sides win about as often. By how many Militants are left:
+  //   a zombie's health;
+  //   how many different people must shoot it within a second to stagger it (it
+  //   can't bite then), so a lone Militant can't hold zombies off;
+  //   how long it has to stay next to someone to bite.
+  const ZOMBIE_HP = [30, 30, 30, 115, 170, 170, 170, 140, 140, 115, 115, 115];
+  const zombieHp = (m) => ZOMBIE_HP[Math.min(ZOMBIE_HP.length - 1, Math.max(1, m))];
+  const staggerBy = (m) => (m < 2 ? 99 : Math.max(2, m - 1)), biteTime = (m) => (m <= 2 ? 1600 : 900), STAGGER = 600;
+  const COOLDOWN = 450, BITE_EVERY = 5000, COUNTDOWN = 3000, NPC_RUN = 2600, GONE = 20000;
+  const MODES = {
+    ffa: { name: 'Free-for-all', min: 2, time: 480000, about: 'Everyone against everyone. 15 shots to go down, and one health package to fight over. Last one standing wins.' },
+    teams: { name: 'Militants vs Zombies', min: 2, time: 480000, about: 'Two teams, split down the middle. 15 shots to go down, one health package. Last team standing wins.' },
+    infected: { name: 'Infected', min: 3, time: 300000, about: 'A zombie bites one of you. Zombies turn Militants by reaching them. Zombies are tough and heal, so shoot the same one together: that also staggers it.' }
+  };
+  const $ = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const low = (n) => String(n || '').trim().toLowerCase();
+  const myName = () => { const el = document.getElementById('hud-player-name'); const n = el && el.textContent.trim(); return n && n !== 'Player' ? n.slice(0, 40) : ''; };
+  const keyOf = (name) => { let h = 7; for (const ch of low(name)) h = (Math.imul(h, 31) + ch.codePointAt(0)) | 0; return 'p_' + low(name).replace(/[^a-z0-9]+/g, '_').slice(0, 40) + '_' + (h >>> 0).toString(36); };
+
+  let S = { room: '', game: null, off: 0 }, denied = false, gameKey = '';
+  let me = null;                    // your own record while you're in a game (yours is the one that counts)
+  const now = () => Date.now() + S.off;
+  const info = () => { const i = S.game && S.game.info; return i && MODES[i.mode] && now() - i.at < 3600000 ? i : null; };
+  const everyone = () => { const i = info(); return i ? Object.entries((S.game && S.game.players) || {}).filter(([, p]) => p && p.game === i.id && p.name).map(([k, p]) => ({ key: k, ...(me && k === keyOf(myName()) ? me : p) })) : []; };
+  const fresh = (p) => now() - p.at < GONE;
+  const isZombie = (p) => p.team === 'zombie';
+  const hpOf = (p) => { const i = info(), hp = p.hp || 0; return hp > 0 && i && i.mode === 'infected' && isZombie(p) ? Math.min(p.max || 30, hp + ZOMBIE_HEAL * Math.max(0, now() - p.at) / 1000) : hp; };
+  const alive = (p) => fresh(p) && hpOf(p) > 0;
+  const running = () => { const i = info(); return Boolean(i && i.state === 'on'); };
+  const playing = () => running() && now() >= info().at + COUNTDOWN && now() < info().ends;
+  const enemies = (a, b) => a.key !== b.key && (info().mode === 'ffa' || a.team !== b.team);
+
+  // ---- Sending ---------------------------------------------------------------
+  // steps: groups of [method, where, value], one group after the other.
+  const TS = { '.sv': 'timestamp' };
+  const send = (...steps) => document.dispatchEvent(new CustomEvent('hexed-game-do', { detail: JSON.stringify({ room: S.room, steps }) }));
+  const sendMe = () => { if (me) { const { key, ...rec } = me; send([['PUT', 'players/' + keyOf(myName()), { ...rec, hp: Math.round(rec.hp * 100) / 100, at: TS }]]); lastBeat = Date.now(); } };
+  let lastBeat = 0, meTimer = 0;
+  const sendMeSoon = () => { clearTimeout(meTimer); meTimer = setTimeout(sendMe, 180); };
+
+  const clearSteps = () => {
+    const g = S.game || {}, out = [];
+    if (g.info) out.push(['DELETE', 'info']);
+    if (g.npc) out.push(['DELETE', 'npc']);
+    Object.keys(g.players || {}).forEach((k) => out.push(['DELETE', 'players/' + k]));
+    Object.keys(g.hits || {}).forEach((k) => out.push(['DELETE', 'hits/' + k]));
+    return out;
+  };
+  const record = (id) => ({ name: myName(), game: id, team: '', hp: HP, max: HP, kills: 0, deaths: 0 });
+  const create = (mode) => {
+    if (!myName() || !S.room) return;
+    const id = Math.random().toString(36).slice(2, 12);
+    panelOpen = true; me = null; dropped = '';
+    send(clearSteps(), [['PUT', 'players/' + keyOf(myName()), { ...record(id), at: TS }]], [['PUT', 'info', { id, mode, state: 'lobby', host: myName(), at: TS }]]);
+  };
+  const join = () => { const i = info(); if (!i || i.state !== 'lobby' || !myName()) return; panelOpen = true; dropped = ''; send([['PUT', 'players/' + keyOf(myName()), { ...record(i.id), at: TS }]]); };
+  let dropped = '';                 // (a game you left: don't ask you again)
+  const leave = () => {
+    const i = info(); if (!i) return;
+    dropped = i.id; panelOpen = false; me = null;
+    const host = low(i.host) === low(myName());
+    send([['DELETE', 'players/' + keyOf(myName())]].concat(host && i.state === 'lobby' ? [['DELETE', 'info']] : []));
+  };
+  const shuffled = (list) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const start = () => {
+    const i = info(); if (!i || i.state !== 'lobby') return;
+    const list = shuffled(everyone().filter(fresh));
+    if (list.length < MODES[i.mode].min) return;
+    const team = (n) => i.mode === 'teams' ? (n < Math.floor(list.length / 2) ? 'militant' : 'zombie') : i.mode === 'infected' ? 'militant' : '';
+    const t = now();
+    const first = list.map((p, n) => ['PUT', 'players/' + p.key, { name: p.name, game: i.id, team: team(n), hp: HP, max: HP, kills: 0, deaths: 0, at: TS }]);
+    if (i.mode === 'infected') first.push(['PUT', 'npc', { x: Math.random() < 0.5 ? 0 : 1, y: 0, to: list[Math.floor(Math.random() * list.length)].name, game: i.id, at: Math.round(t + COUNTDOWN + 1500) }]);
+    send(first, [['PUT', 'info', { id: i.id, mode: i.mode, state: 'on', host: i.host, at: TS, ends: Math.round(t + COUNTDOWN + MODES[i.mode].time) }]]);
+  };
+
+  // ---- Avatars ----------------------------------------------------------------
+  const visual = (name) => {
+    const n = low(name);
+    if (!n) return null;
+    if (n === low(myName())) return document.getElementById('player-visual');
+    const el = [...document.querySelectorAll('#furniture-layer .mp-remote')].find((r) => low((r._playerData || {}).name) === n);
+    return el ? (el._visual || el.querySelector('[data-mp-part="player-visual"]')) : null;
+  };
+  // (Where it stands, not where a shot has just knocked it: the wrapper's box.)
+  const box = (name) => {
+    const v = visual(name); if (!v || !v.isConnected) return null;
+    const root = v.closest('#player, .mp-remote') || v;
+    let r = root.getBoundingClientRect();
+    if (!r.width || !r.height) r = v.getBoundingClientRect();
+    return r.width && r.height ? r : null;
+  };
+  const effect = (d) => document.dispatchEvent(new CustomEvent('hexed-game-fx', { detail: JSON.stringify(d) }));
+
+  // ---- Shooting: click (or hold on) an enemy ------------------------------------
+  let lastShot = 0, hitNo = 0, holding = null, holdTimer = 0, swallow = 0;
+  const lastBy = {}, kills = {};
+  const mine = () => (me ? { key: keyOf(myName()), ...me } : null);
+  const canShoot = () => { const m = mine(); return Boolean(m && playing() && hpOf(m) > 0 && !(info().mode === 'infected' && isZombie(m))); };
+  const hit = (to, kind) => {
+    const i = info();
+    hitNo = (hitNo + 1) % 8;
+    send([['PUT', `hits/${keyOf(myName())}_${hitNo}`, { by: myName(), to, game: i.id, kind, dmg: 1, at: TS }]]);
+    lastBy[low(to)] = myName();
+    effect({ by: myName(), to, kind });
+  };
+  const enemyAt = (x, y) => {
+    const m = mine(); let best = null;
+    everyone().forEach((p) => {
+      if (!alive(p) || !enemies(m, p)) return;
+      const r = box(p.name); if (!r) return;
+      const pad = r.width * 0.12;
+      if (x < r.left + pad || x > r.right - pad || y < r.top || y > r.bottom) return;
+      if (!best || r.bottom > best.r.bottom) best = { p, r };
+    });
+    return best && best.p;
+  };
+  const fire = (p) => {
+    if (!canShoot() || Date.now() - lastShot < COOLDOWN) return;
+    lastShot = Date.now();
+    hit(p.name, 'shot');
+  };
+  const stopHold = () => { holding = null; clearInterval(holdTimer); };
+  addEventListener('pointerdown', (e) => {
+    stopHold();
+    if (!e.isTrusted || e.button > 0 || !canShoot()) return;
+    const t = e.target;
+    if (!t || !t.closest || !t.closest('#room-angle-scene, #game') || t.closest('#ui button, #ui input, .mp-ui, .catalog-modal, #top-hud, #bottom-nav, .mp-dialog, .mp-context, .mp-chat, dialog, #hexed-look-menu, #hexed-cinema, #hexed-cinema-wall, input, textarea, select, a')) return;
+    const p = enemyAt(e.clientX, e.clientY);
+    if (!p) return;
+    e.preventDefault(); e.stopImmediatePropagation();        // (no walking there, no player menu)
+    swallow = Date.now() + 60000;
+    holding = p.key; fire(p);
+    holdTimer = setInterval(() => {
+      const q = everyone().find((x) => x.key === holding);
+      if (!q || !alive(q) || !canShoot()) { stopHold(); return; }
+      fire(q);
+    }, 60);
+  }, { capture: true, passive: false });
+  ['pointerup', 'pointercancel'].forEach((k) => addEventListener(k, (e) => { stopHold(); if (Date.now() < swallow) { swallow = Date.now() + 350; e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); } }, { capture: true, passive: false }));
+  ['mousedown', 'mouseup', 'click', 'touchstart', 'touchend', 'dblclick', 'contextmenu'].forEach((k) => addEventListener(k, (e) => {
+    if (!e.isTrusted || Date.now() >= swallow) return;
+    if (e.target && e.target.closest && e.target.closest('#hexed-game')) return;
+    e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault();
+  }, { capture: true, passive: false }));
+  addEventListener('blur', stopHold);
+
+  // ---- Being hit ------------------------------------------------------------------
+  let lastBite = 0, touching = 0, touchKey = '', staggered = 0, hitBy = [];
+  const turn = () => {                                     // you're a zombie now
+    if (!me || isZombie(me) || me.hp <= 0) return;
+    const left = everyone().filter((p) => alive(p) && !isZombie(p) && low(p.name) !== low(myName())).length, hp = zombieHp(left);
+    me = { ...me, team: 'zombie', hp, max: hp, at: now() };
+    lastBite = Date.now() - BITE_EVERY + 4000; touching = 0; // (4 seconds for the others to get away)
+    stopHold(); sendMe();
+  };
+  const hurt = (h) => {
+    const m = mine(), by = everyone().find((p) => low(p.name) === low(h.by));
+    if (!m || !by || !playing() || !(hpOf(m) > 0) || !enemies(m, by) || !(hpOf(by) > 0)) return;
+    if (h.kind === 'bite') { if (info().mode === 'infected' && isZombie(by) && !isZombie(m)) turn(); return; }
+    if (info().mode === 'infected' && isZombie(by)) return;
+    if (isZombie(m) && info().mode === 'infected') {
+      const t = Date.now();
+      hitBy = hitBy.filter((x) => t - x[1] < 1000 && x[0] !== by.key); hitBy.push([by.key, t]);
+      if (hitBy.length >= staggerBy(everyone().filter((p) => alive(p) && !isZombie(p)).length)) staggered = t;
+    }
+    const hp = Math.max(0, hpOf(m) - 1);
+    me = { ...me, hp: hp < 0.01 ? 0 : hp, at: now() };
+    if (me.hp <= 0) { me.deaths = 1; stopHold(); clearTimeout(meTimer); sendMe(); } else sendMeSoon();
+  };
+  const seen = new Set();
+  const readHits = () => {
+    const i = info();
+    Object.entries((S.game && S.game.hits) || {}).forEach(([k, h]) => {
+      if (!h || !h.by || !h.to) return;
+      const tag = k + '|' + h.at;
+      if (seen.has(tag)) return;
+      seen.add(tag); if (seen.size > 600) seen.delete(seen.values().next().value);
+      if (!i || i.state !== 'on' || h.game !== i.id || now() - h.at > 6000 || low(h.by) === low(myName())) return;
+      lastBy[low(h.to)] = h.by;
+      effect({ by: h.by, to: h.to, kind: h.kind, quiet: !me });
+      if (low(h.to) === low(myName())) hurt(h);
+    });
+  };
+
+  // ---- Who's down, who turned: the feed -----------------------------------------------
+  const was = {};
+  const watch = () => {
+    const i = info(); if (!i || i.state === 'lobby') return;
+    everyone().forEach((p) => {
+      const o = was[p.key], t = isZombie(p), dead = !(hpOf(p) > 0);
+      was[p.key] = { t, dead, name: p.name };
+      if (!o) return;
+      if (t && !o.t) { const by = lastBy[low(p.name)]; feed(by && low(by) !== low(p.name) && i.mode === 'infected' && npcDone(1) ? `${by} infected ${p.name}` : `${p.name} is infected`); effect({ by: p.name, to: p.name, kind: 'turn', quiet: !me }); }
+      if (dead && !o.dead) {
+        const by = lastBy[low(p.name)];
+        if (by) kills[low(by)] = (kills[low(by)] || 0) + 1;
+        feed(by ? `${by} took out ${p.name}` : `${p.name} is out`);
+        effect({ by: by || p.name, to: p.name, kind: 'die', quiet: !me });
+      }
+    });
+    Object.keys(was).forEach((k) => { if (!was[k].gone && !was[k].dead && !everyone().some((p) => p.key === k)) { was[k].gone = true; feed(`${was[k].name} left`); } });
+  };
+
+  // ---- The zombie that starts it --------------------------------------------------------
+  const npc = () => { const i = info(), n = S.game && S.game.npc; return i && i.mode === 'infected' && n && n.game === i.id ? n : null; };
+  const npcDone = (extra) => { const n = npc(); return Boolean(n && now() > n.at + NPC_RUN + (extra || 0)); };
+  // (Hexed's own drawing.)
+  const NPC_ART = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 208"><g stroke="#171a12" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' +
+    '<g class="hxl"><path d="M44 158h15v36H42z" fill="#3a3d46"/><ellipse cx="48" cy="197" rx="13" ry="7" fill="#26221d"/></g><g class="hxr"><path d="M62 158h15l3 36H64z" fill="#3a3d46"/><ellipse cx="73" cy="197" rx="13" ry="7" fill="#26221d"/></g>' +
+    '<path d="M38 112q22-10 45 0l3 40-6 10-7-6-8 8-8-7-9 7-10-8z" fill="#6b4c3a"/><path d="M56 122l10 4-4 7 9 5" fill="none" stroke="#7d0012"/>' +
+    '<g class="hxa"><path d="M80 118q16 0 30-8l3 9q-16 12-32 13z" fill="#6b4c3a"/><path d="M108 109q10-5 11 2 0 8-9 9z" fill="#84a05a"/><path d="M78 126q16 4 31 0l1 9q-16 9-31 4z" fill="#5d4132"/><path d="M107 126q10-3 11 4-1 8-10 6z" fill="#7a9552"/></g>' +
+    '<ellipse cx="60" cy="62" rx="44" ry="46" fill="#84a05a"/><path d="M20 44q4-34 42-34 36 0 40 34-10-14-20-12-8-8-20 0-12-8-22 2-12-2-20 10z" fill="#4b4c48"/>' +
+    '<ellipse cx="45" cy="64" rx="10" ry="11" fill="#f1f3d8"/><ellipse cx="78" cy="64" rx="10" ry="11" fill="#f1f3d8"/><circle cx="48" cy="66" r="3.4" fill="#171a12" stroke="none"/><circle cx="81" cy="66" r="3.4" fill="#171a12" stroke="none"/>' +
+    '<path d="M34 50l18 5M90 50l-17 5" fill="none"/><path d="M44 88q18-9 36 0-4 12-18 12T44 88z" fill="#4c0b12"/><path d="M52 85l3 6 4-7M66 84l4 7 4-6" fill="#f1f3d8" stroke-width="2"/><path d="M28 76l9 8M30 84l7-7" fill="none" stroke-width="2.4"/></g></svg>';
+  let npcEl = null, npcBit = '';
+  const drawNpc = () => {
+    const n = npc(), t = n ? now() - n.at : -1;
+    if (!n || !running() || t < 0 || t > NPC_RUN + 1800) { if (npcEl) { npcEl.remove(); npcEl = null; } return; }
+    const b = box(n.to), room = document.getElementById('furniture-layer') || document.getElementById('game');
+    if (!b || !room) return;
+    if (!npcEl) { npcEl = $('div', 'hxg-npc'); npcEl.innerHTML = NPC_ART; layer().appendChild(npcEl); }
+    const rr = room.getBoundingClientRect(), left = !(n.x >= 0.5);
+    const from = left ? Math.max(-b.width, rr.left - b.width) : Math.min(innerWidth, rr.right), at = b.left + (left ? -0.62 : 0.62) * b.width;
+    const k = Math.min(1, t / NPC_RUN), out = Math.max(0, (t - NPC_RUN - 500) / 1300);
+    const e = k * k * (3 - 2 * k), x = from + (at - from) * e, bite = k >= 1 && t < NPC_RUN + 350;
+    npcEl.style.cssText = `width:${b.width}px;height:${b.height}px;opacity:${1 - out};transform:translate(${x + (bite ? (left ? 1 : -1) * b.width * 0.16 : 0)}px,${b.top}px) scaleX(${left ? 1 : -1});`;
+    npcEl.classList.toggle('run', k < 1);
+    if (k >= 1 && npcBit !== n.game + n.at) { npcBit = n.game + n.at; effect({ by: n.to, to: n.to, kind: 'bite', quiet: !me }); }
+  };
+
+  // ---- The health package: one a round, somewhere on the floor --------------------------------
+  // (Free-for-all and teams. Kept in the same place as Infected's zombie: x, y
+  // in the room, hp what it gives, to who took it.)
+  const PACK = 5, PACK_FALL = 1100;
+  const pack = () => { const i = info(), n = S.game && S.game.npc; return i && i.mode !== 'infected' && n && n.game === i.id ? n : null; };
+  const roomEl = () => document.getElementById('furniture-layer');
+  const feet = (name) => {                                // where someone stands, in the room's own pixels
+    const v = visual(name), room = roomEl(); if (!v || !room) return null;
+    const root = v.closest('#player, .mp-remote') || v, h = v.offsetHeight || root.offsetHeight;
+    if (typeof root._roomLeft === 'number' && typeof root._roomTop === 'number') return { x: root._roomLeft + (v.offsetWidth || root.offsetWidth) / 2, y: root._roomTop + h, h };
+    const a = room.getBoundingClientRect(), b = box(name), k = a.width / (room.offsetWidth || a.width) || 1;
+    return b ? { x: (b.left + b.width / 2 - a.left) / k, y: (b.bottom - a.top) / k, h: b.height / k } : null;
+  };
+  // Is this spot on the pad's floor? Read from the floor's own picture.
+  let floorPic = null;
+  const floorAt = () => {
+    const room = roomEl(), img = document.getElementById('floor'), src = img && (img.currentSrc || img.src);
+    if (!room || !src || !img.naturalWidth) return null;
+    if (!floorPic || floorPic.src !== src) {
+      floorPic = { src, px: null };
+      try {
+        const c = document.createElement('canvas'); c.width = 200; c.height = Math.max(1, Math.round(200 * img.naturalHeight / img.naturalWidth));
+        const g = c.getContext('2d'); g.drawImage(img, 0, 0, c.width, c.height);
+        floorPic.w = c.width; floorPic.h = c.height; floorPic.px = g.getImageData(0, 0, c.width, c.height).data;
+      } catch (_) {}
+    }
+    if (!floorPic.px) return null;
+    const W = room.offsetWidth, H = room.offsetHeight, k = Math.min(W / floorPic.w, H / floorPic.h), ox = (W - floorPic.w * k) / 2, oy = (H - floorPic.h * k) / 2;
+    const solid = (x, y) => { const a = Math.floor((x - ox) / k), b = Math.floor((y - oy) / k); return a >= 0 && b >= 0 && a < floorPic.w && b < floorPic.h && floorPic.px[(b * floorPic.w + a) * 4 + 3] > 128; };
+    return { W, H, ok: (x, y) => solid(x, y) && solid(x - 26, y) && solid(x + 26, y) && solid(x, y - 14) && solid(x, y + 14) };
+  };
+  const dropPack = (i, up) => {
+    const spots = up.map((p) => feet(p.name)).filter(Boolean), floor = floorAt(), mil = up.filter((p) => !isZombie(p)), zom = up.length - mil.length;
+    let at = null;
+    const near = (f) => { for (let n = 0; n < 60; n++) { const a = Math.random() * 6.283, d = f.h * (0.45 + Math.random() * 0.45), x = f.x + Math.cos(a) * d, y = f.y + Math.sin(a) * d * 0.55; if (!floor || floor.ok(x, y)) return { x, y }; } return { x: f.x, y: f.y }; };
+    // More zombies than Militants: it lands next to a Militant.
+    if (i.mode === 'teams' && mil.length && zom > mil.length) { const f = feet(mil[Math.floor(Math.random() * mil.length)].name); if (f) at = near(f); }
+    if (!at && floor) {
+      // (Random, but of a few spots the one where nobody has a big head start.)
+      let best = -1;
+      for (let n = 0, got = 0; n < 500 && got < 8; n++) {
+        const x = Math.random() * floor.W, y = Math.random() * floor.H; if (!floor.ok(x, y)) continue;
+        got++;
+        const d = spots.map((f) => Math.hypot(f.x - x, f.y - y)).sort((a, b) => a - b), fair = d.length > 1 ? d[0] / (d[1] + 1) + Math.min(1, d[0] / 200) : 1;
+        if (fair > best) { best = fair; at = { x, y }; }
+      }
+    }
+    if (!at && spots.length) { const xs = spots.map((f) => f.x), ys = spots.map((f) => f.y), any = (l) => Math.min(...l) + Math.random() * (Math.max(...l) - Math.min(...l)); at = { x: any(xs), y: any(ys) }; }
+    if (!at) return;
+    send([['PUT', 'npc', { x: Math.round(at.x), y: Math.round(at.y), hp: PACK, to: '', game: i.id, at: Math.round(now() + 400) }]]);
+  };
+  // When it falls: 25 to 60 seconds in (the same for everyone, from the round's own id).
+  const packTime = (i) => { let h = 5; for (const ch of i.id) h = (Math.imul(h, 33) + ch.charCodeAt(0)) >>> 0; return i.at + COUNTDOWN + 25000 + (h % 35000); };
+  let packSent = 0, claim = 0, claimed = '', packTold = '';
+  const takePack = () => {
+    const n = pack(), m = mine(), i = info(); if (!n) return;
+    if (n.to) {
+      if (packTold !== i.id + n.to) { packTold = i.id + n.to; feed(`${n.to} got the health package`); }
+      // Yours if your name is still on it a moment later (two people can reach it together).
+      if (claimed !== i.id && claim && Date.now() - claim > 700) {
+        claimed = i.id;
+        if (m && low(n.to) === low(myName()) && hpOf(m) > 0) { const hp = hpOf(m) + (n.hp || PACK); me = { ...me, hp, max: Math.max(me.max, Math.ceil(hp)), at: now() }; sendMe(); }
+      }
+      return;
+    }
+    if (packTold !== i.id) { packTold = i.id; feed('A health package is falling'); }
+    if (!m || !playing() || !(hpOf(m) > 0) || claim || now() < n.at + PACK_FALL) return;
+    const f = feet(m.name); if (!f) return;
+    if (Math.abs(f.x - n.x) < f.h * 0.24 && Math.abs(f.y - n.y) < f.h * 0.17) { claim = Date.now(); send([['PUT', 'npc', { x: n.x, y: n.y, hp: n.hp, to: myName(), game: i.id, at: n.at }]]); }
+  };
+  const PACK_ART = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 52"><g stroke="#171a12" stroke-width="2.5" stroke-linejoin="round"><path d="M22 12V6h16v6" fill="none"/><rect x="4" y="12" width="52" height="36" rx="6" fill="#f3f4ec"/><path d="M4 38h52v4a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="#cfd3c2"/><path d="M26 17h8v7h7v8h-7v7h-8v-7h-7v-8h7z" fill="#3fa34d"/></g></svg>';
+  let packEl = null;
+  const drawPack = () => {
+    const n = pack(), room = roomEl(), t = n ? now() - n.at : -1;
+    if (!n || n.to || t < 0 || !room) { if (packEl) { packEl.remove(); packEl = null; } return; }
+    if (!packEl) { packEl = $('div', 'hxg-pack'); packEl.innerHTML = PACK_ART; layer().appendChild(packEl); }
+    const a = room.getBoundingClientRect(), k = a.width / (room.offsetWidth || a.width) || 1, v = document.getElementById('player-visual');
+    const w = Math.max(24, (v ? v.offsetHeight : 208) * 0.2 * k), q = Math.min(1, t / PACK_FALL);
+    // Falls, bounces once, then rests with a small bob.
+    const drop = q < 0.75 ? 1 - Math.pow(q / 0.75, 2) : 0.09 * Math.sin((q - 0.75) / 0.25 * Math.PI), y = a.top + n.y * k - drop * 420 * k - (q >= 1 ? 2 + 2 * Math.sin(t / 260) : 0);
+    packEl.style.cssText = `width:${w.toFixed(1)}px;transform:translate(${(a.left + n.x * k - w / 2).toFixed(1)}px,${(y - w * 0.85).toFixed(1)}px);opacity:${Math.min(1, q * 4)};`;
+  };
+
+  // ---- Once every quarter second ------------------------------------------------------------
+  let overSent = '', npcAgain = 0;
+  const over = (win) => { const i = info(); if (overSent === i.id) return; overSent = i.id; send([['PUT', 'info', { id: i.id, mode: i.mode, state: 'over', host: i.host, win: String(win).slice(0, 60), at: TS }]]); };
+  const referee = () => {
+    const i = info(), all = everyone(), here = all.filter(fresh).sort((a, b) => (a.key < b.key ? -1 : 1));
+    if (!here.length || here[0].key !== keyOf(myName()) || now() < i.at + COUNTDOWN + 500) return;
+    const up = here.filter((p) => hpOf(p) > 0), mil = up.filter((p) => !isZombie(p)), zom = up.filter(isZombie), late = now() > i.ends;
+    if (i.mode !== 'infected' && !pack() && now() > packTime(i) && !late && up.length > 1 && Date.now() - packSent > 5000) { packSent = Date.now(); dropPack(i, up); }
+    if (i.mode === 'ffa') {
+      if (up.length <= 1) over(up.length ? up[0].name : 'Nobody');
+      else if (late) { const top = up.slice().sort((a, b) => hpOf(b) - hpOf(a)); over(hpOf(top[0]) === hpOf(top[1]) ? 'Draw' : top[0].name); }
+    } else if (i.mode === 'teams') {
+      const sum = (l) => l.reduce((n, p) => n + hpOf(p), 0);
+      if (!mil.length || !zom.length) over(mil.length ? 'Militants' : zom.length ? 'Zombies' : 'Nobody');
+      else if (late) over(sum(mil) === sum(zom) ? 'Draw' : sum(mil) > sum(zom) ? 'Militants' : 'Zombies');
+    } else {
+      const bitten = all.some(isZombie) || Object.values(was).some((w) => w.t);
+      if (bitten && !mil.length) over(zom.length ? 'Zombies' : 'Nobody');
+      else if (bitten && !zom.length && npcDone(1500)) over('Militants');
+      else if (late) over(mil.length ? 'Militants' : 'Zombies');
+      // Whoever it was after has gone: it goes for someone else.
+      else if (!bitten && npcDone(5000) && mil.length && Date.now() - npcAgain > 9000) {
+        npcAgain = Date.now();
+        send([['PUT', 'npc', { x: Math.random() < 0.5 ? 0 : 1, y: 0, to: mil[Math.floor(Math.random() * mil.length)].name, game: i.id, at: Math.round(now() + 800) }]]);
+      }
+    }
+  };
+  const bite = () => {
+    const m = mine();
+    if (!m || !playing() || info().mode !== 'infected' || !isZombie(m) || !(hpOf(m) > 0) || Date.now() - lastBite < BITE_EVERY || Date.now() - staggered < STAGGER) { touching = 0; return; }
+    const a = box(m.name); if (!a) return;
+    let best = null;
+    everyone().forEach((p) => {
+      if (isZombie(p) || !alive(p)) return;
+      const b = box(p.name); if (!b) return;
+      const dx = Math.abs(a.left + a.width / 2 - b.left - b.width / 2) / a.height, dy = Math.abs(a.bottom - b.bottom) / a.height, d = Math.hypot(dx, dy * 1.6);
+      if (d < 0.42 && (!best || d < best.d)) best = { d, p };
+    });
+    // It has to stay next to the same one for a moment.
+    if (!best) { touching = 0; touchKey = ''; return; }
+    if (touchKey !== best.p.key || !touching) { touchKey = best.p.key; touching = Date.now(); return; }
+    if (Date.now() - touching >= biteTime(everyone().filter((p) => alive(p) && !isZombie(p)).length)) { lastBite = Date.now(); touching = 0; hit(best.p.name, 'bite'); }
+  };
+  let endedAt = 0, endedId = '';
+  const tick = () => {
+    const i = info(), k = keyOf(myName());
+    if (!i) { if (gameKey) reset(); draw(); return; }
+    if (gameKey !== i.id) { reset(); gameKey = i.id; }
+    const rec = ((S.game && S.game.players) || {})[k];
+    if (i.state === 'lobby') {
+      me = null;
+      if (rec && rec.game === i.id && Date.now() - lastBeat > 6000) { lastBeat = Date.now(); send([['PUT', `players/${k}/at`, TS]]); }
+    } else if (i.state === 'on') {
+      // The round has started: from here on your own record is kept here.
+      if (!me && rec && rec.game === i.id && low(rec.name) === low(myName()) && dropped !== i.id) { me = { name: rec.name, game: rec.game, team: rec.team || '', hp: rec.hp, max: rec.max, kills: 0, deaths: rec.deaths || 0, at: rec.at }; panelOpen = false; lastBeat = Date.now(); }
+      if (me && Date.now() - lastBeat > 6000) { me = { ...me, hp: hpOf(me), at: now() }; sendMe(); }
+      const n = npc();
+      if (me && n && !isZombie(me) && low(n.to) === low(myName()) && npcDone() && now() < n.at + NPC_RUN + 8000) turn();
+      if (me) referee();
+      takePack();
+      watch();
+    } else if (i.state === 'over') {
+      watch(); stopHold();
+      if (endedId !== i.id) { endedId = i.id; endedAt = Date.now(); if (me || everyone().some((p) => p.key === k)) panelOpen = true; }
+      // Tidied up after a while by whoever is first in the list.
+      const first = everyone().filter((p) => now() - p.at < 60000).map((p) => p.key).sort()[0];
+      if (Date.now() - endedAt > 45000 && (first === k || Date.now() - endedAt > 90000)) { endedAt = Date.now(); send(clearSteps()); }
+    }
+    looks(); draw();
+  };
+  const reset = () => { gameKey = ''; me = null; stopHold(); clearTimeout(meTimer); [lastBy, kills, was].forEach((o) => Object.keys(o).forEach((k) => delete o[k])); lines = []; claim = 0; packSent = 0; packTold = ''; claimed = ''; touching = 0; staggered = 0; hitBy = []; lastBite = 0; looks(); ghosts(); };
+
+  // Everyone's look for the round (over their own; it goes back by itself).
+  let lookSig = '';
+  const looks = () => {
+    const i = info(), out = {};
+    if (i && (i.state === 'on' || (i.state === 'over' && Date.now() - endedAt < 6000))) {
+      everyone().forEach((p) => { out[low(p.name)] = i.mode === 'ffa' ? { gun: true } : isZombie(p) ? { look: 'zombie', gun: i.mode === 'teams' } : { look: 'militant', gun: true }; });
+    }
+    const sig = JSON.stringify(out);
+    if (sig === lookSig) return;
+    lookSig = sig;
+    document.documentElement.dataset.hexedGameLooks = sig;
+  };
+
+  // ---- On screen --------------------------------------------------------------------------
+  const css = $('style');
+  css.textContent = `
+    #hexed-game { position: fixed; inset: 0; pointer-events: none; z-index: 9000; font: 700 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #fff; }
+    #hexed-game .hxg-bar { position: absolute; left: 0; top: 0; width: 66px; height: 11px; margin: -13px 0 0 -33px; box-sizing: border-box; border: 1.5px solid #000; border-radius: 6px; background: rgba(20,20,20,.85); overflow: hidden; }
+    #hexed-game .hxg-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; background: #e04848; transform-origin: 0 50%; transition: transform .18s linear; }
+    #hexed-game .hxg-bar.friend i { background: #4fb35a; } #hexed-game .hxg-bar.you i { background: #3f9ae0; }
+    #hexed-game .hxg-bar b { position: absolute; inset: 0; font: 800 8px/8px system-ui, Arial, sans-serif; text-align: center; text-shadow: 0 0 2px #000, 0 0 2px #000; }
+    #hexed-game .hxg-npc { position: absolute; left: 0; top: 0; } #hexed-game .hxg-npc svg { width: 100%; height: 100%; overflow: visible; }
+    #hexed-game .hxg-pack { position: absolute; left: 0; top: 0; filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); } #hexed-game .hxg-pack svg { width: 100%; display: block; }
+    #hexed-game .hxg-npc.run svg { animation: hxgRun .26s ease-in-out infinite alternate; transform-origin: 50% 96%; }
+    @keyframes hxgRun { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(5deg) translateY(-3%); } }
+    #hexed-game .hxg-top { position: absolute; left: 50%; top: 64px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 94vw; }
+    #hexed-game .hxg-hud, #hexed-game .hxg-ask, #hexed-game .hxg-panel { pointer-events: auto; background: #242424; border: 1px solid #000; border-radius: 12px; box-shadow: 0 0 0 1px #3a3a3a inset, 0 10px 26px rgba(0,0,0,.45); }
+    #hexed-game .hxg-hud, #hexed-game .hxg-ask { display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 13px; }
+    #hexed-game .hxg-hud span { font-variant-numeric: tabular-nums; } #hexed-game .hxg-hud .dim { color: #bdbdbd; font-weight: 600; }
+    #hexed-game button { font: inherit; font-weight: 800; color: #fff; background: #363636; border: 1px solid #000; border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+    #hexed-game button:hover { filter: brightness(1.18); } #hexed-game button:disabled { opacity: .5; cursor: default; filter: none; }
+    #hexed-game button.go { background: #F07818; } #hexed-game button.small { padding: 4px 9px; font-size: 12px; }
+    #hexed-game .hxg-panel { width: 330px; max-width: 92vw; padding: 14px; box-sizing: border-box; display: grid; gap: 9px; }
+    #hexed-game .hxg-panel h3 { margin: 0; font-size: 17px; color: #fff; } #hexed-game .hxg-panel p { margin: 0; font-weight: 500; color: #cfcfcf; line-height: 1.4; }
+    #hexed-game .hxg-mode { text-align: left; display: grid; gap: 2px; padding: 9px 12px; } #hexed-game .hxg-mode small { font-weight: 500; color: #c6c6c6; font-size: 12px; line-height: 1.35; }
+    #hexed-game .hxg-list { display: flex; flex-wrap: wrap; gap: 5px; max-height: 130px; overflow: auto; } #hexed-game .hxg-list span { background: #333; border-radius: 7px; padding: 4px 8px; font-weight: 600; }
+    #hexed-game .hxg-row { display: flex; gap: 7px; } #hexed-game .hxg-row button { flex: 1; }
+    #hexed-game .hxg-feed { display: grid; gap: 3px; justify-items: center; } #hexed-game .hxg-feed div { background: rgba(20,20,20,.78); border-radius: 7px; padding: 3px 9px; font-weight: 600; font-size: 12px; }
+    #hexed-game .hxg-count { position: absolute; left: 50%; top: 34%; transform: translateX(-50%); font-size: 72px; font-weight: 900; text-shadow: 0 3px 14px #000; }
+    .hx-game-out { opacity: .32 !important; filter: grayscale(1) !important; }
+    @media (prefers-reduced-motion: reduce) { #hexed-game .hxg-npc.run svg { animation: none; } }`;
+  (document.head || document.documentElement).appendChild(css);
+  let root = null, topEl, barsEl, countEl, panelOpen = false, picking = false, lines = [], sig = '';
+  const layer = () => {
+    if (!root) {
+      root = $('div'); root.id = 'hexed-game'; root.setAttribute('data-html2canvas-ignore', 'true');
+      barsEl = $('div'); topEl = $('div', 'hxg-top'); countEl = $('div', 'hxg-count');
+      root.append(barsEl, topEl, countEl);
+    }
+    if (!root.isConnected) document.body.appendChild(root);
+    return root;
+  };
+  const feed = (text) => { lines.push({ text, t: Date.now() }); lines = lines.slice(-4); };
+  const btn = (text, cls, fn, off) => { const b = $('button', cls, text); b.type = 'button'; b.disabled = Boolean(off); b.onclick = (e) => { e.stopPropagation(); fn(); tick(); }; return b; };
+  const clock = (ms) => { const s = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  const bars = {};
+  const ghosts = () => {
+    const i = info(), out = new Set();
+    if (i && i.state === 'on') everyone().forEach((p) => { if (!(hpOf(p) > 0)) { const v = visual(p.name); if (v && !v.classList.contains('hx-down')) out.add(v); } });
+    document.querySelectorAll('.hx-game-out').forEach((v) => { if (!out.has(v)) v.classList.remove('hx-game-out'); });
+    out.forEach((v) => { if (!v.classList.contains('hx-game-out')) v.classList.add('hx-game-out'); });
+  };
+  let raf = 0;
+  const frame = () => {
+    raf = 0;
+    const i = info(), show = i && i.state === 'on' && !document.hidden, left = new Set(Object.keys(bars));
+    if (show) {
+      layer();
+      const m = mine();
+      everyone().forEach((p) => {
+        const hp = hpOf(p), r = fresh(p) && hp > 0 && box(p.name);
+        if (!r) return;
+        left.delete(p.key);
+        let b = bars[p.key];
+        if (!b) { const el = $('div', 'hxg-bar'), fill = $('i'), num = $('b'); el.append(fill, num); barsEl.appendChild(el); b = bars[p.key] = { el, fill, num }; }
+        const cls = 'hxg-bar' + (m && p.key === m.key ? ' you' : m && !enemies(m, p) ? ' friend' : ''), n = Math.ceil(hp - 0.001), max = p.max || HP;
+        if (b.cls !== cls) { b.cls = cls; b.el.className = cls; }
+        if (b.n !== n + '/' + max) { b.n = n + '/' + max; b.num.textContent = b.n; }
+        b.fill.style.transform = `scaleX(${Math.max(0, Math.min(1, hp / max)).toFixed(3)})`;
+        b.el.style.transform = `translate(${(r.left + r.width / 2).toFixed(1)}px,${r.top.toFixed(1)}px)`;
+      });
+      drawNpc(); drawPack();
+      raf = requestAnimationFrame(frame);
+    } else { if (npcEl) { npcEl.remove(); npcEl = null; } if (packEl) { packEl.remove(); packEl = null; } }
+    left.forEach((k) => { bars[k].el.remove(); delete bars[k]; });
+  };
+
+  const draw = () => {
+    const i = info(), all = everyone(), k = keyOf(myName()), inIt = all.some((p) => p.key === k), here = all.filter(fresh);
+    const hostHere = i && (low(i.host) === low(myName()) || here.some((p) => low(p.name) === low(i.host)) || now() - i.at < GONE);
+    const lobby = i && i.state === 'lobby' && hostHere;
+    document.documentElement.dataset.hexedGame = JSON.stringify({ state: lobby ? 'lobby' : i && i.state === 'on' ? 'on' : '', mode: i ? MODES[i.mode].name : '', in: inIt });
+    if (i && i.state === 'on' && !raf) raf = requestAnimationFrame(frame);
+    ghosts();
+    lines = lines.filter((l) => Date.now() - l.t < 6000);
+    const m = mine(), left = i && i.state === 'on' ? i.at + COUNTDOWN - now() : 0;
+    const count = m && left > 0 ? String(Math.ceil(left / 1000)) : m && left > -900 && left < 0 ? 'GO' : '';
+    if (!i && !panelOpen && !root) return;
+    layer();
+    if (countEl.textContent !== count) countEl.textContent = count;
+    // What to show, and only redrawn when it changes.
+    let view = '';
+    if (denied && panelOpen) view = 'denied';
+    else if (picking && !lobby && !(i && i.state === 'on')) view = 'pick';
+    else if (lobby && inIt && panelOpen) view = 'lobby';
+    else if (lobby && inIt) view = 'waiting';
+    else if (lobby && dropped !== i.id) view = 'ask';
+    else if (i && i.state === 'on' && inIt && m) view = 'hud';
+    else if (i && i.state === 'over' && inIt && panelOpen) view = 'over';
+    const up = here.filter((p) => hpOf(p) > 0), z = up.filter(isZombie).length;
+    const score = i && i.mode !== 'ffa' ? `Militants ${up.length - z} · Zombies ${z}` : `${up.length} left`;
+    const now2 = JSON.stringify([view, view === 'hud' ? [clock(i.ends - now()), score, hpOf(m) > 0, isZombie(m), Date.now() - staggered < 900] : 0, view === 'lobby' ? here.map((p) => p.name) : 0, view === 'over' ? [i.win, kills] : 0, i && i.id, lines.map((l) => l.text)]);
+    if (now2 === sig) return;
+    sig = now2;
+    topEl.replaceChildren();
+    const panel = (title) => { const p = $('div', 'hxg-panel'); p.append($('h3', '', title)); topEl.append(p); return p; };
+    if (view === 'denied') {
+      const p = panel('The game can’t start yet');
+      p.append($('p', '', 'Hexed’s database doesn’t allow games yet. The owner needs to publish the new rules (cinema/firebase-rules.json) in Firebase.'), btn('Close', '', () => { panelOpen = false; picking = false; denied = false; }));
+    } else if (view === 'pick') {
+      const p = panel('Start a game');
+      Object.entries(MODES).forEach(([id, md]) => { const b = btn('', 'hxg-mode', () => { picking = false; create(id); }); b.append($('span', '', md.name), $('small', '', md.about)); p.append(b); });
+      p.append(btn('Cancel', '', () => { picking = false; panelOpen = false; }));
+    } else if (view === 'lobby') {
+      const md = MODES[i.mode], p = panel(md.name), list = $('div', 'hxg-list'), row = $('div', 'hxg-row'), host = low(i.host) === low(myName());
+      here.forEach((q) => list.append($('span', '', q.name)));
+      p.append($('p', '', md.about), list);
+      if (host) row.append(btn(here.length < md.min ? `Needs ${md.min} players` : 'Start', 'go', start, here.length < md.min)); else p.append($('p', '', `Waiting for ${i.host} to start`));
+      row.append(btn(host ? 'Cancel' : 'Leave', '', leave));
+      p.append(row);
+    } else if (view === 'ask' || view === 'waiting') {
+      const a = $('div', 'hxg-ask');
+      a.append($('span', '', view === 'ask' ? `${i.host} started ${MODES[i.mode].name}` : `${MODES[i.mode].name}: waiting to start`));
+      if (view === 'ask') a.append(btn('Join', 'go small', join), btn('No thanks', 'small', () => { dropped = i.id; })); else a.append(btn('Open', 'small', () => { panelOpen = true; }));
+      topEl.append(a);
+    } else if (view === 'hud') {
+      const h = $('div', 'hxg-hud'), z2 = isZombie(m);
+      h.append($('span', '', clock(i.ends - now())), $('span', '', score));
+      h.append($('span', 'dim', !(hpOf(m) > 0) ? 'You’re out' : i.mode === 'infected' && z2 ? Date.now() - staggered < 900 ? 'Staggered!' : 'Stay next to a Militant to bite' : 'Click or hold on an enemy to shoot'));
+      h.append(btn('Leave', 'small', leave));
+      topEl.append(h);
+    } else if (view === 'over') {
+      const team = i.win === 'Militants' || i.win === 'Zombies', p = panel(i.win === 'Draw' ? 'It’s a draw' : i.win === 'Nobody' ? 'Nobody won' : low(i.win) === low(myName()) && !team ? 'You won!' : `${i.win} ${team ? 'win' : 'wins'}!`), row = $('div', 'hxg-row');
+      const best = all.map((q) => [q.name, kills[low(q.name)] || 0]).filter((q) => q[1]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      if (best.length) { const list = $('div', 'hxg-list'); best.forEach(([n, c]) => list.append($('span', '', `${n}: ${c}`))); p.append($('p', '', 'Took out the most'), list); }
+      row.append(btn('Play again', 'go', () => create(i.mode)), btn('Close', '', () => { panelOpen = false; }));
+      p.append(row);
+    }
+    if (lines.length && i && i.state !== 'lobby' && (m || inIt)) { const f = $('div', 'hxg-feed'); lines.forEach((l) => f.append($('div', '', l.text))); topEl.append(f); }
+  };
+
+  // ---- Coming in ----------------------------------------------------------------------------
+  document.addEventListener('hexed-game-state', (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d) return;
+    if (d.room !== S.room) { reset(); panelOpen = false; picking = false; dropped = ''; }
+    S = { room: d.room || '', game: d.game && typeof d.game === 'object' ? d.game : null, off: Number(d.off) || 0 };
+    readHits(); tick();
+  });
+  document.addEventListener('hexed-game-error', () => { denied = true; panelOpen = true; me = null; draw(); });
+  // The Game bar in the menu.
+  document.addEventListener('hexed-game-open', () => {
+    const i = info(), k = keyOf(myName());
+    denied = false; dropped = ''; panelOpen = true;
+    if (i && i.state === 'lobby') { if (!everyone().some((p) => p.key === k)) { if (now() - i.at > GONE && !everyone().some(fresh)) picking = true; else join(); } } else if (!(i && i.state === 'on')) picking = true;
+    tick();
+  });
+  setInterval(() => { if (info() || root) tick(); }, 250);
+  setInterval(() => { if (me && running()) bite(); }, 100);
+  document.dispatchEvent(new CustomEvent('hexed-game-ask'));
+}
 function partLookTags() {
   const LOOKS_OK = /^(zombie|militant)$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
@@ -13765,11 +14367,16 @@ function partLookTags() {
     try { want = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
     want = want || {};
     const ids = want.ids || {}, names = want.names || {};
+    // During a game: the look and gun of your side, over your own.
+    let sides = {};
+    try { sides = JSON.parse(document.documentElement.dataset.hexedGameLooks || '{}') || {}; } catch (_) {}
+    const inGame = (fx, name) => { const g = sides[String(name || '').trim().toLowerCase()]; return g ? { ...(fx || {}), ...g } : fx; };
+    const hud = document.getElementById('hud-player-name');
     const me = document.getElementById('player');
-    if (me) set(me, want.self || {}, document.getElementById('player-visual'));
+    if (me) set(me, inGame(want.self || {}, hud && hud.textContent), document.getElementById('player-visual'));
     document.querySelectorAll('#furniture-layer .mp-remote').forEach((el) => {
       const d = el._playerData || {};
-      set(el, ids[String(d.id || '')] || names[String(d.name || '').trim().toLowerCase()] || null, el.querySelector('[data-mp-part="player-visual"]'));
+      set(el, inGame(ids[String(d.id || '')] || names[String(d.name || '').trim().toLowerCase()] || null, d.name), el.querySelector('[data-mp-part="player-visual"]'));
     });
     document.querySelectorAll('.hx-armed, :is(#player.hx-look-zombie, #player.hx-look-militant, #player.hx-tat) #player-visual, .mp-remote:is(.hx-look-zombie, .hx-look-militant, .hx-tat) [data-mp-part="player-visual"]').forEach((v) => { watchFrames(v); face(v); });
     // Tell the zombie pictures part (in Hexed's own sandbox) to dress them now.
@@ -13779,7 +14386,7 @@ function partLookTags() {
   // timer only as a backstop.
   let queued = false;
   const soon = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; tick(); }); } };
-  new MutationObserver(soon).observe(document.documentElement, { attributes: true, attributeFilter: ['data-hexed-looks'] });
+  new MutationObserver(soon).observe(document.documentElement, { attributes: true, attributeFilter: ['data-hexed-looks', 'data-hexed-game-looks'] });
   const watchRoom = () => {
     const layer = document.getElementById('furniture-layer');
     if (!layer || layer.dataset.hxLookWatch) return;
@@ -14904,7 +15511,13 @@ function partLooks() {
     if (carrying && puffAt) body.puff = { '.sv': 'timestamp' };
     if (stoned > Date.now()) body.stoned = stoned;
     (mine || gunOn || tatOn || carrying || stoned > Date.now() ? req('PUT', path, body) : req('DELETE', path))
-      .catch((e) => console.warn('[Hexed] Looks:', e.message));
+      .catch((e) => {
+        console.warn('[Hexed] Looks:', e.message);
+        // (Older Firebase rules refuse the Militant look, and the gun and tat with it: send those without it.)
+        if (mine !== 'militant' || !/HTTP 40/.test(e.message)) return;
+        const rest = { ...body }; delete rest.look;
+        (Object.keys(rest).length > 1 ? req('PUT', path, rest) : req('DELETE', path)).catch(() => {});
+      });
   };
 
   // Carrying the bong (it goes everywhere with you, logged out too), and the
@@ -15050,6 +15663,13 @@ function partLooks() {
       else if (st.backgroundMode === 'glass') menu.classList.add('glass');
     } catch (_) {}
     menu.style.setProperty('--hx-acc', acc);
+    // Game: a long bar on top.
+    let game = {}; try { game = JSON.parse(document.documentElement.dataset.hexedGame || '{}'); } catch (_) {}
+    const gb = document.createElement('button');
+    gb.type = 'button'; gb.className = 'wide'; gb.textContent = game.state === 'lobby' && !game.in ? 'Join ' + game.mode : game.state === 'on' && !game.in ? 'Game on: join the next one' : 'Game';
+    if (game.state) gb.classList.add('on');
+    gb.onclick = (e) => { e.stopPropagation(); close(); document.dispatchEvent(new CustomEvent('hexed-game-open')); };
+    menu.appendChild(gb);
     [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn]].forEach(([what, label, on]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
@@ -15735,6 +16355,32 @@ function partCinema() {
       if (!first && now - sh.at < 10000) showShot(sh);
     });
   };
+  // ---- Games (the page part "Game") ------------------------------------------
+  // cinema/rooms/<pad>/game, over the same live connection: handed to the page
+  // as it changes; the page part asks for writes, only ever inside /game.
+  let gameSig = '';
+  const sendGame = (again) => {
+    const game = loaded && raw && raw.game && typeof raw.game === 'object' ? raw.game : null;
+    const detail = JSON.stringify({ room: room && loaded ? room.key : '', game, off: Math.round(clockOffset) });
+    if (detail === gameSig && again !== true) return;
+    gameSig = detail;
+    document.dispatchEvent(new CustomEvent('hexed-game-state', { detail }));
+  };
+  document.addEventListener('hexed-game-ask', () => sendGame(true));
+  document.addEventListener('hexed-game-do', async (e) => {
+    let d = null; try { d = JSON.parse(e.detail); } catch (_) {}
+    if (!d || !Array.isArray(d.steps) || !room || !loaded || d.room !== room.key) return;
+    const at = `/cinema/rooms/${room.key}/game/`;
+    try {
+      for (const step of d.steps) {
+        await Promise.all(step.filter((x) => (x[0] === 'PUT' || x[0] === 'DELETE') && /^(info|npc|players\/[\w-]+(\/at)?|hits\/[\w-]+)$/.test(x[1]))
+          .map(([method, where, value]) => req(method, at + where + '.json', method === 'PUT' ? value : undefined)));
+      }
+    } catch (err) {
+      log('game:', err.message);
+      if (/HTTP 40[13]/.test(err.message) && d.steps.some((step) => step.some((x) => x[1] === 'info'))) document.dispatchEvent(new CustomEvent('hexed-game-error'));
+    }
+  });
   // ---- Ammo: 100 shots a day per player, the day starting at 6:00 PM
   // Central time (Chicago, daylight saving included). Kept in Firebase
   // (ammo/<player>: { period, used }) so it follows the player everywhere.
@@ -15920,6 +16566,7 @@ function partCinema() {
     handleShots(first);
     handlePuffs();
     sendBong();
+    sendGame();
     mount = validMount(raw && raw.mount);
     if (!mount) { popped = false; normalView = false; }
     reconcile(); ui.refresh(); wall.update();
@@ -15929,7 +16576,7 @@ function partCinema() {
     if (!parts.length) { setRaw(merge && raw && data ? { ...raw, ...data } : data); return; }
     // Shots, smoke puffs and the bong: only that part changes, so the TV isn't
     // checked again, and nothing else is copied.
-    if ((parts[0] === 'shots' || parts[0] === 'puffs' || parts[0] === 'bong' || parts[0] === 'bongs') && loaded) {
+    if ((parts[0] === 'shots' || parts[0] === 'puffs' || parts[0] === 'bong' || parts[0] === 'bongs' || parts[0] === 'game') && loaded) {
       raw = raw && typeof raw === 'object' ? raw : {};
       const top = parts[0];
       if (parts.length === 1) {
@@ -15946,6 +16593,7 @@ function partCinema() {
       }
       if (top === 'shots') handleShots(false);
       else if (top === 'puffs') handlePuffs();
+      else if (top === 'game') sendGame();
       else sendBong();
       return;
     }
@@ -15964,6 +16612,7 @@ function partCinema() {
   const subscribe = () => {
     unsubscribe();
     raw = null; current = null; mount = null; popped = false; setup = false; normalView = false; loaded = false;
+    sendGame();
     if (!room || !base) { reconcile(); ui.refresh(); wall.update(); return; }
     const path = `/cinema/rooms/${room.key}.json`;
     const startPolling = () => {
