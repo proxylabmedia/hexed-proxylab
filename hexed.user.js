@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.89
+// @version      9.0.90
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13892,6 +13892,8 @@ function partLookTags() {
       // like the rest of the body, as it does standing.
       under: skinSrc && !layerSrc(root, 'bottom') && !layerSrc(root, 'outfit') ? readRef(skinSrc, [0.47, 0.715, 0.06, 0.025]) : null,
       worn: worn.filter(Boolean),
+      wear: ['hat', 'mask'].map((part) => layerSrc(root, part)).concat(hats).filter(Boolean).map((src) => readRef(src, [0, 0, 6, 3])).filter(Boolean),
+      cloth: ['top', 'outfit', 'neck', 'bottom'].map((part) => layerSrc(root, part)).filter(Boolean).map((src) => readRef(src, [0, 0, 6, 3])).filter(Boolean),
       wornPending: worn.some((w) => !w)
     };
   };
@@ -13985,63 +13987,128 @@ function partLookTags() {
     c = mix(c, [88, 70, 48], sm(0.6, 0.66, b));                             // -> brown
     return mix(c, [34, 32, 27], 1 - sm(0.33, 0.38, b));                       // -> near-black
   };
-  // War paint: green over the whole face, fading into broad dark bands
-  // that run diagonally (forehead, over an eye, down the cheek, across the
-  // chin). Soft edges, no hard lines.
-  const mFace = (x, y, s) => {
+  // The hat's muted woodland, the same as when standing (in units of s).
+  const mHat = (x, y) => {
     const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    const k = (x - y * 0.85) / (s * 13) + (mNoise(x / (s * 5), y / (s * 5), 81) - 0.5) * 0.22 + 0.15;
-    const f = k - Math.floor(k);
-    const dark = sm(0.3, 0.52, f) * (1 - sm(0.7, 0.92, f));
-    const t = mNoise(x / (s * 1.8), y / (s * 1.8), 61);                 // a little life in the green
-    const G = [80 + 12 * t, 94 + 12 * t, 58 + 10 * t], D = [30, 36, 28];   // the outfit's mid green
-    return G.map((v, i) => v + (D[i] - v) * dark);
+    const mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
+    const ab = (x, y) => {
+      const X = x + (mNoise(x / 3, y / 3, 95) - 0.5) * 3.5, Y = y + (mNoise(x / 3 + 23, y / 3 + 11, 97) - 0.5) * 3.5;
+      const U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
+      return [(mNoise(U / 2.4, V / 2.4, 41) + mNoise(P / 2.9, Q / 2.9, 43)) * 0.5, (mNoise(P / 1.9 + 57, Q / 1.9 + 13, 47) + mNoise(U / 2.3, V / 2.3, 53)) * 0.5];
+    };
+    const [a, b] = ab(x, y), kb = ab(x - 25.697, y - 49.693)[1];
+    let m = mix([92, 100, 70], [120, 122, 96], 1 - sm(0.38, 0.48, a));
+    m = mix(m, [70, 76, 54], sm(0.52, 0.62, a));
+    m = mix(m, [84, 72, 54], sm(0.58, 0.68, b));
+    return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, kb));
   };
+  // The face's two streaks, in eye units (as in the standing face paint).
+  const M_STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
   const mPoses = new Map();
-  const militantDance = (c, key, refs) => {
-    const skin = refs && refs.skin, hair = refs && refs.hair;
-    if (!skin || refs.wornPending || !refs.worn.length) return;
+  // A Militant's dance pose. The whole avatar is painted by where it is (head,
+  // body, feet), so nothing keeps its normal colours: below the chin all that
+  // isn't skin is clothes; on the head each pixel goes to the nearest of skin,
+  // hair, hat and clothes. The camo is held to the head's middle and the top of
+  // the avatar, so it moves along with the pose instead of sliding.
+  const militantDance = (c, key, refs, back) => {
+    const skin = refs && refs.skin;
+    if (!skin || !c.width || !c.height) return;
     const id = (o) => o ? Math.round(o.r) + ',' + Math.round(o.g) + ',' + Math.round(o.b) : '-';
-    const tag = key ? 'm|' + key + '|' + id(skin) + '|' + id(hair) + '|' + refs.worn.map(id).join(';') : '';
+    const tag = key ? 'm|' + key + '|' + id(skin) + '|' + id(refs.hair) + '|' + id(refs.eyes) + '|' + refs.wear.map(id).join(';') + '|' + refs.worn.map(id).join(';') + '|' + (refs.wornPending ? 1 : 0) : '';
     if (tag && c._hxZ === tag) return;
     const g = c.getContext('2d');
-    if (!g || !c.width || !c.height) return;
-    const done = tag && mPoses.get(tag);
+    if (!g) return;
+    const W = c.width, H = c.height;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    if (done && done.width === c.width && done.height === c.height) { g.clearRect(0, 0, c.width, c.height); g.drawImage(done, 0, 0); }
-    else {
-      const im = g.getImageData(0, 0, c.width, c.height), px = im.data;
-      const [srg, sgb] = tint(skin);
-      const hairTints = hair ? (hair.shades || [hair]).map(tint) : [];
-      const worn = [].concat(...refs.worn.map((w) => (w.shades || [w]).map((x) => [tint(x), x.L])));
-      const s = Math.max(2, c.width / 34);
-      for (let i = 0; i < px.length; i += 4) {
-        if (px[i + 3] < 40) continue;
-        const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-        if (L < 28) continue;                                        // outlines stay
-        const rg = (r - gg) / L, gb = (gg - b) / L;
-        const ds = Math.hypot(rg - srg, gb - sgb);
-        let dh = 9, dw = 9, wL = 128;
-        for (const [a, b2] of hairTints) dh = Math.min(dh, Math.hypot(rg - a, gb - b2));
-        for (const [[a, b2], l] of worn) { const d = Math.hypot(rg - a, gb - b2); if (d < dw) { dw = d; wL = l; } }
-        const x = (i / 4) % c.width, y = Math.floor(i / 4 / c.width);
-        if (ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
-          const col = [86, 100, 64], f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
-          px[i] = Math.min(255, r + (col[0] * f - r) * al); px[i + 1] = Math.min(255, gg + (col[1] * f - gg) * al); px[i + 2] = Math.min(255, b + (col[2] * f - b) * al);
-          continue;
-        }
-        if (!(dw < 0.15 && dw < ds * 0.7 && dw < dh * 0.7)) continue;
-        const col = mCamo(x, y, s), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / Math.max(30, wL)));
-        px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
-      }
-      g.putImageData(im, 0, 0);
-      if (tag) {
-        const copy = document.createElement('canvas'); copy.width = c.width; copy.height = c.height;
-        copy.getContext('2d').drawImage(c, 0, 0);
-        mPoses.set(tag, copy);
-        if (mPoses.size > 48) { const old = mPoses.keys().next().value; mPoses.get(old).width = 0; mPoses.delete(old); }
-      }
+    const sumOf = (d) => { let h = 0; for (let i = 0; i < d.length; i += 52) h = (h * 31 + d[i] + d[i + 1] * 7) | 0; return h; };
+    // Always paint from the game's own drawing, never over our own paint.
+    let raw = c._hxRaw;
+    if (!(raw && raw.width === W && raw.height === H && key && c._hxKey === key)) {
+      const now = g.getImageData(0, 0, W, H);
+      if (!key && raw && raw.width === W && raw.height === H && c._hxSum === sumOf(now.data)) return;
+      raw = c._hxRaw = now; c._hxKey = key;
     }
+    const done = tag && mPoses.get(tag);
+    if (done && done.width === W && done.height === H) { g.clearRect(0, 0, W, H); g.drawImage(done, 0, 0); c._hxZ = tag; return; }
+    const im = new ImageData(new Uint8ClampedArray(raw.data), W, H), px = im.data;
+    let top = H, bot = -1;
+    for (let y = 0, i = 3; y < H; y++) for (let x = 0; x < W; x++, i += 4) if (px[i] > 100) { if (y < top) top = y; bot = y; }
+    if (bot - top < 20) return;
+    const h = bot - top + 1, s = h / 32.8, chin = top + h * 0.46, waist = top + h * 0.72, feet = bot - h * 0.06;
+    let sx = 0, sn = 0;
+    for (let y = top; y < top + h * 0.4; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 100) { sx += x; sn++; }
+    const cx = sn ? sx / sn : W / 2;
+    const tints = (list) => [].concat(...list.map((o) => (o.shades || [o]).map(tint)));
+    const near = (list, a, b) => { let d = 9; for (const [p, q] of list) d = Math.min(d, Math.hypot(a - p, b - q)); return d; };
+    const T = { skin: tints([skin]), hair: refs.hair ? tints([refs.hair]) : [], eyes: refs.eyes ? tints([refs.eyes]) : [], wear: tints(refs.wear), cloth: tints(refs.cloth) };
+    // 1. What is each pixel?  1 skin, 2 hair, 3 hat, 4 clothes, 5 shoes, 6 iris, 0 leave
+    const kind = new Uint8Array(W * H), lum = new Float32Array(W * H), sum = {}, eye = [];
+    for (let i = 0, p = 0; p < W * H; i += 4, p++) {
+      if (px[i + 3] < 30) continue;
+      const R = px[i], G = px[i + 1], B = px[i + 2], L = lum[p] = 0.3 * R + 0.59 * G + 0.11 * B;
+      if (L < 28) continue;                                            // outlines stay
+      const x = p % W, y = (p - x) / W, a = (R - G) / L, b = (G - B) / L, sat = Math.max(R, G, B) - Math.min(R, G, B);
+      const ds = near(T.skin, a, b), dh = near(T.hair, a, b);
+      let k;
+      if (y > chin) {
+        k = ds < 0.08 && L > skin.L * 0.55 && L < skin.L * 1.15 ? 1 : dh < 0.06 && dh < near(T.cloth, a, b) && y < top + h * 0.62 ? 2 : y > feet ? 5 : 4;
+      } else {
+        const face = Math.abs(x - cx) < h * 0.15 && y > top + h * 0.2 && y < top + h * 0.38;
+        if (!back && face && sat < 34 && L > 170) k = 0;                // whites and shine of the eyes
+        else if (!back && face && sat >= 18 && near(T.eyes, a, b) < 0.16 && near(T.eyes, a, b) < ds) { k = 6; eye.push(x, y); }
+        else {
+          const dw = near(T.wear, a, b), dc = near(T.cloth, a, b) + 0.06, m = Math.min(ds, dh, dw, dc);
+          k = m > 0.45 ? 0 : m === ds ? 1 : m === dw ? 3 : m === dh ? 2 : 4;
+        }
+      }
+      kind[p] = k;
+      const q = k === 4 && y > waist ? 7 : k, o = sum[q] || (sum[q] = [0, 0]);
+      o[0] += L; o[1]++;
+    }
+    const mean = (q, d) => sum[q] && sum[q][1] ? Math.max(30, sum[q][0] / sum[q][1]) : d;
+    // 2. The eyes in this pose, for the streaks (or where they normally are).
+    let E = { x: cx, y: top + h * 0.29, d: h * 0.126 };
+    const l = [0, 0, 0], rr = [0, 0, 0];
+    for (let i = 0; i < eye.length; i += 2) { const o = eye[i] < cx ? l : rr; o[0] += eye[i]; o[1] += eye[i + 1]; o[2]++; }
+    if (l[2] > 5 && rr[2] > 5) {
+      const d = rr[0] / rr[2] - l[0] / l[2];
+      if (d > h * 0.08 && d < h * 0.2) E = { x: (rr[0] / rr[2] + l[0] / l[2]) / 2, y: (l[1] / l[2] + rr[1] / rr[2]) / 2, d };
+    }
+    const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+    // 3. Paint.
+    for (let p = 0, i = 0; p < W * H; p++, i += 4) {
+      const k = kind[p];
+      if (!k) continue;
+      const x = p % W, y = (p - x) / W, L = lum[p], ux = (x - cx) / s + 17, uy = (y - top) / s + 1.2;
+      let col, f;
+      if (k === 1) {
+        col = [86, 100, 63]; f = Math.max(0.62, Math.min(1.2, L / 180));
+        if (!back && y <= chin) {
+          const X = (x - E.x) / E.d, Y = (y - E.y) / E.d;
+          for (const q of M_STREAKS) {
+            const dx = q[2] - q[0], dy = q[3] - q[1], t = Math.max(0, Math.min(1, ((X - q[0]) * dx + (Y - q[1]) * dy) / (dx * dx + dy * dy)));
+            const dk = 1 - sm(0.09, 0.58, Math.hypot(X - q[0] - t * dx, Y - q[1] - t * dy));
+            if (dk > 0) col = col.map((v, j) => v + (q[4][j] - v) * dk);
+          }
+        } else if (y > chin) {
+          col = col.map((v, j) => v + ([88, 70, 48][j] - v) * sm(0.4, 0.68, mNoise(ux / 3.5 + 19, uy / 3.5 + 7, 103)) * 0.75);
+          col = col.map((v, j) => v + ([30, 36, 28][j] - v) * sm(0.4, 0.68, mNoise(ux / 3.5, uy / 3.5, 101)) * 0.8);
+        }
+      } else if (k === 2) { col = [42, 37, 32]; f = Math.pow(Math.max(0.2, Math.min(2.2, L / mean(2, 80))), 0.9); }
+      else if (k === 6) { col = [60, 71, 38]; f = Math.max(0.2, Math.min(2.2, L / mean(6, 80))); }
+      else {
+        col = k === 5 ? [42, 36, 30] : k === 3 ? mHat(ux / 1.07, uy / 1.07) : mCamo(ux, uy, 1);
+        f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean(k === 4 && y > waist ? 7 : k, 128)));
+      }
+      px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
+    }
+    g.putImageData(im, 0, 0);
+    if (tag) {
+      const copy = document.createElement('canvas'); copy.width = W; copy.height = H;
+      copy.getContext('2d').drawImage(c, 0, 0);
+      mPoses.set(tag, copy);
+      if (mPoses.size > 48) { const old = mPoses.keys().next().value; mPoses.get(old).width = 0; mPoses.delete(old); }
+    } else c._hxSum = sumOf(g.getImageData(0, 0, W, H).data);
     c._hxZ = tag || null;
   };
   const setVar = (v, name, val) => { if (v.style.getPropertyValue(name) !== val) v.style.setProperty(name, val); };
@@ -14071,7 +14138,7 @@ function partLookTags() {
     setVar(v, '--hx-dy-body', (poseShift(d.p, BODY_Y) * k).toFixed(1) + 'px');
     if (v.classList.contains('hx-back') !== (d.row === 1)) v.classList.toggle('hx-back', d.row === 1);
     if (zombie) zombieDance(d.c, d.key, refsFor(root));
-    else if (militant) militantDance(d.c, d.key, refsFor(root));
+    else if (militant) militantDance(d.c, d.key, refsFor(root), d.row === 1);
   };
   // The game says when it has drawn a new pose for you; for other players,
   // right after it draws theirs.
@@ -14503,6 +14570,27 @@ function partLooks() {
             sum += L; n++;
           }
           const mean = n ? Math.max(30, sum / n) : 128;
+          // Hats: the camo is held to the hat, not to the frame. The hat bobs
+          // from frame to frame while walking, so its middle is found in each
+          // frame and the pattern moves by just as much (front frames follow
+          // the first front frame, back frames the first back one).
+          const off = [];
+          if (mode === 'hat') {
+            const mid = [];
+            for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+              if (px[i] < 40) continue;
+              const k = Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw)), o = mid[k] || (mid[k] = [0, 0, 0]);
+              o[0] += (x % cw) * px[i]; o[1] += (y % ch) * px[i]; o[2] += px[i];
+            }
+            for (let k = 0; k < 18; k++) {
+              const a = mid[k], b = mid[k < 9 ? 0 : 9];
+              off[k] = a && b ? [a[0] / a[2] - b[0] / b[2], a[1] / a[2] - b[1] / b[2]] : [0, 0];
+            }
+          }
+          const hatAt = (x, y) => {
+            const o = off[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))] || [0, 0];
+            return camoAt(x % cw - o[0], y % ch - o[1], s * 1.07, 0, true);
+          };
           for (let y = 0, i = 0; y < h; y++) {
             const ly = y % ch;
             for (let x = 0; x < w; x++, i += 4) {
@@ -14515,7 +14603,7 @@ function partLooks() {
                 continue;
               }
               // Shoes: dark boots. Everything else: camo.
-              const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, hat ? s * 1.07 : s, 0, hat), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
+              const col = boots ? [42, 36, 30] : hat ? hatAt(x, y) : camoAt(x % cw, ly, s), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
               px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
             }
           }
