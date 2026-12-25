@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.78
+// @version      9.0.79
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14026,7 +14026,7 @@ function partLookTags() {
         for (const [[a, b2], l] of worn) { const d = Math.hypot(rg - a, gb - b2); if (d < dw) { dw = d; wL = l; } }
         const x = (i / 4) % c.width, y = Math.floor(i / 4 / c.width);
         if (y < c.height * 0.5 && ds < 0.07 && ds < dh * 0.6 && ds < dw * 0.6 && L > skin.L * 0.5 && L < skin.L * 1.06) {
-          const col = mFace(c.width - x, y, s), f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
+          const col = [86, 100, 64], f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
           px[i] = Math.min(255, r + (col[0] * f - r) * al); px[i + 1] = Math.min(255, gg + (col[1] * f - gg) * al); px[i + 2] = Math.min(255, b + (col[2] * f - b) * al);
           continue;
         }
@@ -14293,9 +14293,29 @@ function partLooks() {
     return G.map((v, i) => v + (D[i] - v) * dark);
   };
   const mCache = new Map();
-  const camoify = (url, mode) => {
+  // A picture's pixels (the eyes picture, to find where each frame's eyes are).
+  const loadPx = (u) => new Promise((res) => {
+    if (!u) { res(null); return; }
+    const im2 = new Image();
+    im2.onload = () => {
+      try {
+        const c2 = document.createElement('canvas'); c2.width = im2.naturalWidth; c2.height = im2.naturalHeight;
+        const g2 = c2.getContext('2d', { willReadFrequently: true }); g2.drawImage(im2, 0, 0);
+        res({ w: c2.width, h: c2.height, px: g2.getImageData(0, 0, c2.width, c2.height).data });
+      } catch (_) { res(null); }
+    };
+    im2.onerror = () => res(null);
+    im2.src = u;
+  });
+  // The war paint's two streaks, measured on a real avatar: in eye units
+  // (0,0 = between the eyes, 1 = the distance between them), as seen on
+  // screen. One goes down from top left to bottom right through the right
+  // eye, the other runs parallel under the left eye.
+  const STREAKS = [[-0.221, -1.566, 1.221, 1.549], [-1.418, -1.025, -0.041, 1.959]];
+  const STREAK_CORE = 0.09, STREAK_FADE = 0.49;
+  const camoify = (url, mode, eyesUrl) => {
     const face = mode === 'face', boots = mode === 'boots', hat = mode === 'hat' || mode === 'whole';
-    const key = mode + '|' + url;
+    const key = mode + '|' + url + '|' + (eyesUrl || '');
     if (mCache.has(key)) return mCache.get(key);
     const job = new Promise((resolve) => {
       const img = new Image();
@@ -14316,21 +14336,78 @@ function partLooks() {
           // Average brightness of the cloth, so its folds and shading carry over.
           let sum = 0, n = 0;
           if (face) {
-            // The skin picture: every bit of skin on the head (the top of each
-            // frame) painted in camo face paint. Eyes and mouth are their own
-            // pictures on top, so they still show.
-            for (let y = 0, i = 0; y < h; y++) {
-              const ly = y % ch, v = ly / ch;
-              for (let x = 0; x < w; x++, i += 4) {
-                if (px[i + 3] === 0 || v > 0.5) continue;
-                const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-                if (!isSkin(r, gg, b)) continue;
-                const col = faceAt(cw - (x % cw), ly, s), f = Math.max(0.62, Math.min(1.2, L / 180)), al = 1;
-                px[i] = Math.min(255, r + (col[0] * f - r) * al); px[i + 1] = Math.min(255, gg + (col[1] * f - gg) * al); px[i + 2] = Math.min(255, b + (col[2] * f - b) * al);
-              }
-            }
-            g.putImageData(im, 0, 0);
-            c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
+            // The skin picture: all the skin of the head, chin and neck in the
+            // outfit's mid green, with two smooth, faded dark streaks placed by
+            // where this frame's eyes are. (Eyes, mouth, hair and outline are
+            // their own pictures on top, so they are never painted over.)
+            loadPx(eyesUrl).then((E) => {
+              try {
+                const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+                const segD = (X, Y, q) => {
+                  const dx = q[2] - q[0], dy = q[3] - q[1];
+                  const t = Math.max(0, Math.min(1, ((X - q[0]) * dx + (Y - q[1]) * dy) / (dx * dx + dy * dy)));
+                  return Math.hypot(X - (q[0] + t * dx), Y - (q[1] + t * dy));
+                };
+                const skinAt = (i) => px[i + 3] > 0 && isSkin(px[i], px[i + 1], px[i + 2]);
+                for (let f = 0; f < 18; f++) {
+                  const x0 = Math.round((f % 6) * cw), y0 = Math.round(Math.floor(f / 6) * ch);
+                  const x1 = Math.min(w, Math.round(x0 + cw)), rows = Math.floor(ch * 0.75);
+                  // The head: skin counted row by row. Widest row = the head;
+                  // below it the skin narrows to the neck, then widens again at
+                  // the shoulders (under the clothes). Paint down through the neck.
+                  const cnt = new Array(rows).fill(0);
+                  for (let ly = 0; ly < rows; ly++) {
+                    const y = y0 + ly; if (y >= h) break;
+                    for (let x = x0; x < x1; x++) if (skinAt((y * w + x) * 4)) cnt[ly]++;
+                  }
+                  let top = cnt.findIndex((n2) => n2 >= 2);
+                  if (top < 0) continue;
+                  let best = top, maxC = 0;
+                  for (let ly = top; ly < Math.min(rows, top + ch * 0.4); ly++) if (cnt[ly] > maxC) { maxC = cnt[ly]; best = ly; }
+                  let chin = best;
+                  while (chin < rows - 1 && cnt[chin] >= maxC * 0.55) chin++;
+                  let stop = chin;
+                  while (stop < rows - 1 && stop < chin + maxC * 0.45 && cnt[stop] > 0 && cnt[stop] < maxC * 0.8) stop++;
+                  // The eyes in this frame (none from behind: plain green there).
+                  let eye = null;
+                  if (E && E.w === w && E.h === h) {
+                    const pts = [];
+                    for (let y = y0 + top; y < y0 + chin; y++) for (let x = x0; x < x1; x++) if (E.px[(y * w + x) * 4 + 3] > 100) pts.push(x, y);
+                    if (pts.length >= 12) {
+                      let lo = Infinity, hi = -Infinity;
+                      for (let k = 0; k < pts.length; k += 2) { lo = Math.min(lo, pts[k]); hi = Math.max(hi, pts[k]); }
+                      const mid = (lo + hi) / 2, A = [0, 0, 0], B = [0, 0, 0];
+                      for (let k = 0; k < pts.length; k += 2) { const o = pts[k] < mid ? A : B; o[0] += pts[k]; o[1] += pts[k + 1]; o[2]++; }
+                      if (A[2] >= 3 && B[2] >= 3) {
+                        const ax = A[0] / A[2], ay = A[1] / A[2], bx = B[0] / B[2], by = B[1] / B[2], D = Math.hypot(bx - ax, by - ay);
+                        if (D > cw * 0.08) eye = { mx: (ax + bx) / 2, my: (ay + by) / 2, D };
+                      }
+                    }
+                  }
+                  for (let ly = top; ly <= stop; ly++) {
+                    const y = y0 + ly; if (y >= h) break;
+                    for (let x = x0; x < x1; x++) {
+                      const i = (y * w + x) * 4;
+                      if (!skinAt(i)) continue;
+                      const rr = px[i], gg = px[i + 1], bb = px[i + 2], L = 0.3 * rr + 0.59 * gg + 0.11 * bb;
+                      const t = noise(x / (s * 1.8), y / (s * 1.8), 61);
+                      let col = [84 + 4 * t, 98 + 4 * t, 62 + 3 * t];                    // the outfit's mid green (smooth)
+                      if (eye) {
+                        // As seen on screen the avatar is the mirror of its picture.
+                        const X = -(x - eye.mx) / eye.D, Y = (y - eye.my) / eye.D;
+                        let dk = 0;
+                        for (const q of STREAKS) dk = Math.max(dk, 1 - sm(STREAK_CORE, STREAK_CORE + STREAK_FADE, segD(X, Y, q)));
+                        col = col.map((v, j) => v + ([30, 36, 28][j] - v) * dk);
+                      }
+                      const fsh = Math.max(0.62, Math.min(1.2, L / 180));
+                      px[i] = Math.min(255, col[0] * fsh); px[i + 1] = Math.min(255, col[1] * fsh); px[i + 2] = Math.min(255, col[2] * fsh);
+                    }
+                  }
+                }
+                g.putImageData(im, 0, 0);
+                c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
+              } catch (e) { console.warn('[Hexed] Looks: face paint', e.message); resolve(''); }
+            });
             return;
           }
           for (let i = 0; i < px.length; i += 4) {
@@ -14345,7 +14422,7 @@ function partLooks() {
             for (let x = 0; x < w; x++, i += 4) {
               if (px[i + 3] === 0) continue;
               const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-              if (L < 28 || isSkin(r, gg, b)) continue;               // outlines and bare skin stay
+              if (L < 28 || (!boots && isSkin(r, gg, b))) continue;   // outlines (and bare skin, except on boots) stay
               // Shoes: dark boots. Everything else: camo.
               const col = boots ? [42, 36, 30] : camoAt(x % cw, ly, s, hat ? 0.05 : 0), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
               px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
@@ -14376,19 +14453,22 @@ function partLooks() {
         if (!m) return true;
         return /%/.test(bs) ? +m[0] >= 300 : +m[0] >= 3 * (l.offsetWidth || 1);
       };
+      const eyesL = layers.find(([, p]) => p === 'eyes');
+      const eyesSrc = eyesL ? urlOf(eyesL[0].style.backgroundImage) : '';
       layers.forEach(([l, part]) => {
         const src = urlOf(l.style.backgroundImage);
+        const eyesFor = MPART[part] === 'face' ? eyesSrc : '';
         // Hair and eyes stay as they are (a zombie copy is dropped).
         if (!src || (!MPART[part] && part !== 'stackedHat')) {
           if (l.hasAttribute('data-hx-z')) l.removeAttribute('data-hx-z');
           if (l.dataset.hxLook) { delete l.dataset.hxLook; delete l.dataset.hxSrc; }
           return;
         }
-        if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant') return;
-        l.dataset.hxSrc = src; l.dataset.hxLook = 'militant';
+        if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant' && (l.dataset.hxEyes || '') === eyesFor) return;
+        l.dataset.hxSrc = src; l.dataset.hxLook = 'militant'; l.dataset.hxEyes = eyesFor;
         l.removeAttribute('data-hx-z');
-        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid').then((out) => {
-          if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant') return;
+        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '').then((out) => {
+          if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant' || (l.dataset.hxEyes || '') !== eyesFor) return;
           l.style.setProperty('--hx-zimg', `url("${out}")`);
           l.setAttribute('data-hx-z', '');
         });
