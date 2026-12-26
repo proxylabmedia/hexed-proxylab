@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.109
+// @version      9.0.110
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13635,6 +13635,9 @@ function partBong() {
       // Arm up (0.45 s), hold while it bubbles, then back down: 2.2 s.
       h.anim = true;
       fill(h.el, h.c, true);
+      // (Placed straight away: the new drawing has no position until it's posed,
+      // and with a frame-rate cap a frame could show it in the box's corner.)
+      if (h.el.isConnected) pose(h);
       h.el.classList.remove('hx-hit'); void h.el.offsetWidth; h.el.classList.add('hx-hit');
       const t0 = performance.now(), D = 2200;
       const step = (t) => {
