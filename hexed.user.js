@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.107
+// @version      9.0.108
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13187,8 +13187,31 @@ function partBong() {
       h.bent = null;
     }
   };
+  // Coming back down after a hit (facing you): the upper arm (shoulder to
+  // elbow) is copied above the bong too, so the bong goes down behind the
+  // whole arm, not between its two halves; the copy fades as the bong lands, in
+  // front of both as always. Traced round the sleeve; its lower edge is the
+  // forearm's round elbow, so the two copies never overlap.
+  const UPPER_ARM = [[168, 126], [177, 129], [184, 140], [188, 152], [191, 163], [195, 172]]
+    .concat(Array.from({ length: 13 }, (_, i) => [ELBOW[0] + 14 * Math.cos(-Math.PI * i / 12), ELBOW[1] + 14 * Math.sin(-Math.PI * i / 12)]))
+    .concat([[169, 170], [171, 155], [170, 140]]);
+  const upperArm = (h, k) => {
+    if (!(k > 0)) { if (h.upper) { h.upper.remove(); h.upper = null; } return; }
+    if (!h.upper) {
+      const v = h.v, fb = frameBox(v), up = document.createElement('div');
+      up.className = 'hx-arm hx-arm-up';
+      up.setAttribute('data-html2canvas-ignore', 'true');
+      up.style.cssText = `position:absolute;inset:0;pointer-events:none;z-index:8;clip-path:${polyCss(fb, UPPER_ARM)};`;
+      for (const layer of [...v.children]) { if (isOurs(layer)) continue; const c = layer.cloneNode(true); copyLook(layer, c); up.appendChild(c); }
+      v.appendChild(up);
+      h.upper = up;
+    }
+    const o = Math.min(1, k).toFixed(3);
+    if (h.upper.style.opacity !== o) h.upper.style.opacity = o;
+  };
   const armDown = (h) => {
     backBend(h, false);
+    upperArm(h, 0);
     if (!h.arm) return;
     h.arm.hidden.forEach((l) => { l.style.webkitMask = ''; l.style.mask = ''; });
     h.arm.el.remove();
@@ -13231,7 +13254,12 @@ function partBong() {
       if (h.arm && h.arm.back !== back) armDown(h);      // turned round mid-hit
       if (!h.arm) armUp(h, back);
       h.arm.el.style.transform = `rotate(${(back ? -CURL : CURL_F) * e}deg)`;
-    } else armDown(h);
+      // (Going down: behind the upper arm as well, all the way, then in front
+      // again as it lands: a quick fade at the very end, no jump.)
+      if (t < h.lastT) h.down = true; else if (t > h.lastT) h.down = false;
+      upperArm(h, !back && h.down ? e / 0.06 : 0);
+    } else { armDown(h); h.down = false; }
+    h.lastT = t;
   };
   const NS = 'http://www.w3.org/2000/svg';
   // Who carries one: from everyone's saved looks (fx/<player>.bong).
