@@ -181,6 +181,9 @@ sync) and, for searching, one switch in your existing Google Script.
             "owner": {
               ".validate": "newData.isString() && newData.val().length <= 40"
             },
+            "top": {
+              ".validate": "newData.isBoolean()"
+            },
             "$other": {
               ".validate": false
             }

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.110
+// @version      9.0.111
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8425,17 +8425,25 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       if (!type) return null;                                  // not furniture (avatars, shadows...)
       try { return typeof isWallMountedFurniture === 'function' ? !!isWallMountedFurniture(type) : null; } catch (_) { return null; }
     };
+    // Any object in the pad (furniture of any kind; not avatars, names or shadows).
+    const isItem = (n) => {
+      if (n.id === 'player' || n.classList.contains('mp-remote')) return false;
+      if (n.dataset.itemType) return true;
+      try { return typeof getFurnitureCatalogType === 'function' && !!getFurnitureCatalogType(n); } catch (_) { return false; }
+    };
     let last = '';
     setInterval(() => {
       const tv = document.getElementById('hexed-cinema-wall');
       if (!tv || tv.classList.contains('hc-normal') || !tv.parentElement) return;
       const t = tv.getBoundingClientRect();
+      const top = tv.classList.contains('hc-top');             // (Over all objects, on the remote: every object, not just wall items)
       let lo = 10;
       for (const n of tv.parentElement.children) {
         if (n === tv || n.hidden) continue;
         const z = parseInt(n.style.zIndex, 10);
         if (!Number.isFinite(z)) continue;
         const wall = isWall(n);
+        if (top) { if (isItem(n)) lo = Math.max(lo, z + 1); continue; }
         if (!wall) continue;                                   // only wall items matter
         const r = n.getBoundingClientRect();
         if (r.right <= t.left || r.left >= t.right || r.bottom <= t.top || r.top >= t.bottom) continue;
@@ -17030,14 +17038,33 @@ function partCinema() {
     const c = raw && raw.cfg;
     return !(c && typeof c === 'object' && ownerOk(c) && c.guests === false);
   };
+  // Place TV over objects (cfg.top): the owner's choice, for everyone in the pad.
+  const overObjects = () => {
+    const c = raw && raw.cfg;
+    return Boolean(c && typeof c === 'object' && ownerOk(c) && c.top === true);
+  };
   const canControl = () => Boolean(room && (room.mine || guestsAllowed()));
   const ownerChose = (st) => Boolean(st && room && (!st.by || String(st.by).toLowerCase() === String(room.owner).toLowerCase()));
   const canOverride = () => Boolean(room && (room.mine || (canControl() && !ownerChose(current))));
   const setGuests = (on) => {
     if (!room || !room.mine) return;
     const next = { guests: Boolean(on), owner: room.owner };
+    if (overObjects()) next.top = true;
     setRaw({ ...(raw || {}), cfg: next });
     req('PUT', cfgPath(), next).catch((e) => ui.flash('Couldn’t save that: ' + e.message));
+  };
+  const setTop = (on) => {
+    if (!room || !room.mine) return;
+    const before = raw && raw.cfg, next = { guests: guestsAllowed(), owner: room.owner };
+    if (on) next.top = true;
+    setRaw({ ...(raw || {}), cfg: next });
+    wall.update();
+    req('PUT', cfgPath(), next).catch(() => {
+      // (The Firebase rules from before this button refuse it: put it back, and say what to do.)
+      setRaw({ ...(raw || {}), cfg: before });
+      wall.update(); ui.refresh();
+      ui.flash('Couldn’t save that: publish the new Firebase rules first (cinema/firebase-rules.json)');
+    });
   };
   // st: what to put on. chosen: true when this is a new pick (it becomes this
   // player's choice); otherwise whoever chose it stays the chooser.
@@ -17515,7 +17542,7 @@ function partCinema() {
       // leave the TV alone.
       const sr = scene() ? scene().getBoundingClientRect() : { left: 0, top: 0, width: 0, height: 0 };
       const sig = [JSON.stringify(mount), flat, setup, flat ? JSON.stringify(flatBox()) : '', Boolean(current), Boolean(current && current.playing),
-        room && room.mine, canControl(), theme().acc, sr.left, sr.top, sr.width, sr.height, innerWidth, innerHeight].join('|');
+        room && room.mine, canControl(), theme().acc, sr.left, sr.top, sr.width, sr.height, innerWidth, innerHeight, overObjects()].join('|');
       if (sig === lastSig) return;
       lastSig = sig;
       el.style.setProperty('--hc-acc', theme().acc);
@@ -17541,6 +17568,8 @@ function partCinema() {
       el.style.setProperty('--hc-fs', Math.max(9, Math.round((flat ? flatBox().w : mount.w * roomRect().s) * 0.085)) + 'px');
       el.classList.toggle('hc-on', Boolean(current && current.playing));
       el.classList.toggle('hc-normal', flat);
+      // (Place TV over objects: the owner's choice for the pad. Placed by the TV layer part.)
+      el.classList.toggle('hc-top', !flat && overObjects());
       el.classList.toggle('hc-setup', setup);
       // (Written only when they change: every write counts as a page change.)
       if (idle.hidden !== Boolean(current)) idle.hidden = Boolean(current);
@@ -17661,7 +17690,8 @@ function partCinema() {
             <span style="flex:1"></span><button class="offbtn acc" title="Turn the TV off for everyone">⏻ Off</button>
           </div>
           <div class="row owner-only"><span class="label" style="margin:0">Guests</span>
-            <button class="guestbtn" title="Let everyone in the pad play, pause, stop and pick videos (your own picks stay yours)">Can control the TV</button></div>
+            <button class="guestbtn" title="Let everyone in the pad play, pause, stop and pick videos (your own picks stay yours)">Can control the TV</button>
+            <button class="topbtn" title="Show the TV in front of every object in the pad, for everyone">Place TV over objects</button></div>
           <div class="row wall-edit"><span class="note">Angle</span><input type="range" class="skew" min="-45" max="45" step="0.5" value="0"><span class="deg">0°</span><button class="donebtn acc">Done</button></div>
           <div class="msg"></div>
         </div>
@@ -17813,6 +17843,7 @@ function partCinema() {
     $('.stopbtn').onclick = () => stopShared();
     nextBtn.onclick = () => playNext(true);
     $('.guestbtn').onclick = () => setGuests(!guestsAllowed());
+    $('.topbtn').onclick = () => setTop(!overObjects());
     seek.addEventListener('input', () => { seeking = true; time.textContent = fmt(+seek.value) + ' / ' + fmt(player.duration); });
     seek.addEventListener('change', () => { seeking = false; if (current) write({ ...current, pos: +seek.value }); });
 
@@ -17881,6 +17912,8 @@ function partCinema() {
       $('.stopbtn').disabled = !st || !over;
       $('.guestbtn').textContent = guestsAllowed() ? '✓ Can control the TV' : '✕ Can’t control the TV';
       $('.guestbtn').classList.toggle('on', guestsAllowed());
+      $('.topbtn').textContent = overObjects() ? '✓ Place TV over objects' : 'Place TV over objects';
+      $('.topbtn').classList.toggle('on', overObjects());
       $('.wallbtn').hidden = !(mount && st);
       $('.wallbtn').textContent = onWall && !normalView ? 'Watch normally' : 'Back to wall';
       $('.nptitle').textContent = st ? (player.title || 'Loading…') + (st.playing ? '' : ' (paused)') : 'Nothing yet';
