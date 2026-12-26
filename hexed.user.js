@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.104
+// @version      9.0.105
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -12155,10 +12155,13 @@ const BIG_BASE='https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/m
 const BIG={lion:{file:'lion32.webp'},wlion:{file:'wlion32.webp'},tiger:{file:'tiger32.webp',k:1.05},wtiger:{file:'wtiger32.webp'},leopard:{file:'leopard32.webp'},panther:{file:'panther32.webp'}};
 let BIG_STRIDE_MS=1250;const BIG_TURN_MS=110,TURN32_MS=BIG_TURN_MS/4;
 const bigTurn={idx:-1,at:0};
-const bigNeutral=(im)=>{try{const c=document.createElement('canvas');c.width=24;c.height=24;const g=c.getContext('2d',{willReadFrequently:true});const sig=(f,row)=>{g.clearRect(0,0,24,24);g.drawImage(im,f*220+20,row*180,180,180,0,0,24,24);const d=g.getImageData(0,0,24,24).data,o=[];for(let i=3;i<d.length;i+=4)o.push(d[i]);return o;};
+const bigNeutral=(im,file)=>{try{const c=document.createElement('canvas');c.width=24;c.height=24;const g=c.getContext('2d',{willReadFrequently:true});const sig=(f,row)=>{g.clearRect(0,0,24,24);g.drawImage(im,f*220+20,row*180,180,180,0,0,24,24);const d=g.getImageData(0,0,24,24).data,o=[];for(let i=3;i<d.length;i+=4)o.push(d[i]);return o;};
+ // (Hexed: worked out once per browser, 357 small reads; then kept, checked against one frame of the art.)
+ const fp=(()=>{let h=0;for(const v of sig(0,1))h=(h*31+v)|0;return file+'|'+im.naturalWidth+'x'+im.naturalHeight+'|'+h;})();
+ try{const v=JSON.parse(localStorage.getItem('hexed_big_neutral:'+file)||'null');if(v&&v.fp===fp&&Array.isArray(v.out)&&v.out.length===17)return v.out;}catch{}
  const out=[];for(let src=0;src<=16;src++){const idle=sig(0,src*2+1),sc=[];for(let f=0;f<20;f++){const w=sig(f,src*2);let s=0;for(let i=0;i<w.length;i++)s+=Math.abs(w[i]-idle[i]);sc.push(s);}
-  const order=[...sc.keys()].sort((a,b)=>sc[a]-sc[b]),best=order[0],second=order.find(f=>Math.min(Math.abs(f-best),20-Math.abs(f-best))>=7&&sc[f]<sc[best]*1.6);out.push(second!=null?[best,second]:[best]);}return out;}catch{return null;}};
-const bigSheet=id=>{const b=BIG[id];if(!b)return null;if(!b.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{b.ready=true;b.neutral=bigNeutral(im);try{thumbCache.clear();}catch{}try{paintKey='';}catch{}try{if(!root.hidden)render();}catch{}};im.src=BIG_BASE+b.file;b.img=im;}return b.ready?b.img:null;};
+  const order=[...sc.keys()].sort((a,b)=>sc[a]-sc[b]),best=order[0],second=order.find(f=>Math.min(Math.abs(f-best),20-Math.abs(f-best))>=7&&sc[f]<sc[best]*1.6);out.push(second!=null?[best,second]:[best]);}try{localStorage.setItem('hexed_big_neutral:'+file,JSON.stringify({fp,out}));}catch{}return out;}catch{return null;}};
+const bigSheet=id=>{const b=BIG[id];if(!b)return null;if(!b.img){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{b.ready=true;b.neutral=bigNeutral(im,b.file);try{thumbCache.clear();}catch{}try{paintKey='';}catch{}try{if(!root.hidden)render();}catch{}};im.src=BIG_BASE+b.file;b.img=im;}return b.ready?b.img:null;};
 const DIR_IDX={'front':0,'front-left':1,'left':2,'back-left':3,'back':4,'back-right':5,'right':6,'front-right':7};
 // (Hexed: all 8 directions. The room is seen at a slant (floor squashed 2:1), so a step is turned back into
 // floor directions first; it only changes direction once clearly past the halfway angle, so no flicker.)
@@ -12640,7 +12643,7 @@ if(!validScreen(p,m,ref)){message.textContent='Choose a position on the room flo
 const item=state.furniture[placing];placing=null;if(!item)return;Object.assign(item,{room:roomKey(),roomOwner:roomOwner(),x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height});if(m){const q=toWorld(p,m);item.world={u:q.x/m.layer.offsetWidth,v:q.y/m.layer.offsetHeight};}else delete item.world;save();drawFurniture();render();message.textContent='Furniture placed.'},true);let lastFurnitureLayout='';setInterval(()=>{checkRoom();const r=roomCanvas()?.getBoundingClientRect();const m=sceneMetrics();const sig=JSON.stringify([roomKey(),roomOwner(),m?.layer.offsetWidth||r?.width,m?.layer.offsetHeight||r?.height,m?null:r?.left,m?null:r?.top]);if(sig!==lastFurnitureLayout){lastFurnitureLayout=sig;drawFurniture()}},300);
 
 let tab='Adopt';function render(){root.setAttribute('data-view',tab);content.replaceChildren();const p=active();decay(p);const summary=el('div','');summary.className='mpp-item mpp-active-summary';const icon=el('div','',summary);icon.innerHTML=sprite(p);const identity=el('div','',summary);el('b',p.name,identity);el('div',`Lv ${level(p)} · Rank ${rank()}`,identity);el('small',`${Math.floor(state.coins)} Pet Coins · ${progress().shards} Stardust`,identity);for(const b of root.querySelectorAll('.mpp-tabs button'))b.setAttribute('aria-selected',String(b.textContent===tab));if(tab==='Care'){for(const k of ['hunger','happiness','energy','cleanliness']){const d=el('div','',content);d.className='mpp-stat';el('strong',k[0].toUpperCase()+k.slice(1),d);el('span',Math.round(p[k])+'%',d);const bar=el('div','',d);bar.className='mpp-bar';const i=el('i','',bar);i.style.width=p[k]+'%';}el('small',`XP ${p.xp%100}/100`);const row=el('div','');row.className='mpp-actions';for(const [label,k,amount] of [['Feed','hunger',25],['Pet','happiness',15],['Play','happiness',25],['Sleep','energy',35],['Bathe','cleanliness',35]])btn(label,()=>performCare(label,k,amount),row);btn('Jump',()=>{action='Jump';actionUntil=now()+2500},row,level(p)<2);btn('Sit',()=>{action='Sit';actionUntil=now()+4000},row,level(p)<3);btn(routeMode==='stay'?'Follow me':'Stay here',()=>{setStay(routeMode!=='stay');render();showBubble(routeMode==='stay'?'Staying here':'Following','•')},row);btn('Call pet',()=>{petOut();setStay(false);render();showBubble('Coming!','•')},row);el('small','Jump unlocks at Lv 2; Sit at Lv 3. Click your pet for quick actions.');}else if(tab==='Personality'){personalityMenu();}else if(tab==='Trail'){discoveriesMenu();}else if(tab==='Training'){trainingMenu();}else if(tab==='Expeditions'){expeditionMenu();}else if(tab==='Backups'){backupMenu();}else if(tab==='Sanctuary'){sanctuaryMenu();gardenMenu();}else if(tab==='Abilities'){abilityMenu();}else if(tab==='Furniture'){furnitureMenu();}else if(tab==='Evolution'){el('h3',stages[stage(p)]+' stage');const row=el('div','');row.className='mpp-item';for(let i=0;i<3;i++){const tile=el('div','',row);tile.style.cssText='text-align:center;flex:1;opacity:'+(stage(p)>=i?1:.5);const preview=el('div','',tile);preview.innerHTML=sprite({...p,xp:[0,400,900][i]});el('b',stages[i],tile);el('div',stage(p)>=i?'Unlocked':'Lv '+[1,5,10][i],tile);}const next=stage(p)===0?400:900;el('p',stage(p)===2?'Fully evolved!':`${next-p.xp} XP until ${stages[stage(p)+1]}`);const bar=el('div','');bar.className='mpp-bar';const fill=el('i','',bar);fill.style.width=(stage(p)===2?100:Math.min(100,(p.xp-(stage(p)===1?400:0))/(stage(p)===1?500:400)*100))+'%';el('p','Care for your pet or walk together to earn XP. Evolution is automatic.');}else if(tab==='Eggs'){eggMenu();}else if(tab==='Journey'){journeyMenu();}else if(tab==='Adopt'||tab==='Collection'){collectionMenu(tab==='Adopt');}else{const field=(label,type,value,change)=>{const l=el('label',label);l.className='mpp-field';const i=document.createElement('input');i.type=type;i.value=value;i.maxLength=24;i.onchange=()=>change(i.value);l.append(i);};field('Name ','text',p.name,v=>{p.name=v.trim().slice(0,24)||catalog.find(c=>c[0]===p.id)[1];save();art();render()});field('Fur color ','color',p.color||catalog.find(c=>c[0]===p.id)[3],v=>{p.color=v;save();art()});btn('Reset color',()=>{p.color='';save();art();render()});const l=el('label','Accessory ');l.className='mpp-field';const s=document.createElement('select');for(const [v,min] of [['none',1],['collar',1],['bow',2],['crown',4]]){const o=document.createElement('option');o.value=v;o.textContent=v+(min>1?' (Lv '+min+')':'');o.disabled=level(p)<min;s.append(o)}s.value=p.accessory;s.onchange=()=>{p.accessory=s.value;save();art()};l.append(s);el('p','Pets and progression are stored on this browser only.');btn('Export save backup',saveBackup);}save();}
-for(const name of ['Adopt','Care','Eggs','Collection','Journey','Evolution','Style','Furniture','Personality','Trail','Training','Expeditions','Sanctuary','Abilities','Backups'])btn(name,()=>{if(name!=='Training')stopTrial();tab=name;render()},root.querySelector('.mpp-tabs'));setupLauncher();art();render();setInterval(()=>{state.pets.forEach(decay);save();if(tab==='Care')render()},60000);
+for(const name of ['Adopt','Care','Eggs','Collection','Journey','Evolution','Style','Furniture','Personality','Trail','Training','Expeditions','Sanctuary','Abilities','Backups'])btn(name,()=>{if(name!=='Training')stopTrial();tab=name;render()},root.querySelector('.mpp-tabs'));setupLauncher();art();if(!root.hidden)render();setInterval(()=>{state.pets.forEach(decay);save();if(tab==='Care')render()},60000);   // (Hexed: the journal is built when it's opened, not hidden at startup: that drew every pet, big cats' 11 MB of art included)
 setInterval(()=>{
  if(root.hidden||tab!=='Expeditions')return;
  const a=expeditions().active;if(!a)return;
@@ -12667,7 +12670,8 @@ function petOut(){if(enabled)return;enabled=true;toggle.textContent='Hide pet';r
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeQuick();if(picking){picking=false;statusSet('Avatar selection canceled.');}else if(placing===null&&!root.hidden)togglePanel(false);}});
 let lastFloorW=null,faceMx=0,faceMy=0,faceAt=0,sideWant=0,sideAt=0;
 function tick(t){
- requestAnimationFrame(tick);updateTrial(t);refreshAbilityButton();
+ // (Hexed: every frame only while the pet is out; hidden, it just checks 4 times a second.)
+ if(enabled||picking||trial||placing!==null)requestAnimationFrame(tick);else setTimeout(()=>requestAnimationFrame(tick),250);updateTrial(t);refreshAbilityButton();
  if(t-lastRoomPoll>250||firstTrack){lastRoomPoll=t;const old=observedRoom;checkRoom();const m=sceneMetrics();if(firstTrack||old===observedRoom&&lastPropLayer!==m?.layer||propNodes.some(n=>!n.isConnected)){lastPropLayer=m?.layer;drawFurniture();}firstTrack=false;}
  const native=gameAvatar(),room=observedRoom,
  canNative=!!(native&&usable(native)&&(room||document.querySelector('#current-room-panel')?.getClientRects().length));
@@ -14155,8 +14159,8 @@ function partGame() {
     if (show) {
       layer();
       const m = mine();
-      everyone().forEach((p) => {
-        const hp = hpOf(p), r = fresh(p) && hp > 0 && box(p.name);
+      // (Everyone measured first, then every bar moved: the page's layout is worked out once a frame.)
+      everyone().map((p) => { const hp = hpOf(p); return [p, hp, fresh(p) && hp > 0 && box(p.name)]; }).forEach(([p, hp, r]) => {
         if (!r) return;
         left.delete(p.key);
         let b = bars[p.key];
@@ -14447,39 +14451,125 @@ function partLookTags() {
   // (un-recoloured) pictures, so while dancing only that skin turns green and
   // only that hair turns grey: never a hat or clothes that happen to be close.
   const colourRefs = new Map();                          // picture -> {r, g, b, L} (null while reading)
+  // The colours of a picture: the average, plus its dark, middle and light
+  // shades (hair has highlights): the pixels in order of brightness, split in
+  // three. For eyes, only the coloured part (the iris), not whites or outlines.
+  // Self-contained: it also runs in a background worker.
+  const refStats = (px, box) => {
+    // The k-th smallest number (0 = smallest) of a list (the list is reordered).
+    const kth = (a, k) => {
+      let lo = 0, hi = a.length - 1;
+      while (hi > lo) {
+        const pivot = a[(lo + hi) >> 1]; let i = lo, j = hi;
+        while (i <= j) { while (a[i] < pivot) i++; while (a[j] > pivot) j--; if (i <= j) { const t = a[i]; a[i] = a[j]; a[j] = t; i++; j--; } }
+        if (k <= j) hi = j; else if (k >= i) lo = i; else return a[k];
+      }
+      return a[k];
+    };
+    const max = px.length >> 2, R = new Uint8Array(max), G = new Uint8Array(max), B = new Uint8Array(max), Lk = new Float64Array(max);
+    let n = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      if (px[i + 3] <= 200) continue;
+      const r = px[i], g2 = px[i + 1], b = px[i + 2];
+      if (box[4] === 'iris' && Math.max(r, g2, b) - Math.min(r, g2, b) < 40) continue;
+      R[n] = r; G[n] = g2; B[n] = b; Lk[n] = 0.3 * r + 0.59 * g2 + 0.11 * b; n++;
+    }
+    if (!n) return null;
+    const third = Math.max(1, Math.floor(n / 3)), t1 = third, t2 = Math.min(n, 2 * third);
+    const sorted = Lk.slice(0, n), v1 = kth(sorted, t1 - 1), v2 = t2 - 1 >= t1 ? kth(sorted, t2 - 1) : null;
+    let less1 = 0, less2 = 0;
+    for (let j = 0; j < n; j++) { if (Lk[j] < v1) less1++; if (v2 !== null && Lk[j] < v2) less2++; }
+    // (Equal brightness keeps picture order, as a stable sort does.)
+    const sum = [[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], tot = [0, 0, 0];
+    let seen1 = 0, seen2 = 0;
+    for (let j = 0; j < n; j++) {
+      const L = Lk[j];
+      const rank = L === v1 ? less1 + seen1++ : v2 !== null && L === v2 ? less2 + seen2++ : L < v1 ? 0 : v2 === null || L < v2 ? t1 : t2;
+      const o = sum[rank < t1 ? 0 : rank < t2 ? 1 : 2];
+      o[0] += R[j]; o[1] += G[j]; o[2] += B[j]; o[3]++;
+      tot[0] += R[j]; tot[1] += G[j]; tot[2] += B[j];
+    }
+    const avg = (s0, s1, s2, len) => { const a0 = s0 / len, a1 = s1 / len, a2 = s2 / len; return { r: a0, g: a1, b: a2, L: 0.3 * a0 + 0.59 * a1 + 0.11 * a2 }; };
+    const ref = avg(tot[0], tot[1], tot[2], n);
+    ref.shades = sum.filter((o) => o[3]).map((o) => avg(o[0], o[1], o[2], o[3]));
+    return ref;
+  };
+  // The part of the picture to read (box: x, y, w, h in frames).
+  const refBox = (W, H, box) => { const cw = W / 6, ch = H / 3; return [cw * box[0], ch * box[1], Math.max(1, Math.round(cw * box[2])), Math.max(1, Math.round(ch * box[3]))]; };
+  // In a background worker: read, measure, answer (one picture at a time).
+  const REF_WORKER = `const refStats = ${refStats.toString()};
+const refBox = ${refBox.toString()};
+let chain = Promise.resolve();
+onmessage = (e) => {
+  const d = e.data;
+  if (d.op === 'ping') { postMessage({ id: d.id, pong: 1 }); return; }
+  chain = chain.then(async () => {
+    try {
+      if (typeof OffscreenCanvas !== 'function' || typeof createImageBitmap !== 'function') throw new Error('offscreen');
+      const r = await fetch(d.url, { credentials: 'same-origin' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const bm = await createImageBitmap(await r.blob());
+      const [x, y, sw, sh] = refBox(bm.width, bm.height, d.box);
+      const c = new OffscreenCanvas(sw, sh), g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(bm, x, y, sw, sh, 0, 0, sw, sh); if (bm.close) bm.close();
+      postMessage({ id: d.id, ref: refStats(g.getImageData(0, 0, sw, sh).data, d.box) });
+    } catch (err) { postMessage({ id: d.id, err: String((err && err.message) || err) }); }
+  });
+};`;
+  let refWorker = null, refHeard = false, refNo = 0;
+  const refWaiting = new Map();
+  const refDrop = () => { const w = refWorker; refWorker = false; try { if (w) w.terminate(); } catch (_) {} refWaiting.forEach((f) => f({ err: 'worker' })); refWaiting.clear(); };
+  const refAsk = (url, box) => new Promise((resolve) => {
+    if (refWorker === null) {
+      try {
+        refWorker = new Worker(URL.createObjectURL(new Blob([REF_WORKER], { type: 'text/javascript' })));
+        refWorker.onmessage = (e) => { refHeard = true; const d = e.data || {}, f = refWaiting.get(d.id); if (f) { refWaiting.delete(d.id); f(d); } };
+        refWorker.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); refDrop(); };
+        // (A page that doesn't allow workers: no answer to a first hello within 3 s, or the browser says so.)
+        const id = ++refNo, t = setTimeout(() => { if (refWaiting.has(id)) { refWaiting.delete(id); refDrop(); } }, 3000);
+        refWaiting.set(id, () => clearTimeout(t));
+        refWorker.postMessage({ op: 'ping', id });
+        document.addEventListener('securitypolicyviolation', (e) => { if (refWorker && /^blob/.test(String(e.blockedURI || '')) && /worker|child|script/.test(String(e.effectiveDirective || ''))) refDrop(); });
+      } catch (_) { refWorker = false; }
+    }
+    if (!refWorker) { resolve({ err: 'worker' }); return; }
+    const id = ++refNo;
+    // (A worker that never answers, if the page doesn't allow workers: dropped.)
+    const timer = setTimeout(() => { if (!refWaiting.has(id)) return; refWaiting.delete(id); if (!refHeard) refDrop(); resolve({ err: 'timeout' }); }, 60000);
+    refWaiting.set(id, (d) => { clearTimeout(timer); resolve(d); });
+    try { refWorker.postMessage({ id, url, box }); } catch (_) { clearTimeout(timer); refWaiting.delete(id); resolve({ err: 'post' }); }
+  });
+  // Without a worker: here, one picture at a time, once the game has loaded.
+  const refQueue = [];
+  let refBusy = false;
+  const lookReady = () => { const n = document.getElementById('hud-player-name'), t = n ? n.textContent.trim() : ''; return document.readyState === 'complete' && !!t && t !== 'Player'; };
+  const refPump = () => {
+    if (refBusy || !refQueue.length) return;
+    refBusy = true;
+    const job = refQueue.shift();
+    setTimeout(() => { try { job(); } catch (_) {} refBusy = false; refPump(); }, 30);
+  };
+  const refHere = (url, box) => new Promise((res) => {
+    const img = new Image();
+    img.onload = () => { refQueue.push(() => {
+      const [x, y, sw, sh] = refBox(img.naturalWidth, img.naturalHeight, box);
+      const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, x, y, sw, sh, 0, 0, sw, sh);
+      const px = g.getImageData(0, 0, sw, sh).data;
+      c.width = 0;
+      res(refStats(px, box));
+    }); refPump(); };
+    img.onerror = () => res(null);
+    img.src = url;
+  });
+  const whenLookReady = () => new Promise((res) => { const go = () => (lookReady() ? res() : setTimeout(go, 700)); go(); });
   const readRef = (src, box) => {
     const k = src + '|' + box.join(',');   // (box: x, y, w, h in frames, then an optional 'iris')
     if (colourRefs.has(k)) return colourRefs.get(k);
     colourRefs.set(k, null);
-    const img = new Image();
-    img.onload = () => {
-      try {
-        const cw = img.naturalWidth / 6, ch = img.naturalHeight / 3;
-        const sw = Math.max(1, Math.round(cw * box[2])), sh = Math.max(1, Math.round(ch * box[3]));
-        const c = document.createElement('canvas'); c.width = sw; c.height = sh;
-        const g = c.getContext('2d');
-        g.drawImage(img, cw * box[0], ch * box[1], sw, sh, 0, 0, sw, sh);
-        const px = g.getImageData(0, 0, sw, sh).data;
-        // The average, plus its dark, middle and light shades (hair has highlights).
-        // For eyes, only the coloured part (the iris), not whites or outlines.
-        const all = [];
-        for (let i = 0; i < px.length; i += 4) {
-          if (px[i + 3] <= 200) continue;
-          const r = px[i], g2 = px[i + 1], b = px[i + 2];
-          if (box[4] === 'iris' && Math.max(r, g2, b) - Math.min(r, g2, b) < 40) continue;
-          all.push([r, g2, b, 0.3 * r + 0.59 * g2 + 0.11 * b]);
-        }
-        if (all.length) {
-          const avg = (list) => { const s = list.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map((v) => v / list.length); return { r: s[0], g: s[1], b: s[2], L: 0.3 * s[0] + 0.59 * s[1] + 0.11 * s[2] }; };
-          all.sort((p, q) => p[3] - q[3]);
-          const third = Math.max(1, Math.floor(all.length / 3));
-          const ref = avg(all);
-          ref.shades = [all.slice(0, third), all.slice(third, 2 * third), all.slice(2 * third)].filter((x) => x.length).map(avg);
-          colourRefs.set(k, ref);
-        }
-      } catch (_) {}
-    };
-    img.src = new URL(src, location.href).href;
+    const url = new URL(src, location.href).href;
+    whenLookReady().then(() => refAsk(url, box)).then((r) => (r.err ? refHere(url, box) : r.ref)).then((ref) => { if (ref) colourRefs.set(k, ref); }).catch(() => {});
     return null;
   };
   const layerSrc = (root, part) => {
@@ -14587,6 +14677,9 @@ function partLookTags() {
   };
   // Woodland camo with rounded, natural blobs: sand-sage, olive, dark
   // olive, near-black, and brown.
+  // (Colours are written into MC: no new arrays per pixel.)
+  const MC = [0, 0, 0];
+  const mSm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
   const mCamo = (x, y, s) => {
     // Warped and turned, so the blobs are organic (never square).
     const X = x + (mNoise(x / (s * 3), y / (s * 3), 95) - 0.5) * s * 3.5, Y = y + (mNoise(x / (s * 3) + 23, y / (s * 3) + 11, 97) - 0.5) * s * 3.5;
@@ -14594,27 +14687,27 @@ function partLookTags() {
     const a = (mNoise(U / (s * 2.4), V / (s * 2.4), 41) + mNoise(P / (s * 2.9), Q / (s * 2.9), 43)) * 0.5;
     const b = (mNoise(P / (s * 1.9) + 57, Q / (s * 1.9) + 13, 47) + mNoise(U / (s * 2.3), V / (s * 2.3), 53)) * 0.5;
     // (The face paint's sage, olive and dark brown, shifted a little, so they match without being the same.)
-    const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    const mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
-    let c = mix([86, 100, 64], [128, 128, 98], 1 - sm(0.4, 0.46, a));      // olive -> sand-sage
-    c = mix(c, [58, 62, 42], sm(0.54, 0.6, a));                             // -> dark olive
-    c = mix(c, [88, 70, 48], sm(0.6, 0.66, b));                             // -> brown
-    return mix(c, [34, 32, 27], 1 - sm(0.33, 0.38, b));                       // -> near-black
+    let t = 1 - mSm(0.4, 0.46, a), r = 86 + (128 - 86) * t, g = 100 + (128 - 100) * t, bl = 64 + (98 - 64) * t;   // olive -> sand-sage
+    t = mSm(0.54, 0.6, a); r = r + (58 - r) * t; g = g + (62 - g) * t; bl = bl + (42 - bl) * t;                   // -> dark olive
+    t = mSm(0.6, 0.66, b); r = r + (88 - r) * t; g = g + (70 - g) * t; bl = bl + (48 - bl) * t;                   // -> brown
+    t = 1 - mSm(0.33, 0.38, b); MC[0] = r + (34 - r) * t; MC[1] = g + (32 - g) * t; MC[2] = bl + (27 - bl) * t;   // -> near-black
+    return MC;
   };
   // The hat's muted woodland, the same as when standing (in units of s).
   const mHat = (x, y) => {
-    const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    const mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
-    const ab = (x, y) => {
-      const X = x + (mNoise(x / 3, y / 3, 95) - 0.5) * 3.5, Y = y + (mNoise(x / 3 + 23, y / 3 + 11, 97) - 0.5) * 3.5;
-      const U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
-      return [(mNoise(U / 2.4, V / 2.4, 41) + mNoise(P / 2.9, Q / 2.9, 43)) * 0.5, (mNoise(P / 1.9 + 57, Q / 1.9 + 13, 47) + mNoise(U / 2.3, V / 2.3, 53)) * 0.5];
-    };
-    const [a, b] = ab(x, y), kb = ab(x - 25.697, y - 49.693)[1];
-    let m = mix([92, 100, 70], [120, 122, 96], 1 - sm(0.38, 0.48, a));
-    m = mix(m, [70, 76, 54], sm(0.52, 0.62, a));
-    m = mix(m, [84, 72, 54], sm(0.58, 0.68, b));
-    return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, kb));
+    let X = x + (mNoise(x / 3, y / 3, 95) - 0.5) * 3.5, Y = y + (mNoise(x / 3 + 23, y / 3 + 11, 97) - 0.5) * 3.5;
+    let U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
+    const a = (mNoise(U / 2.4, V / 2.4, 41) + mNoise(P / 2.9, Q / 2.9, 43)) * 0.5, b = (mNoise(P / 1.9 + 57, Q / 1.9 + 13, 47) + mNoise(U / 2.3, V / 2.3, 53)) * 0.5;
+    // (The black: the same pattern's dark, from another part of it.)
+    const kx = x - 25.697, ky = y - 49.693;
+    X = kx + (mNoise(kx / 3, ky / 3, 95) - 0.5) * 3.5; Y = ky + (mNoise(kx / 3 + 23, ky / 3 + 11, 97) - 0.5) * 3.5;
+    U = X * 0.87 + Y * 0.5; V = -X * 0.5 + Y * 0.87; P = X * 0.5 - Y * 0.87; Q = X * 0.87 + Y * 0.5;
+    const kb = (mNoise(P / 1.9 + 57, Q / 1.9 + 13, 47) + mNoise(U / 2.3, V / 2.3, 53)) * 0.5;
+    let t = 1 - mSm(0.38, 0.48, a), r = 92 + (120 - 92) * t, g = 100 + (122 - 100) * t, bl = 70 + (96 - 70) * t;
+    t = mSm(0.52, 0.62, a); r = r + (70 - r) * t; g = g + (76 - g) * t; bl = bl + (54 - bl) * t;
+    t = mSm(0.58, 0.68, b); r = r + (84 - r) * t; g = g + (72 - g) * t; bl = bl + (54 - bl) * t;
+    t = 1 - mSm(0.305, 0.405, kb); MC[0] = r + (48 - r) * t; MC[1] = g + (48 - g) * t; MC[2] = bl + (40 - bl) * t;
+    return MC;
   };
   // The face's two streaks, in eye units (as in the standing face paint).
   const M_WHITE = [164, 160, 153];                        // (eye whites, as when standing)
@@ -14623,16 +14716,28 @@ function partLookTags() {
   // outlines: 0..1 for each pixel, soft at the edges. dark: 1 = a dark pixel.
   const mWide = (dark, w, h, r) => {
     // How much of the neighbourhood is dark (two box blurs, so it is smooth): a
-    // thin line fills little of it, a wide area nearly all.
+    // thin line fills little of it, a wide area nearly all. (Columns are walked
+    // together, row by row, which reads memory in order.)
     let a = Float32Array.from(dark);
-    for (const [n, m, st, ln] of [[h, w, 1, w], [w, h, w, 1], [h, w, 1, w], [w, h, w, 1]]) {
-      const o = new Float32Array(w * h), q = 1 / (2 * r + 1);
-      for (let k = 0; k < n; k++) {
-        const b = k * ln; let c = 0;
-        for (let i = -r; i < m; i++) {
-          if (i + r < m) c += a[b + (i + r) * st];
-          if (i - r - 1 >= 0) c -= a[b + (i - r - 1) * st];
-          if (i >= 0) o[b + i * st] = c * q;
+    const q = 1 / (2 * r + 1);
+    for (let pass = 0; pass < 4; pass++) {
+      const o = new Float32Array(w * h);
+      if (pass % 2 === 0) {
+        for (let k = 0; k < h; k++) {
+          const b = k * w; let c = 0;
+          for (let i = -r; i < 0; i++) if (i + r < w) c += a[b + i + r];
+          for (let i = 0; i < w; i++) {
+            if (i + r < w) c += a[b + i + r];
+            if (i - r - 1 >= 0) c -= a[b + i - r - 1];
+            o[b + i] = c * q;
+          }
+        }
+      } else {
+        const c = new Float64Array(w);
+        for (let i = -r; i < h; i++) {
+          if (i + r < h) { const b = (i + r) * w; for (let k = 0; k < w; k++) c[k] += a[b + k]; }
+          if (i - r - 1 >= 0) { const b = (i - r - 1) * w; for (let k = 0; k < w; k++) c[k] -= a[b + k]; }
+          if (i >= 0) { const b = i * w; for (let k = 0; k < w; k++) o[b + k] = c[k] * q; }
         }
       }
       a = o;
@@ -14658,6 +14763,9 @@ function partLookTags() {
     const W = c.width, H = c.height;
     g.setTransform(1, 0, 0, 1, 0, 0);
     const sumOf = (d) => { let h = 0; for (let i = 0; i < d.length; i += 52) h = (h * 31 + d[i] + d[i + 1] * 7) | 0; return h; };
+    // A pose already painted: drawn straight away (reading a canvas back is slow).
+    const ready = tag && mPoses.get(tag);
+    if (ready && ready.width === W && ready.height === H) { g.clearRect(0, 0, W, H); g.drawImage(ready, 0, 0); c._hxZ = tag; return; }
     // Always paint from the game's own drawing, never over our own paint.
     let raw = c._hxRaw;
     if (!(raw && raw.width === W && raw.height === H && key && c._hxKey === key)) {
@@ -14826,7 +14934,7 @@ function partLookTags() {
   };
   const setVar = (v, name, val) => { if (v.style.getPropertyValue(name) !== val) v.style.setProperty(name, val); };
   // Read zombies' (and Militants') colours ahead of time, so the first dance pose is already right.
-  const readZombieColours = () => document.querySelectorAll('#player:is(.hx-look-zombie, .hx-look-militant), #furniture-layer .mp-remote:is(.hx-look-zombie, .hx-look-militant)').forEach(refsFor);
+  const readZombieColours = () => lookReady() && document.querySelectorAll('#player:is(.hx-look-zombie, .hx-look-militant), #furniture-layer .mp-remote:is(.hx-look-zombie, .hx-look-militant)').forEach(refsFor);
   setInterval(readZombieColours, 1500);
   readZombieColours();
   const danceUpdate = (root) => {
@@ -14932,535 +15040,718 @@ function partLooks() {
   `;
   (document.head || document.documentElement).appendChild(css);
 
-  // ---- Zombie pictures: each avatar picture recoloured once, then reused ----
+  // ---- Zombie and Militant pictures ----------------------------------------
+  // Each avatar picture is recoloured once, then reused. The pixel work runs in
+  // a background worker, so the page never freezes (not even on the game's
+  // loading screen); new pictures wait until the game has loaded; and every
+  // result is kept in this browser, so the same picture is never worked out
+  // twice, not even on the next visit.
   const ZPART = { sprite: 'skin', hair: 'hair', facialHair: 'hair', expression: 'hair', eyes: 'eyes', top: 'top', bottom: 'bottom', outfit: 'outfit', shoes: 'shoe' };
-  const zCache = new Map();            // original url + kind -> Promise<blob url | ''>
-  const hash2 = (x, y, sd) => { let h = (x * 374761393 + y * 668265263 + sd * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
-  const noise = (x, y, sd) => {
-    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
-    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
-    const a = hash2(xi, yi, sd), b = hash2(xi + 1, yi, sd), c = hash2(xi, yi + 1, sd), d = hash2(xi + 1, yi + 1, sd);
-    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
-  };
-  const isSkin = (r, g, b) => r > 70 && r - g >= 14 && r - g <= 100 && g - b >= 10 && g - b <= 95;
-  const zombieSkin = (L) => [0.6 * L + 20, 0.72 * L + 30, 0.45 * L + 10];
-  const zombify = (url, kind) => {
-    const key = kind + '|' + url;
-    if (zCache.has(key)) return zCache.get(key);
-    const job = new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const w = img.naturalWidth, h = img.naturalHeight;
-          if (!w || !h || w * h > 16e6) { resolve(''); return; }
-          const c = document.createElement('canvas'); c.width = w; c.height = h;
-          const g = c.getContext('2d', { willReadFrequently: true });
-          g.drawImage(img, 0, 0);
-          const im = g.getImageData(0, 0, w, h), px = im.data;
-          // The picture is the game's 6 x 3 grid of avatar frames. Grime and
-          // tears are placed by where they are inside a frame, so every frame
-          // (walking, sitting, turning) has them in the same place.
-          const cw = w / 6, ch = h / 3, cell = Math.max(4, cw / 34);
-          const cloth = kind === 'top' || kind === 'bottom' || kind === 'outfit';
-          // A bite out of the side of one sleeve: found in each frame (the arm
-          // swings), at the outer edge of the arm halfway down.
-          const bites = [];
-          if (kind === 'top' || kind === 'outfit') {
-            for (let cell = 0; cell < 9; cell++) {
-              const cx0 = Math.floor((cell % 6) * cw), cy0 = Math.floor(Math.floor(cell / 6) * ch);
-              const yy = Math.floor(cy0 + ch * 0.565);
-              let ex = -1;
-              for (let xx = Math.floor(cx0 + cw * 0.85); xx > cx0 + cw * 0.5; xx--) if (px[(yy * w + xx) * 4 + 3] > 60) { ex = xx; break; }
-              bites[cell] = ex < 0 ? null : [ex - cx0, yy - cy0];
-            }
-          }
-          for (let y = 0, i = 0; y < h; y++) {
-            const ly = y % ch, v = ly / ch;
-            for (let x = 0; x < w; x++, i += 4) {
-              const lx = x % cw, u = lx / cw;
-              if (px[i + 3] === 0) continue;
-              const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-              let o;
-              if (kind === 'skin') o = zombieSkin(L);
-              else if (kind === 'hair') { const v = L * 0.72 + 18; o = [v + 3, v, v - 2]; }
-              else if (kind === 'eyes') { const v = Math.min(255, L * 1.45 + 30); o = [v * 0.96, v, v * 0.82]; }
-              else if (cloth && isSkin(r, gg, b)) o = zombieSkin(L);
-              else {
-                // Dirty: a little duller and browner, with grime blotches.
-                o = [0.86 * r + 0.08 * gg + 0.02 * b + 3, 0.06 * r + 0.84 * gg + 0.02 * b + 2, 0.04 * r + 0.06 * gg + 0.74 * b];
-                const n = noise(lx / (cell * 2.2), ly / (cell * 2.2), 3) * 0.65 + noise(lx / cell, ly / cell, 5) * 0.35;
-                const t = Math.max(0, Math.min(1, (n - 0.52) * 2.6)) * 0.62;
-                if (t > 0) { o[0] += (62 - o[0]) * t; o[1] += (48 - o[1]) * t; o[2] += (28 - o[2]) * t; }
-                // Torn holes: mostly down the legs of the pants (never at the
-                // crotch or the middle seam), a few on the chest and belly.
-                if (cloth) {
-                  // Frames 9-17 of the grid show the avatar from behind: there,
-                  // just one tear, low on the right side of the back.
-                  const back = Math.floor(y / ch) * 6 + Math.floor(x / cw) >= 9;
-                  if (back) {
-                    if (kind === 'top' || kind === 'outfit') {
-                      const du = (u - 0.565) / 0.03, dv = (v - 0.6) / 0.021, rim = (noise(lx / 2.5, ly / 2.5, 17) - 0.5) * 0.7;
-                      if (du * du + dv * dv < 1 + rim) { px[i + 3] = 0; continue; }
-                    }
-                  }
-                  const legs = !back && (kind === 'bottom' || kind === 'outfit') && v > 0.76 && v < 0.89 && Math.abs(u - 0.5) > 0.025;
-                  // The chest: five bullet holes (the zombie was shot).
-                  const chest = false;
-                  if (!back && (kind === 'top' || kind === 'outfit') && v > 0.4 && v < 0.7 && Math.abs(u - 0.5) < 0.2) {
-                    const X = (u - 0.5) / 0.06, Y = (v - 0.545) / 0.06, rim = (noise(lx / 2.5, ly / 2.5, 17) - 0.5) * 0.5;
-                    if ([[-0.9, -0.4], [0.3, -0.6], [0.8, 0.3], [-0.3, 0.5], [1.3, -0.2]].some(([cx, cy]) => (X - cx) ** 2 + (Y - cy) ** 2 < 0.04 * (1 + rim))) { px[i + 3] = 0; continue; }
-                  }
-                  if (!back && (kind === 'top' || kind === 'outfit')) {
-                    // A rip in the sleeve, halfway down the arm (set in from
-                    // the edge, so the arm shows through).
-                    const bite = bites[Math.floor(y / ch) * 6 + Math.floor(x / cw)];
-                    if (bite) {
-                      // (a bullet hole: small and round, a little in from the edge)
-                      const rim = (noise(lx / 2.5, ly / 2.5, 19) - 0.5) * 0.35;
-                      const bx = (lx - (bite[0] - cw * 0.036)) / (cw * 0.012), by = (ly - bite[1]) / (cw * 0.012);
-                      if (bx * bx + by * by < 1 + rim) { px[i + 3] = 0; continue; }
-                    }
-                  }
-                  if (legs || chest) {
-                    const tear = noise(lx / (cell * 1.4), ly / (cell * 1.4), 11) * 0.7 + noise(lx / (cell * 0.5), ly / (cell * 0.5), 13) * 0.3;
-                    if (tear > (legs ? 0.66 : 0.76)) { px[i + 3] = 0; continue; }
-                  }
-                }
-              }
-              px[i] = o[0] < 0 ? 0 : o[0] > 255 ? 255 : o[0];
-              px[i + 1] = o[1] < 0 ? 0 : o[1] > 255 ? 255 : o[1];
-              px[i + 2] = o[2] < 0 ? 0 : o[2] > 255 ? 255 : o[2];
-            }
-          }
-          g.putImageData(im, 0, 0);
-          c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
-        } catch (e) { console.warn('[Hexed] Looks: picture', e.message); resolve(''); }
-      };
-      img.onerror = () => resolve('');
-      img.src = url;
-    });
-    zCache.set(key, job);
-    return job;
-  };
-  // ---- Militant pictures: worn clothes recoloured into woodland camo ----
   const MPART = { sprite: 'face', expression: 'faceLow', hair: 'hair', facialHair: 'hair', eyes: 'eyes', top: 'cloth', bottom: 'cloth', outfit: 'cloth', shoes: 'cloth', hat: 'cloth', mask: 'cloth', neck: 'cloth' };
-  // Woodland camo with rounded, natural blobs: sand-sage, olive, dark
-  // olive, near-black, and brown.
-  const camoAt = (x, y, s, more = 0, muted = false) => {
-    // Warped and turned, so the blobs are organic (never square).
-    const X = x + (noise(x / (s * 3), y / (s * 3), 95) - 0.5) * s * 3.5, Y = y + (noise(x / (s * 3) + 23, y / (s * 3) + 11, 97) - 0.5) * s * 3.5;
-    const U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
-    const a = (noise(U / (s * 2.4), V / (s * 2.4), 41) + noise(P / (s * 2.9), Q / (s * 2.9), 43)) * 0.5;
-    const b = (noise(P / (s * 1.9) + 57, Q / (s * 1.9) + 13, 47) + noise(U / (s * 2.3), V / (s * 2.3), 53)) * 0.5;
-    // (The face paint's sage, olive and dark brown, shifted a little, so they match without being the same.)
+  // The pixel work itself: self-contained, as it is also copied into the worker.
+  // pix.zombie(px, w, h, kind) and pix.militant(px, w, h, mode, eyes) paint the
+  // picture's pixels in place.
+  const PIX = () => {
+    const hash2 = (x, y, sd) => { let h = (x * 374761393 + y * 668265263 + sd * 1442695041) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+    const noise = (x, y, sd) => {
+      const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+      const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      const a = hash2(xi, yi, sd), b = hash2(xi + 1, yi, sd), c = hash2(xi, yi + 1, sd), d = hash2(xi + 1, yi + 1, sd);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    };
+    const isSkin = (r, g, b) => r > 70 && r - g >= 14 && r - g <= 100 && g - b >= 10 && g - b <= 95;
     const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    const mix = (c1, c2, t) => c1.map((v, i) => v + (c2[i] - v) * t);
-    if (muted) {
-      // Hats: muted woodland. The same shapes, softer colours and edges.
-      let m = mix([92, 100, 70], [120, 122, 96], 1 - sm(0.38, 0.48, a));
-      m = mix(m, [70, 76, 54], sm(0.52, 0.62, a));
-      m = mix(m, [84, 72, 54], sm(0.58, 0.68, b));
-      // The black: the same camo's black, taken from another part of the pattern
-      // so it sits at the hat's edges (front top, lower back, brim tip).
-      const kx = x + -25.697 * s, ky = y + -49.693 * s;
-      const KX = kx + (noise(kx / (s * 3), ky / (s * 3), 95) - 0.5) * s * 3.5, KY = ky + (noise(kx / (s * 3) + 23, ky / (s * 3) + 11, 97) - 0.5) * s * 3.5;
-      const kb = (noise((KX * 0.5 - KY * 0.87) / (s * 1.9) + 57, (KX * 0.87 + KY * 0.5) / (s * 1.9) + 13, 47) +
-        noise((KX * 0.87 + KY * 0.5) / (s * 2.3), (-KX * 0.5 + KY * 0.87) / (s * 2.3), 53)) * 0.5;
-      return mix(m, [48, 48, 40], 1 - sm(0.305, 0.405, kb));
-    }
-    let c = mix([86, 100, 64], [128, 128, 98], 1 - sm(0.4, 0.46, a));      // olive -> sand-sage
-    c = mix(c, [58, 62, 42], sm(0.54, 0.6, a));                             // -> dark olive
-    c = mix(c, [88, 70, 48], sm(0.6, 0.66, b + more));                             // -> brown
-    return mix(c, [34, 32, 27], 1 - sm(0.33, 0.38, b - more));                       // -> near-black
-  };
-  // War paint: green over the whole face, fading into broad dark bands
-  // that run diagonally (forehead, over an eye, down the cheek, across the
-  // chin). Soft edges, no hard lines.
-  const faceAt = (x, y, s) => {
-    const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    const k = (x - y * 0.85) / (s * 13) + (noise(x / (s * 5), y / (s * 5), 81) - 0.5) * 0.22 + 0.15;
-    const f = k - Math.floor(k);
-    const dark = sm(0.3, 0.52, f) * (1 - sm(0.7, 0.92, f));
-    const t = noise(x / (s * 1.8), y / (s * 1.8), 61);                 // a little life in the green
-    const G = [80 + 12 * t, 94 + 12 * t, 58 + 10 * t], D = [30, 36, 28];   // the outfit's mid green
-    return G.map((v, i) => v + (D[i] - v) * dark);
-  };
-  // Dark areas that are wide (shadows and folds of dark cloth), not thin
-  // outlines: 0..1 for each pixel, soft at the edges. dark: 1 = a dark pixel.
-  const wideDark = (dark, w, h, r) => {
-    // How much of the neighbourhood is dark (two box blurs, so it is smooth): a
-    // thin line fills little of it, a wide area nearly all.
-    let a = Float32Array.from(dark);
-    for (const [n, m, st, ln] of [[h, w, 1, w], [w, h, w, 1], [h, w, 1, w], [w, h, w, 1]]) {
-      const o = new Float32Array(w * h), q = 1 / (2 * r + 1);
-      for (let k = 0; k < n; k++) {
-        const b = k * ln; let c = 0;
-        for (let i = -r; i < m; i++) {
-          if (i + r < m) c += a[b + (i + r) * st];
-          if (i - r - 1 >= 0) c -= a[b + (i - r - 1) * st];
-          if (i >= 0) o[b + i * st] = c * q;
+
+    // ---- Zombie: grey-green skin, dead grey hair, pale eyes, dirty torn clothes ----
+    const zombieSkin = (L) => [0.6 * L + 20, 0.72 * L + 30, 0.45 * L + 10];
+    const zombie = (px, w, h, kind) => {
+      // The picture is the game's 6 x 3 grid of avatar frames. Grime and
+      // tears are placed by where they are inside a frame, so every frame
+      // (walking, sitting, turning) has them in the same place.
+      const cw = w / 6, ch = h / 3, cell = Math.max(4, cw / 34);
+      const cloth = kind === 'top' || kind === 'bottom' || kind === 'outfit';
+      // A bite out of the side of one sleeve: found in each frame (the arm
+      // swings), at the outer edge of the arm halfway down.
+      const bites = [];
+      if (kind === 'top' || kind === 'outfit') {
+        for (let cell = 0; cell < 9; cell++) {
+          const cx0 = Math.floor((cell % 6) * cw), cy0 = Math.floor(Math.floor(cell / 6) * ch);
+          const yy = Math.floor(cy0 + ch * 0.565);
+          let ex = -1;
+          for (let xx = Math.floor(cx0 + cw * 0.85); xx > cx0 + cw * 0.5; xx--) if (px[(yy * w + xx) * 4 + 3] > 60) { ex = xx; break; }
+          bites[cell] = ex < 0 ? null : [ex - cx0, yy - cy0];
         }
       }
-      a = o;
+      const HOLES = [[-0.9, -0.4], [0.3, -0.6], [0.8, 0.3], [-0.3, 0.5], [1.3, -0.2]];
+      for (let y = 0, i = 0; y < h; y++) {
+        const ly = y % ch, v = ly / ch;
+        for (let x = 0; x < w; x++, i += 4) {
+          const lx = x % cw, u = lx / cw;
+          if (px[i + 3] === 0) continue;
+          const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
+          let o;
+          if (kind === 'skin') o = zombieSkin(L);
+          else if (kind === 'hair') { const v = L * 0.72 + 18; o = [v + 3, v, v - 2]; }
+          else if (kind === 'eyes') { const v = Math.min(255, L * 1.45 + 30); o = [v * 0.96, v, v * 0.82]; }
+          else if (cloth && isSkin(r, gg, b)) o = zombieSkin(L);
+          else {
+            // Dirty: a little duller and browner, with grime blotches.
+            o = [0.86 * r + 0.08 * gg + 0.02 * b + 3, 0.06 * r + 0.84 * gg + 0.02 * b + 2, 0.04 * r + 0.06 * gg + 0.74 * b];
+            const n = noise(lx / (cell * 2.2), ly / (cell * 2.2), 3) * 0.65 + noise(lx / cell, ly / cell, 5) * 0.35;
+            const t = Math.max(0, Math.min(1, (n - 0.52) * 2.6)) * 0.62;
+            if (t > 0) { o[0] += (62 - o[0]) * t; o[1] += (48 - o[1]) * t; o[2] += (28 - o[2]) * t; }
+            // Torn holes: mostly down the legs of the pants (never at the
+            // crotch or the middle seam), a few on the chest and belly.
+            if (cloth) {
+              // Frames 9-17 of the grid show the avatar from behind: there,
+              // just one tear, low on the right side of the back.
+              const back = Math.floor(y / ch) * 6 + Math.floor(x / cw) >= 9;
+              if (back) {
+                if (kind === 'top' || kind === 'outfit') {
+                  const du = (u - 0.565) / 0.03, dv = (v - 0.6) / 0.021, rim = (noise(lx / 2.5, ly / 2.5, 17) - 0.5) * 0.7;
+                  if (du * du + dv * dv < 1 + rim) { px[i + 3] = 0; continue; }
+                }
+              }
+              const legs = !back && (kind === 'bottom' || kind === 'outfit') && v > 0.76 && v < 0.89 && Math.abs(u - 0.5) > 0.025;
+              // The chest: five bullet holes (the zombie was shot).
+              if (!back && (kind === 'top' || kind === 'outfit') && v > 0.4 && v < 0.7 && Math.abs(u - 0.5) < 0.2) {
+                const X = (u - 0.5) / 0.06, Y = (v - 0.545) / 0.06, rim = (noise(lx / 2.5, ly / 2.5, 17) - 0.5) * 0.5;
+                if (HOLES.some(([cx, cy]) => (X - cx) ** 2 + (Y - cy) ** 2 < 0.04 * (1 + rim))) { px[i + 3] = 0; continue; }
+              }
+              if (!back && (kind === 'top' || kind === 'outfit')) {
+                // A rip in the sleeve, halfway down the arm (set in from
+                // the edge, so the arm shows through).
+                const bite = bites[Math.floor(y / ch) * 6 + Math.floor(x / cw)];
+                if (bite) {
+                  // (a bullet hole: small and round, a little in from the edge)
+                  const rim = (noise(lx / 2.5, ly / 2.5, 19) - 0.5) * 0.35;
+                  const bx = (lx - (bite[0] - cw * 0.036)) / (cw * 0.012), by = (ly - bite[1]) / (cw * 0.012);
+                  if (bx * bx + by * by < 1 + rim) { px[i + 3] = 0; continue; }
+                }
+              }
+              if (legs) {
+                const tear = noise(lx / (cell * 1.4), ly / (cell * 1.4), 11) * 0.7 + noise(lx / (cell * 0.5), ly / (cell * 0.5), 13) * 0.3;
+                if (tear > 0.66) { px[i + 3] = 0; continue; }
+              }
+            }
+          }
+          px[i] = o[0] < 0 ? 0 : o[0] > 255 ? 255 : o[0];
+          px[i + 1] = o[1] < 0 ? 0 : o[1] > 255 ? 255 : o[1];
+          px[i + 2] = o[2] < 0 ? 0 : o[2] > 255 ? 255 : o[2];
+        }
+      }
+    };
+
+    // ---- Militant: woodland camo clothes, green war paint ----
+    // Woodland camo with rounded, natural blobs: sand-sage, olive, dark olive,
+    // near-black, and brown. Writes the colour into C (no new arrays per pixel).
+    const C = [0, 0, 0];
+    const camoAt = (x, y, s, muted) => {
+      // Warped and turned, so the blobs are organic (never square).
+      const X = x + (noise(x / (s * 3), y / (s * 3), 95) - 0.5) * s * 3.5, Y = y + (noise(x / (s * 3) + 23, y / (s * 3) + 11, 97) - 0.5) * s * 3.5;
+      const U = X * 0.87 + Y * 0.5, V = -X * 0.5 + Y * 0.87, P = X * 0.5 - Y * 0.87, Q = X * 0.87 + Y * 0.5;
+      const a = (noise(U / (s * 2.4), V / (s * 2.4), 41) + noise(P / (s * 2.9), Q / (s * 2.9), 43)) * 0.5;
+      const b = (noise(P / (s * 1.9) + 57, Q / (s * 1.9) + 13, 47) + noise(U / (s * 2.3), V / (s * 2.3), 53)) * 0.5;
+      let r, g, bl, t;
+      if (muted) {
+        // Hats: muted woodland. The same shapes, softer colours and edges.
+        t = 1 - sm(0.38, 0.48, a); r = 92 + (120 - 92) * t; g = 100 + (122 - 100) * t; bl = 70 + (96 - 70) * t;
+        t = sm(0.52, 0.62, a); r = r + (70 - r) * t; g = g + (76 - g) * t; bl = bl + (54 - bl) * t;
+        t = sm(0.58, 0.68, b); r = r + (84 - r) * t; g = g + (72 - g) * t; bl = bl + (54 - bl) * t;
+        // The black: the same camo's black, taken from another part of the pattern
+        // so it sits at the hat's edges (front top, lower back, brim tip).
+        const kx = x + -25.697 * s, ky = y + -49.693 * s;
+        const KX = kx + (noise(kx / (s * 3), ky / (s * 3), 95) - 0.5) * s * 3.5, KY = ky + (noise(kx / (s * 3) + 23, ky / (s * 3) + 11, 97) - 0.5) * s * 3.5;
+        const kb = (noise((KX * 0.5 - KY * 0.87) / (s * 1.9) + 57, (KX * 0.87 + KY * 0.5) / (s * 1.9) + 13, 47) +
+          noise((KX * 0.87 + KY * 0.5) / (s * 2.3), (-KX * 0.5 + KY * 0.87) / (s * 2.3), 53)) * 0.5;
+        t = 1 - sm(0.305, 0.405, kb); C[0] = r + (48 - r) * t; C[1] = g + (48 - g) * t; C[2] = bl + (40 - bl) * t;
+        return C;
+      }
+      // (The face paint's sage, olive and dark brown, shifted a little, so they match without being the same.)
+      t = 1 - sm(0.4, 0.46, a); r = 86 + (128 - 86) * t; g = 100 + (128 - 100) * t; bl = 64 + (98 - 64) * t;   // olive -> sand-sage
+      t = sm(0.54, 0.6, a); r = r + (58 - r) * t; g = g + (62 - g) * t; bl = bl + (42 - bl) * t;               // -> dark olive
+      t = sm(0.6, 0.66, b); r = r + (88 - r) * t; g = g + (70 - g) * t; bl = bl + (48 - bl) * t;               // -> brown
+      t = 1 - sm(0.33, 0.38, b); C[0] = r + (34 - r) * t; C[1] = g + (32 - g) * t; C[2] = bl + (27 - bl) * t;  // -> near-black
+      return C;
+    };
+    // Body paint (neck, arms, hands, legs): the face's green with its two streaks
+    // carried on over the body: same slant, width and fade, near-black and brown
+    // in turn. Writes into B.
+    const B = [0, 0, 0];
+    const BODY_STREAKS = [[12.85, 30, 36, 28], [7.33, 88, 70, 48], [1.81, 30, 36, 28], [-3.71, 88, 70, 48]];
+    const bodyBase = (x, y, s) => {
+      let r = 84, g = 98, b = 62;
+      const n = (x * 0.907 - y * 0.42) / s;
+      for (const q of BODY_STREAKS) {
+        const d = 1 - sm(0.38, 2.45, Math.abs(n - q[0]));
+        if (d > 0) { r = r + (q[1] - r) * d; g = g + (q[2] - g) * d; b = b + (q[3] - b) * d; }
+      }
+      B[0] = r; B[1] = g; B[2] = b;
+    };
+    // Dark areas that are wide (shadows and folds of dark cloth), not thin
+    // outlines: 0..1 for each pixel, soft at the edges. dark: 1 = a dark pixel.
+    const wideDark = (dark, w, h, r) => {
+      // How much of the neighbourhood is dark (two box blurs, so it is smooth): a
+      // thin line fills little of it, a wide area nearly all. (Each pass keeps a
+      // running sum along every row, or down every column; the columns are all
+      // walked together, row by row, which reads memory in order.)
+      let a = Float32Array.from(dark);
+      const q = 1 / (2 * r + 1);
+      for (let pass = 0; pass < 4; pass++) {
+        const o = new Float32Array(w * h);
+        if (pass % 2 === 0) {
+          for (let k = 0; k < h; k++) {
+            const b = k * w; let c = 0;
+            for (let i = -r; i < 0; i++) if (i + r < w) c += a[b + i + r];
+            for (let i = 0; i < w; i++) {
+              if (i + r < w) c += a[b + i + r];
+              if (i - r - 1 >= 0) c -= a[b + i - r - 1];
+              o[b + i] = c * q;
+            }
+          }
+        } else {
+          const c = new Float64Array(w);
+          for (let i = -r; i < h; i++) {
+            if (i + r < h) { const b = (i + r) * w; for (let k = 0; k < w; k++) c[k] += a[b + k]; }
+            if (i - r - 1 >= 0) { const b = (i - r - 1) * w; for (let k = 0; k < w; k++) c[k] -= a[b + k]; }
+            if (i >= 0) { const b = i * w; for (let k = 0; k < w; k++) o[b + k] = c[k] * q; }
+          }
+        }
+        a = o;
+      }
+      const out = new Float32Array(w * h);
+      for (let p = 0; p < w * h; p++) if (dark[p]) { const k = Math.max(0, Math.min(1, (a[p] - 0.42) / 0.26)); out[p] = k * k * (3 - 2 * k); }
+      return out;
+    };
+    const EYE_WHITE = [164, 160, 153];
+    // The war paint's two streaks, measured on a real avatar: in eye units
+    // (0,0 = between the eyes, 1 = the distance between them), as seen on
+    // screen. One goes down from top left to bottom right through the right
+    // eye, the other runs parallel under the left eye.
+    // (Through the eye: near-black. On the cheek: the outfit's brown.)
+    const STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
+    const STREAK_CORE = 0.09, STREAK_FADE = 0.49;
+    const BOOTS = [42, 36, 30];
+    const militant = (px, w, h, mode, E) => {
+      const low = mode === 'faceLow', face = mode === 'face' || low, boots = mode === 'boots', hat = mode === 'hat' || mode === 'whole';
+      // The 6 x 3 frame grid: the pattern sits in the same place in every
+      // frame, so it doesn't flash while walking. (A stacked hat is a grid
+      // too, unless its picture is a single frame.) Hats get a smaller
+      // pattern so their black and brown show.
+      const whole = mode === 'whole';
+      const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34);
+      // The camo and the body paint depend only on where a pixel is inside its
+      // frame, and every frame shares them: each is worked out once per spot
+      // (not once per frame), then looked up.
+      const table = Number.isInteger(cw) && Number.isInteger(ch) && cw * ch <= 4e6;
+      let CR = null, CG = null, CB = null, BR = null, BG = null, BB = null;
+      const camo = (lx, ly) => {                   // camoAt(lx, ly, s) for a spot inside a frame
+        if (!table) return camoAt(lx, ly, s, false);
+        if (!CR) { CR = new Float64Array(cw * ch).fill(NaN); CG = new Float64Array(cw * ch); CB = new Float64Array(cw * ch); }
+        const k = ly * cw + lx;
+        if (CR[k] === CR[k]) { C[0] = CR[k]; C[1] = CG[k]; C[2] = CB[k]; return C; }
+        camoAt(lx, ly, s, false); CR[k] = C[0]; CG[k] = C[1]; CB[k] = C[2];
+        return C;
+      };
+      const bodyPaint = (lx, ly, L) => {           // the body paint at a spot inside a frame, shaded by L
+        if (!table) bodyBase(lx, ly, s);
+        else {
+          if (!BR) { BR = new Float64Array(cw * ch).fill(NaN); BG = new Float64Array(cw * ch); BB = new Float64Array(cw * ch); }
+          const k = ly * cw + lx;
+          if (BR[k] === BR[k]) { B[0] = BR[k]; B[1] = BG[k]; B[2] = BB[k]; } else { bodyBase(lx, ly, s); BR[k] = B[0]; BG[k] = B[1]; BB[k] = B[2]; }
+        }
+        const f = Math.max(0.62, Math.min(1.2, L / 180));
+        B[0] = B[0] * f; B[1] = B[1] * f; B[2] = B[2] * f;
+        return B;
+      };
+      // Average brightness of the cloth, so its folds and shading carry over.
+      let sum = 0, n = 0;
+      if (face) {
+        // The skin picture: all the skin of the head, chin and neck in the
+        // outfit's mid green, with two smooth, faded dark streaks placed by
+        // where this frame's eyes are. (Eyes, mouth, hair and outline are
+        // their own pictures on top, so they are never painted over.)
+        const segD = (X, Y, q) => {
+          const dx = q[2] - q[0], dy = q[3] - q[1];
+          const t = Math.max(0, Math.min(1, ((X - q[0]) * dx + (Y - q[1]) * dy) / (dx * dx + dy * dy)));
+          return Math.hypot(X - (q[0] + t * dx), Y - (q[1] + t * dy));
+        };
+        // The mouth picture also draws the lower face and chin in skin
+        // colour: only that skin is painted, never the mouth itself
+        // (judged against the picture's own skin tone).
+        let ref = null, bare = false;
+        if (low) {
+          let sr = 0, sg = 0, sb = 0, sn = 0;
+          for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200 && isSkin(px[i], px[i + 1], px[i + 2])) { sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++; }
+          if (sn) { const R = sr / sn, G = sg / sn, Bl = sb / sn, L = 0.3 * R + 0.59 * G + 0.11 * Bl; ref = { rg: (R - G) / L, gb: (G - Bl) / L, L }; }
+          bare = sn < s * s * 400;                    // (a picture of just the lips, no chin)
+        }
+        const done = new Uint8Array(w * h);            // pixels already given face paint
+        const skinAt = (i) => {
+          if (px[i + 3] === 0) return false;
+          const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+          if (!low) return isSkin(px[i], px[i + 1], px[i + 2]) || (px[i + 3] < 230 && L > 60 && px[i] > px[i + 2] + 8);
+          if (!ref || bare || L < 20) return false;
+          // Skin, its lighter and darker shades, and the soft, half
+          // see-through edge pixels along the chin. Not the mouth.
+          const d = Math.hypot((px[i] - px[i + 1]) / L - ref.rg, (px[i + 1] - px[i + 2]) / L - ref.gb);
+          if (px[i + 3] < 230) return d < 0.2 && L > ref.L * 0.45;
+          return L > ref.L * 0.6 && L < ref.L * 1.45 && d < 0.12;
+        };
+        // Lips: the paint's green, a little darker than the face so they
+        // still show. By how red a pixel is, so teeth stay exactly as they are.
+        let lipL = 0, lipN = 0;
+        if (low) for (let i = 0; i < px.length; i += 4) {
+          const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+          if (px[i + 3] > 200 && L >= 30 && (px[i] - px[i + 1]) / L > 0.16 && !skinAt(i)) { lipL += L; lipN++; }
+        }
+        lipL = lipN ? lipL / lipN : 120;
+        // (Full lips a little darker than the face; a thin mouth line, darker, so it can be seen.)
+        const lipF = Math.max(0.62, Math.min(1.2, (ref && !bare ? ref.L : 180) / 180)) * (lipN / 9 < s * s * 3 ? 0.5 : 0.8);
+        const lips = (i) => {
+          const R = px[i], G = px[i + 1], Bl = px[i + 2], L = 0.3 * R + 0.59 * G + 0.11 * Bl;
+          if (px[i + 3] === 0 || L < 30) return;
+          const k = sm(0.07, 0.16, (R - G) / L), f = lipF * Math.max(0.4, Math.min(1.35, L / lipL));
+          px[i] += (84 * f - px[i]) * k; px[i + 1] += (98 * f - px[i + 1]) * k; px[i + 2] += (62 * f - px[i + 2]) * k;
+        };
+        const necks = new Array(18).fill(ch * 0.45);   // where the body starts in each frame
+        for (let f = 0; f < 18; f++) {
+          const x0 = Math.round((f % 6) * cw), y0 = Math.round(Math.floor(f / 6) * ch);
+          const x1 = Math.min(w, Math.round(x0 + cw)), rows = Math.floor(ch * 0.75);
+          // The head: skin counted row by row. Widest row = the head;
+          // below it the skin narrows to the neck, then widens again at
+          // the shoulders (under the clothes). Paint down through the neck.
+          const cnt = new Array(rows).fill(0);
+          for (let ly = 0; ly < rows; ly++) {
+            const y = y0 + ly; if (y >= h) break;
+            for (let x = x0; x < x1; x++) if (skinAt((y * w + x) * 4)) cnt[ly]++;
+          }
+          let top = cnt.findIndex((n2) => n2 >= 2), chin, stop;
+          if (low) { top = 0; chin = Math.floor(ch * 0.6); stop = rows - 1; }   // (mouth picture: all of its skin)
+          else {
+            if (top < 0) continue;
+            let best = top, maxC = 0;
+            for (let ly = top; ly < Math.min(rows, top + ch * 0.4); ly++) if (cnt[ly] > maxC) { maxC = cnt[ly]; best = ly; }
+            chin = best;
+            while (chin < rows - 1 && cnt[chin] >= maxC * 0.55) chin++;
+            stop = chin;
+            while (stop < rows - 1 && stop < chin + maxC * 0.45 && cnt[stop] > 0 && cnt[stop] < maxC * 0.8) stop++;
+          }
+          necks[f] = stop;
+          // The eyes in this frame (none from behind: plain green there).
+          let eye = null;
+          if (E && E.w === w && E.h === h) {
+            const pts = [];
+            for (let y = y0 + top; y < y0 + chin; y++) for (let x = x0; x < x1; x++) if (E.px[(y * w + x) * 4 + 3] > 100) pts.push(x, y);
+            if (pts.length >= 12) {
+              let lo = Infinity, hi = -Infinity;
+              for (let k = 0; k < pts.length; k += 2) { lo = Math.min(lo, pts[k]); hi = Math.max(hi, pts[k]); }
+              const mid = (lo + hi) / 2, A = [0, 0, 0], Bq = [0, 0, 0];
+              for (let k = 0; k < pts.length; k += 2) { const o = pts[k] < mid ? A : Bq; o[0] += pts[k]; o[1] += pts[k + 1]; o[2]++; }
+              if (A[2] >= 3 && Bq[2] >= 3) {
+                const ax = A[0] / A[2], ay = A[1] / A[2], bx = Bq[0] / Bq[2], by = Bq[1] / Bq[2], D = Math.hypot(bx - ax, by - ay);
+                if (D > cw * 0.08) eye = { mx: (ax + bx) / 2, my: (ay + by) / 2, D };
+              }
+            }
+          }
+          for (let ly = top; ly <= stop; ly++) {
+            const y = y0 + ly; if (y >= h) break;
+            const nk = low ? 0 : sm(chin - s * 0.4, Math.max(stop, chin + s), ly);
+            for (let x = x0; x < x1; x++) {
+              const i = (y * w + x) * 4;
+              const rr = px[i], gg = px[i + 1], bb = px[i + 2], L = 0.3 * rr + 0.59 * gg + 0.11 * bb;
+              // The head picture: every pixel of the head, like Zombie
+              // (only the dark outline stays). The mouth picture: its skin.
+              if (low && !skinAt(i)) { lips(i); continue; }
+              if (!low && (px[i + 3] === 0 || L < 45)) continue;
+              const t = noise(x / (s * 1.8), y / (s * 1.8), 61);
+              let cr = 84 + 4 * t, cg = 98 + 4 * t, cb = 62 + 3 * t;           // the outfit's mid green (smooth)
+              if (eye) {
+                const X = (x - eye.mx) / eye.D, Y = (y - eye.my) / eye.D;
+                for (const q of STREAKS) {
+                  const dk = 1 - sm(STREAK_CORE, STREAK_CORE + STREAK_FADE, segD(X, Y, q));
+                  if (dk > 0) { cr = cr + (q[4][0] - cr) * dk; cg = cg + (q[4][1] - cg) * dk; cb = cb + (q[4][2] - cb) * dk; }
+                }
+              }
+              const fsh = Math.max(0.62, Math.min(1.2, L / 180));
+              if (nk > 0) { const o = bodyPaint(x % cw, ly, L); cr = cr + (o[0] / fsh - cr) * nk; cg = cg + (o[1] / fsh - cg) * nk; cb = cb + (o[2] / fsh - cb) * nk; }
+              px[i] = Math.min(255, cr * fsh); px[i + 1] = Math.min(255, cg * fsh); px[i + 2] = Math.min(255, cb * fsh);
+              done[i >> 2] = 1;
+            }
+          }
+        }
+        // The rest of the body (neck, arms, hands, legs): the same green
+        // paint, all over. (Only the head picture; the mouth picture has
+        // nothing below the face.)
+        if (!low) {
+          // Underwear (drawn in this picture, on the body): the clothes' camo.
+          // It is what isn't skin below the neck: light or coloured cloth, and
+          // wide dark areas; never the thin dark outlines.
+          const cloth = new Uint8Array(w * h), darkC = new Uint8Array(w * h);
+          let sr = 0, sg = 0, sb = 0, sn = 0, cs = 0, cn = 0;
+          for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+            if (px[i + 3] < 200 || done[i >> 2] || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
+            sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++;
+          }
+          const sL = sn ? (0.3 * sr + 0.59 * sg + 0.11 * sb) / sn : 180, sGB = sn ? (sg - sb) / sn / sL : 0.18;
+          const lightAt = Math.max(60, Math.min(120, sL * 0.6));
+          for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
+            const i = p * 4;
+            if (px[i + 3] < 200 || done[p] || y % ch <= necks[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))]) continue;
+            const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+            // (Pink cloth can pass for skin: it has far less yellow in it than this avatar's own skin.)
+            const skin = isSkin(px[i], px[i + 1], px[i + 2]) && (px[i + 1] - px[i + 2]) / L > sGB - 0.09;
+            if (skin) continue;
+            if (L >= lightAt) { cloth[p] = 1; cs += L; cn++; } else darkC[p] = 1;
+          }
+          const box = Math.max(2, Math.round(s * 0.45)), all = new Uint8Array(w * h);
+          for (let p = 0; p < w * h; p++) all[p] = cloth[p] | darkC[p];
+          const wideC = cn || darkC.some(Boolean) ? wideDark(all, w, h, box) : null;
+          if (wideC) {
+            // Grown out to the cloth's own edge, so no light rim is left.
+            const core = new Uint8Array(w * h);
+            let any = false, ring = [];
+            for (let p = 0; p < w * h; p++) if (wideC[p] > 0.5) { core[p] = 1; any = true; ring.push(p); }
+            // (Ring by ring from the edge: a step at a time, only where the cloth is.)
+            for (let n2 = 0; any && n2 < box * 2 && ring.length; n2++) {
+              const next = [];
+              for (const c of ring) for (const p of [c - 1, c + 1, c - w, c + w]) if (p >= w && p < w * h - w && !core[p] && cloth[p]) { core[p] = 1; next.push(p); }
+              ring = next;
+            }
+            const m = cn ? Math.max(60, cs / cn) : 60;
+            for (let y = 0, p = 0; any && y < h; y++) for (let x = 0; x < w; x++, p++) {
+              if (!core[p]) continue;
+              const i = p * 4, L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+              const col = camo(x % cw, y % ch), f = cloth[p] ? 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / m)) : 0.6 + 0.2 * Math.min(1, L / 60);
+              px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
+              done[p] = 1;
+            }
+          }
+          // The hands: green, with black on the outer half of the left one and
+          // brown on the right one. Measured from the hand's outer edge in
+          // each row, so it goes along as the arm swings.
+          const handRow = (ly) => ly > s * 22 && ly < s * 29, edge = {}, edgeL = {};
+          for (let y = 0; y < h; y++) if (handRow(y % ch)) for (let x = 0, i = y * w * 4; x < w; x++, i += 4) {
+            if (px[i + 3] > 100 && isSkin(px[i], px[i + 1], px[i + 2])) { const k = y * 6 + Math.min(5, Math.floor(x / cw)); edge[k] = x; if (!(k in edgeL)) edgeL[k] = x; }
+          }
+          for (let y = 0, i = 0; y < h; y++) {
+            const ly = y % ch, hand = handRow(ly);
+            for (let x = 0; x < w; x++, i += 4) {
+              if (done[i >> 2] || px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
+              const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], o = bodyPaint(x % cw, ly, L);
+              if (hand && Math.abs(x % cw - cw / 2) > cw * 0.04) {
+                // (Only the hand, out past the hip, eased in and out: no
+                // cut across bare arms, hips or legs.)
+                const right = x % cw > cw / 2, e = (right ? edge : edgeL)[y * 6 + Math.min(5, Math.floor(x / cw))], u = ly / s, d = Math.abs(e - x) / s;
+                const on = sm(22.2, 24, u) * (1 - sm(26.6, 28.4, u)) * sm(3.4, 4.4, Math.abs((e % cw) / s - 17)) * sm(2.7, 3.7, Math.abs((x % cw) / s - 17)) * (1 - sm(1.9, 2.7, d));
+                const br = (1 - sm(0.35, 1.75, d)) * 0.85, k = Math.max(0.62, Math.min(1.2, L / 180));
+                const q0 = right ? 88 : 30, q1 = right ? 70 : 36, q2 = right ? 48 : 28;
+                o[0] += ((84 + (q0 - 84) * br) * k - o[0]) * on;
+                o[1] += ((98 + (q1 - 98) * br) * k - o[1]) * on;
+                o[2] += ((62 + (q2 - 62) * br) * k - o[2]) * on;
+              }
+              px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2];
+            }
+          }
+        }
+        return;
+      }
+      if (mode === 'hair' || mode === 'eyes') {
+        // Hair: near-black. Eyes: the coloured part (iris) olive green; whites,
+        // lashes and highlights stay. Each keeps its own light and shade.
+        const eyes = mode === 'eyes';
+        const pick = (i) => {
+          if (px[i + 3] < 30) return false;
+          const R = px[i], G = px[i + 1], Bl = px[i + 2], L = 0.3 * R + 0.59 * G + 0.11 * Bl;
+          if (!eyes) return L > 14;
+          return L >= 36 && L <= 190 && Math.max(R, G, Bl) - Math.min(R, G, Bl) >= 12;
+        };
+        for (let i = 0; i < px.length; i += 4) if (pick(i)) { sum += 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; n++; }
+        const m = n ? Math.max(20, sum / n) : 80, T = eyes ? [60, 71, 38] : [42, 37, 32];
+        for (let i = 0; i < px.length; i += 4) {
+          if (!pick(i)) {
+            // The whites: a dimmer off-white, so they don't glow against the paint.
+            const l = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
+            if (eyes && px[i + 3] >= 30 && l > 110) { px[i] = EYE_WHITE[0] * l / 255; px[i + 1] = EYE_WHITE[1] * l / 255; px[i + 2] = EYE_WHITE[2] * l / 255; }
+            continue;
+          }
+          const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], k = Math.pow(Math.max(0.2, Math.min(2.2, L / m)), eyes ? 1 : 0.9);
+          px[i] = Math.min(255, T[0] * k); px[i + 1] = Math.min(255, T[1] * k); px[i + 2] = Math.min(255, T[2] * k);
+        }
+        return;
+      }
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i + 3] < 40) continue;
+        const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
+        if (L < 28 || isSkin(r, gg, b)) continue;
+        sum += L; n++;
+      }
+      const mean = n ? Math.max(30, sum / n) : 128;
+      // Hats: the camo is held to the hat, not to the frame. The hat bobs
+      // from frame to frame while walking, so its middle is found in each
+      // frame and the pattern moves by just as much (front frames follow
+      // the first front frame, back frames the first back one).
+      const off = [];
+      if (mode === 'hat') {
+        const mid = [];
+        for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
+          if (px[i] < 40) continue;
+          const k = Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw)), o = mid[k] || (mid[k] = [0, 0, 0]);
+          o[0] += (x % cw) * px[i]; o[1] += (y % ch) * px[i]; o[2] += px[i];
+        }
+        for (let k = 0; k < 18; k++) {
+          const a = mid[k], b = mid[k < 9 ? 0 : 9];
+          off[k] = a && b ? [a[0] / a[2] - b[0] / b[2], a[1] / a[2] - b[1] / b[2]] : [0, 0];
+        }
+      }
+      // Wide dark areas of the cloth get camo too (in shadow); the outlines and
+      // the rim along the picture's own edge stay dark.
+      let wide = null;
+      if (!boots) {
+        const dark = new Uint8Array(w * h); let dn = 0;
+        const rim = Math.max(1, Math.round(s * 0.16));
+        for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
+          const i = p * 4;
+          if (px[i + 3] < 200 || 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] >= 28) continue;
+          if (x < rim || y < rim || x >= w - rim || y >= h - rim || px[i - rim * 4 + 3] < 100 || px[i + rim * 4 + 3] < 100 || px[i - rim * w * 4 + 3] < 100 || px[i + rim * w * 4 + 3] < 100) continue;
+          dark[p] = 1; dn++;
+        }
+        if (dn) wide = wideDark(dark, w, h, Math.max(2, Math.round(s * 0.2)));
+      }
+      const hatAt = (x, y) => {
+        const o = off[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))] || [0, 0];
+        return camoAt(x % cw - o[0], y % ch - o[1], s * 1.07, true);
+      };
+      for (let y = 0, i = 0; y < h; y++) {
+        const ly = y % ch;
+        for (let x = 0; x < w; x++, i += 4) {
+          if (px[i + 3] === 0) continue;
+          const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
+          // Outlines stay dark, but lose the cloth's own colour (a red cap has
+          // a dark red edge that would show round the camo).
+          if (L < 28 || (hat && L < 60 && isSkin(r, gg, b))) {
+            px[i] = L; px[i + 1] = L * 0.97; px[i + 2] = L * 0.88;
+            const wd = wide ? wide[i >> 2] : 0;
+            if (wd > 0) {
+              const c2 = hat ? hatAt(x, y) : camo(x % cw, ly), f2 = (0.35 + 0.65 * Math.max(0.5, Math.min(1.4, 28 / mean))) * (0.72 + 0.28 * Math.min(1, L / 28));
+              for (let j = 0; j < 3; j++) px[i + j] += (c2[j] * f2 - px[i + j]) * wd;
+            }
+            continue;
+          }
+          if (!boots && isSkin(r, gg, b)) {
+            // Skin showing in a clothes picture gets the same green paint.
+            if (!hat && !whole) { const o = bodyPaint(x % cw, ly, L); px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2]; }
+            continue;
+          }
+          // Shoes: dark boots. Everything else: camo.
+          const col = boots ? BOOTS : hat ? hatAt(x, y) : camo(x % cw, ly), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
+          px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
+        }
+      }
+    };
+    return { zombie, militant };
+  };
+  // ---- Running the pixel work ----------------------------------------------
+  const PIX_SRC = '(' + PIX.toString() + ')()';
+  const strHash = (str) => { let h = 0; for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+  const PIX_VER = strHash(PIX_SRC);      // (a change to the pixel work makes every kept picture new)
+  // The worker: reads the picture, paints it and makes the new picture, all off
+  // the page. Without OffscreenCanvas it paints pixels sent to it.
+  const WORKER_SRC = `const P = ${PIX_SRC};
+const read = async (u) => {
+  const r = await fetch(u, { credentials: 'same-origin' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const bm = await createImageBitmap(await r.blob());
+  const c = new OffscreenCanvas(bm.width, bm.height), g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(bm, 0, 0); if (bm.close) bm.close();
+  return { c, g, im: g.getImageData(0, 0, c.width, c.height) };
+};
+onmessage = async (e) => {
+  const d = e.data;
+  if (d.op === 'ping') { postMessage({ id: d.id, pong: 1 }); return; }
+  try {
+    if (d.op === 'url') {
+      if (typeof OffscreenCanvas !== 'function' || typeof createImageBitmap !== 'function') throw new Error('offscreen');
+      const A = await read(d.url), w = A.c.width, h = A.c.height;
+      if (!w || !h || w * h > 16e6) { postMessage({ id: d.id, blob: null }); return; }
+      let E = null;
+      if (d.eyes) { try { const B = await read(d.eyes); E = { w: B.c.width, h: B.c.height, px: B.im.data }; } catch (_) {} }
+      if (d.fn === 'z') P.zombie(A.im.data, w, h, d.arg); else P.militant(A.im.data, w, h, d.arg, E);
+      A.g.putImageData(A.im, 0, 0);
+      postMessage({ id: d.id, blob: await A.c.convertToBlob({ type: 'image/png' }) });
+    } else {
+      const px = new Uint8ClampedArray(d.buf), E = d.E ? { w: d.E.w, h: d.E.h, px: new Uint8ClampedArray(d.E.buf) } : null;
+      if (d.fn === 'z') P.zombie(px, d.w, d.h, d.arg); else P.militant(px, d.w, d.h, d.arg, E);
+      postMessage({ id: d.id, buf: d.buf }, [d.buf]);
     }
-    const out = new Float32Array(w * h);
-    for (let p = 0; p < w * h; p++) if (dark[p]) { const k = Math.max(0, Math.min(1, (a[p] - 0.42) / 0.26)); out[p] = k * k * (3 - 2 * k); }
-    return out;
+  } catch (err) { postMessage({ id: d.id, err: String((err && err.message) || err) }); }
+};`;
+  const forceLocal = typeof __hxForceLocal !== 'undefined' && __hxForceLocal;   // (tests)
+  let worker = null, heard = false, jobNo = 0;
+  const waiting = new Map();
+  const dropWorker = () => {
+    const w = worker; worker = false;
+    try { if (w) w.terminate(); } catch (_) {}
+    waiting.forEach((p) => p({ err: 'worker' })); waiting.clear();
   };
-  const EYE_WHITE = [164, 160, 153];
-  // Body paint (neck, arms, hands, legs): the face's green with its two streaks
-  // carried on over the body: same slant, width and fade, near-black and brown
-  // in turn.
-  const bodyPaint = (x, y, s, L) => {
-    const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-    let c = [84, 98, 62];
-    const n = (x * 0.907 - y * 0.42) / s;
-    [[12.85, [30, 36, 28]], [7.33, [88, 70, 48]], [1.81, [30, 36, 28]], [-3.71, [88, 70, 48]]].forEach(([at, q]) => {
-      const d = 1 - sm(0.38, 2.45, Math.abs(n - at));
-      if (d > 0) c = c.map((v, j) => v + (q[j] - v) * d);
-    });
-    const f = Math.max(0.62, Math.min(1.2, L / 180));
-    return [c[0] * f, c[1] * f, c[2] * f];
+  const startWorker = () => {
+    if (worker !== null) return worker;
+    if (forceLocal || typeof Worker !== 'function') { worker = false; return worker; }
+    try {
+      worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })));
+      worker.onmessage = (e) => { heard = true; const d = e.data || {}, p = waiting.get(d.id); if (p) { waiting.delete(d.id); p(d); } };
+      worker.onerror = (e) => { if (e && e.preventDefault) e.preventDefault(); dropWorker(); };
+      // (A page that doesn't allow workers: no answer to a first hello within 3 s, or the browser says so.)
+      const id = ++jobNo, t = setTimeout(() => { if (waiting.has(id)) { waiting.delete(id); dropWorker(); } }, 3000);
+      waiting.set(id, () => clearTimeout(t));
+      worker.postMessage({ op: 'ping', id });
+    } catch (_) { worker = false; }
+    return worker;
   };
-  const mCache = new Map();
-  // A picture's pixels (the eyes picture, to find where each frame's eyes are).
-  const loadPx = (u) => new Promise((res) => {
-    if (!u) { res(null); return; }
-    const im2 = new Image();
-    im2.onload = () => {
+  document.addEventListener('securitypolicyviolation', (e) => { if (worker && /^blob/.test(String(e.blockedURI || '')) && /worker|child|script/.test(String(e.effectiveDirective || ''))) dropWorker(); });
+  const ask = (msg, transfer) => new Promise((resolve) => {
+    const w = startWorker();
+    if (!w) { resolve({ err: 'worker' }); return; }
+    const id = ++jobNo;
+    // (A worker that never answers, if the page doesn't allow workers: dropped.)
+    const timer = setTimeout(() => { if (!waiting.has(id)) return; waiting.delete(id); if (!heard) dropWorker(); resolve({ err: 'timeout' }); }, 60000);
+    waiting.set(id, (d) => { clearTimeout(timer); resolve(d); });
+    try { w.postMessage(Object.assign({}, msg, { id }), transfer || []); } catch (_) { clearTimeout(timer); waiting.delete(id); resolve({ err: 'post' }); }
+  });
+  // Reading a picture here (when the worker can't).
+  const decode = (url) => new Promise((res) => {
+    if (!url) { res(null); return; }
+    const img = new Image();
+    img.onload = () => {
       try {
-        const c2 = document.createElement('canvas'); c2.width = im2.naturalWidth; c2.height = im2.naturalHeight;
-        const g2 = c2.getContext('2d', { willReadFrequently: true }); g2.drawImage(im2, 0, 0);
-        res({ w: c2.width, h: c2.height, px: g2.getImageData(0, 0, c2.width, c2.height).data });
+        const w = img.naturalWidth, h = img.naturalHeight;
+        if (!w || !h || w * h > 16e6) { res(null); return; }
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(img, 0, 0);
+        res({ c, g, w, h, im: g.getImageData(0, 0, w, h) });
       } catch (_) { res(null); }
     };
-    im2.onerror = () => res(null);
-    im2.src = u;
+    img.onerror = () => res(null);
+    img.src = url;
   });
-  // The war paint's two streaks, measured on a real avatar: in eye units
-  // (0,0 = between the eyes, 1 = the distance between them), as seen on
-  // screen. One goes down from top left to bottom right through the right
-  // eye, the other runs parallel under the left eye.
-  // (Through the eye: near-black. On the cheek: the outfit's brown.)
-  const STREAKS = [[-0.221, -1.566, 1.221, 1.549, [30, 36, 28]], [-1.418, -1.025, -0.041, 1.959, [88, 70, 48]]];
-  const STREAK_CORE = 0.09, STREAK_FADE = 0.49;
-  const camoify = (url, mode, eyesUrl) => {
-    const low = mode === 'faceLow', face = mode === 'face' || low, boots = mode === 'boots', hat = mode === 'hat' || mode === 'whole';
-    const key = mode + '|' + url + '|' + (eyesUrl || '');
-    if (mCache.has(key)) return mCache.get(key);
-    const job = new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const w = img.naturalWidth, h = img.naturalHeight;
-          if (!w || !h || w * h > 16e6) { resolve(''); return; }
-          const c = document.createElement('canvas'); c.width = w; c.height = h;
-          const g = c.getContext('2d', { willReadFrequently: true });
-          g.drawImage(img, 0, 0);
-          const im = g.getImageData(0, 0, w, h), px = im.data;
-          // The 6 x 3 frame grid: the pattern sits in the same place in every
-          // frame, so it doesn't flash while walking. (A stacked hat is a grid
-          // too, unless its picture is a single frame.) Hats get a smaller
-          // pattern so their black and brown show.
-          const whole = mode === 'whole';
-          const cw = whole ? w : w / 6, ch = whole ? h : h / 3, s = Math.max(2, cw / 34);
-          // Average brightness of the cloth, so its folds and shading carry over.
-          let sum = 0, n = 0;
-          if (face) {
-            // The skin picture: all the skin of the head, chin and neck in the
-            // outfit's mid green, with two smooth, faded dark streaks placed by
-            // where this frame's eyes are. (Eyes, mouth, hair and outline are
-            // their own pictures on top, so they are never painted over.)
-            loadPx(eyesUrl).then((E) => {
-              try {
-                const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-                const segD = (X, Y, q) => {
-                  const dx = q[2] - q[0], dy = q[3] - q[1];
-                  const t = Math.max(0, Math.min(1, ((X - q[0]) * dx + (Y - q[1]) * dy) / (dx * dx + dy * dy)));
-                  return Math.hypot(X - (q[0] + t * dx), Y - (q[1] + t * dy));
-                };
-                // The mouth picture also draws the lower face and chin in skin
-                // colour: only that skin is painted, never the mouth itself
-                // (judged against the picture's own skin tone).
-                let ref = null, bare = false;
-                if (low) {
-                  let sr = 0, sg = 0, sb = 0, sn = 0;
-                  for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200 && isSkin(px[i], px[i + 1], px[i + 2])) { sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++; }
-                  if (sn) { const R = sr / sn, G = sg / sn, B = sb / sn, L = 0.3 * R + 0.59 * G + 0.11 * B; ref = { rg: (R - G) / L, gb: (G - B) / L, L }; }
-                  bare = sn < s * s * 400;                    // (a picture of just the lips, no chin)
-                }
-                const done = new Uint8Array(w * h);            // pixels already given face paint
-                const skinAt = (i) => {
-                  if (px[i + 3] === 0) return false;
-                  const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
-                  if (!low) return isSkin(px[i], px[i + 1], px[i + 2]) || (px[i + 3] < 230 && L > 60 && px[i] > px[i + 2] + 8);
-                  if (!ref || bare || L < 20) return false;
-                  // Skin, its lighter and darker shades, and the soft, half
-                  // see-through edge pixels along the chin. Not the mouth.
-                  const d = Math.hypot((px[i] - px[i + 1]) / L - ref.rg, (px[i + 1] - px[i + 2]) / L - ref.gb);
-                  if (px[i + 3] < 230) return d < 0.2 && L > ref.L * 0.45;
-                  return L > ref.L * 0.6 && L < ref.L * 1.45 && d < 0.12;
-                };
-                // Lips: the paint's green, a little darker than the face so they
-                // still show. By how red a pixel is, so teeth stay exactly as they are.
-                let lipL = 0, lipN = 0;
-                if (low) for (let i = 0; i < px.length; i += 4) {
-                  const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
-                  if (px[i + 3] > 200 && L >= 30 && (px[i] - px[i + 1]) / L > 0.16 && !skinAt(i)) { lipL += L; lipN++; }
-                }
-                lipL = lipN ? lipL / lipN : 120;
-                // (Full lips a little darker than the face; a thin mouth line, darker, so it can be seen.)
-                const lipF = Math.max(0.62, Math.min(1.2, (ref && !bare ? ref.L : 180) / 180)) * (lipN / 9 < s * s * 3 ? 0.5 : 0.8);
-                const lips = (i) => {
-                  const R = px[i], G = px[i + 1], B = px[i + 2], L = 0.3 * R + 0.59 * G + 0.11 * B;
-                  if (px[i + 3] === 0 || L < 30) return;
-                  const k = sm(0.07, 0.16, (R - G) / L), f = lipF * Math.max(0.4, Math.min(1.35, L / lipL));
-                  [84, 98, 62].forEach((v, j) => { px[i + j] += (v * f - px[i + j]) * k; });
-                };
-                const necks = new Array(18).fill(ch * 0.45);   // where the body starts in each frame
-                for (let f = 0; f < 18; f++) {
-                  const x0 = Math.round((f % 6) * cw), y0 = Math.round(Math.floor(f / 6) * ch);
-                  const x1 = Math.min(w, Math.round(x0 + cw)), rows = Math.floor(ch * 0.75);
-                  // The head: skin counted row by row. Widest row = the head;
-                  // below it the skin narrows to the neck, then widens again at
-                  // the shoulders (under the clothes). Paint down through the neck.
-                  const cnt = new Array(rows).fill(0);
-                  for (let ly = 0; ly < rows; ly++) {
-                    const y = y0 + ly; if (y >= h) break;
-                    for (let x = x0; x < x1; x++) if (skinAt((y * w + x) * 4)) cnt[ly]++;
-                  }
-                  let top = cnt.findIndex((n2) => n2 >= 2), chin, stop;
-                  if (low) { top = 0; chin = Math.floor(ch * 0.6); stop = rows - 1; }   // (mouth picture: all of its skin)
-                  else {
-                    if (top < 0) continue;
-                    let best = top, maxC = 0;
-                    for (let ly = top; ly < Math.min(rows, top + ch * 0.4); ly++) if (cnt[ly] > maxC) { maxC = cnt[ly]; best = ly; }
-                    chin = best;
-                    while (chin < rows - 1 && cnt[chin] >= maxC * 0.55) chin++;
-                    stop = chin;
-                    while (stop < rows - 1 && stop < chin + maxC * 0.45 && cnt[stop] > 0 && cnt[stop] < maxC * 0.8) stop++;
-                  }
-                  necks[f] = stop;
-                  // The eyes in this frame (none from behind: plain green there).
-                  let eye = null;
-                  if (E && E.w === w && E.h === h) {
-                    const pts = [];
-                    for (let y = y0 + top; y < y0 + chin; y++) for (let x = x0; x < x1; x++) if (E.px[(y * w + x) * 4 + 3] > 100) pts.push(x, y);
-                    if (pts.length >= 12) {
-                      let lo = Infinity, hi = -Infinity;
-                      for (let k = 0; k < pts.length; k += 2) { lo = Math.min(lo, pts[k]); hi = Math.max(hi, pts[k]); }
-                      const mid = (lo + hi) / 2, A = [0, 0, 0], B = [0, 0, 0];
-                      for (let k = 0; k < pts.length; k += 2) { const o = pts[k] < mid ? A : B; o[0] += pts[k]; o[1] += pts[k + 1]; o[2]++; }
-                      if (A[2] >= 3 && B[2] >= 3) {
-                        const ax = A[0] / A[2], ay = A[1] / A[2], bx = B[0] / B[2], by = B[1] / B[2], D = Math.hypot(bx - ax, by - ay);
-                        if (D > cw * 0.08) eye = { mx: (ax + bx) / 2, my: (ay + by) / 2, D };
-                      }
-                    }
-                  }
-                  for (let ly = top; ly <= stop; ly++) {
-                    const y = y0 + ly; if (y >= h) break;
-                    for (let x = x0; x < x1; x++) {
-                      const i = (y * w + x) * 4;
-                      const rr = px[i], gg = px[i + 1], bb = px[i + 2], L = 0.3 * rr + 0.59 * gg + 0.11 * bb;
-                      // The head picture: every pixel of the head, like Zombie
-                      // (only the dark outline stays). The mouth picture: its skin.
-                      if (low && !skinAt(i)) { lips(i); continue; }
-                      if (!low && (px[i + 3] === 0 || L < 45)) continue;
-                      const t = noise(x / (s * 1.8), y / (s * 1.8), 61);
-                      let col = [84 + 4 * t, 98 + 4 * t, 62 + 3 * t];                    // the outfit's mid green (smooth)
-                      if (eye) {
-                        const X = (x - eye.mx) / eye.D, Y = (y - eye.my) / eye.D;
-                        for (const q of STREAKS) {
-                          const dk = 1 - sm(STREAK_CORE, STREAK_CORE + STREAK_FADE, segD(X, Y, q));
-                          if (dk > 0) col = col.map((v, j) => v + (q[4][j] - v) * dk);
-                        }
-                      }
-                      const fsh = Math.max(0.62, Math.min(1.2, L / 180));
-                      const nk = low ? 0 : sm(chin - s * 0.4, Math.max(stop, chin + s), ly);
-                      if (nk > 0) { const o = bodyPaint(x % cw, ly, s, L); col = col.map((v, j) => v + (o[j] / fsh - v) * nk); }
-                      px[i] = Math.min(255, col[0] * fsh); px[i + 1] = Math.min(255, col[1] * fsh); px[i + 2] = Math.min(255, col[2] * fsh);
-                      done[i >> 2] = 1;
-                    }
-                  }
-                }
-                // The rest of the body (neck, arms, hands, legs): the same green
-                // paint, all over. (Only the head picture; the mouth picture has
-                // nothing below the face.)
-                if (!low) {
-                  // Underwear (drawn in this picture, on the body): the clothes' camo.
-                  // It is what isn't skin below the neck: light or coloured cloth, and
-                  // wide dark areas; never the thin dark outlines.
-                  const cloth = new Uint8Array(w * h), darkC = new Uint8Array(w * h);
-                  let sr = 0, sg = 0, sb = 0, sn = 0, cs = 0, cn = 0;
-                  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
-                    if (px[i + 3] < 200 || done[i >> 2] || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
-                    sr += px[i]; sg += px[i + 1]; sb += px[i + 2]; sn++;
-                  }
-                  const sL = sn ? (0.3 * sr + 0.59 * sg + 0.11 * sb) / sn : 180, sGB = sn ? (sg - sb) / sn / sL : 0.18;
-                  const lightAt = Math.max(60, Math.min(120, sL * 0.6));
-                  for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
-                    const i = p * 4;
-                    if (px[i + 3] < 200 || done[p] || y % ch <= necks[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))]) continue;
-                    const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
-                    // (Pink cloth can pass for skin: it has far less yellow in it than this avatar's own skin.)
-                    const skin = isSkin(px[i], px[i + 1], px[i + 2]) && (px[i + 1] - px[i + 2]) / L > sGB - 0.09;
-                    if (skin) continue;
-                    if (L >= lightAt) { cloth[p] = 1; cs += L; cn++; } else darkC[p] = 1;
-                  }
-                  const box = Math.max(2, Math.round(s * 0.45)), all = cloth.map((v, p) => v | darkC[p]);
-                  const wideC = cn || darkC.some(Boolean) ? wideDark(all, w, h, box) : null;
-                  if (wideC) {
-                    // Grown out to the cloth's own edge, so no light rim is left.
-                    let core = new Uint8Array(w * h), any = false;
-                    for (let p = 0; p < w * h; p++) if (wideC[p] > 0.5) { core[p] = 1; any = true; }
-                    for (let n2 = 0; any && n2 < box * 2; n2++) {
-                      const nx = core.slice();
-                      for (let p = w; p < w * h - w; p++) if (!core[p] && cloth[p] && (core[p - 1] || core[p + 1] || core[p - w] || core[p + w])) nx[p] = 1;
-                      core = nx;
-                    }
-                    const m = cn ? Math.max(60, cs / cn) : 60;
-                    for (let y = 0, p = 0; any && y < h; y++) for (let x = 0; x < w; x++, p++) {
-                      if (!core[p]) continue;
-                      const i = p * 4, L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
-                      const col = camoAt(x % cw, y % ch, s), f = cloth[p] ? 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / m)) : 0.6 + 0.2 * Math.min(1, L / 60);
-                      px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
-                      done[p] = 1;
-                    }
-                  }
-                  // The hands: green, with black on the outer half of the left one and
-                  // brown on the right one. Measured from the hand's outer edge in
-                  // each row, so it goes along as the arm swings.
-                  const handRow = (ly) => ly > s * 22 && ly < s * 29, edge = {}, edgeL = {};
-                  for (let y = 0; y < h; y++) if (handRow(y % ch)) for (let x = 0, i = y * w * 4; x < w; x++, i += 4) {
-                    if (px[i + 3] > 100 && isSkin(px[i], px[i + 1], px[i + 2])) { const k = y * 6 + Math.min(5, Math.floor(x / cw)); edge[k] = x; if (!(k in edgeL)) edgeL[k] = x; }
-                  }
-                  for (let y = 0, i = 0; y < h; y++) {
-                    const ly = y % ch, hand = handRow(ly);
-                    for (let x = 0; x < w; x++, i += 4) {
-                      if (done[i >> 2] || px[i + 3] === 0 || !isSkin(px[i], px[i + 1], px[i + 2])) continue;
-                      const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], o = bodyPaint(x % cw, ly, s, L);
-                      if (hand && Math.abs(x % cw - cw / 2) > cw * 0.04) {
-                        // (Only the hand, out past the hip, eased in and out: no
-                        // cut across bare arms, hips or legs.)
-                        const right = x % cw > cw / 2, e = (right ? edge : edgeL)[y * 6 + Math.min(5, Math.floor(x / cw))], u = ly / s, d = Math.abs(e - x) / s;
-                        const on = sm(22.2, 24, u) * (1 - sm(26.6, 28.4, u)) * sm(3.4, 4.4, Math.abs((e % cw) / s - 17)) * sm(2.7, 3.7, Math.abs((x % cw) / s - 17)) * (1 - sm(1.9, 2.7, d));
-                        const br = (1 - sm(0.35, 1.75, d)) * 0.85, k = Math.max(0.62, Math.min(1.2, L / 180)), q = right ? [88, 70, 48] : [30, 36, 28];
-                        [84, 98, 62].forEach((v, j) => { o[j] += ((v + (q[j] - v) * br) * k - o[j]) * on; });
-                      }
-                      px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2];
-                    }
-                  }
-                }
-                g.putImageData(im, 0, 0);
-                c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
-              } catch (e) { console.warn('[Hexed] Looks: face paint', e.message); resolve(''); }
-            });
-            return;
-          }
-          if (mode === 'hair' || mode === 'eyes') {
-            // Hair: near-black. Eyes: the coloured part (iris) olive green; whites,
-            // lashes and highlights stay. Each keeps its own light and shade.
-            const eyes = mode === 'eyes';
-            const pick = (i) => {
-              if (px[i + 3] < 30) return false;
-              const R = px[i], G = px[i + 1], B = px[i + 2], L = 0.3 * R + 0.59 * G + 0.11 * B;
-              if (!eyes) return L > 14;
-              return L >= 36 && L <= 190 && Math.max(R, G, B) - Math.min(R, G, B) >= 12;
-            };
-            for (let i = 0; i < px.length; i += 4) if (pick(i)) { sum += 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; n++; }
-            const m = n ? Math.max(20, sum / n) : 80, T = eyes ? [60, 71, 38] : [42, 37, 32];
-            for (let i = 0; i < px.length; i += 4) {
-              if (!pick(i)) {
-                // The whites: a dimmer off-white, so they don't glow against the paint.
-                const l = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
-                if (eyes && px[i + 3] >= 30 && l > 110) EYE_WHITE.forEach((v, j) => { px[i + j] = v * l / 255; });
-                continue;
-              }
-              const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2], k = Math.pow(Math.max(0.2, Math.min(2.2, L / m)), eyes ? 1 : 0.9);
-              px[i] = Math.min(255, T[0] * k); px[i + 1] = Math.min(255, T[1] * k); px[i + 2] = Math.min(255, T[2] * k);
-            }
-            g.putImageData(im, 0, 0);
-            c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
-            return;
-          }
-          for (let i = 0; i < px.length; i += 4) {
-            if (px[i + 3] < 40) continue;
-            const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-            if (L < 28 || isSkin(r, gg, b)) continue;
-            sum += L; n++;
-          }
-          const mean = n ? Math.max(30, sum / n) : 128;
-          // Hats: the camo is held to the hat, not to the frame. The hat bobs
-          // from frame to frame while walking, so its middle is found in each
-          // frame and the pattern moves by just as much (front frames follow
-          // the first front frame, back frames the first back one).
-          const off = [];
-          if (mode === 'hat') {
-            const mid = [];
-            for (let y = 0, i = 3; y < h; y++) for (let x = 0; x < w; x++, i += 4) {
-              if (px[i] < 40) continue;
-              const k = Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw)), o = mid[k] || (mid[k] = [0, 0, 0]);
-              o[0] += (x % cw) * px[i]; o[1] += (y % ch) * px[i]; o[2] += px[i];
-            }
-            for (let k = 0; k < 18; k++) {
-              const a = mid[k], b = mid[k < 9 ? 0 : 9];
-              off[k] = a && b ? [a[0] / a[2] - b[0] / b[2], a[1] / a[2] - b[1] / b[2]] : [0, 0];
-            }
-          }
-          // Wide dark areas of the cloth get camo too (in shadow); the outlines and
-          // the rim along the picture's own edge stay dark.
-          let wide = null;
-          if (!boots) {
-            const dark = new Uint8Array(w * h); let dn = 0;
-            const rim = Math.max(1, Math.round(s * 0.16));
-            for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
-              const i = p * 4;
-              if (px[i + 3] < 200 || 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] >= 28) continue;
-              if (x < rim || y < rim || x >= w - rim || y >= h - rim || px[i - rim * 4 + 3] < 100 || px[i + rim * 4 + 3] < 100 || px[i - rim * w * 4 + 3] < 100 || px[i + rim * w * 4 + 3] < 100) continue;
-              dark[p] = 1; dn++;
-            }
-            if (dn) wide = wideDark(dark, w, h, Math.max(2, Math.round(s * 0.2)));
-          }
-          const hatAt = (x, y) => {
-            const o = off[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))] || [0, 0];
-            return camoAt(x % cw - o[0], y % ch - o[1], s * 1.07, 0, true);
-          };
-          for (let y = 0, i = 0; y < h; y++) {
-            const ly = y % ch;
-            for (let x = 0; x < w; x++, i += 4) {
-              if (px[i + 3] === 0) continue;
-              const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-              // Outlines stay dark, but lose the cloth's own colour (a red cap has
-              // a dark red edge that would show round the camo).
-              if (L < 28 || (hat && L < 60 && isSkin(r, gg, b))) {
-                px[i] = L; px[i + 1] = L * 0.97; px[i + 2] = L * 0.88;
-                const wd = wide ? wide[i >> 2] : 0;
-                if (wd > 0) {
-                  const c2 = hat ? hatAt(x, y) : camoAt(x % cw, ly, s), f2 = (0.35 + 0.65 * Math.max(0.5, Math.min(1.4, 28 / mean))) * (0.72 + 0.28 * Math.min(1, L / 28));
-                  for (let j = 0; j < 3; j++) px[i + j] += (c2[j] * f2 - px[i + j]) * wd;
-                }
-                continue;
-              }
-              if (!boots && isSkin(r, gg, b)) {
-                // Skin showing in a clothes picture gets the same green paint.
-                if (!hat && !whole) { const o = bodyPaint(x % cw, ly, s, L); px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2]; }
-                continue;
-              }
-              // Shoes: dark boots. Everything else: camo.
-              const col = boots ? [42, 36, 30] : hat ? hatAt(x, y) : camoAt(x % cw, ly, s), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
-              px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
-            }
-          }
-          g.putImageData(im, 0, 0);
-          c.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : ''), 'image/png');
-        } catch (e) { console.warn('[Hexed] Looks: camo picture', e.message); resolve(''); }
-      };
-      img.onerror = () => resolve('');
-      img.src = url;
+  const idle = () => new Promise((r) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(() => r(), { timeout: 250 }) : setTimeout(r, 40)));
+  let pixHere = null;
+  const work = async (fn, arg, url, eyes) => {
+    // All of it in the worker: nothing at all on the page.
+    const r = await ask({ op: 'url', fn, arg, url, eyes });
+    if (!r.err) return r.blob || null;
+    let A = await decode(url);
+    if (!A) return null;
+    const Bm = eyes ? await decode(eyes) : null;
+    if (worker && !forceLocal) {
+      // Read here, painted in the worker.
+      const px = A.im.data, E = Bm ? { w: Bm.w, h: Bm.h, buf: Bm.im.data.buffer } : null;
+      const r2 = await ask({ op: 'px', fn, arg, w: A.w, h: A.h, buf: px.buffer, E }, [px.buffer].concat(E ? [E.buf] : []));
+      if (r2.buf) A.g.putImageData(new ImageData(new Uint8ClampedArray(r2.buf), A.w, A.h), 0, 0);
+      else { A = await decode(url); if (!A) return null; await here(fn, arg, A, eyes ? await decode(eyes) : null); }
+    } else await here(fn, arg, A, Bm);
+    return new Promise((res) => { try { A.c.toBlob((b) => res(b || null), 'image/png'); } catch (_) { res(null); } });
+  };
+  // Painted here, when there is no worker: one picture at a time, when the page is idle.
+  const here = async (fn, arg, A, Bm) => {
+    await idle();
+    if (!pixHere) pixHere = PIX();
+    if (fn === 'z') pixHere.zombie(A.im.data, A.w, A.h, arg);
+    else pixHere.militant(A.im.data, A.w, A.h, arg, Bm ? { w: Bm.w, h: Bm.h, px: Bm.im.data } : null);
+    A.g.putImageData(A.im, 0, 0);
+  };
+  // Three pictures at a time at most (your own avatar's first): the saving of one
+  // overlaps the painting of the next, and memory stays small. (All at once,
+  // a room of Militants could need gigabytes.)
+  const queue = [];
+  let busy = 0;
+  const enqueue = (first, task) => new Promise((resolve) => {
+    const item = { task, resolve };
+    if (first) queue.unshift(item); else queue.push(item);
+    pump();
+  });
+  const pump = () => {
+    while (busy < 3 && queue.length) {
+      const it = queue.shift(); busy++;
+      Promise.resolve().then(it.task).then(it.resolve, () => it.resolve(null)).then(() => { busy--; pump(); });
+    }
+  };
+  // New pictures wait until the game has loaded (its loading screen gets the whole machine).
+  let readyP = null;
+  const gameReady = () => readyP || (readyP = new Promise((res) => {
+    if (forceLocal) { res(); return; }
+    const t0 = Date.now();
+    const check = () => {
+      const n = document.getElementById('hud-player-name'), name = n ? n.textContent.trim() : '';
+      if ((document.readyState === 'complete' && name && name !== 'Player') || Date.now() - t0 > 20000) setTimeout(res, 1000);
+      else setTimeout(check, 500);
+    };
+    check();
+  }));
+  // Kept pictures (this browser's IndexedDB): up to 120, the oldest dropped.
+  let dbP = null;
+  const db = () => dbP || (dbP = new Promise((res) => {
+    try {
+      if (typeof indexedDB === 'undefined' || !indexedDB) { res(null); return; }
+      const r = indexedDB.open('hexed-pictures', 1);
+      r.onupgradeneeded = () => { try { r.result.createObjectStore('p'); } catch (_) {} };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => res(null); r.onblocked = () => res(null);
+    } catch (_) { res(null); }
+  }));
+  const keepKey = (k) => PIX_VER + '|' + (k.length > 600 ? k.length + ':' + strHash(k) : k);
+  const keepable = (u) => !u || /^https?:/i.test(u);
+  const kept = async (k) => {
+    const d = await db();
+    if (!d) return null;
+    return new Promise((res) => {
+      try {
+        const q = d.transaction('p').objectStore('p').get(keepKey(k));
+        q.onsuccess = () => { const v = q.result; res(v && v.b instanceof Blob && v.b.size ? v.b : null); };
+        q.onerror = () => res(null);
+      } catch (_) { res(null); }
     });
+  };
+  let puts = 0;
+  const keep = async (k, b) => {
+    const d = await db();
+    if (!d || !(b instanceof Blob) || !b.size) return;
+    try {
+      const tx = d.transaction('p', 'readwrite');
+      tx.objectStore('p').put({ b, at: Date.now() }, keepKey(k));
+      if (puts++ % 10 === 0) tx.oncomplete = () => trimKept(d);
+    } catch (_) {}
+  };
+  const trimKept = (d) => {
+    try {
+      const all = [], q = d.transaction('p').objectStore('p').openCursor();
+      q.onsuccess = () => {
+        const c = q.result;
+        if (c) { all.push([c.key, (c.value && c.value.at) || 0]); c.continue(); return; }
+        const mine = (k) => String(k).startsWith(PIX_VER + '|');
+        const drop = all.filter((a) => !mine(a[0])).concat(all.filter((a) => mine(a[0])).sort((a, b) => b[1] - a[1]).slice(120));
+        if (drop.length) { const st = d.transaction('p', 'readwrite').objectStore('p'); drop.forEach((a) => st.delete(a[0])); }
+      };
+    } catch (_) {}
+  };
+  const mCache = new Map();            // key -> Promise<blob url | ''>
+  const picture = (fn, arg, url, eyes, key, first) => {
+    if (mCache.has(key)) return mCache.get(key);
+    const job = (async () => {
+      const store = keepable(url) && keepable(eyes);
+      if (store) { const b = await kept(key); if (b) return URL.createObjectURL(b); }
+      await gameReady();
+      const blob = await enqueue(first, () => work(fn, arg, url, eyes));
+      if (!blob) return '';
+      if (store) keep(key, blob);
+      return URL.createObjectURL(blob);
+    })().catch((e) => { console.warn('[Hexed] Looks: picture', e && e.message); return ''; });
     mCache.set(key, job);
     return job;
   };
+  const zombify = (url, kind, first) => picture('z', kind, url, '', 'z|' + kind + '|' + url, first);
+  const camoify = (url, mode, eyesUrl, first) => picture('m', mode, url, eyesUrl || '', mode + '|' + url + '|' + (eyesUrl || ''), first);
   const urlOf = (bg) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(bg || ''); return m ? m[1] : ''; };
   const dressMilitants = () => {
     document.querySelectorAll('#player.hx-look-militant, #furniture-layer .mp-remote.hx-look-militant').forEach((av) => {
@@ -15490,7 +15781,7 @@ function partLooks() {
         if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant' && (l.dataset.hxEyes || '') === eyesFor) return;
         l.dataset.hxSrc = src; l.dataset.hxLook = 'militant'; l.dataset.hxEyes = eyesFor;
         l.removeAttribute('data-hx-z');
-        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : MPART[part] === 'faceLow' ? 'faceLow' : MPART[part] === 'hair' ? 'hair' : MPART[part] === 'eyes' ? 'eyes' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '').then((out) => {
+        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : MPART[part] === 'faceLow' ? 'faceLow' : MPART[part] === 'hair' ? 'hair' : MPART[part] === 'eyes' ? 'eyes' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '', av.id === 'player').then((out) => {
           if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant' || (l.dataset.hxEyes || '') !== eyesFor) return;
           l.style.setProperty('--hx-zimg', `url("${out}")`);
           l.setAttribute('data-hx-z', '');
@@ -15513,7 +15804,7 @@ function partLooks() {
         if (l.dataset.hxSrc === src && l.dataset.hxLook === 'zombie') return;
         l.dataset.hxSrc = src; l.dataset.hxLook = 'zombie';
         l.removeAttribute('data-hx-z');
-        zombify(new URL(src, location.href).href, kind).then((out) => {
+        zombify(new URL(src, location.href).href, kind, av.id === 'player').then((out) => {
           if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'zombie') return;
           l.style.setProperty('--hx-zimg', `url("${out}")`);
           l.setAttribute('data-hx-z', '');
@@ -15535,13 +15826,15 @@ function partLooks() {
     const now = new Set([...document.querySelectorAll('#player.hx-look-zombie #player-visual, #furniture-layer .mp-remote.hx-look-zombie [data-mp-part="player-visual"]')].filter((v) => !v.dataset.hxDance));
     lurching.forEach((v) => { if (!now.has(v)) { v.style.removeProperty('rotate'); v.style.removeProperty('translate'); lurching.delete(v); } });
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    now.forEach((v, i) => {
+    [...now].forEach((v, i) => {
       const [r, x, y] = LURCH[(lurchStep + i) % LURCH.length];
       v.style.rotate = r + 'deg'; v.style.translate = x + 'px ' + y + 'px';
       lurching.add(v);
     });
   };
-  setInterval(lurch, 400);
+  // (The sway is off: as the zombie look has always shown in practice. To turn
+  // it on, run lurch every 400 ms; it handled its list wrongly before, see below.)
+  void lurch;
 
   const req = (method, path, body) => new Promise((resolve, reject) => {
     const url = base + path, data = body === undefined ? undefined : JSON.stringify(body);
