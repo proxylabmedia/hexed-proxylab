@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.106
+// @version      9.0.107
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8264,10 +8264,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   if (window.__hexedSpeed) return;
   window.__hexedSpeed = true;
   const KEY = 'hexed_speed';
-  const S = Object.assign({ fps: 0, quality: 'sharp', lighter: false, potato: false, overlaps: false }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } })());
+  const S = Object.assign({ fps: 0, quality: 'sharp', lighter: false, potato: false }, (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) { return {}; } })());
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
   const QUALITY = { sharp: 0, balanced: 1.5, fast: 1 };
-  const eff = () => S.potato ? { fps: 30, quality: 'fast', lighter: true, overlaps: !!S.overlaps } : S;
+  const eff = () => S.potato ? { fps: 30, quality: 'fast', lighter: true } : S;
 
   // ---- 1. Frame-rate cap: animation frames are handed out at most `fps` times a second ----
   const nativeRAF = window.requestAnimationFrame.bind(window), nativeCAF = window.cancelAnimationFrame.bind(window);
@@ -8335,35 +8335,17 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   };
   setInterval(lighten, 700);
 
-  // ---- 3b. Simple overlaps: no per-move "which items hide this avatar" work. Avatars are drawn
-  // above every item and these cut-outs are what put them behind one, so with this on avatars
-  // always show in front of items. (Its own switch; Turbo leaves it as it is.) ----
-  const origOccluders = window.getAvatarOccluders;
-  if (typeof origOccluders === 'function') window.getAvatarOccluders = function () { return eff().overlaps ? [] : origOccluders.apply(this, arguments); };
-  let lastOverlaps = null;
-  const applyOverlaps = () => { const o = !!eff().overlaps; if (o === lastOverlaps) return; lastOverlaps = o; try { window.refreshAvatarWorldMasks && window.refreshAvatarWorldMasks(); } catch (_) {} };
-
-  // ---- 3c. The game's own reduced room effects: on whenever Shines or Object Animations are
-  // off (or Turbo is on), so the sparkle timers and the item animation loop really stop, rather
-  // than running hidden. A setting the player turned on themselves is never turned off by Hexed.
-  let hexedReduced = false;
-  const applyReduced = () => {
-    const fx = window.miPlanetRoomEffects; if (!fx || typeof fx.setReduced !== 'function') return;
-    const root = document.documentElement;
-    const want = !!S.potato || root.classList.contains('mp-perf-stop-shines') || root.classList.contains('mp-perf-stop-furniture-animations') || root.classList.contains('mp-perf-remove-objects');
-    if (want && !fx.reduced) { fx.setReduced(true); hexedReduced = true; }
-    else if (!want && fx.reduced && hexedReduced) { fx.setReduced(false); hexedReduced = false; }
-  };
-  setInterval(() => { applyReduced(); applyOverlaps(); }, 600);
+  // (The game's own settings, such as Reduce room effects, are never changed by Hexed.)
 
   // ---- 4. Turbo mode: everything down at once (and no glass blur) ----
   const potatoCss = document.createElement('style');
   potatoCss.textContent = 'html.hx-potato *, html.hx-potato *::before, html.hx-potato *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }';
   (document.head || document.documentElement).appendChild(potatoCss);
   const perfButton = (id) => document.getElementById(id);
+  // (Turbo is for the group above it, up to the line: frame rate, render
+  // quality, lighter avatars. Shadows, shines and objects are All Objects' group.)
   const applyPotato = () => {
     document.documentElement.classList.toggle('hx-potato', !!S.potato);
-    if (S.potato) ['mp-perf-stop-shadows', 'mp-perf-stop-shines', 'mp-perf-stop-animations'].forEach((id) => { const b = perfButton(id); if (b && !b.classList.contains('killed') && !b.disabled) b.click(); });
     applyQuality();
   };
 
@@ -8372,12 +8354,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     fps: 'Frame rate: ' + (eff().fps ? eff().fps + ' fps' : 'Unlimited'),
     quality: 'Render quality: ' + ({ sharp: 'Sharp', balanced: 'Balanced', fast: 'Fast' })[eff().quality],
     lighter: 'Lighter avatars: ' + (eff().lighter ? 'On' : 'Off'),
-    overlaps: 'Simple overlaps: ' + (eff().overlaps ? 'On' : 'Off'),
     potato: 'Turbo mode: ' + (S.potato ? 'On' : 'Off'),
   });
   const css = document.createElement('style');
   css.textContent = `
     #mp-perf-panel .hx-speed-wrap { position: relative; display: grid; gap: 6px; }
+    #mp-perf-panel .hx-speed-line { height: 0; margin: 2px 2px; border-top: 1px solid currentColor; opacity: .35; }
     #mp-perf-panel .hx-speed-menu { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 5; display: grid; gap: 4px; padding: 5px; border-radius: 8px;
       background: #191a1c; border: 1px solid #414348; box-shadow: 0 8px 22px rgba(0,0,0,.55); }
     #mp-perf-panel .hx-speed-menu[hidden] { display: none; }
@@ -8390,12 +8372,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   const paint = () => {
     if (!built) return;
     const L = label();
-    for (const k of ['fps', 'quality', 'lighter', 'overlaps', 'potato']) {
+    for (const k of ['fps', 'quality', 'lighter', 'potato']) {
       const b = built[k]; if (!b) continue;
       if (b.textContent !== L[k]) b.textContent = L[k];
-      const saving = k === 'potato' ? S.potato : k === 'lighter' ? eff().lighter : k === 'overlaps' ? eff().overlaps : k === 'fps' ? !!eff().fps : eff().quality !== 'sharp';
+      const saving = k === 'potato' ? S.potato : k === 'lighter' ? eff().lighter : k === 'fps' ? !!eff().fps : eff().quality !== 'sharp';
       b.classList.toggle('killed', !!saving); b.classList.toggle('running', !saving);
-      b.disabled = S.potato && k !== 'potato' && k !== 'overlaps';
+      b.disabled = S.potato && k !== 'potato';
     }
   };
   const build = () => {
@@ -8403,7 +8385,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (!body || body.querySelector('.hx-speed-wrap')) return;
     const wrap = document.createElement('div'); wrap.className = 'hx-speed-wrap';
     const make = (k) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'mp-perf-toggle running'; wrap.appendChild(b); return b; };
-    built = { fps: make('fps'), quality: make('quality'), lighter: make('lighter'), overlaps: make('overlaps'), potato: make('potato') };
+    built = { fps: make('fps'), quality: make('quality'), lighter: make('lighter'), potato: make('potato') };
     // tiny menus for the two with choices
     let menu = null;
     const closeMenu = () => { if (menu) { menu.remove(); menu = null; } };
@@ -8418,10 +8400,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     built.fps.addEventListener('click', (e) => { e.stopPropagation(); openMenu('fps', built.fps); });
     built.quality.addEventListener('click', (e) => { e.stopPropagation(); openMenu('quality', built.quality); });
     built.lighter.addEventListener('click', (e) => { e.stopPropagation(); S.lighter = !S.lighter; save(); lighten(); paint(); });
-    built.overlaps.addEventListener('click', (e) => { e.stopPropagation(); S.overlaps = !S.overlaps; save(); applyOverlaps(); paint(); });
-    built.potato.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); S.potato = !S.potato; save(); applyPotato(); lighten(); applyReduced(); applyOverlaps(); paint(); });
+    built.potato.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); S.potato = !S.potato; save(); applyPotato(); lighten(); paint(); });
     document.addEventListener('pointerdown', (e) => { if (menu && !menu.contains(e.target) && !wrap.contains(e.target)) closeMenu(); }, true);
     const monitor = document.getElementById('mp-perf-monitor');
+    // A line between All Objects' group (above) and Turbo's group (below).
+    const line = document.createElement('div'); line.className = 'hx-speed-line'; line.setAttribute('role', 'separator');
+    body.insertBefore(line, monitor || null);
     body.insertBefore(wrap, monitor || null);
     paint();
   };
@@ -15863,6 +15847,7 @@ onmessage = async (e) => {
     return me;
   };
   const publish = async () => {
+    if (restored) await restored;
     const m = await whoAmI();
     if (!m) { setTimeout(publish, 1500); return; }
     const path = `/fx/${keyFor(m)}.json`;
@@ -15897,6 +15882,31 @@ onmessage = async (e) => {
     try { localStorage.setItem('hexed_bong', carrying ? '1' : '0'); localStorage.setItem('hexed_bong_c', String(carryC)); } catch (_) {}
     show(); publish();
   });
+  // A new session (a refresh after the browser forgot it, another device, a
+  // fresh login): the bong you had in your hand comes back. Firebase keeps it
+  // (fx/<you>: bong), and this runs before anything of yours is sent again.
+  let restored = null;
+  const bongKeyOf = (name) => { const n = String(name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 60); return n ? 'o_' + n : ''; };
+  const restoreBong = async () => {
+    let m = null;
+    for (let i = 0; i < 120 && !(m = await whoAmI()); i++) await new Promise((res) => setTimeout(res, 1500));
+    if (!m || carrying) return;
+    const get = async (path) => { try { return JSON.parse(await req('GET', path)); } catch (_) { return undefined; } };
+    let v = await get(`/fx/${keyFor(m)}.json`);
+    if (!v && m.id) v = await get(`/fx/n_${m.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.json`);
+    if (!v || v.bong !== true || carrying) return;
+    // Your own bong, unless it really is lying on a floor somewhere (then it's another one).
+    const own = bongKeyOf(m.name), at = own ? await get(`/bongat/${own}.json`) : null;
+    let lying = typeof at === 'string' && at && at !== 'held';
+    if (lying) lying = (await get(`/cinema/rooms/${at}/bongs/${own}.json`)) !== null;
+    if (carrying) return;
+    carrying = true; puffAt = 0;
+    carryC = typeof v.bongc === 'number' && v.bongc >= 0 && v.bongc <= 3 ? Math.round(v.bongc) : -1;
+    try { localStorage.setItem('hexed_bong', '1'); localStorage.setItem('hexed_bong_c', String(carryC)); } catch (_) {}
+    if (own && !lying) { try { localStorage.setItem('hexed_bong_o', own); } catch (_) {} req('PUT', `/bongat/${own}.json`, 'held').catch(() => {}); }
+    console.log('[Hexed] Bong: back in your hand');
+    show();
+  };
   // Every third hit (within half an hour): red eyes for 60 seconds.
   let stoned = 0;
   try { stoned = Number(localStorage.getItem('hexed_stoned')) || 0; } catch (_) {}
@@ -16167,7 +16177,8 @@ onmessage = async (e) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
   show();
-  if (mine || gunOn || tatOn || carrying || stoned > Date.now()) publish();
+  restored = restoreBong().catch(() => {});
+  restored.then(() => { if (mine || gunOn || tatOn || carrying || stoned > Date.now()) publish(); });
   listen();
 }
 
@@ -16894,12 +16905,19 @@ function partCinema() {
         return put({ x: xy(d.x), y: xy(d.y), c: d.c === 1 ? 1 : 0 }, mine).then(() => whereIs(mine));
       }).catch((err) => { log('bong:', err.message); toast("Couldn't place the bong, try again"); });
     } else if (d.action === 'equip') {
-      // Your one bong into your hand: only if it isn't lying somewhere.
+      // Your one bong into your hand, unless it really is lying on a floor. (Listed
+      // as in a hand when it isn't in yours, or on a floor where it no longer
+      // is: it comes back to you, so a bong is never lost.)
       const mine = bongKey(myName());
       if (!mine) return;
-      req('GET', `/bongat/${mine}.json`).then((at) => {
-        if (at) { toast(at === 'held' ? 'Your bong is in someone\'s hand' : room && at === room.key ? 'Your bong is on the floor here: click it to pick it up' : 'Your bong is in another pad: go and find it'); return; }
+      req('GET', `/bongat/${mine}.json`).then(async (at) => {
+        if (at && at !== 'held') {
+          let there = true;
+          try { there = (await req('GET', `/cinema/rooms/${at}/bongs/${mine}.json`)) !== null; } catch (_) {}
+          if (there) { toast(room && at === room.key ? 'Your bong is on the floor here: click it to pick it up' : 'Your bong is in another pad: go and find it'); return; }
+        }
         carry(true, d.c === 1 ? 1 : 0); setCarried(mine);
+        if (at) toast('Your bong is back in your hand');
         return req('PUT', `/bongat/${mine}.json`, 'held');
       }).catch((err) => { log('bong:', err.message); toast("Couldn't get your bong, try again"); });
     } else if (d.action === 'unequip') {
