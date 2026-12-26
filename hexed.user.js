@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.105
+// @version      9.0.106
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13706,9 +13706,9 @@ function partGame() {
   const ZOMBIE_HP = [30, 30, 30, 115, 170, 170, 170, 140, 140, 115, 115, 115];
   const zombieHp = (m) => ZOMBIE_HP[Math.min(ZOMBIE_HP.length - 1, Math.max(1, m))];
   const staggerBy = (m) => (m < 2 ? 99 : Math.max(2, m - 1)), biteTime = (m) => (m <= 2 ? 1600 : 900), STAGGER = 600;
-  // Who can start a game, by name in the game (anyone can join one). Add names
-  // here, or empty the list to let everybody: const STARTERS = [];
-  const STARTERS = ['Austin'];
+  // Who can start a game, by name in the game (anyone can join one). Empty:
+  // everybody can. To limit it, list names: const STARTERS = ['Name'];
+  const STARTERS = [];
   const canStart = () => !STARTERS.length || STARTERS.some((n) => low(n) === low(myName()));
   document.documentElement.dataset.hexedGameStarters = JSON.stringify(STARTERS);
   const COOLDOWN = 450, BITE_EVERY = 5000, COUNTDOWN = 3000, NPC_RUN = 2600, GONE = 20000;
