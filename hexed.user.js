@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.112
+// @version      9.0.113
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -15563,15 +15563,56 @@ function partLooks() {
         }
         if (dn) wide = wideDark(dark, w, h, Math.max(2, Math.round(s * 0.2)));
       }
-      // The outlines' soft edges (the in-between shades round each line) fade
-      // smoothly from the line into the camo, instead of stepping pixel by
-      // pixel; dark folds of the cloth that are wide stay camo.
-      const lineTop = Math.max(40, Math.min(90, mean * 0.6));
-      let wide2 = null;
+      // The cloth's own drawn lines (seams, hems, the jacket's front, where the
+      // shirt meets the pants...): any thin stroke darker than the cloth
+      // round it. They are drawn as one clean dark line over the camo, and
+      // the camo's light and shade come from the cloth round each pixel (not
+      // the pixel itself), so the lines' soft edges and highlights don't
+      // break up into light and dark specks.
+      let near = null, lineK = null;
       if (!boots) {
-        const dark2 = new Uint8Array(w * h); let dn2 = 0;
-        for (let p = 0; p < w * h; p++) { const i = p * 4; if (px[i + 3] >= 200 && 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] < lineTop) { dark2[p] = 1; dn2++; } }
-        if (dn2) wide2 = wideDark(dark2, w, h, Math.max(2, Math.round(s * 0.2)));
+        const r2 = Math.max(2, Math.round(s * 0.3)), q2 = 1 / (2 * r2 + 1);
+        const blur = (a) => {
+          for (let pass = 0; pass < 4; pass++) {
+            const o = new Float32Array(w * h);
+            if (pass % 2 === 0) {
+              for (let k = 0; k < h; k++) {
+                const b0 = k * w; let c = 0;
+                for (let i = 0; i < r2 && i < w; i++) c += a[b0 + i];
+                for (let i = 0; i < w; i++) {
+                  if (i + r2 < w) c += a[b0 + i + r2];
+                  if (i - r2 - 1 >= 0) c -= a[b0 + i - r2 - 1];
+                  o[b0 + i] = c * q2;
+                }
+              }
+            } else {
+              const c = new Float64Array(w);
+              for (let i = -r2; i < h; i++) {
+                if (i + r2 < h) { const b0 = (i + r2) * w; for (let k = 0; k < w; k++) c[k] += a[b0 + k]; }
+                if (i - r2 - 1 >= 0) { const b0 = (i - r2 - 1) * w; for (let k = 0; k < w; k++) c[k] -= a[b0 + k]; }
+                if (i >= 0) { const b0 = i * w; for (let k = 0; k < w; k++) o[b0 + k] = c[k] * q2; }
+              }
+            }
+            a = o;
+          }
+          return a;
+        };
+        // (Two rounds: the second leaves the lines out, so the cloth's light
+        // round a line isn't pulled down by the line itself.)
+        const lum = new Float32Array(w * h), wt = new Float32Array(w * h);
+        for (let p = 0; p < w * h; p++) { const i = p * 4; if (px[i + 3] >= 120 && !isSkin(px[i], px[i + 1], px[i + 2])) { wt[p] = 1; lum[p] = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2]; } }
+        let A1 = blur(lum.map((v, p) => v * wt[p])), W1 = blur(wt);
+        const lum2 = new Float32Array(w * h), wt2 = new Float32Array(w * h);
+        for (let p = 0; p < w * h; p++) if (wt[p]) { const m1 = A1[p] / Math.max(1e-3, W1[p]); if (lum[p] >= m1 * 0.85) { wt2[p] = 1; lum2[p] = lum[p]; } }
+        const A2 = blur(lum2), W2 = blur(wt2);
+        near = new Float32Array(w * h); lineK = new Float32Array(w * h);
+        for (let p = 0; p < w * h; p++) {
+          if (!wt[p]) continue;
+          const m2 = W2[p] > 0.04 ? A2[p] / W2[p] : A1[p] / Math.max(1e-3, W1[p]);
+          near[p] = m2;
+          lineK[p] = sm(0.1, 0.32, (m2 - lum[p]) / Math.max(40, m2));
+        }
+        A1 = W1 = null;
       }
       const hatAt = (x, y) => {
         const o = off[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))] || [0, 0];
@@ -15599,12 +15640,11 @@ function partLooks() {
             continue;
           }
           // Shoes: dark boots. Everything else: camo.
-          const col = boots ? BOOTS : hat ? hatAt(x, y) : camo(x % cw, ly), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
+          const q = i >> 2, LL = near && near[q] > 0 ? near[q] : L;
+          const col = boots ? BOOTS : hat ? hatAt(x, y) : camo(x % cw, ly), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, LL / mean));
           let r0 = Math.min(255, col[0] * f), g0 = Math.min(255, col[1] * f), b0 = Math.min(255, col[2] * f);
-          if (!boots && L < lineTop) {
-            const k = (1 - sm(28, lineTop, L)) * (1 - (wide2 ? wide2[i >> 2] : 0));
-            r0 += (L - r0) * k; g0 += (L * 0.97 - g0) * k; b0 += (L * 0.88 - b0) * k;
-          }
+          const k = lineK ? lineK[q] : 0;
+          if (k > 0) { r0 += (32 - r0) * k; g0 += (31 - g0) * k; b0 += (27 - b0) * k; }
           px[i] = r0; px[i + 1] = g0; px[i + 2] = b0;
         }
       }
