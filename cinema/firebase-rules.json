@@ -297,7 +297,7 @@
         ".write": true,
         ".validate": "!newData.exists() || newData.hasChildren(['name'])",
         "look": {
-          ".validate": "newData.isString() && (newData.val() == 'zombie' || newData.val() == 'militant' || newData.val() == 'invisible' || newData.val() == 'vanish')"
+          ".validate": "newData.isString() && (newData.val() == 'zombie' || newData.val() == 'militant' || newData.val() == 'invisible')"
         },
         "gun": {
           ".validate": "newData.isBoolean()"
