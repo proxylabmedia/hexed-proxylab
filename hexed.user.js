@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.120
+// @version      9.0.121
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -14434,7 +14434,11 @@ function partLookTags() {
     const look = fx && LOOKS_OK.test(fx.look || '') ? fx.look : '';
     if (el.classList.contains('hx-look-zombie') !== (look === 'zombie')) el.classList.toggle('hx-look-zombie', look === 'zombie');
     if (el.classList.contains('hx-look-militant') !== (look === 'militant')) el.classList.toggle('hx-look-militant', look === 'militant');
-    if (el.classList.contains('hx-look-invisible') !== (look === 'invisible')) el.classList.toggle('hx-look-invisible', look === 'invisible');
+    if (el.classList.contains('hx-look-invisible') !== (look === 'invisible')) {
+      el.classList.toggle('hx-look-invisible', look === 'invisible');
+      // (a dancer is drawn again, with or without the body)
+      try { el._danceRenderKey = null; const cv = el.querySelector('canvas.mp-dance-canvas'); if (cv) cv._remoteBeats = null; if (el.id === 'player' && typeof spriteDance !== 'undefined' && spriteDance) spriteDance.key = null; } catch (_) {}
+    }
     arm(visual, Boolean(fx && fx.gun === true));
     const tat = Boolean(fx && fx.tat === true);
     if (el.classList.contains('hx-tat') !== tat) el.classList.toggle('hx-tat', tat);
@@ -14842,10 +14846,9 @@ onmessage = (e) => {
   // isn't skin is clothes; on the head each pixel goes to the nearest of skin,
   // hair, hat and clothes. The camo is held to the head's middle and the top of
   // the avatar, so it moves along with the pose instead of sliding.
-  const militantDance = (c, key, refs, back, invis) => {
+  const militantDance = (c, key, refs, back) => {
     const skin = refs && refs.skin;
     if (!skin || !c.width || !c.height) return;
-    if (invis) key = key ? 'inv|' + key : key;   // (Invisible: the same sorting, its own kept poses)
     const id = (o) => o ? Math.round(o.r) + ',' + Math.round(o.g) + ',' + Math.round(o.b) : '-';
     const tag = key ? 'm|' + key + '|' + id(skin) + '|' + id(refs.hair) + '|' + id(refs.eyes) + '|' + refs.wear.map(id).join(';') + '|' + refs.worn.map(id).join(';') + '|' + (refs.wornPending ? 1 : 0) : '';
     if (tag && c._hxZ === tag) return;
@@ -14983,36 +14986,6 @@ onmessage = (e) => {
     }
     const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
     // 4. Paint.
-    // (Hexed: Invisible: skin, eyes and mouth see-through; an outline stays only where it edges
-    // clothes, hats or hair; everything else keeps the game's own colours.)
-    if (invis) {
-      const keep = (k) => k === 2 || k === 3 || k === 4 || k === 5 || k === 7;   // (hair, hats, clothes, shoes)
-      // Underwear (only when no pants or outfit are on): goes with the body, by its colour.
-      const un = refs.under, unT = un ? [(un.r - un.g) / Math.max(un.L, 1), (un.g - un.b) / Math.max(un.L, 1)] : null;
-      const live = new Uint8Array(W * H);
-      for (let p = 0, i = 0; p < W * H; p++, i += 4) {
-        const k = kind[p];
-        if (!keep(k)) continue;
-        if ((k === 5 && !refs.shod) || ((k === 4 || k === 7) && !refs.clothed)) continue;   // (bare feet and legs aren't shoes or clothes)
-        if (unT && (k === 4 || k === 7)) { const L = lum[p], l = Math.max(L, 1), da = (px[i] - px[i + 1]) / l - unT[0], db = (px[i + 1] - px[i + 2]) / l - unT[1]; if (Math.abs(L - un.L) < 45 && Math.hypot(da, db) < 0.12) continue; }
-        live[p] = lum[p] < 70 ? 2 : 1;                 // (2: dark, an edge: kept only next to what is kept)
-      }
-      // Hair the same colour as skin (small spots in the hair): hair, when hair is all around.
-      for (let p = 0; p < W * H; p++) if (!live[p] && kind[p] !== 2) { const x = p % W, y = (p - x) / W; let n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H && kind[yy * W + xx] === 2) n++; } if (n >= 12) live[p] = 1; }
-      // Thin bits left on the body's edge (blended skin) go: what is kept must be solid around it.
-      const solid = new Uint8Array(W * H);
-      for (let p = 0; p < W * H; p++) if (live[p]) { const x = p % W, y = (p - x) / W; let n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H && live[yy * W + xx] === 1) n++; } if (n >= 11 && live[p] === 1) solid[p] = 1; }
-      const near = new Uint8Array(W * H);
-      for (let p = 0; p < W * H; p++) if (solid[p]) { const x = p % W, y = (p - x) / W; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) near[yy * W + xx] = 1; } }
-      for (let p = 0, i = 0; p < W * H; p++, i += 4) {
-        const k = kind[p];
-        if ((k === 8 || live[p] === 2) ? !near[p] : (k && !solid[p])) px[i + 3] = 0;   // (skin, underwear, eyes, mouth, loose edges)
-      }
-      g.putImageData(im, 0, 0);
-      if (tag) { const copy = document.createElement('canvas'); copy.width = W; copy.height = H; copy.getContext('2d').drawImage(c, 0, 0); mPoses.set(tag, copy); if (mPoses.size > 48) { const old = mPoses.keys().next().value; mPoses.get(old).width = 0; mPoses.delete(old); } }
-      c._hxZ = tag || null;
-      return;
-    }
     for (let p = 0, i = 0; p < W * H; p++, i += 4) {
       const k = kind[p];
       if (!k || k === 11) continue;                                    // (teeth stay as they are)
@@ -15077,51 +15050,65 @@ onmessage = (e) => {
   };
   const setVar = (v, name, val) => { if (v.style.getPropertyValue(name) !== val) v.style.setProperty(name, val); };
   // Read zombies' (and Militants') colours ahead of time, so the first dance pose is already right.
-  // Invisible: skin painted into clothes (a hoodie's neck and chin, knees through ripped jeans) is cut out
-  // of copies of those pictures, so only the clothes show. Made once per picture and skin tone.
+  // Invisible: skin painted into clothes (a hoodie's neck and chin, knees through ripped jeans) is cut
+  // out of copies of those pictures, along the game's own skin mask for that piece (the one it tints
+  // skin with), and the dark edge right next to it (the chin's outline). Made once per picture.
   const invPics = new Map();
-  const invCopy = (src, sk) => {
-    const key = src + '|' + Math.round(sk.r) + ',' + Math.round(sk.g) + ',' + Math.round(sk.b);
+  const loadImg = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = new URL(src, location.href).href; });
+  const invCopy = (src, maskSrc) => {
+    const key = src + '|' + maskSrc;
     if (invPics.has(key)) return invPics.get(key);
-    const job = new Promise((done) => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
-          const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
-          const im = g.getImageData(0, 0, W, H), px = im.data, sl = Math.max(sk.L, 1), sa = (sk.r - sk.g) / sl, sb = (sk.g - sk.b) / sl;
-          let cut = 0;
-          for (let i = 0; i < px.length; i += 4) {
-            if (px[i + 3] < 8) continue;
-            const R0 = px[i], G0 = px[i + 1], B0 = px[i + 2], L = 0.299 * R0 + 0.587 * G0 + 0.114 * B0, l = Math.max(L, 1);
-            if (L > sk.L * 0.6 && L < sk.L * 1.15 && Math.hypot((R0 - G0) / l - sa, (G0 - B0) / l - sb) < 0.07) { px[i + 3] = 0; cut++; }
-          }
-          if (!cut) { done(''); return; }
-          g.putImageData(im, 0, 0);
-          c.toBlob((b) => { done(b ? URL.createObjectURL(b) : ''); c.width = 0; }, 'image/webp', 0.94);
-        } catch (_) { done(''); }
-      };
-      img.onerror = () => done('');
-      img.src = new URL(src, location.href).href;
+    const job = Promise.all([loadImg(src), loadImg(maskSrc)]).then(([img, mk]) => {
+      if (!img || !mk) return '';
+      try {
+        const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
+        const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+        // (the mask is drawn for the full sheet; every copy of the picture starts at its top, same width)
+        const sc = W / mk.naturalWidth, mc = document.createElement('canvas'); mc.width = W; mc.height = H;
+        const mg = mc.getContext('2d', { willReadFrequently: true }); mg.drawImage(mk, 0, 0, W, Math.round(mk.naturalHeight * sc));
+        const m = mg.getImageData(0, 0, W, H).data; mc.width = 0;
+        const im = g.getImageData(0, 0, W, H), px = im.data;
+        const on = new Uint8Array(W * H);
+        for (let p = 0; p < W * H; p++) if (m[p * 4] > 40) on[p] = 1;
+        // grow the mask a little (separable): the outline drawn around the skin goes with it
+        const r = Math.max(1, Math.round(5 * sc)), t = new Uint8Array(W * H), grown = new Uint8Array(W * H);
+        for (let y = 0; y < H; y++) { let run = -1e9; for (let x = 0; x < W; x++) { if (on[y * W + x]) run = x; if (x - run <= r) t[y * W + x] = 1; } run = 1e9; for (let x = W - 1; x >= 0; x--) { if (on[y * W + x]) run = x; if (run - x <= r) t[y * W + x] = 1; } }
+        for (let x = 0; x < W; x++) { let run = -1e9; for (let y = 0; y < H; y++) { if (t[y * W + x]) run = y; if (y - run <= r) grown[y * W + x] = 1; } run = 1e9; for (let y = H - 1; y >= 0; y--) { if (t[y * W + x]) run = y; if (run - y <= r) grown[y * W + x] = 1; } }
+        let cut = 0;
+        for (let p = 0, i = 0; p < W * H; p++, i += 4) {
+          if (!px[i + 3]) continue;
+          const mv = m[i];
+          if (mv > 40) { px[i + 3] = Math.round(px[i + 3] * (1 - mv / 255)); cut++; continue; }
+          if (grown[p] && 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 90) { px[i + 3] = 0; cut++; }
+        }
+        if (!cut) return '';
+        g.putImageData(im, 0, 0);
+        return new Promise((done) => c.toBlob((bl) => { done(bl ? URL.createObjectURL(bl) : ''); c.width = 0; }, 'image/webp', 0.94));
+      } catch (_) { return ''; }
     });
     invPics.set(key, job);
     return job;
   };
+  // (what each avatar is wearing: yours from the game's own state, others' from what it drew for them)
+  const outfitOf = (av) => av.id === 'player' ? (typeof clothingState !== 'undefined' ? clothingState : null) : (av._shownClothes || av._paintedClothes || av._playerData || null);
+  const maskOf = (state, part) => {
+    try { const id = state && state[part]; const it = id && typeof CLOTHING_CATALOG !== 'undefined' ? CLOTHING_CATALOG[id] : null; return (it && (it.skinTintMask || it.skinMask)) || ''; } catch (_) { return ''; }
+  };
   const dressInvisibles = () => {
     if (!lookReady()) return;
     document.querySelectorAll('#player.hx-look-invisible, #furniture-layer .mp-remote.hx-look-invisible').forEach((av) => {
-      const sk = refsFor(av).skin;
-      if (!sk) return;
+      const state = outfitOf(av);
       ['top', 'bottom', 'outfit', 'neck', 'mask'].forEach((part) => {
         const l = av.id === 'player' ? document.getElementById('player-' + part) : av.querySelector(`[data-mp-part="player-${part}"]`);
-        const src = l && layerSrc(av, part);
         if (!l) return;
-        const key = (src || '') + '|' + Math.round(sk.r) + ',' + Math.round(sk.g) + ',' + Math.round(sk.b);
+        const mm = /url\(["']?([^"')]+)["']?\)/.exec(l.style.backgroundImage || ''), src = (mm && mm[1]) || '';
+        const mask = maskOf(state, part);
+        const key = src + '|' + mask;
         if (l.dataset.hxInv === key) return;
         l.dataset.hxInv = key;
         l.removeAttribute('data-hx-i');            // (other clothes: the old copy goes)
-        if (!src) return;
-        invCopy(src, sk).then((out) => {
+        if (!src || !mask) return;
+        invCopy(src, mask).then((out) => {
           if (!out || l.dataset.hxInv !== key) return;
           l.style.setProperty('--hx-iimg', `url("${out}")`);
           l.setAttribute('data-hx-i', '');
@@ -15139,8 +15126,7 @@ onmessage = (e) => {
     if (!v) return;
     const zombie = root.classList.contains('hx-look-zombie');
     const militant = root.classList.contains('hx-look-militant');
-    const invisible = root.classList.contains('hx-look-invisible');
-    const dressed = zombie || militant || invisible || root.classList.contains('hx-tat') || v.classList.contains('hx-armed');
+    const dressed = zombie || militant || root.classList.contains('hx-tat') || v.classList.contains('hx-armed');
     const d = dressed ? poseOf(root, v) : null;
     if (!d) {
       if (v.dataset.hxDance) {
@@ -15157,7 +15143,6 @@ onmessage = (e) => {
     if (v.classList.contains('hx-back') !== (d.row === 1)) v.classList.toggle('hx-back', d.row === 1);
     if (zombie) zombieDance(d.c, d.key, refsFor(root));
     else if (militant) militantDance(d.c, d.key, refsFor(root), d.row === 1);
-    else if (invisible) militantDance(d.c, d.key, refsFor(root), d.row === 1, true);
   };
   // The game says when it has drawn a new pose for you; for other players,
   // right after it draws theirs.
@@ -15172,6 +15157,90 @@ onmessage = (e) => {
   };
   hookRemote();
   setInterval(hookRemote, 5000);
+  // Invisible, dancing: the game draws each pose as body, then face (eyes, mouth), then clothes. For an
+  // invisible avatar the body and face aren't drawn, and the skin painted into clothes is cut out along
+  // the game's own skin mask for that piece (and the dark edge next to it), so it's exact for every skin
+  // tone. Its poses are kept apart from everyone else's.
+  const invCtx = (ctx) => { const c = ctx && ctx.canvas, r = c && c.closest && c.closest('#player, .mp-remote'); return Boolean(r && r.classList.contains('hx-look-invisible')); };
+  const maskSheets = new Map();
+  let maskVer = 0;                       // (goes up as each mask is ready: frames drawn before it are drawn again)
+  const maskSheet = (id) => {
+    if (maskSheets.has(id)) return maskSheets.get(id);
+    let src = ''; try { const it = CLOTHING_CATALOG[id]; src = (it && (it.skinTintMask || it.skinMask)) || ''; } catch (_) {}
+    const e = { ready: false, cut: null, edge: null };
+    maskSheets.set(id, e);
+    if (!src) return e;
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
+        const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+        const d = g.getImageData(0, 0, W, H), px = d.data, on = new Uint8Array(W * H);
+        for (let p = 0; p < W * H; p++) on[p] = px[p * 4] > 40 ? 1 : 0;
+        const r = 5, t = new Uint8Array(W * H), grown = new Uint8Array(W * H);
+        for (let y = 0; y < H; y++) { let run = -1e9; for (let x = 0; x < W; x++) { if (on[y * W + x]) run = x; if (x - run <= r) t[y * W + x] = 1; } run = 1e9; for (let x = W - 1; x >= 0; x--) { if (on[y * W + x]) run = x; if (run - x <= r) t[y * W + x] = 1; } }
+        for (let x = 0; x < W; x++) { let run = -1e9; for (let y = 0; y < H; y++) { if (t[y * W + x]) run = y; if (y - run <= r) grown[y * W + x] = 1; } run = 1e9; for (let y = H - 1; y >= 0; y--) { if (t[y * W + x]) run = y; if (run - y <= r) grown[y * W + x] = 1; } }
+        const cut = document.createElement('canvas'), edge = document.createElement('canvas'); cut.width = edge.width = W; cut.height = edge.height = H;
+        const ci = new ImageData(W, H), ei = new ImageData(W, H);
+        for (let p = 0, i = 0; p < W * H; p++, i += 4) { ci.data[i + 3] = px[i] > 40 ? px[i] : 0; ei.data[i + 3] = grown[p] ? 255 : 0; }
+        cut.getContext('2d').putImageData(ci, 0, 0); edge.getContext('2d').putImageData(ei, 0, 0); c.width = 0;
+        e.cut = cut; e.edge = edge; e.ready = true; maskVer++;
+        document.querySelectorAll('.mp-remote.hx-look-invisible').forEach((r) => { r._danceRenderKey = null; const cv = r.querySelector('canvas.mp-dance-canvas'); if (cv) cv._remoteBeats = null; });
+        try { if (typeof spriteDance !== 'undefined' && spriteDance) spriteDance.key = null; } catch (_) {}
+      } catch (_) {}
+    };
+    img.src = new URL(src, location.href).href;
+    return e;
+  };
+  let scratch = null;
+  const hookInvisible = () => {
+    try {
+      if (typeof window.drawDanceBody === 'function' && !window.drawDanceBody.__hx) {
+        const o = window.drawDanceBody, w = function (ctx) { if (invCtx(ctx)) return; return o.apply(this, arguments); };
+        w.__hx = true; window.drawDanceBody = w;
+      }
+      if (typeof window.drawFaceDance === 'function' && !window.drawFaceDance.__hx) {
+        const o = window.drawFaceDance, w = function (ctx) { if (invCtx(ctx)) return; return o.apply(this, arguments); };
+        w.__hx = true; window.drawFaceDance = w;
+      }
+      if (typeof window.paintCachedDanceFrame === 'function' && !window.paintCachedDanceFrame.__hx) {
+        const o = window.paintCachedDanceFrame, w = function (canvas, ctx, key) { const a = [...arguments]; if (invCtx(ctx)) a[2] = key + '|hx-invisible' + maskVer; return o.apply(this, a); };
+        w.__hx = true; window.paintCachedDanceFrame = w;
+      }
+      if (typeof window.drawDanceWearable === 'function' && !window.drawDanceWearable.__hx) {
+        const o = window.drawDanceWearable;
+        const w = function (ctx, wearable, variant, index, args, shoes) {
+          if (!invCtx(ctx) || !wearable || !wearable.id) return o.apply(this, arguments);
+          const m = maskSheet(wearable.id);
+          if (!m.ready) return o.apply(this, arguments);
+          const W = ctx.canvas.width, H = ctx.canvas.height, tf = ctx.getTransform();
+          if (!scratch) scratch = [0, 1, 2].map(() => document.createElement('canvas'));
+          const [a, b, c] = scratch.map((cv) => { if (cv.width !== W) cv.width = W; if (cv.height !== H) cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true }); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(tf); return g; });
+          o.call(this, a, wearable, variant, index, args, shoes);
+          o.call(this, b, Object.assign({}, wearable, { image: m.cut }), null, index, args, shoes);
+          o.call(this, c, Object.assign({}, wearable, { image: m.edge }), null, index, args, shoes);
+          const A = a.getImageData(0, 0, W, H), B = b.getImageData(0, 0, W, H).data, C = c.getImageData(0, 0, W, H).data, px = A.data;
+          for (let i = 0; i < px.length; i += 4) {
+            if (!px[i + 3]) continue;
+            if (B[i + 3]) px[i + 3] = Math.round(px[i + 3] * (1 - B[i + 3] / 255));
+            if (C[i + 3] > 128 && 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 90) px[i + 3] = 0;
+          }
+          a.setTransform(1, 0, 0, 1, 0, 0); a.putImageData(A, 0, 0);
+          ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(scratch[0], 0, 0); ctx.restore();
+        };
+        w.__hx = true; window.drawDanceWearable = w;
+      }
+    } catch (_) {}
+  };
+  hookInvisible();
+  setInterval(hookInvisible, 5000);
+  // (the masks for what invisible avatars wear are made ahead, so even the first dance pose is right)
+  setInterval(() => {
+    document.querySelectorAll('#player.hx-look-invisible, #furniture-layer .mp-remote.hx-look-invisible').forEach((av) => {
+      let st = null; try { st = av.id === 'player' ? clothingState : (av._shownClothes || av._paintedClothes || av._playerData); } catch (_) {}
+      if (st) ['top', 'bottom', 'outfit', 'neck', 'mask'].forEach((part) => { if (typeof st[part] === 'string') maskSheet(st[part]); });
+    });
+  }, 1500);
 }
 function partLooks() {
   if (!CINEMA_DB) return;
