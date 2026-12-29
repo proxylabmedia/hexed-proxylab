@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.123
+// @version      9.0.124
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -15271,10 +15271,10 @@ function partLooks() {
     /* Invisible: no skin, underwear, eyes or mouth (the body, eye and mouth pictures go); clothes, hair
        and hats float on their own. Dancing poses are cut the same way (Look Tags). */
     ${PARTS('invisible', ['sprite', 'eyes', 'expression'])} { visibility: hidden !important; }
-    /* Full invisible: nothing of the avatar shows (its name still does); you see yourself faintly, to find
-       and click yourself. */
+    /* Full invisible: nothing of the avatar shows, to anyone (its name still does). Yours is see-through
+       but still there, so clicking where you stand still opens your menu. */
     .mp-remote.hx-look-vanish [data-mp-part="player-visual"], .mp-remote.hx-look-vanish [data-mp-part="player-visual"] * { visibility: hidden !important; }
-    #player.hx-look-vanish #player-visual { opacity: .28 !important; }
+    #player.hx-look-vanish #player-visual { opacity: 0 !important; }
     ${PARTS('invisible', ['top', 'bottom', 'outfit', 'neck', 'mask'])}[data-hx-i] { background-image: var(--hx-iimg) !important; }
     :is(#player.hx-look-invisible, .mp-remote.hx-look-invisible) .hx-tat-none { display: none; }
     /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
