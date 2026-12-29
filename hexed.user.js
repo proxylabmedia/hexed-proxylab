@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.126
+// @version      9.0.127
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13546,6 +13546,76 @@ function partBong() {
     return out;
   };
   const shaking = new Map();      // visual -> its next twitch
+  // ...and blown pupils: a copy of the eyes' sheet with each pupil grown out over most of its iris (the
+  // white shine kept). Found the same on any eyes: a dark middle with coloured iris all round it.
+  const dilated = new Map();      // eye sheet -> Promise of its copy
+  const dilate = (src) => {
+    if (dilated.has(src)) return dilated.get(src);
+    const job = new Promise((ok) => {
+      const im = new Image();
+      im.onload = () => {
+        try {
+          const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas');
+          c.width = W; c.height = H;
+          const x = c.getContext('2d'); x.drawImage(im, 0, 0);
+          const d = x.getImageData(0, 0, W, H), a = d.data;
+          const at = (i, j) => (i < 0 || j < 0 || i >= W || j >= H ? -1 : (j * W + i) * 4);
+          const lum = (o) => (a[o] + a[o + 1] + a[o + 2]) / 3;
+          const iris = (o) => o >= 0 && a[o + 3] > 128 && Math.max(a[o], a[o + 1], a[o + 2]) - Math.min(a[o], a[o + 1], a[o + 2]) > 22 && lum(o) > 28 && lum(o) < 205;
+          const dark = (o) => o >= 0 && a[o + 3] > 128 && lum(o) < 45;
+          // Pupil pixels: dark, with iris (or more pupil) on every side and iris on most.
+          const seeds = [];
+          for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+            if (!dark(at(i, j))) continue;
+            let n = 0, ok = true;
+            for (const [u, v] of [[-3, 0], [3, 0], [0, -3], [0, 3]]) { const o = at(i + u, j + v); if (iris(o)) n++; else if (!dark(o)) ok = false; }
+            if (ok && n >= 3) seeds.push([i, j]);
+          }
+          // One centre per pupil.
+          const cs = [];
+          for (const [i, j] of seeds) {
+            const k = cs.find((q) => Math.abs(q.x / q.n - i) < 5 && Math.abs(q.y / q.n - j) < 5);
+            if (k) { k.x += i; k.y += j; k.n++; } else cs.push({ x: i, y: j, n: 1 });
+          }
+          for (const q of cs) {
+            const cx = q.x / q.n, cy = q.y / q.n, ci = Math.round(cx), cj = Math.round(cy);
+            let w = 0;   // the iris's half width, out from the pupil
+            for (const s of [-1, 1]) { let r = 1; while (r < 40) { const o = at(ci + s * r, cj); if (!(iris(o) || dark(o) || (o >= 0 && lum(o) > 205 && r < 4))) break; r++; } w += r / 2; }
+            const R = Math.max(2, w * 0.8);
+            for (let j = Math.floor(cy - R - 1); j <= cy + R + 1; j++) for (let i = Math.floor(cx - R - 1); i <= cx + R + 1; i++) {
+              const o = at(i, j);
+              if (o < 0 || a[o + 3] < 40 || lum(o) > 205) continue;                 // (the shine stays)
+              if (!iris(o) && !dark(o)) continue;
+              const t = Math.max(0, Math.min(1, R - Math.hypot(i - cx, j - cy) + 0.5));
+              if (!t) continue;
+              a[o] += (10 - a[o]) * t; a[o + 1] += (10 - a[o + 1]) * t; a[o + 2] += (14 - a[o + 2]) * t;
+            }
+          }
+          x.putImageData(d, 0, 0);
+          c.toBlob((b) => ok(b ? URL.createObjectURL(b) : ''), 'image/png');
+        } catch (_) { ok(''); }
+      };
+      im.onerror = () => ok('');
+      im.src = src;
+    });
+    dilated.set(src, job);
+    return job;
+  };
+  const wide = new Set();         // eyes showing blown pupils
+  const bigEyes = (eyes, on) => {
+    const bg = eyes.style.backgroundImage, m = /^url\("?(.*?)"?\)$/.exec(bg || ''), cur = m ? m[1] : '';
+    if (!on) { if (eyes.dataset.hxEyeSrc) { if (cur === eyes.dataset.hxEyeTo) eyes.style.backgroundImage = `url("${eyes.dataset.hxEyeSrc}")`; delete eyes.dataset.hxEyeSrc; delete eyes.dataset.hxEyeTo; } wide.delete(eyes); return; }
+    wide.add(eyes);
+    if (!cur || cur === eyes.dataset.hxEyeTo) return;
+    const src = cur;   // (the game's own eyes: new ones when it changes them, a blink, a new face)
+    dilate(src).then((to) => {
+      if (!to || !wide.has(eyes)) return;
+      const now = (/^url\("?(.*?)"?\)$/.exec(eyes.style.backgroundImage || '') || [])[1];
+      if (now !== src) return;
+      eyes.dataset.hxEyeSrc = src; eyes.dataset.hxEyeTo = to;
+      eyes.style.backgroundImage = `url("${to}")`;
+    });
+  };
   setInterval(() => {
     if (document.hidden) return;
     const want = tweakSet(), seen = new Set();
@@ -13560,9 +13630,12 @@ function partBong() {
       const jerk = Date.now() < tw.until;
       const x = ((Math.random() - 0.5) * 2.6 + (jerk ? tw.dx : 0)) * k, y = ((Math.random() - 0.5) * 1.8 - (jerk ? 1.5 : 0)) * k, r = ((Math.random() - 0.5) * 2.2 + (jerk ? tw.dr : 0)) * k;
       v.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`; v.style.rotate = `${r.toFixed(2)}deg`;
+      const eyes = v.querySelector('#player-eyes, [data-mp-part="player-eyes"]');
+      if (eyes) { bigEyes(eyes, k > 0.25); seen.add(eyes); }
       if (!v.style.transformOrigin) v.style.transformOrigin = '50% 90%';
     }
     for (const v of [...shaking.keys()]) if (!seen.has(v)) { v.style.translate = ''; v.style.rotate = ''; shaking.delete(v); }
+    for (const e of [...wide]) if (!seen.has(e)) bigEyes(e, false);
   }, 45);
   const carryingMe = () => carriers().has(String(myName()).toLowerCase());
   const letGo = (h) => { if (h.watch) h.watch.disconnect(); armDown(h); h.v.classList.remove('hx-holding'); h.el.remove(); };
