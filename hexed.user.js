@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.127
+// @version      9.0.128
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13546,7 +13546,7 @@ function partBong() {
     return out;
   };
   const shaking = new Map();      // visual -> its next twitch
-  // ...and blown pupils: a copy of the eyes' sheet with each pupil grown out over most of its iris (the
+  // ...and blown pupils: a copy of the eyes' sheet with each pupil grown out over all its iris and past it (the
   // white shine kept). Found the same on any eyes: a dark middle with coloured iris all round it.
   const dilated = new Map();      // eye sheet -> Promise of its copy
   const dilate = (src) => {
@@ -13581,12 +13581,13 @@ function partBong() {
             const cx = q.x / q.n, cy = q.y / q.n, ci = Math.round(cx), cj = Math.round(cy);
             let w = 0;   // the iris's half width, out from the pupil
             for (const s of [-1, 1]) { let r = 1; while (r < 40) { const o = at(ci + s * r, cj); if (!(iris(o) || dark(o) || (o >= 0 && lum(o) > 205 && r < 4))) break; r++; } w += r / 2; }
-            const R = Math.max(2, w * 0.8);
+            const R = Math.max(2.5, w * 1.18);   // (past the iris, into the white: the eye is all pupil)
             for (let j = Math.floor(cy - R - 1); j <= cy + R + 1; j++) for (let i = Math.floor(cx - R - 1); i <= cx + R + 1; i++) {
               const o = at(i, j);
-              if (o < 0 || a[o + 3] < 40 || lum(o) > 205) continue;                 // (the shine stays)
-              if (!iris(o) && !dark(o)) continue;
-              const t = Math.max(0, Math.min(1, R - Math.hypot(i - cx, j - cy) + 0.5));
+              if (o < 0 || a[o + 3] < 40) continue;                                  // (not past the eye's own edge)
+              const dd = Math.hypot(i - cx, j - cy);
+              if (lum(o) > 205 && dd < w * 0.7) continue;                            // (the shine stays)
+              const t = Math.max(0, Math.min(1, R - dd + 0.5));
               if (!t) continue;
               a[o] += (10 - a[o]) * t; a[o + 1] += (10 - a[o + 1]) * t; a[o + 2] += (14 - a[o + 2]) * t;
             }
