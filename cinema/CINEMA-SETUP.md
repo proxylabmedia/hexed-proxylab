@@ -338,6 +338,9 @@ sync) and, for searching, one switch in your existing Google Script.
         "stoned": {
           ".validate": "newData.isNumber() && newData.val() <= now + 7200000"
         },
+        "tweak": {
+          ".validate": "newData.isNumber() && newData.val() <= now + 7200000"
+        },
         "name": {
           ".validate": "newData.isString() && newData.val().length <= 40"
         },
