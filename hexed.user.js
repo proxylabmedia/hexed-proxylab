@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.114
+// @version      9.0.115
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -3888,6 +3888,12 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         /* Pad chat log words on Glass: a very slightly stronger black glow. */
         html body #phone-pad-chat${guard} .mp-chat-log *:not([data-mp-pastel-name]):not([data-mp-w]):not([data-mp-w] *) {
           text-shadow: ${GLASS_LOG_TEXT_GLOW} !important;
+        }
+        /* Pad chat log on Glass: a darker frosted backing behind the messages, so every line reads. */
+        html body #phone-pad-chat${guard} .mp-chat-log {
+          background: rgba(20, 22, 28, 0.34) !important;
+          -webkit-backdrop-filter: blur(14px) saturate(115%) !important; backdrop-filter: blur(14px) saturate(115%) !important;
+          border-radius: 10px !important;
         }
       ` : ''}
       /* Emoji section labels: charcoal on white, light gray on charcoal. */
@@ -12190,7 +12196,17 @@ function drawBig(ctx,p,direction,mode,frame,turn){
  if(blend&&blend[1]>.04){ctx.globalAlpha=alpha*blend[1];ctx.drawImage(img,blend[0]*220+20,row*180,180,180,0,1,128,128);}   // (Hexed: the next leg frame blends in: fluid paws, no stepping)
  ctx.restore();blend=null;}
 }
-const bigFrameKey=p=>BIG[p&&p.id]?String(performance.now()):'';   // (big animals redraw every frame)
+// (Hexed: a big animal's picture is redrawn only when what it shows changes: the leg position (in thirds
+// of a frame), the angle, a turn or blend in progress. Standing still it redraws a few times a second, not
+// every frame: far less work for the page, same smooth look.)
+const bigSig=(p,direction,mode,turn,steps)=>{
+ if(!(p&&BIG[p.id]))return '';
+ const now=performance.now(),target=Number.isInteger(turn&&turn.want32)?turn.want32:(DIR_IDX[direction]??1)*4,t=turn||{};
+ const moving=t.idx!==target||(t.prev!=null&&t.prev!==t.idx&&now-(t.st||0)<TURN32_MS)||(t.stopAt&&now-t.stopAt<220);
+ const leg=mode==='walk'?Math.floor((t.ph||0)*(steps||3)):Math.floor((now-(t.stopAt||0))/140*2);
+ return [p.id,mode,target,t.idx,leg,moving?Math.floor(now/16):''].join('|');
+};
+const bigFrameKey=p=>bigSig(p,facing,petModeNow,(bigTurn.want32=facing32,bigTurn),3);
 function drawFrame(ctx,p,direction='front-left',mode='idle',frame=0,turn){
  if(mode==='sit'||mode==='pet')mode='idle';   // (Hexed: pets never sit down)
  if(p&&BIG[p.id]){drawBig(ctx,p,direction,mode,frame,turn);return;}
@@ -12287,8 +12303,8 @@ let petCanvas,petCtx,paintKey='',petScale=1;
 // (Hexed: the pet is drawn at the size it shows on screen, for a sharp picture)
 function petRes(cssW){const S=Math.max(1,Math.min(5,Math.ceil(cssW*(window.devicePixelRatio||1)/128*2)/2));if(!petCanvas||S===petScale&&petCanvas.width===128*S)return;petScale=S;petCanvas.width=Math.round(128*S);petCanvas.height=Math.round(112*S);paintKey='';}
 function art(){pet.replaceChildren();petCanvas=document.createElement('canvas');petCanvas.width=128;petCanvas.height=112;petCanvas.style.cssText=PET_IN_MASK;if(!petMask){petMask=document.createElement('div');petMask.className='mp-world-mask';}petMask.replaceChildren(petCanvas);pet.append(petMask);petCtx=petCanvas.getContext('2d');const name=document.createElement('div');name.textContent=active().name;name.style.cssText='position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;font:600 11px system-ui;color:white;text-shadow:0 1px 3px #33263f,0 0 3px #33263f;pointer-events:none';pet.append(name);paintKey='';decoratePet();}
-let facing='front-left',ownerFacing='front-left',facing32=4;   // (the pet's own facing; never copied from you)
-function animate(t,moving){const a=now()<actionUntil?action.toLowerCase():'';const mode=moving?'walk':({sleep:'sleep',sit:'sit',feed:'feed',play:'play',jump:'play',bathe:'bathe',pet:'pet',evolve:'evolve'}[a]||idleMode||'idle');const index=Math.floor(t/(mode==='walk'?85:mode==='idle'?270:145))%8;const p=active(),k=[appearanceKey(p),mode,facing,index,petScale,bigFrameKey(p)].join(':');if(k===paintKey)return;paintKey=k;petCtx.setTransform(1,0,0,1,0,0);petCtx.clearRect(0,0,petCanvas.width,petCanvas.height);petCtx.setTransform(petScale,0,0,petScale,0,0);petCtx.save();drawFrame(petCtx,p,facing,mode,index,(bigTurn.want32=facing32,bigTurn));petCtx.restore();}
+let facing='front-left',ownerFacing='front-left',facing32=4,petModeNow='idle';   // (the pet's own facing; never copied from you)
+function animate(t,moving){const a=now()<actionUntil?action.toLowerCase():'';const mode=moving?'walk':({sleep:'sleep',sit:'sit',feed:'feed',play:'play',jump:'play',bathe:'bathe',pet:'pet',evolve:'evolve'}[a]||idleMode||'idle');const index=Math.floor(t/(mode==='walk'?85:mode==='idle'?270:145))%8;const p=active();petModeNow=mode;const k=[appearanceKey(p),mode,facing,BIG[p.id]?'':index,petScale,bigFrameKey(p)].join(':');if(k===paintKey)return;paintKey=k;petCtx.setTransform(1,0,0,1,0,0);petCtx.clearRect(0,0,petCanvas.width,petCanvas.height);petCtx.setTransform(petScale,0,0,petScale,0,0);petCtx.save();drawFrame(petCtx,p,facing,mode,index,(bigTurn.want32=facing32,bigTurn));petCtx.restore();}
 
 // Companion-only world integration. Native helpers are optional, read-only geometry calls.
 // No game inventory class, game-owned nodes, network calls, or player commands are used.
@@ -12556,7 +12572,8 @@ function updateIdle(t,walking){if(walking||visit||now()<actionUntil){idleAt=t+55
  if(routeMode==='roam'&&roamPose&&t<roamPoseUntil){idleMode=roamPose;return;}
  if(t<idleUntil)return;if(t<idleAt){idleMode='';return;}
  const p=active(),pattern=personalities[p.personality]?.idle||personalities.curious.idle;idleMode=pattern[idleIndex++%pattern.length];idleUntil=t+2000+Math.random()*1000;idleAt=t+7500+Math.random()*3500;
- if(p.energy<28)idleMode='sleep';if(p.hunger<25)showBubble('Hungry','!');else if(p.energy<25)showBubble('Sleepy','z');else if(p.cleanliness<25)showBubble('Bath time','•');
+ if(idleMode==='sleep')idleMode='';   // (Hexed: never lies down on its own: only when you tell it to)
+ if(p.hunger<25)showBubble('Hungry','!');else if(p.energy<25)showBubble('Sleepy','z');else if(p.cleanliness<25)showBubble('Bath time','•');
 }
 function hatchReveal(result){
  const p=state.pets.find(p=>p.id===result.id)||fresh(result.id),entry=catalog.find(c=>c[0]===result.id);
@@ -12587,7 +12604,7 @@ let petPosition=null,autoCheck=0;const durations={bed:10000,bowl:6500,toy:7500,b
 function furnitureUse(item,automatic=false){const f=furniture.find(x=>x[0]===item.id),p=active();if(!f||!enabled||!usable(target)||!roomKey()||!furnitureHere(item)||visit)return;if(now()-p.lastAction<5000)return;const r=roomCanvas()?.getBoundingClientRect();if(!r)return;if(!automatic&&routeMode==='stay')setStay(false);routePlan=null;routeWait=0;visit={item,p,f,phase:'approach',elapsed:0,restored:0,duration:durations[item.id]||8000};message.textContent=`${p.name} is walking to ${f[1]}.`;}
 function cancelVisit(){if(visit){visit=null;routePlan=null;routeWait=0;action='';actionUntil=0;save();}}
 let stuckFor=0,bypassUntil=0;
-function advanceFurniture(t,dt,point,moving){let walking=false; if(!petPosition)petPosition={...point};if(visit&&(moving||visit.p!==active()||!furnitureHere(visit.item)))cancelVisit();if(!visit&&routeMode!=='stay'&&!moving&&t>autoCheck&&roomKey()){autoCheck=t+3000;const p=active(),r=roomCanvas()?.getBoundingClientRect();if(r&&now()-p.lastAction>30000){const options=state.furniture.filter(furnitureHere).map(i=>({i,f:furniture.find(f=>f[0]===i.id),d:dist(positionFurniture(i)||point,point)})).filter(o=>o.f&&p[o.f[4]]<65&&o.d<450).sort((a,b)=>p[a.f[4]]-p[b.f[4]]||a.d-b.d);if(options.length)furnitureUse(options[0].i,true);}}
+function advanceFurniture(t,dt,point,moving){let walking=false; if(!petPosition)petPosition={...point};if(visit&&(moving||visit.p!==active()||!furnitureHere(visit.item)))cancelVisit();if(false&&!visit&&routeMode!=='stay'&&!moving&&t>autoCheck&&roomKey()){autoCheck=t+3000;const p=active(),r=roomCanvas()?.getBoundingClientRect();if(r&&now()-p.lastAction>30000){const options=state.furniture.filter(furnitureHere).map(i=>({i,f:furniture.find(f=>f[0]===i.id),d:dist(positionFurniture(i)||point,point)})).filter(o=>o.f&&p[o.f[4]]<65&&o.d<450).sort((a,b)=>p[a.f[4]]-p[b.f[4]]||a.d-b.d);if(options.length)furnitureUse(options[0].i,true);}}
 let goal=point;if(visit){const r=roomCanvas()?.getBoundingClientRect();if(!r)cancelVisit();else if(visit.phase!=='return'){const offsets={bed:[0,-22],bowl:[24,-8],toy:[22,-10],bath:[0,-22],house:[0,-15],post:[0,-42]};const [x,y]=offsets[visit.item.id]||[0,-15];const pos=positionFurniture(visit.item);const scale=propScale(frameWorld);if(pos)goal={x:pos.x+x*scale*(frameWorld?.sx||1),y:pos.y+y*scale*(frameWorld?.sy||1)};}}
 const d=dist(goal,petPosition);
 const waypoint=t<bypassUntil?goal:moveWaypoint(t,petPosition,goal,frameWorld,!!visit);   // (Hexed: when stuck, straight there)
@@ -12790,7 +12807,7 @@ requestAnimationFrame(tick);
  ${Q}.light .mpp-btn:hover:not(:disabled){background:#ececec;border-color:#c4c4c4}
  ${Q}.light .mpp-quick-title{color:#242424}
  ${Q}.light small,${Q}.light p{color:#666}
- ${P}.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%);border-color:#000!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;color:#fff!important;text-shadow:0 0 3px rgba(0,0,0,.75)}
+ ${P}.glass{background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.06)),rgba(20,22,28,.5)!important;-webkit-backdrop-filter:blur(20px) saturate(120%);backdrop-filter:blur(20px) saturate(120%);border-color:#000!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;color:#fff!important;text-shadow:0 0 3px rgba(0,0,0,.75)}
  ${P}.glass .mpp-head{background:rgba(255,255,255,.12);border-color:rgba(0,0,0,.35)}
  ${P}.glass .mpp-btn,${Q}.glass .mpp-btn{background:rgba(255,255,255,.16);border-color:#000;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
  ${P}.glass .mpp-btn[aria-selected=true]{background:var(--hx-acc)}
@@ -12798,7 +12815,7 @@ requestAnimationFrame(tick);
  ${P}.glass .mpp-item small,${P}.glass .mpp-body p,${P}.glass [data-status],${P}.glass [data-message]{color:#f0f0f0}
  ${P}.glass .mpp-bar{background:rgba(0,0,0,.3);border-color:#000}
  ${P}.glass input,${P}.glass select{background:rgba(0,0,0,.25);color:#fff;border-color:#000}
- ${Q}.glass{background:rgba(255,255,255,.16)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:#000!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;color:#fff!important}
+ ${Q}.glass{background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.06)),rgba(20,22,28,.5)!important;-webkit-backdrop-filter:blur(20px) saturate(120%);backdrop-filter:blur(20px) saturate(120%);border-color:#000!important;box-shadow:0 8px 24px rgba(0,0,0,.14)!important;color:#fff!important}
  ${Q}.glass .mpp-quick-title,${Q}.glass small,${Q}.glass p{color:#fff;text-shadow:0 0 3px rgba(0,0,0,.75)}
  #mpp-companion-panel .mpp-body{max-height:min(32vh,320px)!important}   /* (Hexed: half as tall) */
  /* (Hexed: the animals first: tabs on one scrolling row on top, the list right under it, the avatar buttons last) */
@@ -12917,7 +12934,7 @@ requestAnimationFrame(tick);
    e.el.style.transform=`translate(${e.x-w/2}px,${e.y-h*94/112}px)`;
    let z=r.style.zIndex||'';try{if(typeof window.getAvatarDepth==='function')z=String(Math.round(window.getAvatarDepth(e.x,e.y,w,h*94/112,null,e.el)));}catch{}
    if(e.el.style.zIndex!==z)e.el.style.zIndex=z;
-   if(!e.turn)e.turn={idx:-1,at:0};const look=e.dir+'|'+(walking?'walk':'idle')+'|'+e.frame+'|'+(BIG[e.p.id]?String(t):'');
+   if(!e.turn)e.turn={idx:-1,at:0};e.turn.ph=e.ph||0;e.turn.want32=e.d32;const look=e.dir+'|'+(walking?'walk':'idle')+'|'+(BIG[e.p.id]?bigSig(e.p,e.dir,walking?'walk':'idle',e.turn,2):e.frame);
    if(look!==e.drawn){e.drawn=look;const g=e.cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,e.cv.width,e.cv.height);g.setTransform(e.S||2,0,0,e.S||2,0,0);try{e.turn.ph=e.ph||0;e.turn.sl=w*(.6+.4*Math.min(1,(e.lv||0)/.24));e.turn.want32=e.d32;drawFrame(g,e.p,e.dir,walking?'walk':'idle',e.frame,e.turn);}catch{}}
   }
   for(const [n,e] of pets)if(!seen.has(n)){e.el.remove();pets.delete(n);}
@@ -14861,6 +14878,24 @@ onmessage = (e) => {
       }
     }
     const mean = (q, d) => sum[q] && sum[q][1] ? Math.max(30, sum[q][0] / sum[q][1]) : d;
+    // (Hexed: smooth lines, as on the still pictures: the pose with its thin lines rubbed out
+    // ('closing'); a clothes or skin pixel darker than that is part of a line and fades into it.)
+    const cl = (() => {
+      const r = Math.max(1, Math.round(s * 0.35));
+      let a = new Float32Array(W * H);
+      for (let p = 0; p < W * H; p++) a[p] = raw.data[p * 4 + 3] >= 100 ? lum[p] : -1;
+      const pass = (src, horiz, isMax) => {
+        const o = new Float32Array(W * H);
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          let m = isMax ? -1 : 1e9;
+          const lo2 = Math.max(0, (horiz ? x : y) - r), hi2 = Math.min((horiz ? W : H) - 1, (horiz ? x : y) + r);
+          for (let k = lo2; k <= hi2; k++) { const v = horiz ? src[y * W + k] : src[k * W + x]; if (isMax ? v > m : v >= 0 && v < m) m = v; }
+          o[y * W + x] = isMax ? m : (m === 1e9 ? -1 : m);
+        }
+        return o;
+      };
+      return pass(pass(pass(pass(a, true, true), false, true), true, false), false, false);
+    })();
     // 3. The eyes' places, for the streaks (or where they normally are).
     let E = { x: cx, y: top + h * 0.29, d: h * 0.126 };
     if (boxes[0] && boxes[1]) {
@@ -14915,6 +14950,10 @@ onmessage = (e) => {
         const o = [L, L * 0.97, L * 0.88], f2 = f * (0.72 + 0.28 * Math.min(1, L / 28));
         for (let j = 0; j < 3; j++) px[i + j] = o[j] + (col[j] * f2 - o[j]) * wide[p];
         continue;
+      }
+      if (k === 1 || k === 3 || k === 4 || k === 5) {
+        const FL = Math.max(L, cl[p]), ink = 1 - sm(0.38, 0.88, L / Math.max(FL, 1));
+        if (ink > 0.01) { const Lk = Math.min(L * 0.85, 40), o2 = [Lk, Lk * 0.97, Lk * 0.88]; for (let j = 0; j < 3; j++) px[i + j] = Math.min(255, col[j] * f + (o2[j] - col[j] * f) * ink); continue; }
       }
       px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
     }
@@ -15027,7 +15066,7 @@ function partLooks() {
     #hexed-look-menu.light button { background: #ececec; color: #242424; border-color: #c4c4c4; }
     #hexed-look-menu.light button.on { background: var(--hx-acc, #F07818); color: #fff; border-color: #000; }
     /* Glass: the same clear frost as Hexed's other Glass panels. */
-    #hexed-look-menu.glass { background: rgba(255,255,255,.16); -webkit-backdrop-filter: blur(16px) saturate(115%); backdrop-filter: blur(16px) saturate(115%);
+    #hexed-look-menu.glass { background: linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.06)),rgba(20,22,28,.5); -webkit-backdrop-filter: blur(20px) saturate(120%); backdrop-filter: blur(20px) saturate(120%);
       border-color: #000; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
     #hexed-look-menu.glass button { background: rgba(255,255,255,.16); border-color: #000; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.75); }
     #hexed-look-menu.glass button.on { background: var(--hx-acc, #F07818); }
@@ -15183,40 +15222,23 @@ function partLooks() {
       }
       B[0] = r; B[1] = g; B[2] = b;
     };
-    // Dark areas that are wide (shadows and folds of dark cloth), not thin
-    // outlines: 0..1 for each pixel, soft at the edges. dark: 1 = a dark pixel.
-    const wideDark = (dark, w, h, r) => {
-      // How much of the neighbourhood is dark (two box blurs, so it is smooth): a
-      // thin line fills little of it, a wide area nearly all. (Each pass keeps a
-      // running sum along every row, or down every column; the columns are all
-      // walked together, row by row, which reads memory in order.)
-      let a = Float32Array.from(dark);
-      const q = 1 / (2 * r + 1);
-      for (let pass = 0; pass < 4; pass++) {
+    // The cloth with its thin lines rubbed out (a 'closing': the brightest within r,
+    // then the darkest of those within r). A thin dark line vanishes; a wide dark
+    // area (black leather, a fold) stays dark. A pixel darker than this is a line.
+    const closeL = (px, w, h, r) => {
+      let a = new Float32Array(w * h);
+      for (let p = 0, i = 0; p < w * h; p++, i += 4) a[p] = px[i + 3] >= 100 ? 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] : -1;
+      const pass = (src, horiz, isMax) => {
         const o = new Float32Array(w * h);
-        if (pass % 2 === 0) {
-          for (let k = 0; k < h; k++) {
-            const b = k * w; let c = 0;
-            for (let i = -r; i < 0; i++) if (i + r < w) c += a[b + i + r];
-            for (let i = 0; i < w; i++) {
-              if (i + r < w) c += a[b + i + r];
-              if (i - r - 1 >= 0) c -= a[b + i - r - 1];
-              o[b + i] = c * q;
-            }
-          }
-        } else {
-          const c = new Float64Array(w);
-          for (let i = -r; i < h; i++) {
-            if (i + r < h) { const b = (i + r) * w; for (let k = 0; k < w; k++) c[k] += a[b + k]; }
-            if (i - r - 1 >= 0) { const b = (i - r - 1) * w; for (let k = 0; k < w; k++) c[k] -= a[b + k]; }
-            if (i >= 0) { const b = i * w; for (let k = 0; k < w; k++) o[b + k] = c[k] * q; }
-          }
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          let m = isMax ? -1 : 1e9;
+          const lo = Math.max(0, (horiz ? x : y) - r), hi = Math.min((horiz ? w : h) - 1, (horiz ? x : y) + r);
+          for (let k = lo; k <= hi; k++) { const v = horiz ? src[y * w + k] : src[k * w + x]; if (isMax ? v > m : v >= 0 && v < m) m = v; }
+          o[y * w + x] = isMax ? m : (m === 1e9 ? -1 : m);
         }
-        a = o;
-      }
-      const out = new Float32Array(w * h);
-      for (let p = 0; p < w * h; p++) if (dark[p]) { const k = Math.max(0, Math.min(1, (a[p] - 0.42) / 0.26)); out[p] = k * k * (3 - 2 * k); }
-      return out;
+        return o;
+      };
+      return pass(pass(pass(pass(a, true, true), false, true), true, false), false, false);
     };
     const EYE_WHITE = [164, 160, 153];
     // The war paint's two streaks, measured on a real avatar: in eye units
@@ -15392,33 +15414,31 @@ function partLooks() {
           const lightAt = Math.max(60, Math.min(120, sL * 0.6));
           for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
             const i = p * 4;
-            if (px[i + 3] < 200 || done[p] || y % ch <= necks[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))]) continue;
+            if (px[i + 3] < 20 || done[p] || y % ch <= necks[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))]) continue;
             const L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
             // (Pink cloth can pass for skin: it has far less yellow in it than this avatar's own skin.)
             const skin = isSkin(px[i], px[i + 1], px[i + 2]) && (px[i + 1] - px[i + 2]) / L > sGB - 0.09;
             if (skin) continue;
             if (L >= lightAt) { cloth[p] = 1; cs += L; cn++; } else darkC[p] = 1;
           }
-          const box = Math.max(2, Math.round(s * 0.45)), all = new Uint8Array(w * h);
-          for (let p = 0; p < w * h; p++) all[p] = cloth[p] | darkC[p];
-          const wideC = cn || darkC.some(Boolean) ? wideDark(all, w, h, box) : null;
-          if (wideC) {
-            // Grown out to the cloth's own edge, so no light rim is left.
-            const core = new Uint8Array(w * h);
-            let any = false, ring = [];
-            for (let p = 0; p < w * h; p++) if (wideC[p] > 0.5) { core[p] = 1; any = true; ring.push(p); }
-            // (Ring by ring from the edge: a step at a time, only where the cloth is.)
-            for (let n2 = 0; any && n2 < box * 2 && ring.length; n2++) {
-              const next = [];
-              for (const c of ring) for (const p of [c - 1, c + 1, c - w, c + w]) if (p >= w && p < w * h - w && !core[p] && cloth[p]) { core[p] = 1; next.push(p); }
-              ring = next;
-            }
-            const m = cn ? Math.max(60, cs / cn) : 60;
-            for (let y = 0, p = 0; any && y < h; y++) for (let x = 0; x < w; x++, p++) {
-              if (!core[p]) continue;
+          // Underwear lines done smoothly, as on clothes: judged against the brightest
+          // thing right around each pixel (skin included), so the body's outline and
+          // the underwear's own lines stay clean dark lines with soft edges.
+          {
+            const m = cn ? Math.max(60, cs / cn) : 60, o = closeL(px, w, h, Math.max(2, Math.round(s * 0.5)));
+            for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
+              if (!cloth[p] && !darkC[p]) continue;
               const i = p * 4, L = 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2];
-              const col = camo(x % cw, y % ch), f = cloth[p] ? 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / m)) : 0.6 + 0.2 * Math.min(1, L / 60);
-              px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
+              // (a soft rim pixel of the skin, next to skin: the body's green, shaded by its own light)
+              if (!cloth[p] && px[i] > px[i + 1] && px[i + 1] >= px[i + 2] - 6 && px[i] - px[i + 2] > 15 && [p - 1, p + 1, p - w, p + w].some((q) => q >= 0 && q < w * h && px[q * 4 + 3] > 150 && isSkin(px[q * 4], px[q * 4 + 1], px[q * 4 + 2]))) {
+                const g0 = bodyPaint(x % cw, y % ch, 180), k = Math.max(0.12, Math.min(1.15, L / sL));
+                px[i] = g0[0] * k; px[i + 1] = g0[1] * k; px[i + 2] = g0[2] * k; done[p] = 1; continue;
+              }
+              const FL = Math.max(L, o[p]), ink = 1 - sm(0.38, 0.88, L / Math.max(FL, 1)), col = camo(x % cw, y % ch);
+              const f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, (L + (FL - L) * ink) / m)), Lk = Math.min(L * 0.85, 40);
+              px[i] = Math.min(255, col[0] * f + (Lk - col[0] * f) * ink);
+              px[i + 1] = Math.min(255, col[1] * f + (Lk * 0.97 - col[1] * f) * ink);
+              px[i + 2] = Math.min(255, col[2] * f + (Lk * 0.88 - col[2] * f) * ink);
               done[p] = 1;
             }
           }
@@ -15499,20 +15519,13 @@ function partLooks() {
           off[k] = a && b ? [a[0] / a[2] - b[0] / b[2], a[1] / a[2] - b[1] / b[2]] : [0, 0];
         }
       }
-      // Wide dark areas of the cloth get camo too (in shadow); the outlines and
-      // the rim along the picture's own edge stay dark.
-      let wide = null;
-      if (!boots) {
-        const dark = new Uint8Array(w * h); let dn = 0;
-        const rim = Math.max(1, Math.round(s * 0.16));
-        for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++) {
-          const i = p * 4;
-          if (px[i + 3] < 200 || 0.3 * px[i] + 0.59 * px[i + 1] + 0.11 * px[i + 2] >= 28) continue;
-          if (x < rim || y < rim || x >= w - rim || y >= h - rim || px[i - rim * 4 + 3] < 100 || px[i + rim * 4 + 3] < 100 || px[i - rim * w * 4 + 3] < 100 || px[i + rim * w * 4 + 3] < 100) continue;
-          dark[p] = 1; dn++;
-        }
-        if (dn) wide = wideDark(dark, w, h, Math.max(2, Math.round(s * 0.2)));
-      }
+      // Lines, done smoothly: each pixel is judged against the brightest cloth right
+      // around it. A thin dark line has bright cloth beside it, so it stays a line
+      // (its soft, blended edge pixels fade from the line into the camo, keeping it
+      // smooth); a wide dark area (a fold, dark cloth) has only itself around it,
+      // so it gets camo in shadow. (No hard cut-off, so no broken or stepped lines.)
+      const fillL = boots ? null : closeL(px, w, h, Math.max(2, Math.round(s * 0.5)));
+      const shadeOf = (L) => 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
       const hatAt = (x, y) => {
         const o = off[Math.min(2, Math.floor(y / ch)) * 6 + Math.min(5, Math.floor(x / cw))] || [0, 0];
         return camoAt(x % cw - o[0], y % ch - o[1], s * 1.07, true);
@@ -15522,25 +15535,22 @@ function partLooks() {
         for (let x = 0; x < w; x++, i += 4) {
           if (px[i + 3] === 0) continue;
           const r = px[i], gg = px[i + 1], b = px[i + 2], L = 0.3 * r + 0.59 * gg + 0.11 * b;
-          // Outlines stay dark, but lose the cloth's own colour (a red cap has
-          // a dark red edge that would show round the camo).
-          if (L < 28 || (hat && L < 60 && isSkin(r, gg, b))) {
-            px[i] = L; px[i + 1] = L * 0.97; px[i + 2] = L * 0.88;
-            const wd = wide ? wide[i >> 2] : 0;
-            if (wd > 0) {
-              const c2 = hat ? hatAt(x, y) : camo(x % cw, ly), f2 = (0.35 + 0.65 * Math.max(0.5, Math.min(1.4, 28 / mean))) * (0.72 + 0.28 * Math.min(1, L / 28));
-              for (let j = 0; j < 3; j++) px[i + j] += (c2[j] * f2 - px[i + j]) * wd;
-            }
-            continue;
-          }
+          // (A hat's dark, skin-coloured edge: a line.)
+          if (hat && L < 60 && isSkin(r, gg, b)) { px[i] = L; px[i + 1] = L * 0.97; px[i + 2] = L * 0.88; continue; }
           if (!boots && isSkin(r, gg, b)) {
             // Skin showing in a clothes picture gets the same green paint.
             if (!hat && !whole) { const o = bodyPaint(x % cw, ly, L); px[i] = o[0]; px[i + 1] = o[1]; px[i + 2] = o[2]; }
             continue;
           }
-          // Shoes: dark boots. Everything else: camo.
-          const col = boots ? BOOTS : hat ? hatAt(x, y) : camo(x % cw, ly), f = 0.35 + 0.65 * Math.max(0.5, Math.min(1.4, L / mean));
-          px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f);
+          // Shoes: dark boots. Everything else: camo, with the lines drawn smoothly over it.
+          const col = boots ? BOOTS : hat ? hatAt(x, y) : camo(x % cw, ly);
+          if (boots || !fillL) { const f = shadeOf(L); px[i] = Math.min(255, col[0] * f); px[i + 1] = Math.min(255, col[1] * f); px[i + 2] = Math.min(255, col[2] * f); continue; }
+          const FL = Math.max(L, fillL[i >> 2]), ink = 1 - sm(0.38, 0.88, L / Math.max(FL, 1)), f = shadeOf(L + (FL - L) * ink);
+          // (the line keeps its own darkness, in a neutral dark: no red or blue edge round the camo)
+          const Lk = Math.min(L * 0.85, 40);
+          px[i] = Math.min(255, col[0] * f + (Lk - col[0] * f) * ink);
+          px[i + 1] = Math.min(255, col[1] * f + (Lk * 0.97 - col[1] * f) * ink);
+          px[i + 2] = Math.min(255, col[2] * f + (Lk * 0.88 - col[2] * f) * ink);
         }
       }
     };
@@ -15573,7 +15583,9 @@ onmessage = async (e) => {
       if (d.eyes) { try { const B = await read(d.eyes); E = { w: B.c.width, h: B.c.height, px: B.im.data }; } catch (_) {} }
       if (d.fn === 'z') P.zombie(A.im.data, w, h, d.arg); else P.militant(A.im.data, w, h, d.arg, E);
       A.g.putImageData(A.im, 0, 0);
-      postMessage({ id: d.id, blob: await A.c.convertToBlob({ type: 'image/png' }) });
+      let out = A.c;
+      if (d.tw && d.tw < w) { const th = Math.max(1, Math.round(h * d.tw / w)); out = new OffscreenCanvas(d.tw, th); const og = out.getContext('2d'); og.imageSmoothingEnabled = true; og.imageSmoothingQuality = 'high'; og.drawImage(A.c, 0, 0, d.tw, th); }
+      postMessage({ id: d.id, blob: await out.convertToBlob(d.tw ? { type: 'image/webp', quality: 0.94 } : { type: 'image/png' }) });
     } else {
       const px = new Uint8ClampedArray(d.buf), E = d.E ? { w: d.E.w, h: d.E.h, px: new Uint8ClampedArray(d.E.buf) } : null;
       if (d.fn === 'z') P.zombie(px, d.w, d.h, d.arg); else P.militant(px, d.w, d.h, d.arg, E);
@@ -15632,9 +15644,9 @@ onmessage = async (e) => {
   });
   const idle = () => new Promise((r) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(() => r(), { timeout: 250 }) : setTimeout(r, 40)));
   let pixHere = null;
-  const work = async (fn, arg, url, eyes) => {
+  const work = async (fn, arg, url, eyes, tw) => {
     // All of it in the worker: nothing at all on the page.
-    const r = await ask({ op: 'url', fn, arg, url, eyes });
+    const r = await ask({ op: 'url', fn, arg, url, eyes, tw: tw || 0 });
     if (!r.err) return r.blob || null;
     let A = await decode(url);
     if (!A) return null;
@@ -15646,7 +15658,9 @@ onmessage = async (e) => {
       if (r2.buf) A.g.putImageData(new ImageData(new Uint8ClampedArray(r2.buf), A.w, A.h), 0, 0);
       else { A = await decode(url); if (!A) return null; await here(fn, arg, A, eyes ? await decode(eyes) : null); }
     } else await here(fn, arg, A, Bm);
-    return new Promise((res) => { try { A.c.toBlob((b) => res(b || null), 'image/png'); } catch (_) { res(null); } });
+    let out = A.c;
+    if (tw && tw < A.w) { const th = Math.max(1, Math.round(A.h * tw / A.w)); out = document.createElement('canvas'); out.width = tw; out.height = th; const og = out.getContext('2d'); og.imageSmoothingEnabled = true; og.imageSmoothingQuality = 'high'; og.drawImage(A.c, 0, 0, tw, th); }
+    return new Promise((res) => { try { out.toBlob((b) => res(b || null), tw ? 'image/webp' : 'image/png', 0.94); } catch (_) { res(null); } });
   };
   // Painted here, when there is no worker: one picture at a time, when the page is idle.
   const here = async (fn, arg, A, Bm) => {
@@ -15731,13 +15745,13 @@ onmessage = async (e) => {
     } catch (_) {}
   };
   const mCache = new Map();            // key -> Promise<blob url | ''>
-  const picture = (fn, arg, url, eyes, key, first) => {
+  const picture = (fn, arg, url, eyes, key, first, tw) => {
     if (mCache.has(key)) return mCache.get(key);
     const job = (async () => {
       const store = keepable(url) && keepable(eyes);
       if (store) { const b = await kept(key); if (b) return URL.createObjectURL(b); }
       await gameReady();
-      const blob = await enqueue(first, () => work(fn, arg, url, eyes));
+      const blob = await enqueue(first, () => work(fn, arg, url, eyes, tw));
       if (!blob) return '';
       if (store) keep(key, blob);
       return URL.createObjectURL(blob);
@@ -15746,7 +15760,9 @@ onmessage = async (e) => {
     return job;
   };
   const zombify = (url, kind, first) => picture('z', kind, url, '', 'z|' + kind + '|' + url, first);
-  const camoify = (url, mode, eyesUrl, first) => picture('m', mode, url, eyesUrl || '', mode + '|' + url + '|' + (eyesUrl || ''), first);
+  // (Painted at full size so the lines are sharp, then made the size it's shown at on this screen: far
+  // less memory than the full picture. tw = that width in pixels, rounded up; 0 = full size.)
+  const camoify = (url, mode, eyesUrl, first, tw) => picture('m', mode, url, eyesUrl || '', mode + '|' + url + '|' + (eyesUrl || '') + (tw ? '|w' + tw : ''), first, tw);
   const urlOf = (bg) => { const m = /url\(["']?([^"')]+)["']?\)/.exec(bg || ''); return m ? m[1] : ''; };
   // The picture at full size: Lighter avatars (and Turbo) swap in a copy shrunk
   // to the size it's shown at; the camo is always worked out from the real
@@ -15777,11 +15793,14 @@ onmessage = async (e) => {
           if (l.dataset.hxLook) { delete l.dataset.hxLook; delete l.dataset.hxSrc; }
           return;
         }
-        if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant' && (l.dataset.hxEyes || '') === eyesFor) return;
-        l.dataset.hxSrc = src; l.dataset.hxLook = 'militant'; l.dataset.hxEyes = eyesFor;
-        l.removeAttribute('data-hx-z');
-        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : MPART[part] === 'faceLow' ? 'faceLow' : MPART[part] === 'hair' ? 'hair' : MPART[part] === 'eyes' ? 'eyes' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '', av.id === 'player').then((out) => {
-          if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant' || (l.dataset.hxEyes || '') !== eyesFor) return;
+        // (the width it's drawn at on this screen, rounded up a step: the picture is made that size)
+        const bsz = String(l.style.backgroundSize || getComputedStyle(l).backgroundSize || ''), bw = /px/.test(bsz) ? parseFloat(bsz) : 0;
+        const tw = bw > 0 ? Math.ceil(bw * (window.devicePixelRatio || 1) * 1.05 / 128) * 128 : 0;
+        if (l.dataset.hxSrc === src && l.dataset.hxLook === 'militant' && (l.dataset.hxEyes || '') === eyesFor && (!tw || +(l.dataset.hxTw || 0) >= tw || l.dataset.hxTw === '0')) return;
+        l.dataset.hxSrc = src; l.dataset.hxLook = 'militant'; l.dataset.hxEyes = eyesFor; l.dataset.hxTw = String(tw);
+        if (!l.style.getPropertyValue('--hx-zimg')) l.removeAttribute('data-hx-z');   // (a sharper copy for a bigger window: the current one stays until it's ready)
+        camoify(new URL(src, location.href).href, part === 'stackedHat' ? (isGrid(l) ? 'hat' : 'whole') : MPART[part] === 'face' ? 'face' : MPART[part] === 'faceLow' ? 'faceLow' : MPART[part] === 'hair' ? 'hair' : MPART[part] === 'eyes' ? 'eyes' : part === 'shoes' ? 'boots' : part === 'hat' ? 'hat' : 'grid', eyesFor ? new URL(eyesFor, location.href).href : '', av.id === 'player', tw).then((out) => {
+          if (!out || l.dataset.hxSrc !== src || l.dataset.hxLook !== 'militant' || (l.dataset.hxEyes || '') !== eyesFor || l.dataset.hxTw !== String(tw)) return;
           l.style.setProperty('--hx-zimg', `url("${out}")`);
           l.setAttribute('data-hx-z', '');
         });
@@ -17265,7 +17284,22 @@ function partCinema() {
     };
     ['pointerdown', 'keydown', 'touchstart'].forEach((t) => addEventListener(t, on, true));
   };
+  // TV off just for you, for this session (until you reload; others still see it): no picture and no
+  // video loaded at all, so your computer does nothing for it. Secret shortcut: hold Command or Option
+  // and press T and V together, the same again to turn it back on.
+  let tvOffNow = false;
+  const tvOff = () => tvOffNow;
+  const setTvOff = (on) => { tvOffNow = !!on; reconcile(); wall.update(); try { ui.refresh(); } catch (_) {} };
+  { const held = new Set();
+    addEventListener('keydown', (e) => {
+      if (e.code !== 'KeyT' && e.code !== 'KeyV') return;
+      held.add(e.code);
+      if ((e.altKey || e.metaKey) && held.has('KeyT') && held.has('KeyV') && !e.repeat) { e.preventDefault(); e.stopPropagation(); setTvOff(!tvOffNow); }
+    }, true);
+    addEventListener('keyup', (e) => { held.delete(e.code); }, true);
+    addEventListener('blur', () => held.clear()); }
   function reconcile() {
+    if (tvOff()) { if (player.vid) player.unload(); return; }
     const st = current;
     const host = !st ? null : mode() === 'wall' ? wall.screen() : (ui.isOpen() ? ui.screen() : null);
     if (!st || !host) { if (player.vid) player.unload(); return; }
@@ -17521,7 +17555,7 @@ function partCinema() {
     el.addEventListener('pointerleave', () => el.classList.remove('hc-hov'));
     let lastSig = '';
     function update() {
-      const show = Boolean(mount && room && hasRemote() && (mode() === 'wall' || (setup && room.mine)));
+      const show = Boolean(mount && room && hasRemote() && !tvOff() && (mode() === 'wall' || (setup && room.mine)));
       if (!show) { if (el.isConnected) el.remove(); lastSig = ''; return; }
       if (!style.isConnected) (document.head || document.documentElement).appendChild(style);
       const flat = normalView && !setup;
