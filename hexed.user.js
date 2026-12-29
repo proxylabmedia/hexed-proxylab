@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.129
+// @version      9.0.130
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -266,6 +266,19 @@
           try { rotateSelected(dir); } catch (e) { console.warn('[Hexed] reverse pad:', e); }
         }
         selectedFurniture = null;
+        // Things standing on something (on a dance floor, a table): the game keeps them where they stand
+        // on it (an offset from it), so that offset is the mirrored one now too. Else the game moves them
+        // back to their old place on it (and the dance floor seemed not to reverse).
+        for (const it of items) {
+          const base = it.dataset.surfaceParent && document.getElementById(it.dataset.surfaceParent);
+          if (!base) continue;
+          it.dataset.surfaceOffsetX = String((parseFloat(it.style.left) || 0) - (parseFloat(base.style.left) || 0));
+          it.dataset.surfaceOffsetY = String((parseFloat(it.style.top) || 0) - (parseFloat(base.style.top) || 0));
+        }
+        for (const it of items) {
+          try { if (typeof invalidateFurnitureGeometry === 'function') invalidateFurnitureGeometry(it); } catch (_) {}
+          if (it.classList.contains('dance-floor')) { it._danceFloorMetrics = null; try { setDanceFloorFrame(it.querySelector('.dance-floor-image'), currentDanceFloorFrame); } catch (_) {} }
+        }
         if (typeof updateAllDepth === 'function') updateAllDepth();
         if (typeof updateEditControls === 'function') updateEditControls();
       } catch (e) { console.warn('[Hexed] reverse pad:', e); }
@@ -7777,24 +7790,20 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     html.mp-perf-remove-objects .mp-contact-shadow,
     html.mp-perf-stop-shadows .mp-contact-shadow-floor,
     html.mp-perf-stop-shadows .mp-contact-shadow { display:none !important; }
-    html.mp-perf-stop-shines [class*="particle" i], html.mp-perf-stop-shines [id*="particle" i],
-    html.mp-perf-stop-shines [class*="spark" i], html.mp-perf-stop-shines [id*="spark" i],
-    html.mp-perf-stop-shines [class*="shine" i], html.mp-perf-stop-shines [id*="shine" i],
-    html.mp-perf-stop-shines [class*="flare" i], html.mp-perf-stop-shines [id*="flare" i],
-    html.mp-perf-stop-shines [class*="glow" i], html.mp-perf-stop-shines [id*="glow" i],
-    html.mp-perf-stop-shines [class*="confetti" i], html.mp-perf-stop-shines [id*="confetti" i],
-    html.mp-perf-stop-shines [class*="twinkle" i], html.mp-perf-stop-shines [id*="twinkle" i],
-    html.mp-perf-stop-shines [class*="shimmer" i], html.mp-perf-stop-shines [id*="shimmer" i],
-    html.mp-perf-stop-shines [class*="firefly" i], html.mp-perf-stop-shines [id*="firefly" i],
-    html.mp-perf-stop-shines [class*="dust" i], html.mp-perf-stop-shines [id*="dust" i],
-    html.mp-perf-stop-shines [class*="effect" i], html.mp-perf-stop-shines [id*="effect" i] {
+    /* Shines/Sparkles: effects only, never an item. Names are matched loosely (glow, spark, confetti,
+       dust, effect...), and items are named after what they are (Glow Duck, a confetti cannon...),
+       so nothing in the room's furniture, the Edit Pad and its previews, the shop, the inventory or
+       MiBay is ever matched: there, only the game's own rare-item shine and flare are hidden. */
+    html.mp-perf-stop-shines :is([class*="particle" i], [id*="particle" i], [class*="spark" i], [id*="spark" i],
+      [class*="shine" i], [id*="shine" i], [class*="flare" i], [id*="flare" i], [class*="glow" i], [id*="glow" i],
+      [class*="confetti" i], [id*="confetti" i], [class*="twinkle" i], [id*="twinkle" i], [class*="shimmer" i], [id*="shimmer" i],
+      [class*="firefly" i], [id*="firefly" i], [class*="dust" i], [id*="dust" i], [class*="effect" i], [id*="effect" i])
+      :not(.furniture, #furniture-layer *, #drag-ghost, #drag-ghost *, #edit-bar *, #edit-controls *, [class*="preview" i], [class*="preview" i] *,
+        [class*="shop" i] *, [id*="shop" i] *, [class*="inventory" i] *, [id*="inventory" i] *, [class*="mibay" i] *, [id*="mibay" i] *, [class*="catalog" i] *) {
       visibility:hidden !important; animation-play-state:paused !important; transition:none !important;
     }
-    /* Glow Duck: its class is "rubber-ducky-glow", so the [class*="glow"] rule above hid the
-       whole duck. The duck and its own shine always stay on, whatever Shines is set to.
-       (All Objects still hides it, because that rule is more specific.) */
-    html.mp-perf-stop-shines [class*="rubber-ducky-glow" i] {
-      visibility:visible !important; animation-play-state:running !important;
+    html.mp-perf-stop-shines #furniture-layer :is(.rare-item-shine, .rare-item-flare) {
+      visibility:hidden !important; animation-play-state:paused !important; transition:none !important;
     }
     html.mp-perf-stop-shines #mp-perf-panel, html.mp-perf-stop-shines #mp-perf-panel *,
     html.mp-perf-stop-shines #mp-perf-launcher { visibility:visible !important; pointer-events:auto !important; }
