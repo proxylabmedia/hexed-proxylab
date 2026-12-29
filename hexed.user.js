@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.115
+// @version      9.0.116
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -6742,6 +6742,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       // are content, not decoration.
       else if ((r.inlineFill && base && base.a > 0.04) || /swatch/i.test(typeof el.className === 'string' ? el.className : '')) role = 'art';
       else role = classifyFill(base, stops);
+      // The player menu's 'Give luv' button: the luv notification's red, while you have luv left to give
+      // (out of luv, it stays a plain button).
+      if (el !== root && el.tagName === 'BUTTON' && !el.disabled && /^\s*give luv/i.test(el.textContent || '') && root.matches('.mp-context')) role = 'danger';
       roles.set(el, role);
       r.role = role;
       r.base = base;
