@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.121
+// @version      9.0.122
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -15071,15 +15071,15 @@ onmessage = (e) => {
         const on = new Uint8Array(W * H);
         for (let p = 0; p < W * H; p++) if (m[p * 4] > 40) on[p] = 1;
         // grow the mask a little (separable): the outline drawn around the skin goes with it
-        const r = Math.max(1, Math.round(5 * sc)), t = new Uint8Array(W * H), grown = new Uint8Array(W * H);
+        const r = 1, t = new Uint8Array(W * H), grown = new Uint8Array(W * H);   // (only the skin's own 1-pixel outline, never the clothes)
         for (let y = 0; y < H; y++) { let run = -1e9; for (let x = 0; x < W; x++) { if (on[y * W + x]) run = x; if (x - run <= r) t[y * W + x] = 1; } run = 1e9; for (let x = W - 1; x >= 0; x--) { if (on[y * W + x]) run = x; if (run - x <= r) t[y * W + x] = 1; } }
         for (let x = 0; x < W; x++) { let run = -1e9; for (let y = 0; y < H; y++) { if (t[y * W + x]) run = y; if (y - run <= r) grown[y * W + x] = 1; } run = 1e9; for (let y = H - 1; y >= 0; y--) { if (t[y * W + x]) run = y; if (run - y <= r) grown[y * W + x] = 1; } }
         let cut = 0;
         for (let p = 0, i = 0; p < W * H; p++, i += 4) {
           if (!px[i + 3]) continue;
           const mv = m[i];
-          if (mv > 40) { px[i + 3] = Math.round(px[i + 3] * (1 - mv / 255)); cut++; continue; }
-          if (grown[p] && 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 90) { px[i + 3] = 0; cut++; }
+          if (mv > 8) { px[i + 3] = Math.round(px[i + 3] * (1 - mv / 255)); cut++; continue; }
+          if (grown[p] && 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 45 && Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2]) > 6) { px[i + 3] = 0; cut++; }
         }
         if (!cut) return '';
         g.putImageData(im, 0, 0);
@@ -15177,12 +15177,12 @@ onmessage = (e) => {
         const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
         const d = g.getImageData(0, 0, W, H), px = d.data, on = new Uint8Array(W * H);
         for (let p = 0; p < W * H; p++) on[p] = px[p * 4] > 40 ? 1 : 0;
-        const r = 5, t = new Uint8Array(W * H), grown = new Uint8Array(W * H);
+        const r = 1, t = new Uint8Array(W * H), grown = new Uint8Array(W * H);   // (only the skin's own outline)
         for (let y = 0; y < H; y++) { let run = -1e9; for (let x = 0; x < W; x++) { if (on[y * W + x]) run = x; if (x - run <= r) t[y * W + x] = 1; } run = 1e9; for (let x = W - 1; x >= 0; x--) { if (on[y * W + x]) run = x; if (run - x <= r) t[y * W + x] = 1; } }
         for (let x = 0; x < W; x++) { let run = -1e9; for (let y = 0; y < H; y++) { if (t[y * W + x]) run = y; if (y - run <= r) grown[y * W + x] = 1; } run = 1e9; for (let y = H - 1; y >= 0; y--) { if (t[y * W + x]) run = y; if (run - y <= r) grown[y * W + x] = 1; } }
         const cut = document.createElement('canvas'), edge = document.createElement('canvas'); cut.width = edge.width = W; cut.height = edge.height = H;
         const ci = new ImageData(W, H), ei = new ImageData(W, H);
-        for (let p = 0, i = 0; p < W * H; p++, i += 4) { ci.data[i + 3] = px[i] > 40 ? px[i] : 0; ei.data[i + 3] = grown[p] ? 255 : 0; }
+        for (let p = 0, i = 0; p < W * H; p++, i += 4) { ci.data[i + 3] = px[i] > 8 ? px[i] : 0; ei.data[i + 3] = grown[p] ? 255 : 0; }
         cut.getContext('2d').putImageData(ci, 0, 0); edge.getContext('2d').putImageData(ei, 0, 0); c.width = 0;
         e.cut = cut; e.edge = edge; e.ready = true; maskVer++;
         document.querySelectorAll('.mp-remote.hx-look-invisible').forEach((r) => { r._danceRenderKey = null; const cv = r.querySelector('canvas.mp-dance-canvas'); if (cv) cv._remoteBeats = null; });
@@ -15223,7 +15223,7 @@ onmessage = (e) => {
           for (let i = 0; i < px.length; i += 4) {
             if (!px[i + 3]) continue;
             if (B[i + 3]) px[i + 3] = Math.round(px[i + 3] * (1 - B[i + 3] / 255));
-            if (C[i + 3] > 128 && 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 90) px[i + 3] = 0;
+            if (C[i + 3] > 128 && 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2] < 45 && Math.max(px[i], px[i + 1], px[i + 2]) - Math.min(px[i], px[i + 1], px[i + 2]) > 6) px[i + 3] = 0;
           }
           a.setTransform(1, 0, 0, 1, 0, 0); a.putImageData(A, 0, 0);
           ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(scratch[0], 0, 0); ctx.restore();
