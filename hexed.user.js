@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.117
+// @version      9.0.118
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13,6 +13,7 @@
 // @connect      script.google.com
 // @connect      script.googleusercontent.com
 // @connect      raw.githubusercontent.com
+// @connect      api.github.com
 // @connect      firebaseio.com
 // @connect      firebasedatabase.app
 // @connect      www.youtube.com
@@ -150,6 +151,17 @@
       } else {
         const admin = box.querySelector('#hexed-admin-row');
         if (admin) box.insertBefore(b, admin); else box.append(b);
+      }
+      // Dance button: show or hide (this device). Unset: hidden on a computer, shown on a phone.
+      if (!hexedOff && !box.querySelector('#hexed-dance-row')) {
+        const d = document.createElement('button');
+        d.type = 'button'; d.id = 'hexed-dance-row'; d.className = b.className;
+        d.setAttribute('data-html2canvas-ignore', 'true');
+        const label = () => { const hid = window.__hexedDanceHidden ? window.__hexedDanceHidden() : false; d.textContent = hid ? 'Dance button: Hidden' : 'Dance button: Shown'; d.setAttribute('aria-pressed', String(!hid)); d.title = hid ? 'Show the Dance button' : 'Hide the Dance button'; };
+        d.onclick = () => { const hid = window.__hexedDanceHidden ? window.__hexedDanceHidden() : false; try { localStorage.setItem('hexed_dance_button', hid ? 'show' : 'hide'); } catch (_) {} document.dispatchEvent(new Event('hexed-dance-pref')); label(); };
+        label();
+        b.after(d);
+        if (b.style.getPropertyValue('padding-left')) { d.style.setProperty('padding-left', '9px'); d.style.setProperty('padding-right', '9px'); d.style.setProperty('white-space', 'nowrap'); }
       }
     };
     setInterval(() => {
@@ -1710,8 +1722,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (touchUI()) return;
     const danceButton = document.querySelector('.mp-dance-button');
     if (!danceButton || isExcluded(danceButton)) return;
-    // (Hexed: no Dance button on a computer; phones keep theirs)
-    if (!matchMedia('(pointer: coarse)').matches) { setStylePropIfChanged(danceButton, 'display', 'none'); return; }
+    // (Hexed: the Dance button can be hidden in Settings; not picked, it's hidden on a computer)
+    if (window.__hexedDanceHidden ? window.__hexedDanceHidden() : !matchMedia('(pointer: coarse)').matches) { setStylePropIfChanged(danceButton, 'display', 'none'); return; }
 
     setStylePropIfChanged(danceButton, 'position', 'fixed');
     setStylePropIfChanged(danceButton, 'margin', '0');
@@ -3937,7 +3949,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           text-shadow: ${GLASS_LOG_TEXT_GLOW} !important;
         }
         /* Pad chat log on Glass: a darker frosted backing behind the messages, so every line reads. */
-        html body #phone-pad-chat${guard} #phone-pad-chat .mp-chat-log.mp-chat-log.mp-chat-log, html body #phone-pad-chat${guard} .mp-chat-log.mp-chat-log.mp-chat-log {
+        /* (and the bar under it: the text box, emoji and Send sit on the same shade) */
+        html body #phone-pad-chat${guard} #phone-pad-chat .mp-chat-log.mp-chat-log.mp-chat-log, html body #phone-pad-chat${guard} .mp-chat-log.mp-chat-log.mp-chat-log,
+        html body #phone-pad-chat${guard} .mp-chat-form.mp-chat-form.mp-chat-form {
           /* (painted as an inset shadow: the theme keeps the log's own background clear) */
           box-shadow: inset 0 0 0 4000px rgba(20, 22, 28, 0.34) !important;
           -webkit-backdrop-filter: blur(14px) saturate(115%) !important; backdrop-filter: blur(14px) saturate(115%) !important;
@@ -11054,11 +11068,16 @@ function startHexed() {
     runInPage('Performance', partPerformance);
     runInPage('Speed', partSpeed);
     runInPage('TV layer', partTvLayer);
-    runHere('Phone tweaks', () => {
-      // No Dance button on a computer (mouse or trackpad); phones and tablets keep theirs.
-      const st = document.createElement('style'); st.id = 'hexed-phone-tweaks';
-      st.textContent = '@media (pointer: fine) { .mp-ui .mp-dance-button, .mp-dance-button { display: none !important; } }';
+    runHere('Dance button', () => {
+      // The Dance button: shown or hidden, as picked in Settings (Dance button: Shown / Hidden). Not picked
+      // yet: hidden on a computer (mouse or trackpad), shown on phones and tablets.
+      const hidden = () => { let v = ''; try { v = localStorage.getItem('hexed_dance_button') || ''; } catch (_) {} return v ? v === 'hide' : !matchMedia('(pointer: coarse)').matches; };
+      window.__hexedDanceHidden = hidden;
+      const st = document.createElement('style'); st.id = 'hexed-dance-pref';
+      st.textContent = 'html.hx-no-dance .mp-ui .mp-dance-button, html.hx-no-dance .mp-dance-button { display: none !important; }';
       (document.head || document.documentElement).appendChild(st);
+      const apply = () => document.documentElement.classList.toggle('hx-no-dance', hidden());
+      apply(); document.addEventListener('hexed-dance-pref', apply); setInterval(apply, 2000);
     });
     runInPage('Game Hub', partGameHub);
     runInPage('Preview Guard', partPreviewGuard);
@@ -18149,6 +18168,7 @@ function partUpdateCheck() {
       if (now) document.querySelectorAll('.hexed-notice-host').forEach((n) => n.remove());   // one at a time
       const host = document.createElement('div');
       host.className = 'hexed-notice-host';
+      host.dataset.key = key;
       host.setAttribute('data-html2canvas-ignore', 'true');
       const root = host.attachShadow({ mode: 'open' });
       root.innerHTML = `<style>
@@ -18245,18 +18265,35 @@ function partUpdateCheck() {
   // reloading the game. Off: Update opens the install page as before.
   const updateButton = () => autoOn()
     ? { label: 'Update', onClick: () => location.reload(), reloads: true }
-    : { label: 'Update', onClick: () => { pressedUpdate = true; window.open(INSTALL_URL, '_blank'); } };
+    : { label: 'Update', onClick: () => { pressedUpdate = true; window.open(latestUrl, '_blank'); } };
   let pressedUpdate = false;
+  // The very latest version, exactly: GitHub's file link for 'main' is cached for up to 5 minutes (and
+  // ignores anything added to the link), so after a few uploads in a row it can hand out an older one.
+  // GitHub's own 'latest commit' answer is at most a minute old, and the file at that commit is never
+  // stale, so the check and the Update button both use that (the 'main' link only as a fallback).
+  const API_LATEST = 'https://api.github.com/repos/proxylabmedia/hexed-proxylab/commits/main';
+  const atCommit = (sha) => 'https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/' + sha + '/hexed.user.js';
+  let latestUrl = INSTALL_URL, lastSha = '';
+  const latestSha = (cb) => {
+    try {
+      GM_xmlhttpRequest({ method: 'GET', url: API_LATEST, timeout: 15000, anonymous: true, headers: { Accept: 'application/vnd.github.sha' },
+        onload: (r) => { const sha = String(r.responseText || '').trim(); cb(r.status === 200 && /^[0-9a-f]{40}$/.test(sha) ? sha : null); },
+        onerror: () => cb(null), ontimeout: () => cb(null) });
+    } catch (_) { cb(null); }
+  };
   // Ask GitHub for the newest version. On load, only an update is shown;
   // from the menu ("Check for updates") there's always an answer.
-  const check = (asked, lead = '', live = false) => GM_xmlhttpRequest({
-    method: 'GET', url: INSTALL_URL + '?check=' + Date.now(), timeout: 20000, anonymous: true,
+  const check = (asked, lead = '', live = false) => latestSha((sha) => { if (sha) lastSha = sha; const url = sha ? atCommit(sha) : INSTALL_URL + '?check=' + Date.now(); GM_xmlhttpRequest({
+    method: 'GET', url, timeout: 20000, anonymous: true,
     onload: (r) => {
       const text = r.responseText || '';
       const m = /^\/\/\s*@version\s+(\S+)/m.exec(text);
       try { console.info('[Hexed] running', RUNNING_VERSION, '· newest', m ? m[1] : '?'); } catch (_) {}
       if (m && newer(m[1], RUNNING_VERSION)) {
         if (autoOn() && /==\/UserScript==/.test(text) && text.length < 6e6) gmSet(AUTO_CODE_KEY, text);
+        latestUrl = url;
+        // (only the newest: an older version's notice goes when a newer one comes)
+        document.querySelectorAll('.hexed-notice-host[data-key^="hexed_notice_update_"]').forEach((h) => { if (h.dataset.key.indexOf('hexed_notice_update_' + m[1]) !== 0) h.remove(); });
         notice('hexed_notice_update_' + m[1] + (asked ? '_' + Date.now() : ''), lead ? lead + ' · update available' : 'Update available',
           'Hexed ' + m[1] + ' is out now. This tab is running ' + RUNNING_VERSION + (pressedUpdate ? ' (refresh the game to switch to the new one).' : '.'), updateButton(), asked, live);
       } else {
@@ -18269,7 +18306,7 @@ function partUpdateCheck() {
       }
     },
     onerror: () => { if (asked) notice('hexed_notice_current_' + Date.now(), 'Couldn’t check for updates', 'GitHub didn’t answer. Try again in a minute.', null, true); }
-  });
+  }); });
   try { GM_registerMenuCommand('Check for updates', () => check(true)); } catch (_) {}
   try {
     GM_registerMenuCommand(autoOn() ? 'Auto-update: On (click to turn off)' : 'Auto-update: Off (click to turn on)', () => {
@@ -18288,6 +18325,13 @@ function partUpdateCheck() {
   const peek = () => {
     if (document.hidden) return;
     lastPeek = Date.now();
+    // (the latest commit first: only when it has changed is anything downloaded)
+    latestSha((sha) => {
+      if (sha) { if (sha !== lastSha) { lastSha = sha; check(false, '', true); } return; }
+      peekMain();
+    });
+  };
+  const peekMain = () => {
     GM_xmlhttpRequest({
       method: 'GET', url: INSTALL_URL + '?peek=' + Date.now(), timeout: 20000, anonymous: true,
       headers: { Range: 'bytes=0-1499' },
