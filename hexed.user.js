@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.122
+// @version      9.0.123
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11369,7 +11369,7 @@ function partAccess() {
 // Normal). Every other Hexed player sees it on your avatar.
 // Firebase: fx/<player>: { look, name }   (there while a look is on)
 // ==========================================================================
-const LOOKS = { zombie: 'Zombie', militant: 'Militant', invisible: 'Invisible' };
+const LOOKS = { zombie: 'Zombie', militant: 'Militant', invisible: 'Invisible', vanish: 'Full invisible' };
 // In the page: put each avatar's look on it (the game keeps each avatar's
 // player on the element itself), and size the 😈 to the head.
 // ==========================================================================
@@ -14350,7 +14350,7 @@ function partGame() {
   document.dispatchEvent(new CustomEvent('hexed-game-ask'));
 }
 function partLookTags() {
-  const LOOKS_OK = /^(zombie|militant|invisible)$/;
+  const LOOKS_OK = /^(zombie|militant|invisible|vanish)$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
   const GUN = '<svg viewBox="0 0 250 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".5" stop-color="#2f3135"/><stop offset="1" stop-color="#1d1e21"/></linearGradient>' +
@@ -14434,6 +14434,7 @@ function partLookTags() {
     const look = fx && LOOKS_OK.test(fx.look || '') ? fx.look : '';
     if (el.classList.contains('hx-look-zombie') !== (look === 'zombie')) el.classList.toggle('hx-look-zombie', look === 'zombie');
     if (el.classList.contains('hx-look-militant') !== (look === 'militant')) el.classList.toggle('hx-look-militant', look === 'militant');
+    if (el.classList.contains('hx-look-vanish') !== (look === 'vanish')) el.classList.toggle('hx-look-vanish', look === 'vanish');
     if (el.classList.contains('hx-look-invisible') !== (look === 'invisible')) {
       el.classList.toggle('hx-look-invisible', look === 'invisible');
       // (a dancer is drawn again, with or without the body)
@@ -15270,6 +15271,10 @@ function partLooks() {
     /* Invisible: no skin, underwear, eyes or mouth (the body, eye and mouth pictures go); clothes, hair
        and hats float on their own. Dancing poses are cut the same way (Look Tags). */
     ${PARTS('invisible', ['sprite', 'eyes', 'expression'])} { visibility: hidden !important; }
+    /* Full invisible: nothing of the avatar shows (its name still does); you see yourself faintly, to find
+       and click yourself. */
+    .mp-remote.hx-look-vanish [data-mp-part="player-visual"], .mp-remote.hx-look-vanish [data-mp-part="player-visual"] * { visibility: hidden !important; }
+    #player.hx-look-vanish #player-visual { opacity: .28 !important; }
     ${PARTS('invisible', ['top', 'bottom', 'outfit', 'neck', 'mask'])}[data-hx-i] { background-image: var(--hx-iimg) !important; }
     :is(#player.hx-look-invisible, .mp-remote.hx-look-invisible) .hx-tat-none { display: none; }
     /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
@@ -16288,7 +16293,9 @@ onmessage = async (e) => {
   let menu = null;
   const close = () => { if (menu) { menu.remove(); menu = null; } };
   const pick = (what) => {
-    if (what === 'zombie' || what === 'militant' || what === 'invisible') mine = mine === what ? '' : what;
+    // (Invisible, pressed again: Full invisible; again: off)
+    if (what === 'invisible') mine = mine === 'invisible' ? 'vanish' : mine === 'vanish' ? '' : 'invisible';
+    else if (what === 'zombie' || what === 'militant') mine = mine === what ? '' : what;
     else if (what === 'gun') gunOn = !gunOn;
     else if (what === 'tat') tatOn = !tatOn;
     else { mine = ''; gunOn = false; tatOn = false; }
@@ -16340,8 +16347,8 @@ onmessage = async (e) => {
     menu.appendChild(mb);
     // Invisible: no skin, eyes or mouth; only your clothes, hair and hat show.
     const ib = document.createElement('button');
-    ib.type = 'button'; ib.textContent = 'Invisible';
-    if (mine === 'invisible') ib.classList.add('on');
+    ib.type = 'button'; ib.textContent = mine === 'vanish' ? 'Full invisible' : 'Invisible';
+    if (mine === 'invisible' || mine === 'vanish') ib.classList.add('on');
     ib.onclick = (e) => { e.stopPropagation(); pick('invisible'); };
     menu.appendChild(ib);
     menu.style.left = Math.max(150, Math.min(innerWidth - 150, x)) + 'px';

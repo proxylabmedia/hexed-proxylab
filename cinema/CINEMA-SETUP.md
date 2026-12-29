@@ -318,7 +318,7 @@ sync) and, for searching, one switch in your existing Google Script.
         ".write": true,
         ".validate": "!newData.exists() || newData.hasChildren(['name'])",
         "look": {
-          ".validate": "newData.isString() && (newData.val() == 'zombie' || newData.val() == 'militant' || newData.val() == 'invisible')"
+          ".validate": "newData.isString() && (newData.val() == 'zombie' || newData.val() == 'militant' || newData.val() == 'invisible' || newData.val() == 'vanish')"
         },
         "gun": {
           ".validate": "newData.isBoolean()"
