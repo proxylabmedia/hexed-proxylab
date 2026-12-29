@@ -17,3 +17,6 @@
   hit the mouthpiece tip must touch the avatar's mouth exactly (check it in a
   test, e.g. the tip's screen point vs MOUTH), and the bong's angle must not
   change when adjusting this.
+- After every push, always give the owner the "forced link": the script at
+  that exact commit, https://raw.githubusercontent.com/proxylabmedia/hexed-proxylab/<short-sha>/hexed.user.js
+  (it is never stale, unlike the cached main link).
