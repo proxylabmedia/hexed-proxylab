@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.119
+// @version      9.0.120
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -15077,6 +15077,59 @@ onmessage = (e) => {
   };
   const setVar = (v, name, val) => { if (v.style.getPropertyValue(name) !== val) v.style.setProperty(name, val); };
   // Read zombies' (and Militants') colours ahead of time, so the first dance pose is already right.
+  // Invisible: skin painted into clothes (a hoodie's neck and chin, knees through ripped jeans) is cut out
+  // of copies of those pictures, so only the clothes show. Made once per picture and skin tone.
+  const invPics = new Map();
+  const invCopy = (src, sk) => {
+    const key = src + '|' + Math.round(sk.r) + ',' + Math.round(sk.g) + ',' + Math.round(sk.b);
+    if (invPics.has(key)) return invPics.get(key);
+    const job = new Promise((done) => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
+          const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
+          const im = g.getImageData(0, 0, W, H), px = im.data, sl = Math.max(sk.L, 1), sa = (sk.r - sk.g) / sl, sb = (sk.g - sk.b) / sl;
+          let cut = 0;
+          for (let i = 0; i < px.length; i += 4) {
+            if (px[i + 3] < 8) continue;
+            const R0 = px[i], G0 = px[i + 1], B0 = px[i + 2], L = 0.299 * R0 + 0.587 * G0 + 0.114 * B0, l = Math.max(L, 1);
+            if (L > sk.L * 0.6 && L < sk.L * 1.15 && Math.hypot((R0 - G0) / l - sa, (G0 - B0) / l - sb) < 0.07) { px[i + 3] = 0; cut++; }
+          }
+          if (!cut) { done(''); return; }
+          g.putImageData(im, 0, 0);
+          c.toBlob((b) => { done(b ? URL.createObjectURL(b) : ''); c.width = 0; }, 'image/webp', 0.94);
+        } catch (_) { done(''); }
+      };
+      img.onerror = () => done('');
+      img.src = new URL(src, location.href).href;
+    });
+    invPics.set(key, job);
+    return job;
+  };
+  const dressInvisibles = () => {
+    if (!lookReady()) return;
+    document.querySelectorAll('#player.hx-look-invisible, #furniture-layer .mp-remote.hx-look-invisible').forEach((av) => {
+      const sk = refsFor(av).skin;
+      if (!sk) return;
+      ['top', 'bottom', 'outfit', 'neck', 'mask'].forEach((part) => {
+        const l = av.id === 'player' ? document.getElementById('player-' + part) : av.querySelector(`[data-mp-part="player-${part}"]`);
+        const src = l && layerSrc(av, part);
+        if (!l) return;
+        const key = (src || '') + '|' + Math.round(sk.r) + ',' + Math.round(sk.g) + ',' + Math.round(sk.b);
+        if (l.dataset.hxInv === key) return;
+        l.dataset.hxInv = key;
+        l.removeAttribute('data-hx-i');            // (other clothes: the old copy goes)
+        if (!src) return;
+        invCopy(src, sk).then((out) => {
+          if (!out || l.dataset.hxInv !== key) return;
+          l.style.setProperty('--hx-iimg', `url("${out}")`);
+          l.setAttribute('data-hx-i', '');
+        });
+      });
+    });
+  };
+  setInterval(dressInvisibles, 1500);
   const readZombieColours = () => lookReady() && document.querySelectorAll('#player:is(.hx-look-zombie, .hx-look-militant, .hx-look-invisible), #furniture-layer .mp-remote:is(.hx-look-zombie, .hx-look-militant, .hx-look-invisible)').forEach(refsFor);
   setInterval(readZombieColours, 1500);
   readZombieColours();
@@ -15148,6 +15201,7 @@ function partLooks() {
     /* Invisible: no skin, underwear, eyes or mouth (the body, eye and mouth pictures go); clothes, hair
        and hats float on their own. Dancing poses are cut the same way (Look Tags). */
     ${PARTS('invisible', ['sprite', 'eyes', 'expression'])} { visibility: hidden !important; }
+    ${PARTS('invisible', ['top', 'bottom', 'outfit', 'neck', 'mask'])}[data-hx-i] { background-image: var(--hx-iimg) !important; }
     :is(#player.hx-look-invisible, .mp-remote.hx-look-invisible) .hx-tat-none { display: none; }
     /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
     :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"])::before { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%;
@@ -16217,7 +16271,7 @@ onmessage = async (e) => {
     menu.appendChild(mb);
     // Invisible: no skin, eyes or mouth; only your clothes, hair and hat show.
     const ib = document.createElement('button');
-    ib.type = 'button'; ib.textContent = 'Invisible'; ib.className = 'wide';
+    ib.type = 'button'; ib.textContent = 'Invisible';
     if (mine === 'invisible') ib.classList.add('on');
     ib.onclick = (e) => { e.stopPropagation(); pick('invisible'); };
     menu.appendChild(ib);
