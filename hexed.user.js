@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.130
+// @version      9.0.131
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -249,33 +249,46 @@
         const axis = getEditFloorRenderedCorners().top.x;
         const was = selectedFurniture;
         if (was) was.classList.remove('selected');
+        const wallOf = (it) => typeof HOME_COLLECTION !== 'undefined' && HOME_COLLECTION[it.dataset.itemType] && HOME_COLLECTION[it.dataset.itemType].wallDrop;
+        const turns = (it) => { try { return getFurnitureRotationOrder(it).length >= 2; } catch (_) { return false; } };
+        // Things standing on something (on a dance floor, a safe, a table): the game keeps them where they
+        // stand on it (an offset from it), so that offset must be the mirrored one too, before anything is
+        // turned (turning a safe puts what's on it back on it from that offset).
+        const reoffset = () => {
+          for (const it of items) {
+            const base = it.dataset.surfaceParent && document.getElementById(it.dataset.surfaceParent);
+            if (!base) continue;
+            it.dataset.surfaceOffsetX = String((parseFloat(it.style.left) || 0) - (parseFloat(base.style.left) || 0));
+            it.dataset.surfaceOffsetY = String((parseFloat(it.style.top) || 0) - (parseFloat(base.style.top) || 0));
+          }
+        };
+        // 1. Every item to its mirror place (wall items: in step 2, the game's own turn moves them to the other wall).
         for (const it of items) {
           const left = parseFloat(it.style.left), top = parseFloat(it.style.top), w = parseFloat(it.style.width) || it.offsetWidth || 0;
           if (!Number.isFinite(left)) continue;
-          const wall = typeof HOME_COLLECTION !== 'undefined' && HOME_COLLECTION[it.dataset.itemType] && HOME_COLLECTION[it.dataset.itemType].wallDrop;
-          const mount = wall && typeof fitWallMount === 'function' ? fitWallMount(it, left, true) : null;   // (onto the other wall, facing out of it)
-          if (mount) { setFurniturePosition(it, mount.x, mount.y); continue; }
-          setFurniturePosition(it, 2 * axis - left - w, top);
-          // Facing: the mirror view. Two views: the other one; four (front-left, front-right,
-          // back-right, back-left): left and right swap, so front-left <-> front-right, back-right <-> back-left.
-          const order = getFurnitureRotationOrder(it);
-          if (order.length < 2) continue;
-          const at = order.indexOf(Number(it.dataset.rotation || 0));
-          const dir = order.length === 4 ? (at % 2 ? -1 : 1) : 1;
+          if (wallOf(it) && turns(it)) continue;
+          const mount = wallOf(it) && typeof fitWallMount === 'function' ? fitWallMount(it, left, true) : null;
+          setFurniturePosition(it, mount ? mount.x : 2 * axis - left - w, mount ? mount.y : top);
+        }
+        reoffset();
+        // 2. Every item turned to its mirror view, by the game's own Rotate. (That is also how the game
+        // records an edit, and Save keeps a new place only for an item with an edit on record: so even
+        // the ones that can't turn, a dance floor, an eball, go through it, unchanged, to be recorded.)
+        // Two views: the other one; four (front-left, front-right, back-right, back-left): left and
+        // right swap, so front-left <-> front-right, back-right <-> back-left.
+        for (const it of items) {
+          let dir = 1;
+          if (turns(it) && !wallOf(it)) {
+            const order = getFurnitureRotationOrder(it), at = order.indexOf(Number(it.dataset.rotation || 0));
+            if (order.length === 4) dir = at % 2 ? -1 : 1;
+          }
           selectedFurniture = it;
           try { rotateSelected(dir); } catch (e) { console.warn('[Hexed] reverse pad:', e); }
         }
         selectedFurniture = null;
-        // Things standing on something (on a dance floor, a table): the game keeps them where they stand
-        // on it (an offset from it), so that offset is the mirrored one now too. Else the game moves them
-        // back to their old place on it (and the dance floor seemed not to reverse).
+        reoffset();
         for (const it of items) {
-          const base = it.dataset.surfaceParent && document.getElementById(it.dataset.surfaceParent);
-          if (!base) continue;
-          it.dataset.surfaceOffsetX = String((parseFloat(it.style.left) || 0) - (parseFloat(base.style.left) || 0));
-          it.dataset.surfaceOffsetY = String((parseFloat(it.style.top) || 0) - (parseFloat(base.style.top) || 0));
-        }
-        for (const it of items) {
+          try { if (typeof updateAttachedItems === 'function') updateAttachedItems(it, new Set(), true); } catch (_) {}
           try { if (typeof invalidateFurnitureGeometry === 'function') invalidateFurnitureGeometry(it); } catch (_) {}
           if (it.classList.contains('dance-floor')) { it._danceFloorMetrics = null; try { setDanceFloorFrame(it.querySelector('.dance-floor-image'), currentDanceFloorFrame); } catch (_) {} }
         }
@@ -8119,7 +8132,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   }
 
   function callFurnitureUpdater(item) {
-    if (!item?.isConnected || !item._atlasImage) return;
+    // (Every item, also one whose picture the game hasn't looked up yet: the updater finds it itself.
+    // Skipping those left some items playing and others still.)
+    if (!item?.isConnected || !item.querySelector?.('.four-view-furniture-image, [class$="-image"]')) return;
     const updater = originalAtlasFrameUpdater || window.setFurnitureAtlasFrame;
     if (typeof updater === 'function') {
       try { updater.call(window, item, 0); } catch {}
@@ -8136,11 +8151,33 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     }
     // This is the game's own pause switch. Crucially, still allow its updater
     // to run so it can replace the animated WebP with the matching still WebP.
-    item._miAnimationVisible = false;
+    // Locked while paused: the game's own on-screen watcher writes this flag again whenever an item
+    // comes into view or is looked at again, which used to start items up again on their own (some
+    // stopped, some not). It can still write it (kept, for when animations are turned back on), but
+    // it reads as paused until then.
+    const own = Object.getOwnPropertyDescriptor(item, '_miAnimationVisible');
+    if (!own || !own.get || !own.get.__hexedLock) {
+      let real = own && 'value' in own ? own.value : undefined;
+      const get = () => (document.documentElement.classList.contains('mp-perf-stop-furniture-animations') ? false : real);
+      get.__hexedLock = true;
+      try {
+        Object.defineProperty(item, '_miAnimationVisible', { configurable: true, enumerable: true, get, set: (v) => { real = v; } });
+        item.__hexedRealVisible = () => real;
+      } catch { item._miAnimationVisible = false; }
+    }
     callFurnitureUpdater(item);
   }
 
   function restoreFurnitureAnimation(item, previous) {
+    // Unlocked: back to a plain flag, holding whatever the game's watcher last said (on screen or not).
+    const own = Object.getOwnPropertyDescriptor(item, '_miAnimationVisible');
+    if (own && own.get && own.get.__hexedLock) {
+      const real = item.__hexedRealVisible ? item.__hexedRealVisible() : undefined;
+      delete item._miAnimationVisible; delete item.__hexedRealVisible;
+      item._miAnimationVisible = real === undefined ? true : real;
+      if (item.isConnected) callFurnitureUpdater(item);
+      return;
+    }
     if (!item?.isConnected) return;
     // An undefined flag means the game's visibility observer has not evaluated
     // this item yet. Set true so the updater can restart it; the game observer
@@ -8205,6 +8242,14 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     attachFurnitureObserver();
     // Re-apply to every current item after the guard is installed.
     getFurnitureItems().forEach(pauseFurnitureAnimation);
+    refreshGameAnimations();
+  }
+
+  // The game's own refresh of every animated item (what it does when its own settings change), so all
+  // of them follow the switch at once, not one by one as the game happens to look at them.
+  function refreshGameAnimations() {
+    try { if (typeof syncNativeFurnitureVisibility === 'function') syncNativeFurnitureVisibility(); } catch {}
+    try { if (typeof furnitureEffectsScheduler === 'function') furnitureEffectsScheduler(); } catch {}
   }
 
   function stopFurniturePause() {
@@ -8220,6 +8265,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       if (!item._miAnimationVisible) item._miAnimationVisible = true;
       callFurnitureUpdater(item);
     });
+    refreshGameAnimations();
   }
 
   // Shines/Sparkles is intentionally controlled only through the root CSS class.
