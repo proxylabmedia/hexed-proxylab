@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.116
+// @version      9.0.117
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -103,7 +103,7 @@
     };
     const flip = () => {
       saveChat();
-      try { localStorage.setItem(OFF_KEY, hexedOff ? '0' : '1'); } catch (_) {}
+      try { localStorage.setItem(OFF_KEY, hexedOff ? '0' : '1'); localStorage.removeItem('hexed_off_auto'); } catch (_) {}
       location.reload();
     };
     (() => {
@@ -155,7 +155,35 @@
     setInterval(() => {
       const box = document.querySelector('.mp-dialog.mp-view-settings');
       if (box && !box.dataset.hexedAdmin) add(box);
+      // While Legacy or Dark mode is on, the switch shows Hexed off and can't be turned on.
+      const sw = document.getElementById(ID);
+      if (sw) { const lock = autoBlocked(); if (sw.disabled !== lock && !/…/.test(sw.textContent)) { sw.disabled = lock; sw.title = lock ? 'Hexed is off while Legacy or Dark mode is on (Settings > Interface)' : (hexedOff ? 'Turn Hexed on (the game reloads)' : 'Turn Hexed off (the game reloads)'); } }
     }, 500);
+    // Legacy (Settings > Interface > Legacy) and Dark mode turn Hexed off; switching back turns it on
+    // again (only when it was one of them that turned it off). Decided once the game has set itself up
+    // and the mode has stayed the same for a few seconds, never more than twice a minute (no loops).
+    const AUTO_KEY = 'hexed_off_auto';
+    const autoBlocked = () => { const c = document.body && document.body.classList; return !!c && (c.contains('mp-legacy-active') || c.contains('mp-legacy-dark') || c.contains('mp-modern-dark')); };
+    let same = 0, lastB = null;
+    const watch = setInterval(() => {
+      const n = document.getElementById('hud-player-name'), name = n ? n.textContent.trim() : '';
+      if (document.readyState !== 'complete' || !name || name === 'Player' || !document.body) return;
+      const b = autoBlocked();
+      same = b === lastB ? same + 1 : 0; lastB = b;
+      if (same < 3) return;                       // (about 3 s with the same mode)
+      let flips = [];
+      try { flips = JSON.parse(sessionStorage.getItem('hexed_auto_flips') || '[]').filter((t) => Date.now() - t < 60000); } catch (_) {}
+      if (flips.length >= 2) return;
+      const autoOff = (() => { try { return localStorage.getItem(AUTO_KEY) === '1'; } catch (_) { return false; } })();
+      let to = null;
+      if (b && !hexedOff) to = '1';
+      else if (!b && hexedOff && autoOff) to = '0';
+      if (to === null) return;
+      clearInterval(watch);
+      try { localStorage.setItem(OFF_KEY, to); if (to === '1') localStorage.setItem(AUTO_KEY, '1'); else localStorage.removeItem(AUTO_KEY); flips.push(Date.now()); sessionStorage.setItem('hexed_auto_flips', JSON.stringify(flips)); } catch (_) {}
+      saveChat();
+      location.reload();
+    }, 1000);
   })();
   // Off: only the update check still runs (see the end of the script).
   if (hexedOff) console.info('[Hexed] turned off in Settings (update notices still show)');
@@ -1682,6 +1710,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (touchUI()) return;
     const danceButton = document.querySelector('.mp-dance-button');
     if (!danceButton || isExcluded(danceButton)) return;
+    // (Hexed: no Dance button on a computer; phones keep theirs)
+    if (!matchMedia('(pointer: coarse)').matches) { setStylePropIfChanged(danceButton, 'display', 'none'); return; }
 
     setStylePropIfChanged(danceButton, 'position', 'fixed');
     setStylePropIfChanged(danceButton, 'margin', '0');
@@ -1757,11 +1787,17 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     return BOTTOM_NAV_FIXED_HEIGHT;
   };
 
+  // (Hexed: the bottom menu sits between what's really there: after Pad Chat and the Dance button next
+  // to it, and before the bottom-right menu's arrow, which lines up with it.)
+  const shownRect = (el) => { if (!el || isExcluded(el)) return null; const r = el.getBoundingClientRect(); return r.width && r.height ? r : null; };
   const getBottomDockArea = () => {
     const padChat = document.getElementById('phone-pad-chat') || document.getElementById('phone-chat');
-    const padChatRight = (padChat && !isExcluded(padChat)) ? Math.max(0, padChat.getBoundingClientRect().right) : 0;
-    const usableLeft = Math.min(window.innerWidth - 24, Math.max(12, padChatRight + 12));
-    const usableRight = window.innerWidth - 12;
+    const pc = shownRect(padChat), dance = shownRect(document.querySelector('.mp-dance-button'));
+    let leftEdge = pc ? Math.max(0, pc.right) : 0;
+    if (dance && dance.left >= leftEdge - 4 && dance.left < leftEdge + 40 && dance.bottom > window.innerHeight - 160) leftEdge = Math.max(leftEdge, dance.right);
+    const usableLeft = Math.min(window.innerWidth - 24, Math.max(12, leftEdge + (dance && leftEdge === dance.right ? 8 : 12)));
+    const arrow = shownRect(document.getElementById('corner-tools-toggle'));
+    const usableRight = arrow && arrow.left > usableLeft + 160 ? Math.round(arrow.left) - 12 : window.innerWidth - 12;   // (the same gap on both sides)
     const usableWidth = Math.max(160, usableRight - usableLeft);
     return { usableLeft, usableWidth };
   };
@@ -1866,9 +1902,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     if (!rect.width || !rect.height) return;
     if (navPosition === 'bottom') {
       const { usableLeft, usableWidth } = getBottomDockArea();
-      const width = Math.min(rect.width, usableWidth);
-      const centerX = usableLeft + usableWidth / 2 - 25;
-      setStylePropIfChanged(nav, 'left', `${Math.max(usableLeft, Math.round(centerX - width / 2))}px`);
+      // (Hexed: the menu and its own arrow together, centred between Pad Chat and the bottom-right arrow)
+      const tg = shownRect(document.getElementById('navigation-toggle')), tgW = tg ? Math.round(tg.width) : 25;
+      const width = Math.min(rect.width, usableWidth - tgW);
+      setStylePropIfChanged(nav, 'left', `${Math.max(usableLeft, Math.round(usableLeft + (usableWidth - width - tgW) / 2))}px`);
     } else {
       // Centered in the free space between the top-left HUD and Pad Chat.
       const area = getLeftDockArea();
@@ -2022,11 +2059,21 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     }
   };
 
+  const alignCornerArrow = (nav) => {
+    const tools = document.getElementById('corner-tools'), arrow = document.getElementById('corner-tools-toggle');
+    if (!tools || !arrow || isExcluded(tools)) return;
+    if (navPosition !== 'bottom' || roomEditModeActive) { removeStylePropIfPresent(tools, 'bottom'); removeStylePropIfPresent(arrow, 'height'); removeStylePropIfPresent(arrow, 'min-height'); return; }
+    const n = shownRect(nav);
+    if (!n) return;
+    setStylePropIfChanged(tools, 'bottom', `${Math.max(0, Math.round(window.innerHeight - n.bottom))}px`);
+    setStylePropIfChanged(arrow, 'height', `${Math.round(n.height)}px`); setStylePropIfChanged(arrow, 'min-height', `${Math.round(n.height)}px`);
+  };
   const finalizeNavLayout = (nav) => {
     if (touchUI()) return;
     setNavOverflow(nav);
     centerNav(nav);
     positionNavToggle(nav);
+    alignCornerArrow(nav);
   };
 
   // Re-run the final placement whenever the menu's size changes (late icon or
@@ -2388,7 +2435,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       // half-cut button at the edge) and leave room for the arrow.
       const navWidth = getBottomNavMaxWidth(nav);
       setStylePropIfChanged(nav, 'top', 'auto');
-      setStylePropIfChanged(nav, 'bottom', '12px');
+      { const pc = shownRect(document.getElementById('phone-pad-chat') || document.getElementById('phone-chat')); const off = pc ? Math.max(0, Math.round(window.innerHeight - pc.bottom)) : 12; setStylePropIfChanged(nav, 'bottom', `${off}px`); }
       setStylePropIfChanged(nav, 'max-width', `${navWidth}px`);
       setStylePropIfChanged(nav, 'max-height', 'max-content');
     } else {
@@ -3890,10 +3937,11 @@ const idx = getPastelIndexForSpeaker(cleanKey);
           text-shadow: ${GLASS_LOG_TEXT_GLOW} !important;
         }
         /* Pad chat log on Glass: a darker frosted backing behind the messages, so every line reads. */
-        html body #phone-pad-chat${guard} .mp-chat-log {
-          background: rgba(20, 22, 28, 0.34) !important;
+        html body #phone-pad-chat${guard} #phone-pad-chat .mp-chat-log.mp-chat-log.mp-chat-log, html body #phone-pad-chat${guard} .mp-chat-log.mp-chat-log.mp-chat-log {
+          /* (painted as an inset shadow: the theme keeps the log's own background clear) */
+          box-shadow: inset 0 0 0 4000px rgba(20, 22, 28, 0.34) !important;
           -webkit-backdrop-filter: blur(14px) saturate(115%) !important; backdrop-filter: blur(14px) saturate(115%) !important;
-          border-radius: 10px !important;
+          border-radius: 0 !important;   /* (square: flush with the panel, no cut corners) */
         }
       ` : ''}
       /* Emoji section labels: charcoal on white, light gray on charcoal. */
@@ -11006,6 +11054,12 @@ function startHexed() {
     runInPage('Performance', partPerformance);
     runInPage('Speed', partSpeed);
     runInPage('TV layer', partTvLayer);
+    runHere('Phone tweaks', () => {
+      // No Dance button on a computer (mouse or trackpad); phones and tablets keep theirs.
+      const st = document.createElement('style'); st.id = 'hexed-phone-tweaks';
+      st.textContent = '@media (pointer: fine) { .mp-ui .mp-dance-button, .mp-dance-button { display: none !important; } }';
+      (document.head || document.documentElement).appendChild(st);
+    });
     runInPage('Game Hub', partGameHub);
     runInPage('Preview Guard', partPreviewGuard);
     runHere('Typing Dots', partTypingDots);
