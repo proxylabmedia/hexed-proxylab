@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.118
+// @version      9.0.119
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11369,7 +11369,7 @@ function partAccess() {
 // Normal). Every other Hexed player sees it on your avatar.
 // Firebase: fx/<player>: { look, name }   (there while a look is on)
 // ==========================================================================
-const LOOKS = { zombie: 'Zombie', militant: 'Militant' };
+const LOOKS = { zombie: 'Zombie', militant: 'Militant', invisible: 'Invisible' };
 // In the page: put each avatar's look on it (the game keeps each avatar's
 // player on the element itself), and size the 😈 to the head.
 // ==========================================================================
@@ -14350,7 +14350,7 @@ function partGame() {
   document.dispatchEvent(new CustomEvent('hexed-game-ask'));
 }
 function partLookTags() {
-  const LOOKS_OK = /^(zombie|militant)$/;
+  const LOOKS_OK = /^(zombie|militant|invisible)$/;
   // The gun (muzzle to the right; turned to hang down the back) and its sling.
   const GUN = '<svg viewBox="0 0 250 50" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' +
     '<linearGradient id="hxgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d52"/><stop offset=".5" stop-color="#2f3135"/><stop offset="1" stop-color="#1d1e21"/></linearGradient>' +
@@ -14434,6 +14434,7 @@ function partLookTags() {
     const look = fx && LOOKS_OK.test(fx.look || '') ? fx.look : '';
     if (el.classList.contains('hx-look-zombie') !== (look === 'zombie')) el.classList.toggle('hx-look-zombie', look === 'zombie');
     if (el.classList.contains('hx-look-militant') !== (look === 'militant')) el.classList.toggle('hx-look-militant', look === 'militant');
+    if (el.classList.contains('hx-look-invisible') !== (look === 'invisible')) el.classList.toggle('hx-look-invisible', look === 'invisible');
     arm(visual, Boolean(fx && fx.gun === true));
     const tat = Boolean(fx && fx.tat === true);
     if (el.classList.contains('hx-tat') !== tat) el.classList.toggle('hx-tat', tat);
@@ -14686,7 +14687,8 @@ onmessage = (e) => {
       wear: ['hat', 'mask'].map((part) => layerSrc(root, part)).concat(hats).filter(Boolean).map((src) => readRef(src, [0, 0, 6, 3])).filter(Boolean),
       cloth: ['top', 'outfit', 'neck', 'bottom'].map((part) => layerSrc(root, part)).filter(Boolean).map((src) => readRef(src, [0, 0, 6, 3])).filter(Boolean),
       wornPending: worn.some((w) => !w),
-      masked: Boolean(layerSrc(root, 'mask'))
+      masked: Boolean(layerSrc(root, 'mask')),
+      shod: Boolean(layerSrc(root, 'shoes')), clothed: ['top', 'bottom', 'outfit', 'neck'].some((part) => layerSrc(root, part))
     };
   };
   // Zombie colours for a dance pose: each pixel is judged as this avatar's
@@ -14840,9 +14842,10 @@ onmessage = (e) => {
   // isn't skin is clothes; on the head each pixel goes to the nearest of skin,
   // hair, hat and clothes. The camo is held to the head's middle and the top of
   // the avatar, so it moves along with the pose instead of sliding.
-  const militantDance = (c, key, refs, back) => {
+  const militantDance = (c, key, refs, back, invis) => {
     const skin = refs && refs.skin;
     if (!skin || !c.width || !c.height) return;
+    if (invis) key = key ? 'inv|' + key : key;   // (Invisible: the same sorting, its own kept poses)
     const id = (o) => o ? Math.round(o.r) + ',' + Math.round(o.g) + ',' + Math.round(o.b) : '-';
     const tag = key ? 'm|' + key + '|' + id(skin) + '|' + id(refs.hair) + '|' + id(refs.eyes) + '|' + refs.wear.map(id).join(';') + '|' + refs.worn.map(id).join(';') + '|' + (refs.wornPending ? 1 : 0) : '';
     if (tag && c._hxZ === tag) return;
@@ -14980,6 +14983,36 @@ onmessage = (e) => {
     }
     const sm = (e0, e1, t) => { const k = Math.max(0, Math.min(1, (t - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
     // 4. Paint.
+    // (Hexed: Invisible: skin, eyes and mouth see-through; an outline stays only where it edges
+    // clothes, hats or hair; everything else keeps the game's own colours.)
+    if (invis) {
+      const keep = (k) => k === 2 || k === 3 || k === 4 || k === 5 || k === 7;   // (hair, hats, clothes, shoes)
+      // Underwear (only when no pants or outfit are on): goes with the body, by its colour.
+      const un = refs.under, unT = un ? [(un.r - un.g) / Math.max(un.L, 1), (un.g - un.b) / Math.max(un.L, 1)] : null;
+      const live = new Uint8Array(W * H);
+      for (let p = 0, i = 0; p < W * H; p++, i += 4) {
+        const k = kind[p];
+        if (!keep(k)) continue;
+        if ((k === 5 && !refs.shod) || ((k === 4 || k === 7) && !refs.clothed)) continue;   // (bare feet and legs aren't shoes or clothes)
+        if (unT && (k === 4 || k === 7)) { const L = lum[p], l = Math.max(L, 1), da = (px[i] - px[i + 1]) / l - unT[0], db = (px[i + 1] - px[i + 2]) / l - unT[1]; if (Math.abs(L - un.L) < 45 && Math.hypot(da, db) < 0.12) continue; }
+        live[p] = lum[p] < 70 ? 2 : 1;                 // (2: dark, an edge: kept only next to what is kept)
+      }
+      // Hair the same colour as skin (small spots in the hair): hair, when hair is all around.
+      for (let p = 0; p < W * H; p++) if (!live[p] && kind[p] !== 2) { const x = p % W, y = (p - x) / W; let n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H && kind[yy * W + xx] === 2) n++; } if (n >= 12) live[p] = 1; }
+      // Thin bits left on the body's edge (blended skin) go: what is kept must be solid around it.
+      const solid = new Uint8Array(W * H);
+      for (let p = 0; p < W * H; p++) if (live[p]) { const x = p % W, y = (p - x) / W; let n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H && live[yy * W + xx] === 1) n++; } if (n >= 11 && live[p] === 1) solid[p] = 1; }
+      const near = new Uint8Array(W * H);
+      for (let p = 0; p < W * H; p++) if (solid[p]) { const x = p % W, y = (p - x) / W; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const xx = x + dx, yy = y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H) near[yy * W + xx] = 1; } }
+      for (let p = 0, i = 0; p < W * H; p++, i += 4) {
+        const k = kind[p];
+        if ((k === 8 || live[p] === 2) ? !near[p] : (k && !solid[p])) px[i + 3] = 0;   // (skin, underwear, eyes, mouth, loose edges)
+      }
+      g.putImageData(im, 0, 0);
+      if (tag) { const copy = document.createElement('canvas'); copy.width = W; copy.height = H; copy.getContext('2d').drawImage(c, 0, 0); mPoses.set(tag, copy); if (mPoses.size > 48) { const old = mPoses.keys().next().value; mPoses.get(old).width = 0; mPoses.delete(old); } }
+      c._hxZ = tag || null;
+      return;
+    }
     for (let p = 0, i = 0; p < W * H; p++, i += 4) {
       const k = kind[p];
       if (!k || k === 11) continue;                                    // (teeth stay as they are)
@@ -15044,7 +15077,7 @@ onmessage = (e) => {
   };
   const setVar = (v, name, val) => { if (v.style.getPropertyValue(name) !== val) v.style.setProperty(name, val); };
   // Read zombies' (and Militants') colours ahead of time, so the first dance pose is already right.
-  const readZombieColours = () => lookReady() && document.querySelectorAll('#player:is(.hx-look-zombie, .hx-look-militant), #furniture-layer .mp-remote:is(.hx-look-zombie, .hx-look-militant)').forEach(refsFor);
+  const readZombieColours = () => lookReady() && document.querySelectorAll('#player:is(.hx-look-zombie, .hx-look-militant, .hx-look-invisible), #furniture-layer .mp-remote:is(.hx-look-zombie, .hx-look-militant, .hx-look-invisible)').forEach(refsFor);
   setInterval(readZombieColours, 1500);
   readZombieColours();
   const danceUpdate = (root) => {
@@ -15053,7 +15086,8 @@ onmessage = (e) => {
     if (!v) return;
     const zombie = root.classList.contains('hx-look-zombie');
     const militant = root.classList.contains('hx-look-militant');
-    const dressed = zombie || militant || root.classList.contains('hx-tat') || v.classList.contains('hx-armed');
+    const invisible = root.classList.contains('hx-look-invisible');
+    const dressed = zombie || militant || invisible || root.classList.contains('hx-tat') || v.classList.contains('hx-armed');
     const d = dressed ? poseOf(root, v) : null;
     if (!d) {
       if (v.dataset.hxDance) {
@@ -15070,6 +15104,7 @@ onmessage = (e) => {
     if (v.classList.contains('hx-back') !== (d.row === 1)) v.classList.toggle('hx-back', d.row === 1);
     if (zombie) zombieDance(d.c, d.key, refsFor(root));
     else if (militant) militantDance(d.c, d.key, refsFor(root), d.row === 1);
+    else if (invisible) militantDance(d.c, d.key, refsFor(root), d.row === 1, true);
   };
   // The game says when it has drawn a new pose for you; for other players,
   // right after it draws theirs.
@@ -15110,6 +15145,10 @@ function partLooks() {
        pictures, made once by Hexed) and green war paint over the whole face. */
     ${PARTS('militant', ['sprite', 'expression', 'hair', 'facialHair', 'eyes', 'top', 'bottom', 'outfit', 'shoes', 'hat', 'mask', 'neck'])}[data-hx-z],
     :is(#player.hx-look-militant, .mp-remote.hx-look-militant) .avatar-stacked-hat[data-hx-z] { background-image: var(--hx-zimg) !important; }
+    /* Invisible: no skin, underwear, eyes or mouth (the body, eye and mouth pictures go); clothes, hair
+       and hats float on their own. Dancing poses are cut the same way (Look Tags). */
+    ${PARTS('invisible', ['sprite', 'eyes', 'expression'])} { visibility: hidden !important; }
+    :is(#player.hx-look-invisible, .mp-remote.hx-look-invisible) .hx-tat-none { display: none; }
     /* Tat: the anarchy tattoo under the left eye (with or without Zombie). */
     :is(#player.hx-tat #player-visual, .mp-remote.hx-tat [data-mp-part="player-visual"])::before { content: ''; position: absolute; left: 22%; top: 13%; width: 56%; height: 35%;
       pointer-events: none; z-index: 31; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><g stroke='%232b333c' stroke-opacity='.82' fill='none' stroke-linecap='round' stroke-linejoin='round' transform='translate(-3.4 -3.4) rotate(-5 22.5 66.5) translate(22.5 66.5) scale(.93) translate(-22.5 -66.5)'><ellipse cx='22.5' cy='66.5' rx='4.9' ry='4.2' stroke-width='1.6'/><path d='M18.1 72.3 L22.5 60.1 L26.9 72.3' stroke-width='1.6'/><path d='M16.7 67.6 L28.3 67.6' stroke-width='1.4'/></g></svg>") center / 100% 100% no-repeat; }
@@ -16126,7 +16165,7 @@ onmessage = async (e) => {
   let menu = null;
   const close = () => { if (menu) { menu.remove(); menu = null; } };
   const pick = (what) => {
-    if (what === 'zombie' || what === 'militant') mine = mine === what ? '' : what;
+    if (what === 'zombie' || what === 'militant' || what === 'invisible') mine = mine === what ? '' : what;
     else if (what === 'gun') gunOn = !gunOn;
     else if (what === 'tat') tatOn = !tatOn;
     else { mine = ''; gunOn = false; tatOn = false; }
@@ -16176,6 +16215,12 @@ onmessage = async (e) => {
     if (mine === 'militant') mb.classList.add('on');
     mb.onclick = (e) => { e.stopPropagation(); pick('militant'); };
     menu.appendChild(mb);
+    // Invisible: no skin, eyes or mouth; only your clothes, hair and hat show.
+    const ib = document.createElement('button');
+    ib.type = 'button'; ib.textContent = 'Invisible'; ib.className = 'wide';
+    if (mine === 'invisible') ib.classList.add('on');
+    ib.onclick = (e) => { e.stopPropagation(); pick('invisible'); };
+    menu.appendChild(ib);
     menu.style.left = Math.max(150, Math.min(innerWidth - 150, x)) + 'px';
     menu.style.top = Math.max(70, y) + 'px';
     document.body.appendChild(menu);
