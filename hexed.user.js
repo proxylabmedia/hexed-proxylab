@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.128
+// @version      9.0.129
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -232,6 +232,63 @@
     }
   }
 
+
+  /* ======================================================================
+   * REVERSE PAD (Edit Pad): the pad as if seen in a mirror. Every item moves to its mirror place
+   * across the room's middle (the back corner), faces the other way, wall items go to the other
+   * wall. Press it again: everything is back where it was. Cancel undoes it, Save keeps it.
+   * ==================================================================== */
+  function partReversePad() {
+    const ok = () => typeof editMode !== 'undefined' && editMode && typeof furnitureLayer !== 'undefined' && typeof getEditFloorRenderedCorners === 'function';
+    const reverse = () => {
+      if (!ok()) return;
+      try {
+        if (typeof playerState !== 'undefined' && playerState.seatedOn && typeof standUpFromSeat === 'function') standUpFromSeat();
+        const items = [...furnitureLayer.querySelectorAll('.furniture')];
+        if (!items.length) return;
+        const axis = getEditFloorRenderedCorners().top.x;
+        const was = selectedFurniture;
+        if (was) was.classList.remove('selected');
+        for (const it of items) {
+          const left = parseFloat(it.style.left), top = parseFloat(it.style.top), w = parseFloat(it.style.width) || it.offsetWidth || 0;
+          if (!Number.isFinite(left)) continue;
+          const wall = typeof HOME_COLLECTION !== 'undefined' && HOME_COLLECTION[it.dataset.itemType] && HOME_COLLECTION[it.dataset.itemType].wallDrop;
+          const mount = wall && typeof fitWallMount === 'function' ? fitWallMount(it, left, true) : null;   // (onto the other wall, facing out of it)
+          if (mount) { setFurniturePosition(it, mount.x, mount.y); continue; }
+          setFurniturePosition(it, 2 * axis - left - w, top);
+          // Facing: the mirror view. Two views: the other one; four (front-left, front-right,
+          // back-right, back-left): left and right swap, so front-left <-> front-right, back-right <-> back-left.
+          const order = getFurnitureRotationOrder(it);
+          if (order.length < 2) continue;
+          const at = order.indexOf(Number(it.dataset.rotation || 0));
+          const dir = order.length === 4 ? (at % 2 ? -1 : 1) : 1;
+          selectedFurniture = it;
+          try { rotateSelected(dir); } catch (e) { console.warn('[Hexed] reverse pad:', e); }
+        }
+        selectedFurniture = null;
+        if (typeof updateAllDepth === 'function') updateAllDepth();
+        if (typeof updateEditControls === 'function') updateEditControls();
+      } catch (e) { console.warn('[Hexed] reverse pad:', e); }
+    };
+    // The button: in the Edit Pad bar, just before Copy (and Paste), or else before Clear furniture.
+    const place = () => {
+      const tools = document.getElementById('edit-room-tools');
+      if (!tools) return;
+      let b = document.getElementById('hexed-reverse-pad');
+      if (!b) {
+        b = document.createElement('button');
+        b.id = 'hexed-reverse-pad'; b.type = 'button'; b.textContent = 'Reverse pad';
+        b.title = 'Flip the whole pad, as in a mirror (press again to flip it back)';
+        b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); reverse(); });
+      }
+      const btns = [...tools.querySelectorAll('button')].filter((x) => x !== b);
+      const before = btns.find((x) => /^\s*copy\b/i.test(x.textContent)) || btns.find((x) => /^\s*paste\b/i.test(x.textContent)) || document.getElementById('clear-all-edit-button');
+      if (before && before.parentElement) { if (b.nextElementSibling !== before) before.parentElement.insertBefore(b, before); }
+      else if (b.parentElement !== tools) tools.appendChild(b);
+    };
+    place();
+    setInterval(place, 1500);
+  }
 
   /* ======================================================================
    * 1. NIGHT SHIFT
@@ -11067,6 +11124,7 @@ function startHexed() {
   const startPageParts = () => {
     runInPage('Performance', partPerformance);
     runInPage('Speed', partSpeed);
+    runInPage('Reverse pad', partReversePad);
     runInPage('TV layer', partTvLayer);
     runHere('Dance button', () => {
       // The Dance button: shown or hidden, as picked in Settings (Dance button: Shown / Hidden). Not picked
