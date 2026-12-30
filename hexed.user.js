@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.133
+// @version      9.0.134
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -314,6 +314,41 @@
     };
     place();
     setInterval(place, 1500);
+  }
+
+  /* ======================================================================
+   * PLAYER MENU NUMBERS: in the (compact) menu you get when you click a player, a number that
+   * doesn't fit (wealth 57,612, luv 3,412) shows short (57.6k, 3.4k) instead of cut off with dots;
+   * the full number is in its tooltip. One that fits stays as it is.
+   * ==================================================================== */
+  function partPlayerMenu() {
+    const short = (n) => {
+      const a = Math.abs(n);
+      const f = (v, u) => (v >= 100 ? Math.round(v) : Math.floor(v * 10) / 10).toString().replace(/\.0$/, '') + u;
+      return a >= 1e9 ? f(n / 1e9, 'B') : a >= 1e6 ? f(n / 1e6, 'M') : a >= 1e3 ? f(n / 1e3, 'k') : String(n);
+    };
+    const fit = (el) => {
+      const txt = el.textContent.trim();
+      if (txt === el.dataset.hxShort) return;                       // (ours)
+      el.dataset.hxFull = txt; delete el.dataset.hxShort;
+      const n = Number(txt.replace(/[^\d.-]/g, ''));
+      if (!/\d/.test(txt) || !Number.isFinite(n) || n < 1000) return;
+      if (el.scrollWidth <= el.clientWidth + 1) return;              // (fits: as it is)
+      const s = short(n);
+      el.dataset.hxShort = s; el.textContent = s;
+      const stat = el.closest('.mp-player-stat');
+      if (stat && !/\d/.test(stat.title || '')) stat.title = (stat.title || '') + ' ' + txt;
+    };
+    const all = () => document.querySelectorAll('.mp-context .mp-player-stat-value').forEach(fit);
+    let queued = false;
+    const ours = (r) => {
+      const t = r.target.nodeType === 1 ? r.target : r.target.parentElement;
+      if (t && t.closest && t.closest('.mp-context')) return true;
+      for (const n of r.addedNodes) if (n.nodeType === 1 && (n.matches('.mp-context') || (n.firstElementChild && n.querySelector('.mp-context')))) return true;
+      return false;
+    };
+    new MutationObserver((recs) => { if (queued || !recs.some(ours)) return; queued = true; requestAnimationFrame(() => { queued = false; all(); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   /* ======================================================================
@@ -7613,14 +7648,18 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       /* Player panel stats: the numbers cut off very long values, which also
          cut off their glow — a little room inside, same layout outside. */
       html body .mp-context .mp-player-stat-value:is(#mpz#mpz#mpz, *) { padding: 0 4px !important; margin: 0 -4px !important; }
-      /* Player panel (click a player): a little smaller, thinner header. */
-      html body .mp-context:is(#mpz#mpz#mpz, *) { width: 224px !important; padding: 0 10px 10px !important; }
+      /* Player panel (click a player): compact. Its numbers (wealth, luv) are shown in full when they
+         fit, else short (57.6k), never cut off with dots (the Player menu part). */
+      html body .mp-context:is(#mpz#mpz#mpz, *) { width: 192px !important; padding: 0 8px 8px !important; }
       html body .mp-context > header:is(#mpz#mpz#mpz, *) {
-        margin: 0 -10px 8px !important; padding: 6px 8px 6px 12px !important; min-height: 0 !important;
+        margin: 0 -8px 6px !important; padding: 5px 7px 5px 10px !important; min-height: 0 !important;
       }
-      html body .mp-context > header > strong:is(#mpz#mpz#mpz, *) { font-size: 15px !important; padding: 0 !important; }
-      html body .mp-context > button:is(#mpz#mpz#mpz, *) { margin: 5px 0 !important; padding: 8px 12px !important; font-size: 14px !important; }
-      html body .mp-context > .mp-player-stats:is(#mpz#mpz#mpz, *) { margin-bottom: 4px !important; }
+      html body .mp-context > header > strong:is(#mpz#mpz#mpz, *) { font-size: 13px !important; padding: 0 !important; }
+      html body .mp-context > header > .mp-close:is(#mpz#mpz#mpz, *) { flex: 0 0 24px !important; width: 24px !important; height: 24px !important; font-size: 18px !important; }
+      html body .mp-context > button:is(#mpz#mpz#mpz, *) { margin: 3px 0 !important; padding: 5px 9px !important; font-size: 12px !important; line-height: 1.35 !important; }
+      html body .mp-context > .mp-player-stats:is(#mpz#mpz#mpz, *) { margin: 4px 2px 4px !important; gap: 7px !important; font-size: 12px !important; justify-content: space-between !important; }
+      html body .mp-context .mp-player-stat-icon:is(#mpz#mpz#mpz, *) { flex: 0 0 15px !important; width: 15px !important; height: 15px !important; }
+      html body .mp-context .mp-player-stat-value:is(#mpz#mpz#mpz, *) { text-overflow: clip !important; }
       /* Luv notification: a heart before the title and soft hearts floating
          on the right of the red card (behind the words). */
       .mp-notification[data-mp-notice="luv"] { position: relative !important; }
@@ -11180,6 +11219,7 @@ function startHexed() {
     runInPage('Performance', partPerformance);
     runInPage('Speed', partSpeed);
     runInPage('Reverse pad', partReversePad);
+    runHere('Player menu', partPlayerMenu);
     runInPage('TV layer', partTvLayer);
     runHere('Dance button', () => {
       // The Dance button: shown or hidden, as picked in Settings (Dance button: Shown / Hidden). Not picked
@@ -11503,7 +11543,7 @@ function partShots() {
   });
   const label = (b) => {
     const out = ammo.left <= 0;
-    b.textContent = out ? 'Out of ammo · resets 6 PM CT' : `Assassinate (${ammo.left} left)`;
+    b.textContent = out ? 'Out of ammo · 6 PM CT' : `Assassinate · ${ammo.left}`;
     b.disabled = out;
   };
   const css = document.createElement('style');
