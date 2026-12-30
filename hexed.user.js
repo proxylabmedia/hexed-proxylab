@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.134
+// @version      9.0.135
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -314,6 +314,220 @@
     };
     place();
     setInterval(place, 1500);
+  }
+
+  /* ======================================================================
+   * PLAYER INFO: an "Info" button in the menu you get when you click a player. It opens a card:
+   * on the left their stats and where they rank on each leaderboard (looked up in the top 100);
+   * on the right their whole avatar, large, standing and facing you, as the wardrobe shows yours.
+   * Runs in the page: it uses the game's own window, profile, leaderboards and avatar drawing.
+   * ==================================================================== */
+  function partPlayerInfo() {
+    if (window.__hexedPlayerInfo) return;
+    window.__hexedPlayerInfo = true;
+    const BOARDS = [['wealth', 'Wealth'], ['level', 'Level'], ['luv', 'Luv'], ['credits', 'Credits spent'], ['gold', 'Gold spent'],
+      ['cocktails', 'Cocktails served'], ['aces', 'Holes in one'], ['poolWins', '8-Ball Pool wins'], ['farkleWins', 'Farkle wins'], ['farkleProfit', 'Farkle profit']];
+    const DEPTH = 100, KEEP = 10 * 60000;      // (looked up in each board's top 100; pages kept 10 minutes)
+    const fmt = new Intl.NumberFormat();
+    const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+
+    // The game's own requests carry its session token: noted, so ours (same server, same way) can too.
+    let token = '';
+    const realFetch = window.fetch;
+    window.fetch = function (input, init) {
+      try {
+        const h = init && init.headers;
+        const t = h && (typeof h.get === 'function' ? h.get('X-CSRF-Token') : h['X-CSRF-Token']);
+        if (t) token = t;
+      } catch (_) {}
+      return realFetch.apply(this, arguments);
+    };
+    const ask = async (path, data) => {
+      const r = await realFetch.call(window, '/api/' + path, {
+        method: data === undefined ? 'GET' : 'POST', credentials: 'same-origin', cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': token },
+        body: data === undefined ? undefined : JSON.stringify(data),
+      });
+      const v = await r.json().catch(() => null);
+      if (!r.ok || !v) throw Error((v && v.error) || 'Request failed');
+      return v;
+    };
+    const pages = new Map();                   // 'board|offset' -> { at, promise }
+    const page = (board, offset) => {
+      const k = board + '|' + offset, c = pages.get(k);
+      if (c && Date.now() - c.at < KEEP) return c.promise;
+      const promise = ask('leaderboards?category=' + board + '&offset=' + offset + '&period=all').catch((e) => { pages.delete(k); throw e; });
+      pages.set(k, { at: Date.now(), promise });
+      return promise;
+    };
+    // Where a player stands on one board: { rank, score } in the top 100, else null.
+    const rankOn = async (board, id, name) => {
+      const low = String(name || '').toLowerCase();
+      for (let offset = 0; offset < DEPTH;) {
+        const r = await page(board, offset);
+        const list = (r && r.players) || [];
+        const hit = list.find((x) => (x.id != null && String(x.id) === String(id)) || String(x.name || '').toLowerCase() === low);
+        if (hit) return { rank: hit.rank, score: hit.score };
+        const size = r.pageSize || list.length || 20;
+        if (!list.length || list.length < size || (r.total != null && offset + size >= r.total)) return null;
+        offset += size;
+      }
+      return null;
+    };
+
+    const css = mk('style'); css.id = 'hexed-player-info-css';
+    css.textContent = `
+      .hxi-overlay { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+      .hxi-card { width: min(860px, 94vw); height: min(560px, 88vh); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
+        background: #f0ede6; color: #222; border: 3px solid #bdb8ae; border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4); font: 600 14px system-ui, sans-serif; }
+      .hxi-card > header { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 1px solid rgba(0,0,0,.12); }
+      .hxi-card > header h2 { margin: 0; font-size: 20px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .hxi-x { display: grid; place-items: center; padding: 0 !important; margin: 0; width: 34px; height: 34px; border-radius: 9px; border: 2px solid #8e2b2b; background: #c84343; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+      .hxi-vip { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: linear-gradient(#ffd34d, #f5a300); color: #4a2a00; }
+      .hxi-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; padding: 14px 16px 16px; }
+      .hxi-left { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+      .hxi-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .hxi-tile { border: 1px solid rgba(0,0,0,.16); background: rgba(255,255,255,.55); border-radius: 10px; padding: 9px 8px; text-align: center; min-width: 0; }
+      .hxi-tile small { display: block; font-size: 11px; font-weight: 800; opacity: .6; text-transform: uppercase; letter-spacing: .05em; }
+      .hxi-tile b { display: block; font-size: 18px; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+      .hxi-tile:nth-child(3) b { color: #c64c74; }
+      .hxi-sub { font-size: 12px; font-weight: 800; opacity: .6; text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 -4px; }
+      .hxi-ranks { flex: 1; min-height: 0; overflow: auto; border: 1px solid rgba(0,0,0,.16); background: rgba(255,255,255,.55); border-radius: 10px; }
+      .hxi-ranks table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      .hxi-ranks td { padding: 7px 10px; border-bottom: 1px solid rgba(0,0,0,.08); }
+      .hxi-ranks tr:last-child td { border-bottom: 0; }
+      .hxi-ranks td:nth-child(2) { text-align: right; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .hxi-ranks td:nth-child(3) { text-align: right; opacity: .6; white-space: nowrap; font-variant-numeric: tabular-nums; width: 1%; padding-left: 4px; }
+      .hxi-ranks .hxi-none { opacity: .4; font-weight: 600; }
+      .hxi-ranks .hxi-top { color: #d98200; }
+      .hxi-stage { position: relative; border-radius: 12px; overflow: hidden; min-height: 0; border: 1px solid rgba(0,0,0,.16);
+        background: radial-gradient(ellipse 30% 5% at 50% 93%, rgba(0,0,0,.2), transparent), linear-gradient(#f7fafc, #dde6ec); }
+      .hxi-fig { position: absolute; left: 50%; bottom: 7%; transform-origin: 50% 100%; pointer-events: none; }
+      .hxi-fig [data-mp-part="player"] { position: relative !important; left: 0 !important; top: 0 !important; }
+      .hxi-note { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-size: 13px; opacity: .55; }
+      @media (max-width: 640px) { .hxi-body { grid-template-columns: 1fr; grid-template-rows: minmax(200px, 40%) 1fr; } .hxi-stage { order: -1; } }`;
+    (document.head || document.documentElement).appendChild(css);
+
+    // The player's avatar as it is in the room, redrawn standing and facing you, as the wardrobe shows yours.
+    const findAvatar = (id) => [...document.querySelectorAll('.mp-remote')].find((e) => e._playerData && String(e._playerData.id) === String(id));
+    const drawAvatar = (stage, id) => {
+      const src = findAvatar(id);
+      const srcBody = src && (src._body || src.querySelector('[data-mp-part="player"]'));
+      const ok = srcBody && typeof window.getMiPlanetClothingAsset === 'function' && typeof PLAYER_FRONT_SOURCE_FRAMES !== 'undefined'
+        && typeof PLAYER_SOURCE_WIDTH !== 'undefined' && typeof cachedPlayerHeight !== 'undefined';
+      if (!ok) { stage.append(mk('div', 'hxi-note', 'Their avatar shows here when they are in the same pad as you.')); return; }
+      const clothes = src._paintedClothes || (src._playerData && src._playerData.clothes) || {};
+      const dir = 'front-right', W = cachedPlayerWidth, H = cachedPlayerHeight;
+      const frame = PLAYER_FRONT_SOURCE_FRAMES[0];
+      const top = Math.round(frame.row * PLAYER_SOURCE_HEIGHT / 3);
+      const scale = H / (Math.round((frame.row + 1) * PLAYER_SOURCE_HEIGHT / 3) - top);
+      const left = Math.round(frame.col * PLAYER_SOURCE_WIDTH / 6), right = Math.round((frame.col + 1) * PLAYER_SOURCE_WIDTH / 6);
+      const size = (PLAYER_SOURCE_WIDTH * scale) + 'px ' + (PLAYER_SOURCE_HEIGHT * scale) + 'px';
+      const position = (W / 2 - (left + right) / 2 * scale) + 'px ' + (-top * scale) + 'px';
+      const body = srcBody.cloneNode(true);
+      body.querySelectorAll('canvas').forEach((c) => c.remove());
+      body.hidden = false;
+      for (const n of [body, ...body.querySelectorAll('*')]) {
+        n.removeAttribute('data-pixi-painted'); n.removeAttribute('hidden');
+        n.style.removeProperty('opacity'); n.style.removeProperty('visibility'); n.style.removeProperty('display');
+      }
+      body.style.width = W + 'px'; body.style.height = H + 'px';
+      const visual = body.querySelector('[data-mp-part="player-visual"]');
+      if (visual) { visual.style.transform = 'none'; visual.style.transformOrigin = '50% 100%'; }
+      for (const layer of body.querySelectorAll('[data-mp-part^="player-"]')) {
+        const slot = layer.dataset.mpPart.slice(7);
+        if (slot === 'visual') continue;
+        layer.style.backgroundSize = size; layer.style.backgroundPosition = position;
+        try {
+          if (slot === 'sprite') window.applyMiPlanetAvatarBody && window.applyMiPlanetAvatarBody(layer, clothes.body, clothes.skinTone);
+          else if (slot === 'hat') window.renderMiPlanetHats && window.renderMiPlanetHats(layer, clothes);
+          else {
+            const asset = window.getMiPlanetClothingAsset(slot, clothes[slot], dir, clothes);
+            layer.style.backgroundImage = asset ? 'url("' + asset + '")' : 'none';
+            if (slot === 'wings') layer.classList.remove('back-facing');
+          }
+          if (['outfit', 'top', 'bottom', 'shoes'].includes(slot) && window.fitMiPlanetOutfitFrameWidth) window.fitMiPlanetOutfitFrameWidth(layer, W, scale, left, right, -top * scale);
+        } catch (_) {}
+      }
+      const fig = mk('div', 'hxi-fig'); fig.append(body); stage.append(fig);
+      const fit = () => {
+        if (!fig.isConnected) { removeEventListener('resize', fit); return; }
+        const r = stage.getBoundingClientRect();
+        const k = Math.max(0.5, Math.min((r.height * 0.84) / H, (r.width * 0.9) / W));
+        fig.style.width = W + 'px'; fig.style.height = H + 'px';
+        fig.style.transform = `translateX(-50%) scale(${k.toFixed(3)})`;
+      };
+      requestAnimationFrame(fit); addEventListener('resize', fit);
+    };
+
+    const openInfo = (menu) => {
+      const id = menu.dataset.player, name = (menu.getAttribute('aria-label') || '').trim();
+      // Numbers as the menu has them (full), else fetched.
+      const fromMenu = [...menu.querySelectorAll('.mp-player-stat-value')].map((v) => (v.dataset.hxFull && v.dataset.hxShort === v.textContent.trim() ? v.dataset.hxFull : v.textContent).trim());
+      const vipNow = !!menu.querySelector('header [data-vip-until]');
+      const x = menu.querySelector('.mp-close'); if (x) x.click(); else menu.remove();
+
+      document.querySelectorAll('.hxi-overlay').forEach((o) => o.remove());
+      const overlay = mk('div', 'hxi-overlay'), card = mk('section', 'hxi-card');
+      card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', name + ' info');
+      const head = mk('header'), h2 = mk('h2', '', name || 'Player'), vip = mk('span', 'hxi-vip', 'VIP'), close = mk('button', 'hxi-x', '×');
+      close.type = 'button'; close.setAttribute('aria-label', 'Close'); vip.hidden = !vipNow;
+      head.append(h2, vip, close);
+      const wrap = mk('div', 'hxi-body'), leftCol = mk('div', 'hxi-left'), stage = mk('div', 'hxi-stage');
+      const tiles = mk('div', 'hxi-tiles');
+      const tile = (label, v) => { const t = mk('div', 'hxi-tile'); t.append(mk('small', '', label)); const b = mk('b', '', v || '…'); t.append(b); tiles.append(t); return b; };
+      const ok = (v) => v && /\d/.test(v);
+      const lv = tile('Level', ok(fromMenu[0]) && fromMenu[0]), wealth = tile('Wealth', ok(fromMenu[1]) && fromMenu[1]), luv = tile('Luv', ok(fromMenu[2]) && fromMenu[2]);
+      const table = mk('table'), tbody = table.createTBody();
+      const rows = BOARDS.map(([bid, label]) => { const r = tbody.insertRow(); r.insertCell().textContent = label; const c = r.insertCell(); c.textContent = '…'; return [bid, c, r.insertCell()]; });
+      const ranks = mk('div', 'hxi-ranks'); ranks.append(table);
+      leftCol.append(tiles, mk('div', 'hxi-sub', 'Leaderboards · all time'), ranks);
+      wrap.append(leftCol, stage); card.append(head, wrap); overlay.append(card);
+      document.body.append(overlay);
+      const shut = () => { overlay.remove(); removeEventListener('keydown', key, true); };
+      const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
+      close.onclick = shut; overlay.addEventListener('pointerdown', (e) => { if (e.target === overlay) shut(); });
+      addEventListener('keydown', key, true);
+      close.focus();
+      drawAvatar(stage, id);
+      const alive = () => overlay.isConnected;
+      if (![fromMenu[0], fromMenu[1]].every(ok)) ask('player/profile', { id }).then((pr) => {
+        if (!alive()) return;
+        lv.textContent = fmt.format(Number(pr.level) || 0); wealth.textContent = fmt.format(Number(pr.wealth) || 0); luv.textContent = fmt.format(Number(pr.luv) || 0);
+        vip.hidden = !(pr.vip === true || pr.vip > Date.now());
+      }).catch(() => { if (alive()) [lv, wealth, luv].forEach((b) => { if (b.textContent === '…') b.textContent = '?'; }); });
+      // Two boards at a time (pages are kept, so the next card is quicker).
+      let next = 0;
+      const work = async () => {
+        while (alive() && next < rows.length) {
+          const [bid, cell, sc] = rows[next++];
+          try {
+            const r = await rankOn(bid, id, name);
+            if (!alive()) return;
+            if (r) { cell.textContent = '#' + fmt.format(r.rank); if (r.rank <= 3) cell.classList.add('hxi-top'); sc.textContent = fmt.format(r.score); }
+            else { cell.textContent = 'Not in top ' + DEPTH; cell.classList.add('hxi-none'); }
+          } catch (_) { if (alive()) { cell.textContent = '?'; cell.classList.add('hxi-none'); } }
+        }
+      };
+      work(); work();
+    };
+
+    // The button: in a player's menu, right after "View properties".
+    const add = (menu) => {
+      if (menu.querySelector('.hx-info') || !menu.dataset.player) return;
+      const b = mk('button', 'hx-info', 'Info'); b.type = 'button';
+      b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openInfo(menu); });
+      const btns = [...menu.querySelectorAll(':scope > button')];
+      const after = btns.find((x) => /^\s*view properties/i.test(x.textContent)) || btns.find((x) => /^\s*visit home/i.test(x.textContent));
+      if (after) after.after(b); else { const st = menu.querySelector('.mp-player-stats'); if (st) st.after(b); else menu.append(b); }
+    };
+    let queued = false;
+    new MutationObserver((recs) => {
+      if (queued) return;
+      if (!recs.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1 && (n.matches('.mp-context') || n.closest('.mp-context') || (n.firstElementChild && n.querySelector('.mp-context')))))) return;
+      queued = true;
+      Promise.resolve().then(() => { queued = false; document.querySelectorAll('.mp-context[data-player]').forEach(add); });
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   /* ======================================================================
@@ -7650,15 +7864,15 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       html body .mp-context .mp-player-stat-value:is(#mpz#mpz#mpz, *) { padding: 0 4px !important; margin: 0 -4px !important; }
       /* Player panel (click a player): compact. Its numbers (wealth, luv) are shown in full when they
          fit, else short (57.6k), never cut off with dots (the Player menu part). */
-      html body .mp-context:is(#mpz#mpz#mpz, *) { width: 192px !important; padding: 0 8px 8px !important; }
+      html body .mp-context:is(#mpz#mpz#mpz, *) { width: 206px !important; padding: 0 9px 9px !important; }
       html body .mp-context > header:is(#mpz#mpz#mpz, *) {
-        margin: 0 -8px 6px !important; padding: 5px 7px 5px 10px !important; min-height: 0 !important;
+        margin: 0 -9px 6px !important; padding: 5px 7px 5px 11px !important; min-height: 0 !important;
       }
-      html body .mp-context > header > strong:is(#mpz#mpz#mpz, *) { font-size: 13px !important; padding: 0 !important; }
-      html body .mp-context > header > .mp-close:is(#mpz#mpz#mpz, *) { flex: 0 0 24px !important; width: 24px !important; height: 24px !important; font-size: 18px !important; }
-      html body .mp-context > button:is(#mpz#mpz#mpz, *) { margin: 3px 0 !important; padding: 5px 9px !important; font-size: 12px !important; line-height: 1.35 !important; }
-      html body .mp-context > .mp-player-stats:is(#mpz#mpz#mpz, *) { margin: 4px 2px 4px !important; gap: 7px !important; font-size: 12px !important; justify-content: space-between !important; }
-      html body .mp-context .mp-player-stat-icon:is(#mpz#mpz#mpz, *) { flex: 0 0 15px !important; width: 15px !important; height: 15px !important; }
+      html body .mp-context > header > strong:is(#mpz#mpz#mpz, *) { font-size: 14px !important; padding: 0 !important; }
+      html body .mp-context > header > .mp-close:is(#mpz#mpz#mpz, *) { flex: 0 0 26px !important; width: 26px !important; height: 26px !important; font-size: 19px !important; }
+      html body .mp-context > button:is(#mpz#mpz#mpz, *) { margin: 4px 0 !important; padding: 6px 10px !important; font-size: 12.5px !important; line-height: 1.35 !important; }
+      html body .mp-context > .mp-player-stats:is(#mpz#mpz#mpz, *) { margin: 4px 2px 4px !important; gap: 7px !important; font-size: 12.5px !important; justify-content: space-between !important; }
+      html body .mp-context .mp-player-stat-icon:is(#mpz#mpz#mpz, *) { flex: 0 0 16px !important; width: 16px !important; height: 16px !important; }
       html body .mp-context .mp-player-stat-value:is(#mpz#mpz#mpz, *) { text-overflow: clip !important; }
       /* Luv notification: a heart before the title and soft hearts floating
          on the right of the red card (behind the words). */
@@ -11220,6 +11434,7 @@ function startHexed() {
     runInPage('Speed', partSpeed);
     runInPage('Reverse pad', partReversePad);
     runHere('Player menu', partPlayerMenu);
+    runInPage('Player info', partPlayerInfo);
     runInPage('TV layer', partTvLayer);
     runHere('Dance button', () => {
       // The Dance button: shown or hidden, as picked in Settings (Dance button: Shown / Hidden). Not picked
