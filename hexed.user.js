@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.137
+// @version      9.0.138
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -327,7 +327,7 @@
     window.__hexedPlayerInfo = true;
     const BOARDS = [['wealth', 'Wealth'], ['level', 'Level'], ['luv', 'Luv'], ['credits', 'Credits spent'], ['gold', 'Gold spent'],
       ['cocktails', 'Cocktails served'], ['aces', 'Holes in one'], ['poolWins', '8-Ball Pool wins'], ['farkleWins', 'Farkle wins'], ['farkleProfit', 'Farkle profit']];
-    const DEPTH = 1000, KEEP = 10 * 60000;     // (looked for in each board's top 1,000; pages kept 10 minutes)
+    const DEPTH = 1000, KEEP = 30 * 60000;     // (looked for in each board's top 1,000; pages kept 30 minutes, for every card)
     const fmt = new Intl.NumberFormat();
     const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
@@ -353,38 +353,97 @@
       return v;
     };
     const pages = new Map();                   // 'board|offset' -> { at, promise }
+    // At most 8 requests at a time; a "slow down" from the server is waited out and tried again.
+    let busy = 0; const waiting = [];
+    const slot = () => new Promise((r) => { if (busy < 8) { busy++; r(); } else waiting.push(r); });
+    const free = () => { const n = waiting.shift(); if (n) n(); else busy--; };
+    const fetchPage = async (board, offset) => {
+      for (let tries = 0; ; tries++) {
+        await slot();
+        try { return await ask('leaderboards?category=' + board + '&offset=' + offset + '&period=all'); }
+        catch (e) { if (tries >= 2) throw e; }
+        finally { free(); }
+        await new Promise((r) => setTimeout(r, 600 * (tries + 1)));
+      }
+    };
     const page = (board, offset) => {
       const k = board + '|' + offset, c = pages.get(k);
       if (c && Date.now() - c.at < KEEP) return c.promise;
-      const promise = ask('leaderboards?category=' + board + '&offset=' + offset + '&period=all').catch((e) => { pages.delete(k); throw e; });
+      const promise = fetchPage(board, offset).catch((e) => { pages.delete(k); throw e; });
       pages.set(k, { at: Date.now(), promise });
       return promise;
     };
     // Where a player stands on one board: { rank, score } when found; else { below } (the lowest score
     // looked at, when the board goes on past the search) or {} (not on the board: no score, or hidden).
-    const gap = () => new Promise((r) => setTimeout(r, 120));    // (gentle on the server)
-    const rankOn = async (board, id, name, alive) => {
-      const low = String(name || '').toLowerCase();
-      let last = null;
-      for (let offset = 0; offset < DEPTH && alive();) {
-        const fresh = !pages.has(board + '|' + offset);
-        const r = await page(board, offset);
-        const list = (r && r.players) || [];
-        const hit = list.find((x) => (x.id != null && String(x.id) === String(id)) || String(x.name || '').toLowerCase() === low);
-        if (hit) return { rank: hit.rank, score: hit.score };
-        if (list.length) last = list[list.length - 1].score;
-        const size = r.pageSize || list.length || 20;
-        if (!list.length || list.length < size || (r.total != null && offset + size >= r.total)) return {};
-        offset += size;
-        if (fresh) await gap();
+    // known: their score when it is known (wealth, level, luv): the right page is then found directly.
+    const matches = (id, low) => (x) => (x.id != null && String(x.id) === String(id)) || String(x.name || '').toLowerCase() === low;
+    const rankOn = async (board, id, name, alive, known) => {
+      const is = matches(id, String(name || '').toLowerCase());
+      const first = await page(board, 0);
+      const list0 = (first && first.players) || [];
+      const hit0 = list0.find(is);
+      if (hit0) return { rank: hit0.rank, score: hit0.score };
+      const size = first.pageSize || list0.length || 20;
+      if (!list0.length || list0.length < size) return {};
+      const end = Math.min(DEPTH, first.total != null ? first.total : DEPTH);
+      const offsets = []; for (let o = size; o < end; o += size) offsets.push(o);
+      const scoreOf = (x) => Number(x && x.score);
+      // Known score: halve the board until the page holding that score (ties: the pages next to it too).
+      if (known != null && Number.isFinite(known)) {
+        let lo = 0, hi = offsets.length - 1, at = -1;
+        while (lo <= hi && alive()) {
+          const mid = (lo + hi) >> 1, r = await page(board, offsets[mid]), l = (r && r.players) || [];
+          const h = l.find(is); if (h) return { rank: h.rank, score: h.score };
+          if (!l.length || scoreOf(l[0]) < known) hi = mid - 1;
+          else if (scoreOf(l[l.length - 1]) > known) lo = mid + 1;
+          else { at = mid; break; }
+        }
+        if (at >= 0) {
+          // (Ties, like a level many players share, can run over several pages: walked both ways, two at a time.)
+          const has = (l) => l.length && scoreOf(l[0]) >= known && scoreOf(l[l.length - 1]) <= known;
+          let up = at - 1, down = at + 1, goUp = true, goDown = true;
+          while ((goUp || goDown) && alive()) {
+            const look = [goUp && up >= 0 ? up : -1, goDown && down < offsets.length ? down : -1];
+            if (look[0] < 0) goUp = false; if (look[1] < 0) goDown = false;
+            if (!goUp && !goDown) break;
+            const got = await Promise.all(look.map((j) => (j < 0 ? null : page(board, offsets[j]).catch(() => null))));
+            for (let k = 0; k < 2; k++) {
+              if (look[k] < 0) continue;
+              const l = (got[k] && got[k].players) || [];
+              const h = l.find(is); if (h) return { rank: h.rank, score: h.score };
+              if (!has(l)) { if (k === 0) goUp = false; else goDown = false; }
+            }
+            up--; down++;
+          }
+          return {};
+        }
+        if (lo >= offsets.length && end < (first.total || 0)) {
+          const r = await page(board, offsets[offsets.length - 1]); const l = (r && r.players) || [];
+          return { below: l.length ? l[l.length - 1].score : null };
+        }
+        return {};
       }
-      return { below: last };
+      // Unknown score: the rest of the board, several pages at a time.
+      let last = list0[list0.length - 1].score;
+      for (let i = 0; i < offsets.length && alive(); i += 5) {
+        const wave = await Promise.all(offsets.slice(i, i + 5).map((o) => page(board, o).catch(() => null)));
+        for (const r of wave) {
+          const l = (r && r.players) || [];
+          const h = l.find(is); if (h) return { rank: h.rank, score: h.score };
+          if (l.length) last = l[l.length - 1].score;
+          if (r && l.length < size) return {};
+        }
+      }
+      return end < (first.total != null ? first.total : Infinity) || (first.total == null && offsets.length) ? { below: last } : {};
     };
 
     const css = mk('style'); css.id = 'hexed-player-info-css';
     css.textContent = `
       .hxi-overlay { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
-      .hxi-card.mp-dialog { position: relative; margin: 0; max-width: none; max-height: none; }
+      .hxi-card.mp-dialog { position: relative; z-index: 1; margin: 0; max-width: none; max-height: none; }
+      .hxi-card.mp-dialog:is(#hxi#hxi#hxi, *) { overflow: visible !important; }
+      .hxi-banner { position: absolute; z-index: -1; left: 50%; bottom: 100%; margin-left: -9999px; padding: 4px 12px; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; background: #242424; border: 1px solid #555; border-radius: 6px 6px 0 0;
+        font: 700 11px Arial, sans-serif; letter-spacing: .04em; white-space: nowrap; pointer-events: none; }
       /* (The general window padding is taken off here, so the title bar runs edge to edge.) */
       html body .hxi-card.mp-dialog:is(#hxi#hxi#hxi, *) { padding: 0 !important; }
       html body .hxi-card.mp-dialog > header:is(#hxi#hxi#hxi, *) { margin: 0 !important; border-radius: 13px 13px 0 0 !important; }
@@ -513,19 +572,34 @@
       addEventListener('keydown', key, true);
       close.focus();
       drawAvatar(stage, id);
+      // "Hexed" pops up out of the card's title bar, stays 2.5 seconds, and slides back down into it.
+      const banner = mk('div', 'hxi-banner', 'Hexed');
+      card.append(banner);      // (behind the title bar, so it slides into it)
+      requestAnimationFrame(() => {
+        const bh = banner.offsetHeight;
+        banner.style.marginLeft = -Math.round(banner.offsetWidth / 2) + 'px'; banner.style.marginBottom = '-1px';
+        if (!banner.animate) { setTimeout(() => banner.remove(), 2500); return; }
+        // (300 ms up, 2.5 s shown, 300 ms back down)
+        const down = `translateY(${bh + 2}px)`;
+        banner.animate([{ transform: down, offset: 0 }, { transform: 'translateY(0)', offset: 0.3 / 3.1, easing: 'linear' },
+          { transform: 'translateY(0)', offset: 2.8 / 3.1, easing: 'ease-in' }, { transform: down, offset: 1 }],
+          { duration: 3100, easing: 'linear', fill: 'forwards' }).finished.then(() => banner.remove(), () => banner.remove());
+      });
       const alive = () => overlay.isConnected;
-      if (![fromMenu[0], fromMenu[1]].every(ok)) ask('player/profile', { id }).then((pr) => {
+      const profileDone = [fromMenu[0], fromMenu[1], fromMenu[2]].every(ok) ? Promise.resolve() : ask('player/profile', { id }).then((pr) => {
         if (!alive()) return;
         lv.textContent = fmt.format(Number(pr.level) || 0); wealth.textContent = fmt.format(Number(pr.wealth) || 0); luv.textContent = fmt.format(Number(pr.luv) || 0);
         vip.hidden = !(pr.vip === true || pr.vip > Date.now());
       }).catch(() => { if (alive()) [lv, wealth, luv].forEach((b) => { if (b.textContent === '…') b.textContent = '?'; }); });
-      // Two boards at a time (pages are kept, so the next card is quicker).
-      let next = 0;
-      const work = async () => {
-        while (alive() && next < rows.length) {
-          const [bid, cell, sc] = rows[next++];
+      // Every board at once (pages are kept, so later cards are quicker).
+      const num = (b) => { const v = Number(String(b.textContent).replace(/[^\d.-]/g, '')); return /\d/.test(b.textContent) ? v : null; };
+      const work = async (row) => {
+        {
+          const [bid, cell, sc] = row;
           try {
-            const r = await rankOn(bid, id, name, alive);
+            const own0 = { wealth, level: lv, luv }[bid];
+            if (own0 && own0.textContent === '…') await profileDone;
+            const r = await rankOn(bid, id, name, alive, own0 ? num(own0) : null);
             if (!alive()) return;
             // Their own number for these three is known (the tiles), ranked or not.
             const own = { wealth, level: lv, luv }[bid];
@@ -540,12 +614,13 @@
           } catch (_) { if (alive()) { cell.textContent = '?'; cell.classList.add('hxi-none'); } }
         }
       };
-      work(); work();
+      rows.forEach(work);
     };
 
     // The button: in a player's menu, right after "View properties".
     const add = (menu) => {
       if (menu.querySelector('[data-hx-info]') || !menu.dataset.player) return;
+      BOARDS.forEach(([bid]) => page(bid, 0).catch(() => {}));      // (ready by the time Info is pressed)
       const b = mk('button', '', 'Info'); b.type = 'button'; b.dataset.hxInfo = '';   // (no class: styled like the game's own buttons)
       b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openInfo(menu); });
       const btns = [...menu.querySelectorAll(':scope > button')];
@@ -6823,7 +6898,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     // The panel that opens when you click a player.
     '.mp-context'
   ].join(', ');
-  const SKIN_SKIP_SELECTOR = 'img, canvas, video, iframe, svg, svg *, picture, .nav-icon, #mp-game-hub, #mp-game-hub *, .hxi-stage *';
+  const SKIN_SKIP_SELECTOR = 'img, canvas, video, iframe, svg, svg *, picture, .nav-icon, #mp-game-hub, #mp-game-hub *, .hxi-stage *, .hxi-banner';
   const SKIN_PROPS = [
     'background-color', 'background-image', 'border-color', 'box-shadow', 'text-shadow', 'color',
     '-webkit-text-fill-color', 'backdrop-filter', '-webkit-backdrop-filter', 'outline',
