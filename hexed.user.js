@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.135
+// @version      9.0.136
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -327,7 +327,7 @@
     window.__hexedPlayerInfo = true;
     const BOARDS = [['wealth', 'Wealth'], ['level', 'Level'], ['luv', 'Luv'], ['credits', 'Credits spent'], ['gold', 'Gold spent'],
       ['cocktails', 'Cocktails served'], ['aces', 'Holes in one'], ['poolWins', '8-Ball Pool wins'], ['farkleWins', 'Farkle wins'], ['farkleProfit', 'Farkle profit']];
-    const DEPTH = 100, KEEP = 10 * 60000;      // (looked up in each board's top 100; pages kept 10 minutes)
+    const DEPTH = 1000, KEEP = 10 * 60000;     // (looked for in each board's top 1,000; pages kept 10 minutes)
     const fmt = new Intl.NumberFormat();
     const mk = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 
@@ -360,29 +360,39 @@
       pages.set(k, { at: Date.now(), promise });
       return promise;
     };
-    // Where a player stands on one board: { rank, score } in the top 100, else null.
-    const rankOn = async (board, id, name) => {
+    // Where a player stands on one board: { rank, score } when found; else { below } (the lowest score
+    // looked at, when the board goes on past the search) or {} (not on the board: no score, or hidden).
+    const gap = () => new Promise((r) => setTimeout(r, 120));    // (gentle on the server)
+    const rankOn = async (board, id, name, alive) => {
       const low = String(name || '').toLowerCase();
-      for (let offset = 0; offset < DEPTH;) {
+      let last = null;
+      for (let offset = 0; offset < DEPTH && alive();) {
+        const fresh = !pages.has(board + '|' + offset);
         const r = await page(board, offset);
         const list = (r && r.players) || [];
         const hit = list.find((x) => (x.id != null && String(x.id) === String(id)) || String(x.name || '').toLowerCase() === low);
         if (hit) return { rank: hit.rank, score: hit.score };
+        if (list.length) last = list[list.length - 1].score;
         const size = r.pageSize || list.length || 20;
-        if (!list.length || list.length < size || (r.total != null && offset + size >= r.total)) return null;
+        if (!list.length || list.length < size || (r.total != null && offset + size >= r.total)) return {};
         offset += size;
+        if (fresh) await gap();
       }
-      return null;
+      return { below: last };
     };
 
     const css = mk('style'); css.id = 'hexed-player-info-css';
     css.textContent = `
       .hxi-overlay { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+      .hxi-card.mp-dialog { position: relative; margin: 0; max-width: none; max-height: none; }
       .hxi-card { width: min(860px, 94vw); height: min(560px, 88vh); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
         background: #f0ede6; color: #222; border: 3px solid #bdb8ae; border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4); font: 600 14px system-ui, sans-serif; }
       .hxi-card > header { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 1px solid rgba(0,0,0,.12); }
+      .hxi-card > header { margin: 0; min-height: 0; }
       .hxi-card > header h2 { margin: 0; font-size: 20px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .hxi-x { display: grid; place-items: center; padding: 0 !important; margin: 0; width: 34px; height: 34px; border-radius: 9px; border: 2px solid #8e2b2b; background: #c84343; color: #fff; font-size: 22px; line-height: 1; cursor: pointer; }
+      .hxi-x { flex: 0 0 auto; display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 0 !important;
+        margin: 0; width: 34px; height: 34px; box-sizing: border-box; border-radius: 9px; border: 2px solid #8e2b2b; background: #c84343; color: #fff;
+        font-size: 22px; line-height: 1 !important; text-align: center; cursor: pointer; }
       .hxi-vip { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: linear-gradient(#ffd34d, #f5a300); color: #4a2a00; }
       .hxi-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; padding: 14px 16px 16px; }
       .hxi-left { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
@@ -429,11 +439,21 @@
       body.hidden = false;
       for (const n of [body, ...body.querySelectorAll('*')]) {
         n.removeAttribute('data-pixi-painted'); n.removeAttribute('hidden');
+        // (The game's walk style copies the room avatar's current frame, back view included: not here.)
+        n.removeAttribute('data-pixi-frame');
+        ['--walk-sheet', '--walk-frame', '--walk-outfit-width', '--walk-outfit-left', '--walk-outfit-frame'].forEach((v) => n.style.removeProperty(v));
         n.style.removeProperty('opacity'); n.style.removeProperty('visibility'); n.style.removeProperty('display');
       }
       body.style.width = W + 'px'; body.style.height = H + 'px';
       const visual = body.querySelector('[data-mp-part="player-visual"]');
-      if (visual) { visual.style.transform = 'none'; visual.style.transformOrigin = '50% 100%'; }
+      if (visual) {
+        visual.style.transform = 'none'; visual.style.transformOrigin = '50% 100%';
+        // (Also set front-facing, in case the walk style still applies.)
+        const ow = (right - left) * scale;
+        visual.style.setProperty('--walk-sheet', size); visual.style.setProperty('--walk-frame', position);
+        visual.style.setProperty('--walk-outfit-width', ow + 'px'); visual.style.setProperty('--walk-outfit-left', (W - ow) / 2 + 'px');
+        visual.style.setProperty('--walk-outfit-frame', (-left * scale) + 'px ' + (-top * scale) + 'px');
+      }
       for (const layer of body.querySelectorAll('[data-mp-part^="player-"]')) {
         const slot = layer.dataset.mpPart.slice(7);
         if (slot === 'visual') continue;
@@ -468,7 +488,7 @@
       const x = menu.querySelector('.mp-close'); if (x) x.click(); else menu.remove();
 
       document.querySelectorAll('.hxi-overlay').forEach((o) => o.remove());
-      const overlay = mk('div', 'hxi-overlay'), card = mk('section', 'hxi-card');
+      const overlay = mk('div', 'mp-overlay hxi-overlay'), card = mk('section', 'mp-dialog hxi-card');
       card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', name + ' info');
       const head = mk('header'), h2 = mk('h2', '', name || 'Player'), vip = mk('span', 'hxi-vip', 'VIP'), close = mk('button', 'hxi-x', '×');
       close.type = 'button'; close.setAttribute('aria-label', 'Close'); vip.hidden = !vipNow;
@@ -502,10 +522,18 @@
         while (alive() && next < rows.length) {
           const [bid, cell, sc] = rows[next++];
           try {
-            const r = await rankOn(bid, id, name);
+            const r = await rankOn(bid, id, name, alive);
             if (!alive()) return;
-            if (r) { cell.textContent = '#' + fmt.format(r.rank); if (r.rank <= 3) cell.classList.add('hxi-top'); sc.textContent = fmt.format(r.score); }
-            else { cell.textContent = 'Not in top ' + DEPTH; cell.classList.add('hxi-none'); }
+            // Their own number for these three is known (the tiles), ranked or not.
+            const own = { wealth, level: lv, luv }[bid];
+            const known = own && /\d/.test(own.textContent) ? own.textContent : '';
+            if (r.rank != null) { cell.textContent = '#' + fmt.format(r.rank); if (r.rank <= 3) cell.classList.add('hxi-top'); sc.textContent = fmt.format(r.score); }
+            else {
+              cell.textContent = 'Unranked'; cell.classList.add('hxi-none');
+              if (known) sc.textContent = known;
+              else if (r.below != null) { sc.textContent = 'under ' + fmt.format(r.below); sc.title = 'Below the top ' + fmt.format(DEPTH); }
+              else { sc.textContent = '—'; sc.title = 'No score here yet, or hidden from this leaderboard'; }
+            }
           } catch (_) { if (alive()) { cell.textContent = '?'; cell.classList.add('hxi-none'); } }
         }
       };
@@ -514,8 +542,8 @@
 
     // The button: in a player's menu, right after "View properties".
     const add = (menu) => {
-      if (menu.querySelector('.hx-info') || !menu.dataset.player) return;
-      const b = mk('button', 'hx-info', 'Info'); b.type = 'button';
+      if (menu.querySelector('[data-hx-info]') || !menu.dataset.player) return;
+      const b = mk('button', '', 'Info'); b.type = 'button'; b.dataset.hxInfo = '';   // (no class: styled like the game's own buttons)
       b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openInfo(menu); });
       const btns = [...menu.querySelectorAll(':scope > button')];
       const after = btns.find((x) => /^\s*view properties/i.test(x.textContent)) || btns.find((x) => /^\s*visit home/i.test(x.textContent));
@@ -6792,7 +6820,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     // The panel that opens when you click a player.
     '.mp-context'
   ].join(', ');
-  const SKIN_SKIP_SELECTOR = 'img, canvas, video, iframe, svg, svg *, picture, .nav-icon, #mp-game-hub, #mp-game-hub *';
+  const SKIN_SKIP_SELECTOR = 'img, canvas, video, iframe, svg, svg *, picture, .nav-icon, #mp-game-hub, #mp-game-hub *, .hxi-stage *';
   const SKIN_PROPS = [
     'background-color', 'background-image', 'border-color', 'box-shadow', 'text-shadow', 'color',
     '-webkit-text-fill-color', 'backdrop-filter', '-webkit-backdrop-filter', 'outline',
@@ -7362,6 +7390,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
         // Notifications: every word plain and fully readable.
         if (isNotice && role !== 'accent' && role !== 'close' && !inTitle &&
             !(el.closest('button, [role="button"]') && readOf.get(el.closest('button, [role="button"]'))?.role === 'accent')) ink = pal.text;
+        // Player panel: "Report player" has red words (the button itself stays as it is; Glass: a deeper red, below).
+        if (root.matches('.mp-context') && role !== 'close' && el.closest('button') && /^\s*report player/i.test(el.closest('button').textContent || '')) ink = pal.light ? '#C62F37' : '#FF5A60';
         s['color'] = ink;
         s['-webkit-text-fill-color'] = ink;
         const darkInk = /^#2/.test(ink) || ink === pal.accentInk && pal.accentInk !== '#FFFFFF';
