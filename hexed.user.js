@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.139
+// @version      9.0.140
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -466,6 +466,10 @@
       .hxi-tile small { display: block; font-size: 11px; font-weight: 800; opacity: .6; text-transform: uppercase; letter-spacing: .05em; }
       .hxi-tile b { display: block; font-size: 18px; margin-top: 2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
       .hxi-tile:nth-child(3) b { color: #c64c74; }
+      .hxi-id { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 6px 6px 10px; border: 1px solid rgba(0,0,0,.16); border-radius: 10px; font-size: 12px; }
+      .hxi-id small { flex: none; font-size: 11px; font-weight: 800; opacity: .6; text-transform: uppercase; letter-spacing: .05em; }
+      .hxi-id code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12.5px ui-monospace, Menlo, Consolas, monospace; user-select: all; -webkit-user-select: all; }
+      .hxi-id button { flex: none; padding: 3px 10px; font-size: 11px; border-radius: 6px; cursor: pointer; }
       .hxi-sub { font-size: 12px; font-weight: 800; opacity: .6; text-transform: uppercase; letter-spacing: .05em; margin: 4px 0 -4px; }
       .hxi-ranks { flex: 1; min-height: 0; overflow: auto; border: 1px solid rgba(0,0,0,.16); background: rgba(255,255,255,.55); border-radius: 10px; }
       .hxi-ranks table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -566,7 +570,16 @@
       const table = mk('table'), tbody = table.createTBody();
       const rows = BOARDS.map(([bid, label]) => { const r = tbody.insertRow(); r.insertCell().textContent = label; const c = r.insertCell(); c.textContent = '…'; return [bid, c, r.insertCell()]; });
       const ranks = mk('div', 'hxi-ranks'); ranks.append(table);
-      leftCol.append(tiles, mk('div', 'hxi-sub', 'Leaderboards · all time'), ranks);
+      // Their player ID (the game's own, from the menu), with a Copy button.
+      const idRow = mk('div', 'hxi-id'), idText = mk('code', '', id), copy = mk('button', '', 'Copy');
+      copy.type = 'button'; idText.title = id;
+      copy.onclick = () => {
+        const done = () => { copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy'; }, 1500); };
+        const old = () => { const r = document.createRange(); r.selectNodeContents(idText); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); try { document.execCommand('copy'); done(); } catch (_) {} };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(id).then(done, old); else old();
+      };
+      idRow.append(mk('small', '', 'Player ID'), idText, copy);
+      leftCol.append(tiles, idRow, mk('div', 'hxi-sub', 'Leaderboards · all time'), ranks);
       wrap.append(leftCol, stage); card.append(head, wrap); overlay.append(card);
       document.body.append(overlay);
       const shut = () => { overlay.remove(); removeEventListener('keydown', key, true); };
