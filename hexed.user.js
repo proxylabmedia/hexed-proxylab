@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.132
+// @version      9.0.133
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -13650,8 +13650,11 @@ function partBong() {
   };
   // Tweaking (3 hits of the pipe), for whoever it is: for 40 seconds the avatar can't keep still: a fast
   // jitter, with sudden twitches of the whole body every second or two; easing in and out.
+  let tsRaw = null, tsL = null;   // (parsed once per change, not on every look)
   const tweakSet = () => {
-    let L = null; try { L = JSON.parse(document.documentElement.dataset.hexedLooks || 'null'); } catch (_) {}
+    const raw = document.documentElement.dataset.hexedLooks || 'null';
+    if (raw !== tsRaw) { tsRaw = raw; try { tsL = JSON.parse(raw); } catch (_) { tsL = null; } }
+    const L = tsL;
     const out = new Map(), now = Date.now(), me = String(myName()).toLowerCase();
     if (!L) return out;
     if (L.self && L.self.tweak > now && me) out.set(me, L.self.tweak);
@@ -13733,24 +13736,45 @@ function partBong() {
   setInterval(() => {
     if (document.hidden) return;
     const want = tweakSet(), seen = new Set();
+    if (!want.size && !shaking.size && !wide.size) return;   // (nobody tweaking: nothing to do)
+    const now = Date.now();
     for (const [n, end] of want) {
       const v = visualOf(n);
       if (!v) continue;
       seen.add(v);
-      const left = end - Date.now(), gone = 40000 - left, k = Math.max(0, Math.min(1, gone / 3000, left / 6000));
+      const left = end - now, gone = 40000 - left, k = Math.max(0, Math.min(1, gone / 3000, left / 6000));
       let tw = shaking.get(v);
-      if (!tw) { tw = { next: Date.now() + 600, until: 0, dx: 0, dr: 0 }; shaking.set(v, tw); }
-      if (Date.now() > tw.next) { tw.until = Date.now() + 140 + Math.random() * 120; tw.dx = (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 3); tw.dr = (Math.random() - 0.5) * 9; tw.next = Date.now() + 700 + Math.random() * 1600; }
-      const jerk = Date.now() < tw.until;
-      const x = ((Math.random() - 0.5) * 2.6 + (jerk ? tw.dx : 0)) * k, y = ((Math.random() - 0.5) * 1.8 - (jerk ? 1.5 : 0)) * k, r = ((Math.random() - 0.5) * 2.2 + (jerk ? tw.dr : 0)) * k;
-      v.style.translate = `${x.toFixed(2)}px ${y.toFixed(2)}px`; v.style.rotate = `${r.toFixed(2)}deg`;
+      if (!tw) { tw = { next: now + 700, until: 0, lvl: '' }; shaking.set(v, tw); v.classList.add('hx-tweak'); }
+      if (!v.classList.contains('hx-tweak')) v.classList.add('hx-tweak');      // (the game rebuilt it)
+      // How hard: easing in for 3 seconds, out over the last 6 (three steps).
+      const lvl = k < 0.34 ? 'hx-tw1' : k < 0.7 ? 'hx-tw2' : 'hx-tw3';
+      if (tw.lvl !== lvl) { if (tw.lvl) v.classList.remove(tw.lvl); v.classList.add(lvl); tw.lvl = lvl; }
+      // Now and then a sudden twitch of the whole body (left or right), for a quarter second.
+      if (now > tw.until && (v.classList.contains('hx-twl') || v.classList.contains('hx-twr'))) v.classList.remove('hx-twl', 'hx-twr');
+      if (now > tw.next && k > 0.3) { v.classList.add(Math.random() < 0.5 ? 'hx-twl' : 'hx-twr'); tw.until = now + 240; tw.next = now + 700 + Math.random() * 1600; }
       const eyes = v.querySelector('#player-eyes, [data-mp-part="player-eyes"]');
       if (eyes) { bigEyes(eyes, k > 0.25); seen.add(eyes); }
-      if (!v.style.transformOrigin) v.style.transformOrigin = '50% 90%';
     }
-    for (const v of [...shaking.keys()]) if (!seen.has(v)) { v.style.translate = ''; v.style.rotate = ''; shaking.delete(v); }
+    for (const v of [...shaking.keys()]) if (!seen.has(v)) { v.classList.remove('hx-tweak', 'hx-tw1', 'hx-tw2', 'hx-tw3', 'hx-twl', 'hx-twr'); shaking.delete(v); }
     for (const e of [...wide]) if (!seen.has(e)) bigEyes(e, false);
-  }, 45);
+  }, 250);
+  // The shaking itself: a CSS animation (the graphics card moves the avatar, no redrawing): a fast
+  // jitter in three strengths, and a twitch to the left or right.
+  {
+    const R = [[.8, -.3, -.9], [-1, .5, .7], [.3, -.8, 1], [-.6, .9, -.4], [1, .2, .5], [-.2, -1, -1], [.7, .7, .9], [-.9, -.4, .2]];
+    const jitter = (name, a) => `@keyframes ${name} {` + R.map(([x, y, r], i) => `${(i * 12.5).toFixed(1)}% { translate: ${(x * 1.3 * a).toFixed(2)}px ${(y * 0.9 * a).toFixed(2)}px; rotate: ${(r * 1.1 * a).toFixed(2)}deg; }`).join(' ') + ' }';
+    const st = document.createElement('style');
+    st.id = 'hexed-tweak-css';
+    st.textContent = `
+      .hx-tweak { will-change: translate, rotate; transform-origin: 50% 90%; animation: hxTw3 .36s steps(1, end) infinite; }
+      .hx-tweak.hx-tw1 { animation-name: hxTw1; } .hx-tweak.hx-tw2 { animation-name: hxTw2; } .hx-tweak.hx-tw3 { animation-name: hxTw3; }
+      .hx-tweak.hx-twl { animation: hxTwL .24s ease-out 1; } .hx-tweak.hx-twr { animation: hxTwR .24s ease-out 1; }
+      ${jitter('hxTw1', 0.35)} ${jitter('hxTw2', 0.7)} ${jitter('hxTw3', 1)}
+      @keyframes hxTwL { 0% { translate: 0 0; rotate: 0deg; } 25% { translate: -5px -1.5px; rotate: -4deg; } 100% { translate: -1px 0; rotate: -.6deg; } }
+      @keyframes hxTwR { 0% { translate: 0 0; rotate: 0deg; } 25% { translate: 5px -1.5px; rotate: 4deg; } 100% { translate: 1px 0; rotate: .6deg; } }
+      @media (prefers-reduced-motion: reduce) { .hx-tweak { animation-duration: 1.4s !important; } }`;
+    (document.head || document.documentElement).appendChild(st);
+  }
   const carryingMe = () => carriers().has(String(myName()).toLowerCase());
   const letGo = (h) => { if (h.watch) h.watch.disconnect(); armDown(h); h.v.classList.remove('hx-holding'); h.el.remove(); };
   const dancing = (v) => { const c = v && v.querySelector('#local-dance-canvas, .mp-dance-canvas'); return Boolean(c && c.offsetWidth && getComputedStyle(c).display !== 'none'); };
