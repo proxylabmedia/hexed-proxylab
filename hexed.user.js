@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.136
+// @version      9.0.137
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -385,6 +385,9 @@
     css.textContent = `
       .hxi-overlay { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
       .hxi-card.mp-dialog { position: relative; margin: 0; max-width: none; max-height: none; }
+      /* (The general window padding is taken off here, so the title bar runs edge to edge.) */
+      html body .hxi-card.mp-dialog:is(#hxi#hxi#hxi, *) { padding: 0 !important; }
+      html body .hxi-card.mp-dialog > header:is(#hxi#hxi#hxi, *) { margin: 0 !important; border-radius: 13px 13px 0 0 !important; }
       .hxi-card { width: min(860px, 94vw); height: min(560px, 88vh); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box;
         background: #f0ede6; color: #222; border: 3px solid #bdb8ae; border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.4); font: 600 14px system-ui, sans-serif; }
       .hxi-card > header { display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 1px solid rgba(0,0,0,.12); }
