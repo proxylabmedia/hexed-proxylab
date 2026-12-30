@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.138
+// @version      9.0.139
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -439,7 +439,10 @@
 
     const css = mk('style'); css.id = 'hexed-player-info-css';
     css.textContent = `
-      .hxi-overlay { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
+      /* (Clicks and typing go through to the game around the card: chat stays usable.) */
+      .hxi-overlay { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; pointer-events: none !important; }
+      html body .hxi-overlay.mp-overlay:is(#hxi#hxi#hxi, *) { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      .hxi-card { pointer-events: auto; }
       .hxi-card.mp-dialog { position: relative; z-index: 1; margin: 0; max-width: none; max-height: none; }
       .hxi-card.mp-dialog:is(#hxi#hxi#hxi, *) { overflow: visible !important; }
       .hxi-banner { position: absolute; z-index: -1; left: 50%; bottom: 100%; margin-left: -9999px; padding: 4px 12px; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; background: #242424; border: 1px solid #555; border-radius: 6px 6px 0 0;
@@ -551,7 +554,7 @@
 
       document.querySelectorAll('.hxi-overlay').forEach((o) => o.remove());
       const overlay = mk('div', 'mp-overlay hxi-overlay'), card = mk('section', 'mp-dialog hxi-card');
-      card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', name + ' info');
+      card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'false'); card.setAttribute('aria-label', name + ' info');
       const head = mk('header'), h2 = mk('h2', '', name || 'Player'), vip = mk('span', 'hxi-vip', 'VIP'), close = mk('button', 'hxi-x', '×');
       close.type = 'button'; close.setAttribute('aria-label', 'Close'); vip.hidden = !vipNow;
       head.append(h2, vip, close);
@@ -567,10 +570,11 @@
       wrap.append(leftCol, stage); card.append(head, wrap); overlay.append(card);
       document.body.append(overlay);
       const shut = () => { overlay.remove(); removeEventListener('keydown', key, true); };
-      const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); shut(); } };
-      close.onclick = shut; overlay.addEventListener('pointerdown', (e) => { if (e.target === overlay) shut(); });
+      // Esc closes it, unless you're typing somewhere (chat): then Esc is left to that box.
+      const typing = (t) => t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]');
+      const key = (e) => { if (e.key === 'Escape' && !typing(e.target)) { e.stopPropagation(); shut(); } };
+      close.onclick = shut;
       addEventListener('keydown', key, true);
-      close.focus();
       drawAvatar(stage, id);
       // "Hexed" pops up out of the card's title bar, stays 2.5 seconds, and slides back down into it.
       const banner = mk('div', 'hxi-banner', 'Hexed');
