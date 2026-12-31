@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.147
+// @version      9.0.148
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -734,11 +734,16 @@
       menu._hxLocked = true;
       const place = () => {
         if (!menu.isConnected) return;
-        const av = findAvatar(menu.dataset.player);
-        const sp = av && av.querySelector('[data-mp-part="player-sprite"]');
-        const body = av && (av._body || av.querySelector('[data-mp-part="player"]'));
-        const spr = sp && sp.getBoundingClientRect();
-        const a0 = spr && spr.width && spr.height ? spr : body && body.getBoundingClientRect();
+        // (Where they stood when it popped up: it stays there, even if they walk off.)
+        if (!menu._hxAt) {
+          const av = findAvatar(menu.dataset.player);
+          const sp = av && av.querySelector('[data-mp-part="player-sprite"]');
+          const body = av && (av._body || av.querySelector('[data-mp-part="player"]'));
+          const spr = sp && sp.getBoundingClientRect();
+          const got = spr && spr.width && spr.height ? spr : body && body.getBoundingClientRect();
+          if (got && got.width && got.height) menu._hxAt = got;
+        }
+        const a0 = menu._hxAt;
         if (a0 && a0.width && a0.height) {
           const r = menu.getBoundingClientRect();
           const inX = a0.width * 0.16;
@@ -17228,7 +17233,8 @@ onmessage = async (e) => {
           // Locked beside you: right of your body, its middle level with your body's middle. Not room on
           // the right: on the left; neither: just under you. Always kept inside the window.
           const sp = document.getElementById('player-sprite'), pv = document.getElementById('player-visual');
-          const a0 = (sp && sp.getBoundingClientRect().width ? sp : pv).getBoundingClientRect();
+          // (Where you stood when it popped up: it stays there.)
+          const a0 = menu._hxAt || (menu._hxAt = (sp && sp.getBoundingClientRect().width ? sp : pv).getBoundingClientRect());
           // (The picture has empty space either side of the body: measured from the body itself, arms included.)
           const inX = a0.width * 0.16;
           const a = { left: a0.left + inX, right: a0.right - inX, top: a0.top, bottom: a0.bottom, width: a0.width - 2 * inX, height: a0.height };
