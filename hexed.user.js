@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.143
+// @version      9.0.144
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8520,7 +8520,10 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     const creditsCard = locateCreditsCard();
     if (!creditsCard || !creditsCard.parentElement) return false;
     const parent = creditsCard.parentElement;
-    if (launcher.parentElement === parent && launcher.nextElementSibling === creditsCard) {
+    // (On a computer the level card sits between the lightning and Credits: lightning, level, credits.)
+    const level = document.getElementById('player-hud-card');
+    const anchor = level && level.parentElement === parent && level.nextElementSibling === creditsCard ? level : creditsCard;
+    if (launcher.parentElement === parent && launcher.nextElementSibling === anchor) {
       syncTabLauncherVisibility();
       return true;
     }
@@ -8530,7 +8533,7 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     launcher.style.setProperty('max-width', '50px', 'important');
     launcher.style.setProperty('min-height', '50px', 'important');
     launcher.style.setProperty('max-height', '50px', 'important');
-    parent.insertBefore(launcher, creditsCard);
+    parent.insertBefore(launcher, anchor);
     syncTabLauncherVisibility();
     return true;
   }
@@ -10424,9 +10427,9 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     // gold…). Phones: as before, by Random.
     const row = document.querySelector('#currency-hud');
     if (row && !matchMedia('(pointer: coarse)').matches) {
-      const bolt = document.getElementById('mp-perf-launcher');
-      if (bolt && bolt.parentElement === row) { if (bolt.nextElementSibling !== level) bolt.after(level); }
-      else if (row.firstElementChild !== level) row.prepend(level);
+      const credits = row.querySelector('.credits-card');
+      if (credits && credits.parentElement === row) { if (level.nextElementSibling !== credits) row.insertBefore(level, credits); }
+      else if (level.parentElement !== row) row.prepend(level);
       return;
     }
     if (!leftGroup || !random) return;
