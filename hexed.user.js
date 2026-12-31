@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.151
+// @version      9.0.152
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -615,7 +615,17 @@
       }
       [body, visual].forEach((n) => { if (n) { n.style.setProperty('scale', 'none', 'important'); n.style.setProperty('rotate', 'none', 'important'); } });
       body.style.setProperty('transform', 'none', 'important');
-      if (visual) visual.style.setProperty('transform', 'none', 'important');
+      // The game's true avatar shape: its body drawn at 88% width and 105% height (--avatar-width-scale,
+      // --avatar-height-scale on the avatar's picture), so the card shows it exactly as in the room.
+      if (visual) {
+        const srcVis = self ? document.getElementById('player-visual') : srcBody.querySelector('[data-mp-part="player-visual"]');
+        const cs = srcVis ? getComputedStyle(srcVis) : null;
+        const num = (k, d) => { const v = cs && parseFloat(cs.getPropertyValue(k)); return Number.isFinite(v) && v > 0 ? v : d; };
+        const hasRule = cs && /matrix|scale/.test(cs.transform || '') || (cs && cs.getPropertyValue('--avatar-width-scale'));
+        const sx = hasRule ? num('--avatar-width-scale', 0.88) : 1, sy = hasRule ? num('--avatar-height-scale', 1.05) : 1;
+        visual.style.setProperty('transform', 'scale(' + sx + ', ' + sy + ')', 'important');
+        visual.style.setProperty('transform-origin', '50% 100%', 'important');
+      }
       const fig = mk('div', 'hxi-fig'); fig.append(body); stage.append(fig);
       const fit = () => {
         if (!fig.isConnected) { removeEventListener('resize', fit); return; }
