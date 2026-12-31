@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.146
+// @version      9.0.147
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -726,8 +726,46 @@
       rows.forEach(work);
     };
 
+    // On a computer, a player's menu is locked beside them, as yours is beside you: right of their body,
+    // its middle level with their body's middle; on their left near the right edge; under them when too
+    // high up; never under the top bar or the side menu. It follows them while it's open.
+    const lockBeside = (menu) => {
+      if (menu._hxLocked || matchMedia('(pointer: coarse)').matches) return;
+      menu._hxLocked = true;
+      const place = () => {
+        if (!menu.isConnected) return;
+        const av = findAvatar(menu.dataset.player);
+        const sp = av && av.querySelector('[data-mp-part="player-sprite"]');
+        const body = av && (av._body || av.querySelector('[data-mp-part="player"]'));
+        const spr = sp && sp.getBoundingClientRect();
+        const a0 = spr && spr.width && spr.height ? spr : body && body.getBoundingClientRect();
+        if (a0 && a0.width && a0.height) {
+          const r = menu.getBoundingClientRect();
+          const inX = a0.width * 0.16;
+          const a = { left: a0.left + inX, right: a0.right - inX, top: a0.top, bottom: a0.bottom, width: a0.width - 2 * inX, height: a0.height };
+          const box = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== 'hidden' ? b : null; };
+          let minT = 8, minL = 8;
+          for (const q of ['#top-hud', '#player-hud-group', '#currency-hud']) { const b = box(q); if (b && b.top < 140) minT = Math.max(minT, b.bottom + 6); }
+          const nav = box('#bottom-nav'); if (nav && nav.left < 40 && nav.width < 160) minL = Math.max(minL, nav.right + 6);
+          const gap = 6;
+          let L, T = a.top + a.height / 2 - r.height / 2;
+          if (a.right + gap + r.width <= innerWidth - 8) L = a.right + gap;
+          else if (a.left - gap - r.width >= minL) L = a.left - gap - r.width;
+          else { L = a.left + a.width / 2 - r.width / 2; T = a.bottom + gap; }
+          if (T < minT && a.bottom + gap + r.height <= innerHeight - 8) { L = a.left + a.width / 2 - r.width / 2; T = a.bottom + gap; }
+          const nl = Math.round(Math.max(minL, Math.min(L, innerWidth - r.width - 8))) + 'px';
+          const nt = Math.round(Math.max(minT, Math.min(T, innerHeight - r.height - 8))) + 'px';
+          if (menu.style.left !== nl) menu.style.left = nl;
+          if (menu.style.top !== nt) menu.style.top = nt;
+        }
+        requestAnimationFrame(place);
+      };
+      place();
+    };
+
     // The button: in a player's menu, right after "View properties".
     const add = (menu) => {
+      lockBeside(menu);
       if (menu.querySelector('[data-hx-info]') || !menu.dataset.player) return;
       BOARDS.forEach(([bid]) => page(bid, 0).catch(() => {}));      // (ready by the time Info is pressed)
       const b = mk('button', '', 'Info'); b.type = 'button'; b.dataset.hxInfo = '';   // (no class: styled like the game's own buttons)
