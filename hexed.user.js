@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.148
+// @version      9.0.149
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11724,7 +11724,9 @@ function startHexed() {
       window.__hexedExtraButtons = () => !phone();
       const st = document.createElement('style'); st.id = 'hexed-dance-pref';
       st.textContent = 'html.hx-no-dance .mp-ui .mp-dance-button, html.hx-no-dance .mp-dance-button { display: none !important; }' +
-        ' html.hx-no-extra #currency-hud #luv-hud, html.hx-no-extra #currency-hud .wealth-card { display: none !important; }';
+        ' html.hx-no-extra #currency-hud #luv-hud, html.hx-no-extra #currency-hud .wealth-card { display: none !important; }' +
+        // (On a computer the Random button is a bit narrower: 96px.)
+        ' @media (pointer: fine) { html:not(.mp-phone) body #random-room-button#random-room-button { width: 96px !important; min-width: 96px !important; max-width: 96px !important; flex: 0 0 96px !important; padding-left: 6px !important; padding-right: 6px !important; } }';
       (document.head || document.documentElement).appendChild(st);
       const apply = () => {
         const h = hidden();
