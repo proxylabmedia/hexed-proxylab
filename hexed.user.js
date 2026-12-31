@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.144
+// @version      9.0.145
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -16061,7 +16061,7 @@ function partLooks() {
     .hx-armed > .hx-gun img, .hx-armed > .hx-strap img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
     /* Your menu: the game's player panel (Hexed's theme draws it like the menu for other players),
        placed above your head; buttons in a neat grid. */
-    #hexed-look-menu.hx-me { position: fixed !important; margin: 0 !important; }
+    #hexed-look-menu.hx-me { position: fixed !important; margin: 0 !important; z-index: 2147483000 !important; }
     #hexed-look-menu.hx-me.hx-me-head { translate: -50% calc(-100% - 10px); }
     #hexed-look-menu .hx-me-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     #hexed-look-menu .hx-me-grid > button { display: block; width: 100%; min-width: 0; margin: 0 !important; padding: 6px 8px !important;
@@ -17187,11 +17187,31 @@ onmessage = async (e) => {
           menu.style.left = Math.max(r.width / 2 + 8, Math.min(innerWidth - r.width / 2 - 8, x)) + 'px';
           menu.style.top = Math.max(r.height + 18, y) + 'px';
         } else {
-          // (The game's own rule: its top left at the click, kept 8px inside the screen.)
-          menu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
-          menu.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+          // Locked beside you: right of your body, its middle level with your body's middle. Not room on
+          // the right: on the left; neither: just under you. Always kept inside the window.
+          const sp = document.getElementById('player-sprite'), pv = document.getElementById('player-visual');
+          const a = (sp && sp.getBoundingClientRect().width ? sp : pv).getBoundingClientRect();
+          const gap = 10, mid = a.top + a.height / 2;
+          // (Never under the top bar (Random, mailbox, level…) or the side menu: kept clear of them.)
+          const box = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== 'hidden' ? b : null; };
+          let minT = 8, minL = 8;
+          for (const q of ['#top-hud', '#player-hud-group', '#currency-hud']) { const b = box(q); if (b && b.top < 140) minT = Math.max(minT, b.bottom + 6); }
+          const nav = box('#bottom-nav'); if (nav && nav.left < 40 && nav.width < 160) minL = Math.max(minL, nav.right + 6);
+          let L, T = mid - r.height / 2;
+          if (a.right + gap + r.width <= innerWidth - 8) L = a.right + gap;
+          else if (a.left - gap - r.width >= minL) L = a.left - gap - r.width;
+          else { L = a.left + a.width / 2 - r.width / 2; T = a.bottom + gap; }
+          // (Too high up for it beside you: under you instead.)
+          if (T < minT && a.bottom + gap + r.height <= innerHeight - 8) { L = a.left + a.width / 2 - r.width / 2; T = a.bottom + gap; }
+          menu.style.left = Math.max(minL, Math.min(L, innerWidth - r.width - 8)) + 'px';
+          menu.style.top = Math.max(minT, Math.min(T, innerHeight - r.height - 8)) + 'px';
         }
       };
+      // (Stays with you while you walk, and when the room moves.)
+      if (!overHead) {
+        const follow = () => { if (!menu || !menu.isConnected || !menu._place) return; menu._place(); requestAnimationFrame(follow); };
+        requestAnimationFrame(follow);
+      }
       menu._place();
       menu.style.visibility = '';
     });
