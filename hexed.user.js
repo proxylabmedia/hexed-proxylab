@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.142
+// @version      9.0.143
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -601,7 +601,21 @@
           }
           if (['outfit', 'top', 'bottom', 'shoes'].includes(slot) && window.fitMiPlanetOutfitFrameWidth) window.fitMiPlanetOutfitFrameWidth(layer, W, scale, left, right, -top * scale);
         } catch (_) {}
+        // Kept exactly as drawn here: the game's own avatar styles (walk frames, stretch-to-fit for some
+        // views) can't resize the picture, so it is never squashed or stretched.
+        layer.classList.remove('back-facing');
+        if (slot !== 'wings') {
+          ['background-size', 'background-position', 'width', 'height', 'left', 'top'].forEach((k) => {
+            const v = layer.style.getPropertyValue(k); if (v) layer.style.setProperty(k, v, 'important');
+          });
+          layer.style.setProperty('background-repeat', 'no-repeat', 'important');
+          layer.style.setProperty('transform', 'none', 'important');
+          layer.style.setProperty('scale', 'none', 'important');
+        }
       }
+      [body, visual].forEach((n) => { if (n) { n.style.setProperty('scale', 'none', 'important'); n.style.setProperty('rotate', 'none', 'important'); } });
+      body.style.setProperty('transform', 'none', 'important');
+      if (visual) visual.style.setProperty('transform', 'none', 'important');
       const fig = mk('div', 'hxi-fig'); fig.append(body); stage.append(fig);
       const fit = () => {
         if (!fig.isConnected) { removeEventListener('resize', fit); return; }
@@ -10405,7 +10419,17 @@ const idx = getPastelIndexForSpeaker(cleanKey);
     const leftGroup = document.querySelector('#player-hud-group');
     const random = document.querySelector('#random-room-button');
 
-    if (!level || !leftGroup || !random) return;
+    if (!level) return;
+    // On a computer: on the right with the cards, the lightning just left of it (lightning, level, credits,
+    // gold…). Phones: as before, by Random.
+    const row = document.querySelector('#currency-hud');
+    if (row && !matchMedia('(pointer: coarse)').matches) {
+      const bolt = document.getElementById('mp-perf-launcher');
+      if (bolt && bolt.parentElement === row) { if (bolt.nextElementSibling !== level) bolt.after(level); }
+      else if (row.firstElementChild !== level) row.prepend(level);
+      return;
+    }
+    if (!leftGroup || !random) return;
 
     if (level.parentElement !== leftGroup) {
       leftGroup.insertBefore(level, random);
@@ -16034,7 +16058,8 @@ function partLooks() {
     .hx-armed > .hx-gun img, .hx-armed > .hx-strap img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
     /* Your menu: the game's player panel (Hexed's theme draws it like the menu for other players),
        placed above your head; buttons in a neat grid. */
-    #hexed-look-menu.hx-me { position: fixed !important; translate: -50% calc(-100% - 10px); margin: 0 !important; }
+    #hexed-look-menu.hx-me { position: fixed !important; margin: 0 !important; }
+    #hexed-look-menu.hx-me.hx-me-head { translate: -50% calc(-100% - 10px); }
     #hexed-look-menu .hx-me-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     #hexed-look-menu .hx-me-grid > button { display: block; width: 100%; min-width: 0; margin: 0 !important; padding: 6px 8px !important;
       font-size: 12.5px !important; line-height: 1.35 !important; text-align: center !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
@@ -16043,7 +16068,10 @@ function partLooks() {
     #hexed-look-menu.hx-me button:not(.mp-close) { border: 1px solid #c3cbce; border-radius: 7px; background: linear-gradient(#fff, #edf0f1); color: #294452; font-weight: 700; box-shadow: 0 2px 0 #bec5c866; }
     #hexed-look-menu .hx-me-grid > .hx-me-grid { grid-column: 1 / -1; }
     #hexed-look-menu .hx-me-grid > .hx-me-grid[hidden] { display: none; }
-    #hexed-look-menu .hx-me-sub { padding: 0 10px; }
+    #hexed-look-menu .hx-me-sub { padding: 0; }
+    #hexed-look-menu .hx-me-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    #hexed-look-menu .hx-me-col > button { width: 100%; margin: 0 !important; padding: 6px 6px !important; font-size: 12.5px !important; line-height: 1.25 !important; text-align: center !important; white-space: normal; overflow-wrap: anywhere; cursor: pointer; }
+    #hexed-look-menu .hx-me-col > button.on { background: var(--hx-acc, #F07818) !important; background-image: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
     #hexed-look-menu > .mp-player-stats { margin: 0 2px 8px !important; }
     #hexed-look-menu .hx-me-grid > button.on { background: var(--hx-acc, #F07818) !important; background-image: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
   `;
@@ -17039,7 +17067,7 @@ onmessage = async (e) => {
   };
   // Your menu: the same kind of panel as the one for other players (header with your name and the X,
   // then the buttons), so Hexed's theme draws both alike. Short buttons two to a row, long ones full width.
-  const openMenu = (x, y) => {
+  const openMenu = (x, y, overHead) => {
     close();
     menu = document.createElement('div');
     menu.id = 'hexed-look-menu';
@@ -17131,17 +17159,35 @@ onmessage = async (e) => {
     queueMicrotask(() => {
       if (!menu) return;
       menu.querySelectorAll(':scope > button').forEach((b) => inter.appendChild(b));
-      const long = [...inter.children].filter((b) => !b.classList.contains('wide') && b.textContent.trim().length > 11);
-      long.forEach((b) => b.classList.add('wide'));
-      // (An odd one out at the end of a row of two: full width, so the rows stay even.)
-      const rows = [...inter.children]; let col = 0, lastSingle = null;
-      rows.forEach((b) => { if (b.classList.contains('wide')) { if (col === 1 && lastSingle) lastSingle.classList.add('wide'); col = 0; lastSingle = null; } else { col = (col + 1) % 2; lastSingle = col === 1 ? b : null; } });
-      if (col === 1 && lastSingle) lastSingle.classList.add('wide');
+      // Two columns, each button as wide as its column (a long name wraps onto two lines):
+      //   Zombie    | Gun
+      //   Invisible | Pets
+      //   Militant  | Tat
+      //   Bong      | Pipe
+      //   Hit…      | Swap bong…   (the bong ones, while you hold one)
+      const LEFT = ['zombie', 'invisible', 'militant', 'bong', 'hit', 'place bong'];
+      const RIGHT = ['gun', 'pets', 'tat', 'pipe', 'swap bong', 'remove all bongs'];
+      const colL = document.createElement('div'), colR = document.createElement('div');
+      colL.className = colR.className = 'hx-me-col';
+      const key = (b) => b.textContent.trim().toLowerCase();
+      const all = [...inter.querySelectorAll(':scope > button')];
+      const rank = (b, list) => { const i = list.indexOf(key(b)); return i < 0 ? 99 : i; };
+      all.filter((b) => LEFT.includes(key(b))).sort((a, b) => rank(a, LEFT) - rank(b, LEFT)).forEach((b) => colL.append(b));
+      all.filter((b) => RIGHT.includes(key(b))).sort((a, b) => rank(a, RIGHT) - rank(b, RIGHT)).forEach((b) => colR.append(b));
+      all.filter((b) => !b.parentElement || b.parentElement === inter).forEach((b) => (colL.children.length <= colR.children.length ? colL : colR).append(b));
+      all.forEach((b) => b.classList.remove('wide'));
+      inter.replaceChildren(colL, colR);
+      if (overHead) menu.classList.add('hx-me-head');
       menu._place = () => {
         const r = menu.getBoundingClientRect();
-        const left = Math.max(r.width / 2 + 8, Math.min(innerWidth - r.width / 2 - 8, x));
-        const top = Math.max(r.height + 18, y);
-        menu.style.left = left + 'px'; menu.style.top = top + 'px';
+        if (overHead) {
+          menu.style.left = Math.max(r.width / 2 + 8, Math.min(innerWidth - r.width / 2 - 8, x)) + 'px';
+          menu.style.top = Math.max(r.height + 18, y) + 'px';
+        } else {
+          // (The game's own rule: its top left at the click, kept 8px inside the screen.)
+          menu.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
+          menu.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+        }
       };
       menu._place();
       menu.style.visibility = '';
@@ -17249,8 +17295,11 @@ onmessage = async (e) => {
     e.preventDefault(); e.stopPropagation();           // don't walk there
     if (e.type !== 'pointerdown') return;
     if (menu) { close(); return; }
-    const r = document.getElementById('player-visual').getBoundingClientRect();
-    openMenu(r.left + r.width / 2, r.top + r.height * 0.08);
+    // (As the menu for anyone else: opens where you click. Phones: above your head, as before.)
+    if (matchMedia('(pointer: coarse)').matches) {
+      const r = document.getElementById('player-visual').getBoundingClientRect();
+      openMenu(r.left + r.width / 2, r.top + r.height * 0.08, true);
+    } else openMenu(e.clientX, e.clientY, false);
   };
   ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onPress, true));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
