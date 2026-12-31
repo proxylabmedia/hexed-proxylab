@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.149
+// @version      9.0.150
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11725,8 +11725,10 @@ function startHexed() {
       const st = document.createElement('style'); st.id = 'hexed-dance-pref';
       st.textContent = 'html.hx-no-dance .mp-ui .mp-dance-button, html.hx-no-dance .mp-dance-button { display: none !important; }' +
         ' html.hx-no-extra #currency-hud #luv-hud, html.hx-no-extra #currency-hud .wealth-card { display: none !important; }' +
-        // (On a computer the Random button is a bit narrower: 96px.)
-        ' @media (pointer: fine) { html:not(.mp-phone) body #random-room-button#random-room-button { width: 96px !important; min-width: 96px !important; max-width: 96px !important; flex: 0 0 96px !important; padding-left: 6px !important; padding-right: 6px !important; } }';
+        // On a computer the top bar stays one line: as the window gets narrower, Random, the level card and
+        // the Credits and Gold cards get narrower to fit (the right side never drops down). Random is 96px.
+        // (Phones: untouched.)
+        ' @media (pointer: fine) { html:not(.mp-phone) #ui #top-hud#top-hud { flex-wrap: nowrap !important; column-gap: 0px !important; } html:not(.mp-phone) #ui #top-hud #player-hud-group { flex-shrink: 1 !important; min-width: min-content !important; flex-wrap: nowrap !important; } html:not(.mp-phone) #ui #top-hud #currency-hud#currency-hud { flex-shrink: 1 !important; min-width: 0 !important; flex-wrap: nowrap !important; } html:not(.mp-phone) #ui #top-hud #current-room-panel { flex-shrink: 0 !important; } html:not(.mp-phone) #ui #top-hud #current-room-panel * { min-width: 0; } html:not(.mp-phone) body #random-room-button#random-room-button { flex: 0 0.6 96px !important; width: 96px !important; min-width: 64px !important; overflow: hidden !important; } html:not(.mp-phone) #ui #currency-hud > .hud-card { flex: 0 1 118px !important; width: 118px !important; min-width: 64px !important; overflow: hidden !important; } html:not(.mp-phone) #ui #currency-hud > #player-hud-card { flex: 0 0.6 94px !important; width: 94px !important; min-width: 64px !important; } html:not(.mp-phone) #ui #currency-hud > .hud-card .balance-label, html:not(.mp-phone) #ui #currency-hud > .hud-card .balance-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html:not(.mp-phone) #ui #currency-hud > .hud-card > div:not(.balance-icon) { min-width: 0; } }';
       (document.head || document.documentElement).appendChild(st);
       const apply = () => {
         const h = hidden();
