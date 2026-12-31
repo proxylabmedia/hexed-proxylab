@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.145
+// @version      9.0.146
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -17190,8 +17190,11 @@ onmessage = async (e) => {
           // Locked beside you: right of your body, its middle level with your body's middle. Not room on
           // the right: on the left; neither: just under you. Always kept inside the window.
           const sp = document.getElementById('player-sprite'), pv = document.getElementById('player-visual');
-          const a = (sp && sp.getBoundingClientRect().width ? sp : pv).getBoundingClientRect();
-          const gap = 10, mid = a.top + a.height / 2;
+          const a0 = (sp && sp.getBoundingClientRect().width ? sp : pv).getBoundingClientRect();
+          // (The picture has empty space either side of the body: measured from the body itself, arms included.)
+          const inX = a0.width * 0.16;
+          const a = { left: a0.left + inX, right: a0.right - inX, top: a0.top, bottom: a0.bottom, width: a0.width - 2 * inX, height: a0.height };
+          const gap = 6, mid = a.top + a.height / 2;
           // (Never under the top bar (Random, mailbox, level…) or the side menu: kept clear of them.)
           const box = (q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return b.width && b.height && getComputedStyle(e).visibility !== 'hidden' ? b : null; };
           let minT = 8, minL = 8;
