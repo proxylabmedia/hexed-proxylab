@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.140
+// @version      9.0.141
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -250,6 +250,43 @@
         const was = selectedFurniture;
         if (was) was.classList.remove('selected');
         const wallOf = (it) => typeof HOME_COLLECTION !== 'undefined' && HOME_COLLECTION[it.dataset.itemType] && HOME_COLLECTION[it.dataset.itemType].wallDrop;
+        // Every wall item: the game's wall flags, or (older ones) by name: TV, framed mirrors, the double
+        // door, clocks, neon signs, memos, wall lights.
+        const WALL_NAME = /wall-mounted-tv|wall-mirror|double-door|(^|-)door$|wall-clock|club-neon|window|wall-memo|wall-light|wall-cupboard|extractor-hood|^shelf-/;
+        const onWall = (it) => {
+          const c = typeof HOME_COLLECTION !== 'undefined' && HOME_COLLECTION[it.dataset.itemType];
+          return Boolean(c && (c.wallDrop || c.wall === true || c.wallOverlay)) || WALL_NAME.test(it.dataset.itemType || '');
+        };
+        // A wall item's mirror: the other wall, as far from the back corner, as high above where that wall
+        // meets the floor; and its view for the other wall (0 <-> 1, 2 <-> 3).
+        const corners = getEditFloorRenderedCorners();
+        const back = corners.top, L = corners.left, Rt = corners.right;
+        const floorAt = (x) => x < back.x
+          ? back.y + (L.y - back.y) * (back.x - x) / ((back.x - L.x) || 1)
+          : back.y + (Rt.y - back.y) * (x - back.x) / ((Rt.x - back.x) || 1);
+        const wallTarget = (it) => {
+          const left = parseFloat(it.style.left), top = parseFloat(it.style.top), w = parseFloat(it.style.width) || it.offsetWidth || 0;
+          if (!Number.isFinite(left) || !Number.isFinite(top)) return null;
+          // Still where the last reverse put it: straight back to where it was (exact, even when it had
+          // to be pulled in to fit a shorter wall).
+          const here = left.toFixed(2) + ',' + top.toFixed(2) + ',' + Number(it.dataset.rotation || 0);
+          if (it.dataset.hxRevTo === here && it.dataset.hxRevFrom) {
+            const [fx, fy, fr] = it.dataset.hxRevFrom.split(',').map(Number);
+            return { x: fx, y: fy, rot: fr, from: here };
+          }
+          const cx = left + w / 2, lift = floorAt(cx) - top;
+          let nx = 2 * back.x - cx;
+          // (Kept on the other wall when it is shorter.)
+          const lo = Math.min(L.x, Rt.x), hi = Math.max(L.x, Rt.x);
+          nx = Math.max(lo + w / 2, Math.min(hi - w / 2, nx));
+          let rot = Number(it.dataset.rotation || 0);
+          let order = []; try { order = getFurnitureRotationOrder(it); } catch (_) {}
+          const swap = { 0: 1, 1: 0, 2: 3, 3: 2 }[rot];
+          if (order.includes(swap)) rot = swap;
+          return { x: nx - w / 2, y: floorAt(nx) - lift, rot, from: here };
+        };
+        const walls = new Map();
+        for (const it of items) if (onWall(it)) { const t = wallTarget(it); if (t) walls.set(it, t); }
         const turns = (it) => { try { return getFurnitureRotationOrder(it).length >= 2; } catch (_) { return false; } };
         // Things standing on something (on a dance floor, a safe, a table): the game keeps them where they
         // stand on it (an offset from it), so that offset must be the mirrored one too, before anything is
@@ -266,7 +303,7 @@
         for (const it of items) {
           const left = parseFloat(it.style.left), top = parseFloat(it.style.top), w = parseFloat(it.style.width) || it.offsetWidth || 0;
           if (!Number.isFinite(left)) continue;
-          if (wallOf(it) && turns(it)) continue;
+          if (walls.has(it)) continue;                 // (wall items: after step 2)
           const mount = wallOf(it) && typeof fitWallMount === 'function' ? fitWallMount(it, left, true) : null;
           setFurniturePosition(it, mount ? mount.x : 2 * axis - left - w, mount ? mount.y : top);
         }
@@ -286,6 +323,17 @@
           try { rotateSelected(dir); } catch (e) { console.warn('[Hexed] reverse pad:', e); }
         }
         selectedFurniture = null;
+        // Wall items: to their mirror place on the other wall, facing out from it (whatever the game's
+        // Rotate did to them, it has recorded the edit, so Save keeps this).
+        for (const [it, t] of walls) {
+          if (Number(it.dataset.rotation || 0) !== t.rot) {
+            it.dataset.rotation = String(t.rot);
+            try { if (typeof updateFourViewFurnitureRotation === 'function') updateFourViewFurnitureRotation(it); } catch (_) {}
+          }
+          setFurniturePosition(it, t.x, t.y);
+          it.dataset.hxRevFrom = t.from;
+          it.dataset.hxRevTo = (parseFloat(it.style.left) || 0).toFixed(2) + ',' + (parseFloat(it.style.top) || 0).toFixed(2) + ',' + t.rot;
+        }
         reoffset();
         for (const it of items) {
           try { if (typeof updateAttachedItems === 'function') updateAttachedItems(it, new Set(), true); } catch (_) {}
@@ -489,13 +537,28 @@
 
     // The player's avatar as it is in the room, redrawn standing and facing you, as the wardrobe shows yours.
     const findAvatar = (id) => [...document.querySelectorAll('.mp-remote')].find((e) => e._playerData && String(e._playerData.id) === String(id));
-    const drawAvatar = (stage, id) => {
-      const src = findAvatar(id);
-      const srcBody = src && (src._body || src.querySelector('[data-mp-part="player"]'));
+    // Your own avatar as a copy like the game's other players: a layer per part of yours.
+    const ownBody = () => {
+      const pv = document.getElementById('player-visual');
+      if (!pv) return null;
+      const body = document.createElement('div'), visual = document.createElement('div');
+      body.dataset.mpPart = 'player'; body.style.position = 'relative'; visual.dataset.mpPart = 'player-visual';
+      for (const part of pv.children) {
+        if (!part.id || !part.id.startsWith('player-')) continue;
+        const l = document.createElement('div'); l.dataset.mpPart = part.id;
+        if (part.classList.contains('player-wearable')) l.className = 'player-wearable';
+        visual.append(l);
+      }
+      body.append(visual);
+      return body;
+    };
+    const drawAvatar = (stage, id, self) => {
+      const src = self ? null : findAvatar(id);
+      const srcBody = self ? ownBody() : src && (src._body || src.querySelector('[data-mp-part="player"]'));
       const ok = srcBody && typeof window.getMiPlanetClothingAsset === 'function' && typeof PLAYER_FRONT_SOURCE_FRAMES !== 'undefined'
         && typeof PLAYER_SOURCE_WIDTH !== 'undefined' && typeof cachedPlayerHeight !== 'undefined';
       if (!ok) { stage.append(mk('div', 'hxi-note', 'Their avatar shows here when they are in the same pad as you.')); return; }
-      const clothes = src._paintedClothes || (src._playerData && src._playerData.clothes) || {};
+      const clothes = self ? (typeof clothingState !== 'undefined' ? clothingState : {}) : src._paintedClothes || (src._playerData && src._playerData.clothes) || {};
       const dir = 'front-right', W = cachedPlayerWidth, H = cachedPlayerHeight;
       const frame = PLAYER_FRONT_SOURCE_FRAMES[0];
       const top = Math.round(frame.row * PLAYER_SOURCE_HEIGHT / 3);
@@ -549,12 +612,26 @@
       requestAnimationFrame(fit); addEventListener('resize', fit);
     };
 
-    const openInfo = (menu) => {
+    // From a player's menu: their numbers as the menu has them (full), else fetched.
+    const openFromMenu = (menu) => {
       const id = menu.dataset.player, name = (menu.getAttribute('aria-label') || '').trim();
-      // Numbers as the menu has them (full), else fetched.
       const fromMenu = [...menu.querySelectorAll('.mp-player-stat-value')].map((v) => (v.dataset.hxFull && v.dataset.hxShort === v.textContent.trim() ? v.dataset.hxFull : v.textContent).trim());
       const vipNow = !!menu.querySelector('header [data-vip-until]');
       const x = menu.querySelector('.mp-close'); if (x) x.click(); else menu.remove();
+      openInfo({ id, name, fromMenu, vipNow });
+    };
+    // Your own card (Info in your own menu): you, from the game's own account reply.
+    document.addEventListener('hexed-info-self', async () => {
+      try {
+        const r = await realFetch.call(window, '/api/me', { credentials: 'same-origin', cache: 'no-store' }).then((x) => x.json());
+        const u = (r && r.user) || r || {};
+        const id = String(u.id || u._id || u.userId || ''), name = String(u.name || u.username || '').trim();
+        if (!id) return;
+        const n = (v) => (v != null && v !== '' && Number.isFinite(Number(v)) ? fmt.format(Number(v)) : '');
+        openInfo({ id, name, fromMenu: [n(u.level), n(u.wealth), n(u.luv)], vipNow: u.vip === true || u.vip > Date.now(), self: true });
+      } catch (_) {}
+    });
+    const openInfo = ({ id, name, fromMenu, vipNow, self }) => {
 
       document.querySelectorAll('.hxi-overlay').forEach((o) => o.remove());
       const overlay = mk('div', 'mp-overlay hxi-overlay'), card = mk('section', 'mp-dialog hxi-card');
@@ -588,7 +665,7 @@
       const key = (e) => { if (e.key === 'Escape' && !typing(e.target)) { e.stopPropagation(); shut(); } };
       close.onclick = shut;
       addEventListener('keydown', key, true);
-      drawAvatar(stage, id);
+      drawAvatar(stage, id, self);
       // "Hexed" pops up out of the card's title bar, stays 2.5 seconds, and slides back down into it.
       const banner = mk('div', 'hxi-banner', 'Hexed');
       card.append(banner);      // (behind the title bar, so it slides into it)
@@ -639,7 +716,7 @@
       if (menu.querySelector('[data-hx-info]') || !menu.dataset.player) return;
       BOARDS.forEach(([bid]) => page(bid, 0).catch(() => {}));      // (ready by the time Info is pressed)
       const b = mk('button', '', 'Info'); b.type = 'button'; b.dataset.hxInfo = '';   // (no class: styled like the game's own buttons)
-      b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openInfo(menu); });
+      b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openFromMenu(menu); });
       const btns = [...menu.querySelectorAll(':scope > button')];
       const after = btns.find((x) => /^\s*view properties/i.test(x.textContent)) || btns.find((x) => /^\s*visit home/i.test(x.textContent));
       if (after) after.after(b); else { const st = menu.querySelector('.mp-player-stats'); if (st) st.after(b); else menu.append(b); }
@@ -15941,24 +16018,14 @@ function partLooks() {
     .hx-armed.hx-sit > .hx-strap { transform-origin: 35% 47%; transform: translateY(5%) scale(.9); }
     .hx-armed.hx-back > .hx-gun { z-index: 40; }
     .hx-armed > .hx-gun img, .hx-armed > .hx-strap img { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
-    /* The picker. */
-    #hexed-look-menu { position: fixed; z-index: 2147483600; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 7px; border-radius: 12px;
-      background: #242424; border: 1px solid #000; box-shadow: 0 0 0 1px #3a3a3a inset, 0 12px 30px rgba(0,0,0,.5);
-      transform: translate(-50%, calc(-100% - 10px)); font: 800 13px system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
-    #hexed-look-menu button { padding: 7px 11px; border-radius: 8px; border: 1px solid #000; background: #363636; color: #fff; cursor: pointer; font: inherit; white-space: nowrap; text-align: center; }
-    #hexed-look-menu button.wide { grid-column: 1 / -1; }
-    #hexed-look-menu button:hover { filter: brightness(1.18); }
-    #hexed-look-menu button.on { background: var(--hx-acc, #F07818); }
-    /* Matches the Hexed background: white or glass (charcoal above). */
-    #hexed-look-menu.light { background: #ffffff; border-color: #cfcfcf; box-shadow: 0 12px 30px rgba(0,0,0,.22); }
-    #hexed-look-menu.light button { background: #ececec; color: #242424; border-color: #c4c4c4; }
-    #hexed-look-menu.light button.on { background: var(--hx-acc, #F07818); color: #fff; border-color: #000; }
-    /* Glass: the same clear frost as Hexed's other Glass panels. */
-    #hexed-look-menu.glass { background: linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.06)),rgba(20,22,28,.5); -webkit-backdrop-filter: blur(20px) saturate(120%); backdrop-filter: blur(20px) saturate(120%);
-      border-color: #000; box-shadow: 0 8px 24px rgba(0,0,0,.14); }
-    #hexed-look-menu.glass button { background: rgba(255,255,255,.16); border-color: #000; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.75); }
-    #hexed-look-menu.glass button.on { background: var(--hx-acc, #F07818); }
-    #hexed-look-menu button.emo { font-size: 17px; padding: 4px 10px; }
+    /* Your menu: the game's player panel (Hexed's theme draws it like the menu for other players),
+       placed above your head; buttons in a neat grid. */
+    #hexed-look-menu.hx-me { position: fixed !important; translate: -50% calc(-100% - 10px); margin: 0 !important; }
+    #hexed-look-menu .hx-me-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    #hexed-look-menu .hx-me-grid > button { display: block; width: 100%; min-width: 0; margin: 0 !important; padding: 6px 8px !important;
+      font-size: 12.5px !important; line-height: 1.35 !important; text-align: center !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    #hexed-look-menu .hx-me-grid > button.wide { grid-column: 1 / -1; }
+    #hexed-look-menu .hx-me-grid > button.on { background: var(--hx-acc, #F07818) !important; background-image: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
   `;
   (document.head || document.documentElement).appendChild(css);
 
@@ -16950,58 +17017,79 @@ onmessage = async (e) => {
     try { localStorage.setItem(KEY, mine); localStorage.setItem('hexed_gun', gunOn ? '1' : '0'); localStorage.setItem('hexed_tat', tatOn ? '1' : '0'); } catch (_) {}
     show(); publish(); close();
   };
+  // Your menu: the same kind of panel as the one for other players (header with your name and the X,
+  // then the buttons), so Hexed's theme draws both alike. Short buttons two to a row, long ones full width.
   const openMenu = (x, y) => {
     close();
     menu = document.createElement('div');
     menu.id = 'hexed-look-menu';
+    menu.className = 'mp-context hx-me';
+    menu.setAttribute('role', 'dialog');
     menu.setAttribute('data-html2canvas-ignore', 'true');
     let acc = '#F07818';
     try {
       const st = JSON.parse(localStorage.getItem('miplanet_theme_state_v2200') || '{}');
       const presets = { orange: '#F07818', red: '#E04848', blue: '#6AA8E8', green: '#2EA043', purple: '#8B5CF6', pink: '#E07AA5', amber: '#D98A1C', charcoal: '#5a5a5a' };
       acc = st.mode === 'custom' && /^#[0-9a-f]{6}$/i.test(st.customHex || '') ? st.customHex : (presets[st.presetKey] || acc);
-      if (st.backgroundMode === 'light' || st.backgroundMode === 'white') menu.classList.add('light');
-      else if (st.backgroundMode === 'glass') menu.classList.add('glass');
     } catch (_) {}
     menu.style.setProperty('--hx-acc', acc);
-    // Game: a long bar on top.
-    let game = {}; try { game = JSON.parse(document.documentElement.dataset.hexedGame || '{}'); } catch (_) {}
-    const gb = document.createElement('button');
-    gb.type = 'button'; gb.className = 'wide'; gb.textContent = game.state === 'lobby' && !game.in ? 'Join ' + game.mode : game.state === 'on' && !game.in ? 'Game on: join the next one' : 'Game';
-    if (game.state) gb.classList.add('on');
-    gb.onclick = (e) => { e.stopPropagation(); close(); document.dispatchEvent(new CustomEvent('hexed-game-open')); };
-    // (Only those who can start one see it, until there is a game to join.)
-    let starters = []; try { starters = JSON.parse(document.documentElement.dataset.hexedGameStarters || '[]'); } catch (_) {}
-    const hud = document.getElementById('hud-player-name'), mineName = ((hud && hud.textContent) || '').trim().toLowerCase();
-    if (game.state || !starters.length || starters.some((n) => n.toLowerCase() === mineName)) menu.appendChild(gb);
-    [['zombie', 'Zombie', mine === 'zombie'], ['gun', 'Gun', gunOn], ['tat', 'Tat', tatOn]].forEach(([what, label, on]) => {
+    const hud = document.getElementById('hud-player-name'), myself = ((hud && hud.textContent) || '').trim();
+    menu.setAttribute('aria-label', myself || 'You');
+    const head = document.createElement('header'), nm = document.createElement('strong'), x0 = document.createElement('button');
+    nm.textContent = myself || 'You';
+    x0.type = 'button'; x0.className = 'mp-close'; x0.textContent = '×'; x0.setAttribute('aria-label', 'Close');
+    x0.onclick = (e) => { e.stopPropagation(); close(); };
+    head.append(nm, x0);
+    const grid = document.createElement('div');
+    grid.className = 'hx-me-grid';
+    menu.append(head, grid);
+    const add = (label, fn, on, wide) => {
       const b = document.createElement('button');
       b.type = 'button'; b.textContent = label;
       if (on) b.classList.add('on');
-      b.onclick = (e) => { e.stopPropagation(); pick(what); };
-      menu.appendChild(b);
-    });
-    // Pets: an on/off switch. On: your pet comes out (and wanders until you call it). Off: put away.
-    const pb = document.createElement('button');
-    pb.type = 'button'; pb.textContent = 'Pets';
-    if (document.documentElement.dataset.hexedPetOut === '1') pb.classList.add('on');
-    pb.onclick = (e) => { e.stopPropagation(); close(); document.dispatchEvent(new CustomEvent('hexed-pets-toggle')); };
-    menu.appendChild(pb);
-    // Militant: under the others, same size.
-    const mb = document.createElement('button');
-    mb.type = 'button'; mb.textContent = 'Militant';
-    if (mine === 'militant') mb.classList.add('on');
-    mb.onclick = (e) => { e.stopPropagation(); pick('militant'); };
-    menu.appendChild(mb);
+      if (wide) b.classList.add('wide');
+      b.onclick = (e) => { e.stopPropagation(); fn(); };
+      grid.appendChild(b);
+      return b;
+    };
+    // Info: your own card (stats, ranks, your avatar).
+    add('Info', () => { close(); document.dispatchEvent(new CustomEvent('hexed-info-self')); }, false, true);
+    // Game: shown to those who can start one, or when there is one.
+    let game = {}; try { game = JSON.parse(document.documentElement.dataset.hexedGame || '{}'); } catch (_) {}
+    let starters = []; try { starters = JSON.parse(document.documentElement.dataset.hexedGameStarters || '[]'); } catch (_) {}
+    const mineName = myself.toLowerCase();
+    if (game.state || !starters.length || starters.some((n) => n.toLowerCase() === mineName)) {
+      add(game.state === 'lobby' && !game.in ? 'Join ' + game.mode : game.state === 'on' && !game.in ? 'Game on: join the next one' : 'Game',
+        () => { close(); document.dispatchEvent(new CustomEvent('hexed-game-open')); }, Boolean(game.state), true);
+    }
+    add('Zombie', () => pick('zombie'), mine === 'zombie');
+    add('Militant', () => pick('militant'), mine === 'militant');
     // Invisible: no skin, eyes or mouth; only your clothes, hair and hat show.
-    const ib = document.createElement('button');
-    ib.type = 'button'; ib.textContent = 'Invisible';
-    if (mine === 'invisible') ib.classList.add('on');
-    ib.onclick = (e) => { e.stopPropagation(); pick('invisible'); };
-    menu.appendChild(ib);
-    menu.style.left = Math.max(150, Math.min(innerWidth - 150, x)) + 'px';
-    menu.style.top = Math.max(70, y) + 'px';
+    add('Invisible', () => pick('invisible'), mine === 'invisible');
+    add('Tat', () => pick('tat'), tatOn);
+    add('Gun', () => pick('gun'), gunOn);
+    // Pets: on, your pet comes out (and wanders until you call it); off, put away.
+    add('Pets', () => { close(); document.dispatchEvent(new CustomEvent('hexed-pets-toggle')); }, document.documentElement.dataset.hexedPetOut === '1');
     document.body.appendChild(menu);
+    // Buttons other parts add to the menu (Bong, Pipe, Hit…) go into the same grid, then it is placed
+    // above your head, kept on screen.
+    queueMicrotask(() => {
+      if (!menu) return;
+      menu.querySelectorAll(':scope > button').forEach((b) => grid.appendChild(b));
+      const long = [...grid.children].filter((b) => !b.classList.contains('wide') && b.textContent.trim().length > 11);
+      long.forEach((b) => b.classList.add('wide'));
+      // (An odd one out at the end of a row of two: full width, so the rows stay even.)
+      const rows = [...grid.children]; let col = 0, lastSingle = null;
+      rows.forEach((b) => { if (b.classList.contains('wide')) { if (col === 1 && lastSingle) lastSingle.classList.add('wide'); col = 0; lastSingle = null; } else { col = (col + 1) % 2; lastSingle = col === 1 ? b : null; } });
+      if (col === 1 && lastSingle) lastSingle.classList.add('wide');
+      const r = menu.getBoundingClientRect();
+      const left = Math.max(r.width / 2 + 8, Math.min(innerWidth - r.width / 2 - 8, x));
+      const top = Math.max(r.height + 18, y);
+      menu.style.left = left + 'px'; menu.style.top = top + 'px';
+      menu.style.visibility = '';
+    });
+    menu.style.visibility = 'hidden';
+    menu.style.left = x + 'px'; menu.style.top = y + 'px';
   };
   const editing = () => document.body.classList.contains('room-editing') || document.body.classList.contains('mp-locked') ||
     Boolean(document.querySelector('#ui.editing'));
