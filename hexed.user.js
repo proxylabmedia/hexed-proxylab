@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.153
+// @version      9.0.154
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -11739,10 +11739,8 @@ function startHexed() {
       const st = document.createElement('style'); st.id = 'hexed-dance-pref';
       st.textContent = 'html.hx-no-dance .mp-ui .mp-dance-button, html.hx-no-dance .mp-dance-button { display: none !important; }' +
         ' html.hx-no-extra #currency-hud #luv-hud, html.hx-no-extra #currency-hud .wealth-card { display: none !important; }' +
-        // On a computer the top bar stays one line: as the window gets narrower, Random, the level card and
-        // the Credits and Gold cards get narrower to fit (the right side never drops down). Random is 96px.
-        // (Phones: untouched.)
-        ' @media (pointer: fine) { html:not(.mp-phone) #ui #top-hud#top-hud { flex-wrap: nowrap !important; column-gap: 0px !important; } html:not(.mp-phone) #ui #top-hud #player-hud-group { flex-shrink: 1 !important; min-width: min-content !important; flex-wrap: nowrap !important; } html:not(.mp-phone) #ui #top-hud #currency-hud#currency-hud { flex-shrink: 1 !important; min-width: 0 !important; flex-wrap: nowrap !important; } html:not(.mp-phone) #ui #top-hud #current-room-panel { flex-shrink: 0 !important; } html:not(.mp-phone) #ui #top-hud #current-room-panel * { min-width: 0; } html:not(.mp-phone) body #random-room-button#random-room-button { flex: 0 0 var(--hx-rw, 96px) !important; width: var(--hx-rw, 96px) !important; min-width: 64px !important; overflow: hidden !important; } html:not(.mp-phone) #ui #currency-hud > .hud-card { flex: 0 1 118px !important; width: 118px !important; min-width: 64px !important; overflow: visible !important; } html:not(.mp-phone) #ui #currency-hud > #player-hud-card { flex: 0 0.6 94px !important; width: 94px !important; min-width: 64px !important; } html:not(.mp-phone) #ui #currency-hud > .hud-card .balance-label, html:not(.mp-phone) #ui #currency-hud > .hud-card .balance-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html:not(.mp-phone) #ui #currency-hud > .hud-card > div:not(.balance-icon) { min-width: 0; overflow: hidden; } }';
+        // (On a computer the Random button is a bit narrower: 96px.)
+        ' @media (pointer: fine) { html:not(.mp-phone) body #random-room-button#random-room-button { width: 96px !important; min-width: 96px !important; max-width: 96px !important; flex: 0 0 96px !important; padding-left: 6px !important; padding-right: 6px !important; } }';
       (document.head || document.documentElement).appendChild(st);
       const apply = () => {
         const h = hidden();
@@ -11750,22 +11748,6 @@ function startHexed() {
         document.documentElement.classList.toggle('hx-no-extra', h && !phone());
       };
       apply(); document.addEventListener('hexed-dance-pref', apply); setInterval(apply, 2000);
-      // Random gets narrower too, once the cards on the right are as narrow as they go: kept 8px from the
-      // lightning, down to 64px; back up to 96px when there's room again. (Computer only.)
-      const fitRandom = () => {
-        const rnd = document.getElementById('random-room-button');
-        if (!rnd) return;
-        if (phone() || document.documentElement.classList.contains('mp-phone')) { if (rnd.style.getPropertyValue('--hx-rw')) { rnd.style.removeProperty('--hx-rw'); } return; }
-        const row = document.getElementById('currency-hud');
-        const next = row && [...row.children].find((c) => c.getClientRects().length);
-        if (!next) return;
-        const a = rnd.getBoundingClientRect(), b = next.getBoundingClientRect();
-        if (!a.width || Math.abs(a.top - b.top) > 20) return;
-        const gap = b.left - a.right, w = a.width;
-        const want = Math.max(64, Math.min(96, Math.round(w + gap - 8)));
-        if (Math.abs(want - w) >= 1) rnd.style.setProperty('--hx-rw', want + 'px');
-      };
-      addEventListener('resize', () => requestAnimationFrame(fitRandom)); setInterval(fitRandom, 1000); fitRandom();
     });
     runInPage('Game Hub', partGameHub);
     runInPage('Preview Guard', partPreviewGuard);
