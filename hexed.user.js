@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hexed 9.0 by PrøxyLAB
 // @namespace    https://miplanetgame.com/proxylab
-// @version      9.0.152
+// @version      9.0.153
 // @description  PrøxyLAB tools in one: Night Shift theme (now on every panel), Performance controls, Floating Game Hub and Emojis.
 // @author       PrøxyLAB
 // @match        https://miplanetgame.com/*
@@ -8990,8 +8990,11 @@ const idx = getPastelIndexForSpeaker(cleanKey);
       if (t - last >= 1000 / fps - 2) { last = t; const run = q; q = new Map(); run.forEach((cb) => { try { cb(t); } catch (e) { setTimeout(() => { throw e; }); } }); }
       if (q.size && !pumping) { pumping = true; raf(pump); }
     };
-    w.requestAnimationFrame = function (cb) { const n = ++id; q.set(n, cb); if (!pumping) { pumping = true; raf(pump); } return n; };
-    w.cancelAnimationFrame = function (n) { q.delete(n); };
+    // (Unlimited: the browser's own frames, untouched. Capped frames get numbers of their own,
+    // far above the browser's, so cancelling one of the game's frames never cancels another.)
+    const BASE = 1e9;
+    w.requestAnimationFrame = function (cb) { if (!eff().fps && !q.size) return raf(cb); const n = BASE + ++id; q.set(n, cb); if (!pumping) { pumping = true; raf(pump); } return n; };
+    w.cancelAnimationFrame = function (n) { if (n > BASE) q.delete(n); else caf(n); };
   };
   capWindow(window, nativeRAF, nativeCAF);
 
@@ -9010,7 +9013,8 @@ const idx = getPastelIndexForSpeaker(cleanKey);
   const hookFrames = () => frames().forEach((w) => { try { capWindow(w, w.requestAnimationFrame.bind(w), w.cancelAnimationFrame.bind(w)); capDpr(w); } catch (_) {} });
   setInterval(hookFrames, 1000);
   document.addEventListener('load', (e) => { if (e.target && e.target.tagName === 'IFRAME') setTimeout(() => { hookFrames(); frames().forEach(nudge); }, 50); }, true);
-  const applyQuality = () => { try { if (window.miPlanetRuntime) window.miPlanetRuntime.canvasDpr = QUALITY[eff().quality] || 3; } catch (_) {} nudge(window); hookFrames(); frames().forEach(nudge); };
+  const gameDpr = window.miPlanetRuntime && window.miPlanetRuntime.canvasDpr;     // (Sharp: the game's own sharpness, as it set it)
+  const applyQuality = () => { try { if (window.miPlanetRuntime) window.miPlanetRuntime.canvasDpr = QUALITY[eff().quality] || gameDpr || 2; } catch (_) {} nudge(window); hookFrames(); frames().forEach(nudge); };
 
   // ---- 3. Lighter avatars: each avatar picture sheet shrunk once to the size it's shown at ----
   const small = new Map(), ours = new Set(), busy = new Set();
@@ -13633,6 +13637,13 @@ requestAnimationFrame(tick);
  const fakeP=L=>({id:catalog.some(c=>c[0]===L.i)?L.i:'dog',color:/^#[0-9a-f]{6}$/i.test(L.c||'')?L.c:'',accessory:String(L.a||'none'),xp:L.s===2?950:L.s===1?450:0});
  let t0=0,allRaw='',all={};
  const step=t=>{
+  // (nobody here with a pet: no work every frame, just a look 4 times a second)
+  if(!pets.size){
+   const raw=document.documentElement.dataset.hexedPets||'{}';if(raw!==allRaw){allRaw=raw;try{all=JSON.parse(raw)||{};}catch{all={};}}
+   const layer=document.getElementById('furniture-layer');let any=false;
+   if(layer)for(const r of layer.querySelectorAll('.mp-remote')){const n=String((r._playerData||{}).name||'').trim().toLowerCase();if(n&&all[n]){any=true;break;}}
+   if(!any){t0=0;setTimeout(()=>requestAnimationFrame(step),250);return;}
+  }
   requestAnimationFrame(step);
   if(t-t0<12)return;const dt=Math.min(300,t-t0||16);t0=t;   // (every frame: fluid walking)
   const raw=document.documentElement.dataset.hexedPets||'{}';if(raw!==allRaw){allRaw=raw;try{all=JSON.parse(raw)||{};}catch{all={};}}
